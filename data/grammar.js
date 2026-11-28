@@ -313,6 +313,54 @@ export const CONJUGATION_VERBS = [
       de: "Der Polizist hilft den Touristen.",
       tr: "Polis turistlere yardım ediyor."
     }
+  },
+  {
+    id: "v_essen",
+    infinitive: "essen",
+    tr: "yemek yemek",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "ess- / iss-",
+    forms: {
+      ich: "esse",
+      du: "isst",
+      er: "isst",
+      wir: "essen",
+      ihr: "esst",
+      sie: "essen"
+    },
+    principalParts: "isst · aß · hat gegessen",
+    ruleTip:
+      "Ünlü değişimi (e -> i) yalnızca du (isst) ve er/sie/es (isst) çekimlerinde olur; kök -ss ile bittiği için du çekiminde ek -s gelmez, ihr esst düzenli kalır.",
+    example: {
+      de: "Ich esse gern Pizza mit Salami.",
+      tr: "Severek salamlı pizza yerim."
+    }
+  },
+  {
+    id: "v_nehmen",
+    infinitive: "nehmen",
+    tr: "almak",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "nehm- / nimm-",
+    forms: {
+      ich: "nehme",
+      du: "nimmst",
+      er: "nimmt",
+      wir: "nehmen",
+      ihr: "nehmt",
+      sie: "nehmen"
+    },
+    principalParts: "nimmt · nahm · hat genommen",
+    ruleTip:
+      "Ünlü değişimi (e -> i) ile birlikte sonraki ünsüz de değişir (hm -> mm), ancak bu değişim yalnızca du (nimmst) ve er/sie/es (nimmt) içindir; ich nehme, ihr nehmt ve wir/sie/Sie nehmen düzenli kalır.",
+    example: {
+      de: "Ich nehme eine Pizza mit Thunfisch. Und was nimmst du?",
+      tr: "Ton balıklı bir pizza alıyorum. Ya sen ne alıyorsun?"
+    }
   }
 ];
 
@@ -470,6 +518,31 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Die Lampe ist feminin, das Flugzeug ist neutral.",
       tr: "Lamba dişil (die), uçak nötr (das) cinsiyettedir."
+    }
+  },
+  {
+    id: "note_vowel_change_e_i",
+    lesson: "Ders 4",
+    level: "A1",
+    badge: "Ünlü Değişimi",
+    title: "Ünlü Değişimi (e → i): essen ve nehmen",
+    summary:
+      "Bazı düzensiz fiillerde fiil kökündeki e ünlüsü yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) i'ye dönüşür; diğer şahıslar düzenli kalır. nehmen fiilinde ise ünlü değişimine ek olarak sonraki harf de değişir (hm → mm).",
+    table: {
+      headers: ["Zamir", "essen (yemek yemek)", "nehmen (almak)"],
+      rows: [
+        ["ich", "ich esse", "ich nehme"],
+        ["du", "du isst", "du nimmst"],
+        ["er / sie / es", "er/sie/es isst", "er/sie/es nimmt"],
+        ["wir", "wir essen", "wir nehmen"],
+        ["ihr", "ihr esst", "ihr nehmt"],
+        ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen"]
+      ]
+    },
+    tip: "Dikkat: essen kökünde -ss bulunduğu için du isst şeklinde ek -s gelmez. nehmen fiilinde ise yalnızca du nimmst ve er/sie/es nimmt biçimlerinde ünlü ve sonraki harf değişir; ich nehme ve ihr nehmt düzenlidir.",
+    example: {
+      de: "Was isst du gern? Ich nehme heute eine Pizza mit Salami.",
+      tr: "Ne yemeyi seversin? Ben bugün salamlı bir pizza alıyorum."
     }
   }
 ];
