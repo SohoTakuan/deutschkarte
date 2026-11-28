@@ -592,7 +592,7 @@ export const lesson04 = {
       note: "Duden'a göre yalnızca tekil kullanılır (nur Singular). Genellikle artikelsiz 'Hunger haben' (acıkmak) kalıbıyla kullanılır.",
       example: {
         de: "Hast du nach der Arbeit auch so großen Hunger?",
-        tr: "İşten sonra senin de bu kadar açlığın var mı?"
+        tr: "İşten sonra sen de bu kadar çok acıkıyor musun? (açlık)"
       }
     },
     {

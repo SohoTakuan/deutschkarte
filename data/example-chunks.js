@@ -1385,9 +1385,9 @@ export const EXAMPLE_CHUNKS = {
     ["großen Durst", "büyük susuzluk"]
   ],
   l4_44: [
-    ["Hast du", "Senin var mı"],
+    ["Hast du", "Senin var mı / acıkıyor musun"],
     ["nach der Arbeit", "işten sonra"],
-    ["auch so großen Hunger", "senin de bu kadar açlığın"]
+    ["auch so großen Hunger", "de bu kadar çok açlık / acıkma"]
   ],
   l4_45: [
     ["Zum Frühstück", "Kahvaltıda"],
