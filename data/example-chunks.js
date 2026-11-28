@@ -1462,5 +1462,123 @@ export const EXAMPLE_CHUNKS = {
     ["Ich habe großen Hunger!", "Çok acıktım!"],
     ["Was gibt es denn", "Neler var"],
     ["heute zum Essen?", "bugün yemekte?"]
+  ],
+  l4_60: [
+    ["Der Kaffee", "Kahve"],
+    ["kostet", "tutuyor"],
+    ["zwei Euro fünfzig Cent", "iki euro elli cent"]
+  ],
+  l4_61: [
+    ["Das Essen", "Yemek"],
+    ["in diesem Restaurant", "bu restorandaki"],
+    ["schmeckt sehr gut", "çok lezzetli"]
+  ],
+  l4_62: [
+    ["Die Pizza", "Pizza"],
+    ["kostet", "tutuyor"],
+    ["zwölf Euro", "on iki euro"]
+  ],
+  l4_63: [
+    ["Der Kellner", "Garson"],
+    ["begrüßt", "selamlıyor"],
+    ["jeden Gast", "her misafiri"],
+    ["sehr freundlich", "çok nazikçe"]
+  ],
+  l4_64: [
+    ["Der Kellner", "Erkek garson"],
+    ["bringt uns", "bize getiriyor"],
+    ["schnell", "hızlıca"],
+    ["die Rechnung", "hesabı"]
+  ],
+  l4_65: [
+    ["Die Kellnerin fragt", "Kadın garson soruyor"],
+    ["Möchten Sie", "İster misiniz"],
+    ["noch etwas?", "başka bir şey?"]
+  ],
+  l4_66: [
+    ["Entschuldigung", "Affedersiniz"],
+    ["können wir bitte", "lütfen alabilir miyiz"],
+    ["die Rechnung haben?", "hesabı?"]
+  ],
+  l4_67: [
+    ["Der Service war super", "Servis harikaydı"],
+    ["wir geben gern", "memnuniyetle veriyoruz"],
+    ["Trinkgeld", "bahşiş"]
+  ],
+  l4_68: [
+    ["Ich möchte jetzt bitte", "Şimdi lütfen istiyorum"],
+    ["die Rechnung", "hesabı"],
+    ["bezahlen", "ödemek"]
+  ],
+  l4_69: [
+    ["Bitte sagen Sie mir", "Lütfen bana söyleyin"],
+    ["wie viel das kostet", "bunun ne kadar tuttuğunu"]
+  ],
+  l4_70: [
+    ["Entschuldigung", "Affedersiniz"],
+    ["ich möchte gern", "istiyorum"],
+    ["mit Karte zahlen", "kartla ödemek"]
+  ],
+  l4_71: [
+    ["Ich habe leider kein Geld dabei", "Maalesef yanımda para yok"],
+    ["ich kann nicht", "yapamıyorum"],
+    ["bar zahlen", "nakit ödeyemiyorum"]
+  ],
+  l4_72: [
+    ["Wir zahlen", "Ödüyoruz"],
+    ["heute bitte", "bugün lütfen"],
+    ["getrennt", "ayrı ayrı"]
+  ],
+  l4_73: [
+    ["Wir sind eine Gruppe", "Biz bir grubuz"],
+    ["und zahlen alles", "ve her şeyi ödüyoruz"],
+    ["zusammen", "birlikte"]
+  ],
+  l4_74: [
+    ["Wie viel Zeit", "Ne kadar vaktimiz"],
+    ["haben wir noch", "daha var"],
+    ["vor dem Zug?", "trenden önce?"]
+  ],
+  l4_75: [
+    ["Das macht", "... ediyor"],
+    ["zwölf Euro fünfzig", "on iki euro elli cent"],
+    ["bitte", "lütfen"]
+  ],
+  l4_76: [
+    ["Zwei Pizzen und zwei Cola", "İki pizza ve iki kola"],
+    ["das macht zusammen", "hepsi birlikte ... ediyor"],
+    ["zwanzig Euro", "yirmi euro"]
+  ],
+  l4_77: [
+    ["Hier sind zwanzig Euro", "Buyurun yirmi euro"],
+    ["das stimmt so!", "üstü kalsın!"]
+  ],
+  l4_78: [
+    ["Steck dein Geld weg", "Paranı cebine koy"],
+    ["du bist eingeladen!", "ben ısmarlıyorum!"]
+  ],
+  l4_79: [
+    ["Guten Abend, Frau Weber!", "İyi akşamlar Bayan Weber!"],
+    ["Zahlen Sie bar", "Nakit mi"],
+    ["oder mit Karte?", "yoksa kartla mı ödeyeceksiniz?"]
+  ],
+  l4_80: [
+    ["Guten Tag!", "İyi günler!"],
+    ["Zahlen Sie zusammen", "Birlikte mi"],
+    ["oder getrennt?", "yoksa ayrı ayrı mı ödeyeceksiniz?"]
+  ],
+  l4_81: [
+    ["Entschuldigung", "Affedersiniz"],
+    ["was kostet", "ne kadar"],
+    ["ein großer Kaffee?", "büyük bir kahve?"]
+  ],
+  l4_82: [
+    ["Ich nehme einen Tee und einen Salat.", "Bir çay ve bir salata alıyorum."],
+    ["Wie viel Euro macht das?", "Kaç euro yapıyor?"]
+  ],
+  l4_83: [
+    ["Entschuldigung", "Affedersiniz"],
+    ["wie viel kostet", "ne kadar tutuyor"],
+    ["diese Tasche?", "bu çanta?"]
   ]
 };

@@ -793,6 +793,309 @@ export const lesson04 = {
         de: "Ich habe großen Hunger! Was gibt es denn heute zum Essen?",
         tr: "Çok acıktım! Bugün yemekte neler var?"
       }
+    },
+    {
+      id: "l4_60",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Cent",
+      article: "der",
+      singular: "Cent",
+      plural: "Cents",
+      note: "Sayıdan sonra genellikle tekil biçimi kullanılır: fünfzig Cent.",
+      example: {
+        de: "Der Kaffee kostet zwei Euro fünfzig Cent.",
+        tr: "Kahve iki euro elli cent tutuyor."
+      }
+    },
+    {
+      id: "l4_61",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Yemek (isim)",
+      article: "das",
+      singular: "Essen",
+      plural: "Essen",
+      hint: "Yiyecek / öğün anlamında isim",
+      example: {
+        de: "Das Essen in diesem Restaurant schmeckt sehr gut.",
+        tr: "Bu restorandaki yemek çok lezzetli."
+      }
+    },
+    {
+      id: "l4_62",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Euro",
+      article: "der",
+      singular: "Euro",
+      plural: "Euros",
+      note: "Sayıdan sonra daima tekil biçimi kullanılır: zehn Euro (zehn Euros değil).",
+      example: {
+        de: "Die Pizza kostet zwölf Euro.",
+        tr: "Pizza on iki euro tutuyor."
+      }
+    },
+    {
+      id: "l4_63",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Misafir / Konuk",
+      article: "der",
+      singular: "Gast",
+      plural: "Gäste",
+      example: {
+        de: "Der Kellner begrüßt jeden Gast sehr freundlich.",
+        tr: "Garson her misafiri çok nazikçe selamlıyor."
+      }
+    },
+    {
+      id: "l4_64",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Garson (erkek)",
+      article: "der",
+      singular: "Kellner",
+      plural: "Kellner",
+      example: {
+        de: "Der Kellner bringt uns schnell die Rechnung.",
+        tr: "Erkek garson bize hesabı hızlıca getiriyor."
+      }
+    },
+    {
+      id: "l4_65",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Garson (kadın)",
+      article: "die",
+      singular: "Kellnerin",
+      plural: "Kellnerinnen",
+      example: {
+        de: "Die Kellnerin fragt: Möchten Sie noch etwas?",
+        tr: "Kadın garson soruyor: Başka bir şey ister misiniz?"
+      }
+    },
+    {
+      id: "l4_66",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Hesap / Fatura",
+      article: "die",
+      singular: "Rechnung",
+      plural: "Rechnungen",
+      example: {
+        de: "Entschuldigung, können wir bitte die Rechnung haben?",
+        tr: "Affedersiniz, lütfen hesabı alabilir miyiz?"
+      }
+    },
+    {
+      id: "l4_67",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Bahşiş",
+      article: "das",
+      singular: "Trinkgeld",
+      plural: "Trinkgelder",
+      example: {
+        de: "Der Service war super, wir geben gern Trinkgeld.",
+        tr: "Servis harikaydı, memnuniyetle bahşiş veriyoruz."
+      }
+    },
+    {
+      id: "l4_68",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Ödemek (bir şeyi)",
+      de: "bezahlen",
+      alt: ["etwas bezahlen"],
+      note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas bezahlen), Perfekt'te 'ge-' almaz: er/sie/es bezahlt, Präteritum: bezahlte, Perfekt: hat bezahlt.",
+      example: {
+        de: "Ich möchte jetzt bitte die Rechnung bezahlen.",
+        tr: "Şimdi lütfen hesabı ödemek istiyorum."
+      }
+    },
+    {
+      id: "l4_69",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Söylemek / Bir şey söylemek",
+      de: "sagen",
+      alt: ["etwas sagen"],
+      note: "Düzenli fiil (+ Akkusativ: etwas sagen): ich sage, er/sie/es sagt, Präteritum: sagte, Perfekt: hat gesagt.",
+      example: {
+        de: "Bitte sagen Sie mir, wie viel das kostet.",
+        tr: "Lütfen bana bunun ne kadar tuttuğunu söyleyin."
+      }
+    },
+    {
+      id: "l4_70",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Ödemek",
+      de: "zahlen",
+      note: "Düzenli fiil (restoranda sıkça 'Zahlen, bitte!' şeklinde kullanılır): ich zahle, er/sie/es zahlt, Präteritum: zahlte, Perfekt: hat gezahlt.",
+      example: {
+        de: "Entschuldigung, ich möchte gern mit Karte zahlen.",
+        tr: "Affedersiniz, kartla ödemek istiyorum."
+      }
+    },
+    {
+      id: "l4_71",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Nakit",
+      de: "bar",
+      note: "Ödeme biçimi olarak kullanılır: bar zahlen (nakit ödemek) / mit Karte zahlen (kartla ödemek).",
+      example: {
+        de: "Ich habe leider kein Geld dabei, ich kann nicht bar zahlen.",
+        tr: "Maalesef yanımda para yok, nakit ödeyemiyorum."
+      }
+    },
+    {
+      id: "l4_72",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Ayrı ayrı",
+      de: "getrennt",
+      note: "Restoranda hesabı herkesin kendi payı kadar ödemesi için kullanılır (zıt anlamlısı: zusammen).",
+      example: {
+        de: "Wir zahlen heute bitte getrennt.",
+        tr: "Bugün lütfen ayrı ayrı ödüyoruz."
+      }
+    },
+    {
+      id: "l4_73",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Birlikte",
+      de: "zusammen",
+      example: {
+        de: "Wir sind eine Gruppe und zahlen alles zusammen.",
+        tr: "Biz bir grubuz ve her şeyi birlikte ödüyoruz."
+      }
+    },
+    {
+      id: "l4_74",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Ne kadar?",
+      de: "wie viel",
+      hint: "Sayılamayan miktar ve fiyat için",
+      note: "Sayılamayan miktarlar ve fiyat sormak için 'wie viel' (tekil) kullanılır; sayılabilen çoğullar için 'wie viele' kullanılır.",
+      example: {
+        de: "Wie viel Zeit haben wir noch vor dem Zug?",
+        tr: "Trenden önce daha ne kadar vaktimiz var?"
+      }
+    },
+    {
+      id: "l4_75",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "... ediyor. / Tutarı ...",
+      de: "Das macht ...",
+      alt: ["Das macht"],
+      note: "Kasiyer veya garson toplam tutarı söylerken kullanır: Das macht fünfzehn Euro.",
+      example: {
+        de: "Das macht zwölf Euro fünfzig, bitte.",
+        tr: "On iki euro elli cent ediyor, lütfen."
+      }
+    },
+    {
+      id: "l4_76",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Hepsi birlikte ... ediyor.",
+      de: "Das macht zusammen ...",
+      alt: ["Das macht zusammen"],
+      example: {
+        de: "Zwei Pizzen und zwei Cola — das macht zusammen zwanzig Euro.",
+        tr: "İki pizza ve iki kola — hepsi birlikte yirmi euro ediyor."
+      }
+    },
+    {
+      id: "l4_77",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Üstü kalsın.",
+      de: "Das stimmt so.",
+      alt: ["Stimmt so."],
+      note: "Kısa biçimi: 'Stimmt so.' — Bahşiş bırakırken para üstü istemediğinizi belirtmek için kullanılır.",
+      example: {
+        de: "Hier sind zwanzig Euro — das stimmt so!",
+        tr: "Buyurun yirmi euro — üstü kalsın!"
+      }
+    },
+    {
+      id: "l4_78",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Ben ısmarlıyorum! / Bu benden olsun!",
+      de: "Du bist eingeladen!",
+      example: {
+        de: "Steck dein Geld weg, du bist eingeladen!",
+        tr: "Paranı cebine koy, ben ısmarlıyorum!"
+      }
+    },
+    {
+      id: "l4_79",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Nakit mi yoksa kartla mı ödeyeceksiniz?",
+      de: "Zahlen Sie bar oder mit Karte?",
+      hint: "Resmi hitap (Sie)",
+      example: {
+        de: "Guten Abend, Frau Weber! Zahlen Sie bar oder mit Karte?",
+        tr: "İyi akşamlar Bayan Weber! Nakit mi yoksa kartla mı ödeyeceksiniz?"
+      }
+    },
+    {
+      id: "l4_80",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Birlikte mi yoksa ayrı ayrı mı ödeyeceksiniz?",
+      de: "Zahlen Sie zusammen oder getrennt?",
+      hint: "Resmi hitap (Sie)",
+      example: {
+        de: "Guten Tag! Zahlen Sie zusammen oder getrennt?",
+        tr: "İyi günler! Birlikte mi yoksa ayrı ayrı mı ödeyeceksiniz?"
+      }
+    },
+    {
+      id: "l4_81",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Ne kadar? (fiyatı)",
+      de: "Was kostet ...?",
+      alt: ["Was kostet"],
+      example: {
+        de: "Entschuldigung, was kostet ein großer Kaffee?",
+        tr: "Affedersiniz, büyük bir kahve ne kadar?"
+      }
+    },
+    {
+      id: "l4_82",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Kaç euro yapıyor?",
+      de: "Wie viel Euro macht das?",
+      note: "Duden'a göre fiyat ve para birimi sorarken 'Wie viel Euro macht das?' (tekil 'wie viel') kullanılır.",
+      example: {
+        de: "Ich nehme einen Tee und einen Salat. Wie viel Euro macht das?",
+        tr: "Bir çay ve bir salata alıyorum. Kaç euro yapıyor?"
+      }
+    },
+    {
+      id: "l4_83",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Ne kadar tutuyor?",
+      de: "Wie viel kostet ...?",
+      alt: ["Wie viel kostet"],
+      note: "Duden'a göre tekil fiyat sorarken 'Wie viel kostet ...?' kullanılır ('Wie viele kostet' yanlış olur).",
+      example: {
+        de: "Entschuldigung, wie viel kostet diese Tasche?",
+        tr: "Affedersiniz, bu çanta ne kadar tutuyor?"
+      }
     }
   ]
 };
