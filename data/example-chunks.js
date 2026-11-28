@@ -1372,5 +1372,95 @@ export const EXAMPLE_CHUNKS = {
     ["Ich nehme", "Alırım"],
     ["nur wenig Zucker", "sadece az şeker"],
     ["in meinen Tee", "çayıma"]
+  ],
+  l4_42: [
+    ["Auf meiner Pizza Hawaii", "Hawaii pizzamda"],
+    ["ist", "var"],
+    ["frische Ananas", "taze ananas"]
+  ],
+  l4_43: [
+    ["Nach dem Sport", "Spordan sonra"],
+    ["habe ich", "benim var / hissederim"],
+    ["immer", "her zaman"],
+    ["großen Durst", "büyük susuzluk"]
+  ],
+  l4_44: [
+    ["Hast du", "Senin var mı"],
+    ["nach der Arbeit", "işten sonra"],
+    ["auch so großen Hunger", "senin de bu kadar açlığın"]
+  ],
+  l4_45: [
+    ["Zum Frühstück", "Kahvaltıda"],
+    ["esse ich gern", "severek yerim"],
+    ["Brot mit Käse", "peynirli ekmek"]
+  ],
+  l4_46: [
+    ["Ich möchte bitte", "Lütfen istiyorum"],
+    ["eine Pizza", "bir pizza"],
+    ["mit Tomaten und Mozzarella", "domatesli ve mozzarellalı"]
+  ],
+  l4_47: [
+    ["Er isst", "O yer"],
+    ["am liebsten", "en çok"],
+    ["Pizza mit Salami", "salamlı pizza"]
+  ],
+  l4_48: [
+    ["Zum Abendessen", "Akşam yemeğinde"],
+    ["nehme ich heute", "bugün alıyorum"],
+    ["einen frischen Salat", "taze bir salata"]
+  ],
+  l4_49: [
+    ["Diese Pizza", "Bu pizzayı"],
+    ["bestelle ich immer", "her zaman sipariş ederim"],
+    ["ohne Schinken", "jambonsuz"]
+  ],
+  l4_50: [
+    ["Am Freitagabend", "Cuma akşamı"],
+    ["essen wir zusammen", "birlikte yiyoruz"],
+    ["frisches Sushi", "taze suşi"]
+  ],
+  l4_51: [
+    ["Meine Schwester", "Kız kardeşim"],
+    ["nimmt gern", "severek alır"],
+    ["eine Pizza mit Thunfisch", "ton balıklı bir pizza"]
+  ],
+  l4_52: [
+    ["Für den Salat", "Salata için"],
+    ["schneide ich", "doğruyorum"],
+    ["noch eine reife Tomate", "olgun bir domates daha"]
+  ],
+  l4_53: [
+    ["Mein Bruder", "Erkek kardeşim"],
+    ["ist Vegetarier", "vejetaryendir"],
+    ["und isst kein Fleisch", "ve et yemez"]
+  ],
+  l4_54: [
+    ["Meine Freundin", "Kız arkadaşım"],
+    ["ist Vegetarierin", "vejetaryendir"],
+    ["und bestellt einen Salat", "ve bir salata sipariş ediyor"]
+  ],
+  l4_55: [
+    ["Wir möchten jetzt bitte", "Şimdi lütfen istiyoruz"],
+    ["zwei Pizzen", "iki pizza"],
+    ["bestellen", "sipariş etmek"]
+  ],
+  l4_56: [
+    ["Am Wochenende", "Hafta sonları"],
+    ["essen wir oft", "sık sık yeriz"],
+    ["zusammen Pizza", "birlikte pizza"]
+  ],
+  l4_57: [
+    ["Viele Kinder", "Birçok çocuk"],
+    ["lieben", "çok sever"],
+    ["Pizza mit viel Käse", "bol peynirli pizzayı"]
+  ],
+  l4_58: [
+    ["Einen Kaffee und einen Salat", "Bir kahve ve bir salata"],
+    ["sonst noch etwas?", "başka bir isteğiniz var mı?"]
+  ],
+  l4_59: [
+    ["Ich habe großen Hunger!", "Çok acıktım!"],
+    ["Was gibt es denn", "Neler var"],
+    ["heute zum Essen?", "bugün yemekte?"]
   ]
 };

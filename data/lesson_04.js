@@ -550,6 +550,249 @@ export const lesson04 = {
         de: "Ich nehme nur wenig Zucker in meinen Tee.",
         tr: "Çayıma sadece az şeker alırım."
       }
+    },
+    {
+      id: "l4_42",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Ananas",
+      article: "die",
+      singular: "Ananas",
+      plural: ["Ananas", "Ananasse"],
+      note: "Duden'a göre çoğulu genellikle 'die Ananas' şeklindedir; alternatif çoğul olarak 'die Ananasse' de geçerlidir.",
+      example: {
+        de: "Auf meiner Pizza Hawaii ist frische Ananas.",
+        tr: "Hawaii pizzamda taze ananas var."
+      }
+    },
+    {
+      id: "l4_43",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Susuzluk",
+      article: "der",
+      singular: "Durst",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre yalnızca tekil kullanılır (nur Singular). Genellikle artikelsiz 'Durst haben' (susamak) kalıbıyla kullanılır.",
+      example: {
+        de: "Nach dem Sport habe ich immer großen Durst.",
+        tr: "Spordan sonra her zaman çok susarım (büyük susuzluk hissederim)."
+      }
+    },
+    {
+      id: "l4_44",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Açlık",
+      article: "der",
+      singular: "Hunger",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre yalnızca tekil kullanılır (nur Singular). Genellikle artikelsiz 'Hunger haben' (acıkmak) kalıbıyla kullanılır.",
+      example: {
+        de: "Hast du nach der Arbeit auch so großen Hunger?",
+        tr: "İşten sonra senin de bu kadar açlığın var mı?"
+      }
+    },
+    {
+      id: "l4_45",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Peynir",
+      article: "der",
+      singular: "Käse",
+      plural: "",
+      onlySingular: true,
+      note: "Günlük A1 kullanımında tekil (nur Singular) kullanılır; farklı peynir çeşitlerinden söz ederken çoğulu 'die Käse' olabilir.",
+      example: {
+        de: "Zum Frühstück esse ich gern Brot mit Käse.",
+        tr: "Kahvaltıda severek peynirli ekmek yerim."
+      }
+    },
+    {
+      id: "l4_46",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Mozzarella",
+      article: "der",
+      singular: "Mozzarella",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre genellikle tekil kullanılır (çoğul çeşit/paket anlamında 'die Mozzarellas' görülebilir).",
+      example: {
+        de: "Ich möchte bitte eine Pizza mit Tomaten und Mozzarella.",
+        tr: "Lütfen domatesli ve mozzarellalı bir pizza istiyorum."
+      }
+    },
+    {
+      id: "l4_47",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Salam",
+      article: "die",
+      singular: "Salami",
+      plural: "Salamis",
+      example: {
+        de: "Er isst am liebsten Pizza mit Salami.",
+        tr: "En çok salamlı pizza yemeyi sever."
+      }
+    },
+    {
+      id: "l4_48",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Salata",
+      article: "der",
+      singular: "Salat",
+      plural: "Salate",
+      example: {
+        de: "Zum Abendessen nehme ich heute einen frischen Salat.",
+        tr: "Akşam yemeğinde bugün taze bir salata alıyorum."
+      }
+    },
+    {
+      id: "l4_49",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Jambon",
+      article: "der",
+      singular: "Schinken",
+      plural: "Schinken",
+      example: {
+        de: "Diese Pizza bestelle ich immer ohne Schinken.",
+        tr: "Bu pizzayı her zaman jambonsuz sipariş ederim."
+      }
+    },
+    {
+      id: "l4_50",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Suşi",
+      article: "das",
+      singular: "Sushi",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre genellikle tekil kullanılır (nur Singular); parça anlamında çoğulu 'die Sushi' de görülebilir.",
+      example: {
+        de: "Am Freitagabend essen wir zusammen frisches Sushi.",
+        tr: "Cuma akşamı birlikte taze suşi yiyoruz."
+      }
+    },
+    {
+      id: "l4_51",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Ton balığı",
+      article: "der",
+      singular: "Thunfisch",
+      plural: "Thunfische",
+      example: {
+        de: "Meine Schwester nimmt gern eine Pizza mit Thunfisch.",
+        tr: "Kız kardeşim severek ton balıklı bir pizza alır."
+      }
+    },
+    {
+      id: "l4_52",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Domates",
+      article: "die",
+      singular: "Tomate",
+      plural: "Tomaten",
+      example: {
+        de: "Für den Salat schneide ich noch eine reife Tomate.",
+        tr: "Salata için olgun bir domates daha doğruyorum."
+      }
+    },
+    {
+      id: "l4_53",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Vejetaryen (erkek)",
+      article: "der",
+      singular: "Vegetarier",
+      plural: "Vegetarier",
+      example: {
+        de: "Mein Bruder ist Vegetarier und isst kein Fleisch.",
+        tr: "Erkek kardeşim (erkek) vejetaryendir ve et yemez."
+      }
+    },
+    {
+      id: "l4_54",
+      category: "noun",
+      lesson: "Ders 4",
+      tr: "Vejetaryen (kadın)",
+      article: "die",
+      singular: "Vegetarierin",
+      plural: "Vegetarierinnen",
+      example: {
+        de: "Meine Freundin ist Vegetarierin und bestellt einen Salat.",
+        tr: "Kız arkadaşım (kadın) vejetaryendir ve bir salata sipariş ediyor."
+      }
+    },
+    {
+      id: "l4_55",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Sipariş etmek / Sipariş vermek",
+      de: "bestellen",
+      alt: ["etwas bestellen"],
+      note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas bestellen), Perfekt'te 'ge-' almaz: er/sie/es bestellt, Präteritum: bestellte, Perfekt: hat bestellt.",
+      example: {
+        de: "Wir möchten jetzt bitte zwei Pizzen bestellen.",
+        tr: "Şimdi lütfen iki pizza sipariş etmek istiyoruz."
+      }
+    },
+    {
+      id: "l4_56",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Yemek / Yemek yemek",
+      de: "essen",
+      alt: ["etwas essen"],
+      note: "Düzensiz fiil (+ Akkusativ: etwas essen), e → i ünlü değişimi: ich esse, du isst, er/sie/es isst, Präteritum: aß, Perfekt: hat gegessen.",
+      example: {
+        de: "Am Wochenende essen wir oft zusammen Pizza.",
+        tr: "Hafta sonları sık sık birlikte pizza yeriz."
+      }
+    },
+    {
+      id: "l4_57",
+      category: "verb",
+      lesson: "Ders 4",
+      tr: "Sevmek (aşk / çok sevmek)",
+      de: "lieben",
+      alt: ["etwas lieben", "jemanden lieben"],
+      note: "Düzenli fiil (+ Akkusativ: jemanden/etwas lieben): ich liebe, er/sie/es liebt, Präteritum: liebte, Perfekt: hat geliebt.",
+      example: {
+        de: "Viele Kinder lieben Pizza mit viel Käse.",
+        tr: "Birçok çocuk bol peynirli pizzayı çok sever."
+      }
+    },
+    {
+      id: "l4_58",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Başka bir isteğiniz var mı?",
+      de: "Sonst noch etwas?",
+      note: "Kafe, restoran ve mağazalarda sipariş veya alışveriş sonunda çok sık duyulan kalıptır.",
+      example: {
+        de: "Einen Kaffee und einen Salat — sonst noch etwas?",
+        tr: "Bir kahve ve bir salata — başka bir isteğiniz var mı?"
+      }
+    },
+    {
+      id: "l4_59",
+      category: "phrase",
+      lesson: "Ders 4",
+      tr: "Neler var?",
+      de: "Was gibt es denn?",
+      note: "'es gibt' (var) kalıbının soru biçimidir; 'denn' soruya samimi bir merak tonu katar.",
+      example: {
+        de: "Ich habe großen Hunger! Was gibt es denn heute zum Essen?",
+        tr: "Çok acıktım! Bugün yemekte neler var?"
+      }
     }
   ]
 };
