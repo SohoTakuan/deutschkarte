@@ -715,7 +715,7 @@ export const lesson04 = {
       plural: "Vegetarier",
       example: {
         de: "Mein Bruder ist Vegetarier und isst kein Fleisch.",
-        tr: "Erkek kardeşim (erkek) vejetaryendir ve et yemez."
+        tr: "Erkek kardeşim vejetaryendir ve et yemez."
       }
     },
     {
@@ -728,7 +728,7 @@ export const lesson04 = {
       plural: "Vegetarierinnen",
       example: {
         de: "Meine Freundin ist Vegetarierin und bestellt einen Salat.",
-        tr: "Kız arkadaşım (kadın) vejetaryendir ve bir salata sipariş ediyor."
+        tr: "Kız arkadaşım vejetaryendir ve bir salata sipariş ediyor."
       }
     },
     {
