@@ -495,32 +495,6 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
-    id: "note_sein_haben",
-    category: "irregular",
-    lesson: "Ders 2",
-    level: "A1",
-    badge: "Düzensiz",
-    title: "Temel Düzensiz Fiiller: sein ve haben",
-    summary:
-      "Almancada en sık kullanılan iki fiil sein (olmak) ve haben (sahip olmak) düzensiz çekimlenir; ikisini tablodan bütün halinde ezberlemek gerekir.",
-    table: {
-      headers: ["Zamir", "sein (olmak)", "haben (sahip olmak)"],
-      rows: [
-        ["ich", "[[bin]]", "habe"],
-        ["du", "[[bist]]", "[[hast]]"],
-        ["er / sie / es", "[[ist]]", "[[hat]]"],
-        ["wir", "[[sind]]", "haben"],
-        ["ihr", "[[seid]]", "habt"],
-        ["sie / Sie", "[[sind]]", "haben"]
-      ]
-    },
-    tip: "Dikkat: ihr için haben çekimi hast değil, habt olur (du hast, ihr habt).",
-    example: {
-      de: "Du bist Emma. Ich habe keine Ahnung.",
-      tr: "Sen Emma'sın. Hiçbir fikrim yok."
-    }
-  },
-  {
     id: "note_td_rule",
     category: "regular",
     lesson: "Ders 2",
@@ -547,112 +521,29 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
-    id: "note_stem_change",
+    id: "note_sein_haben",
     category: "irregular",
     lesson: "Ders 2",
     level: "A1",
-    badge: "Kök & Zaman",
-    title: "Ünlü Değişimi (e -> i) ve -ß Kuralı",
+    badge: "Düzensiz",
+    title: "Temel Düzensiz Fiiller: sein ve haben",
     summary:
-      "Bazı güçlü fiillerde (sprechen, helfen) şimdiki zamanda yalnızca du ve er/sie/es çekimlerinde kökteki e harfi i olur. Kökü -ß ile biten heißen fiilinde ise du çekiminde ekstra -s yazılmaz.",
+      "Almancada en sık kullanılan iki fiil sein (olmak) ve haben (sahip olmak) düzensiz çekimlenir; ikisini tablodan bütün halinde ezberlemek gerekir.",
     table: {
-      headers: ["Mastar", "du / er-sie-es", "ihr", "3 Temel Biçim (Präsens · Präteritum · Perfekt)"],
+      headers: ["Zamir", "sein (olmak)", "haben (sahip olmak)"],
       rows: [
-        ["sprechen", "spr[[i]]chst / spr[[i]]cht", "sprecht", "spricht · sprach · hat gesprochen"],
-        ["helfen", "h[[i]]lfst / h[[i]]lft", "helft", "hilft · half · hat geholfen"],
-        ["heißen", "hei[[ßt]] / heißt", "heißt", "heißt · hieß · hat geheißen"]
+        ["ich", "[[bin]]", "habe"],
+        ["du", "[[bist]]", "[[hast]]"],
+        ["er / sie / es", "[[ist]]", "[[hat]]"],
+        ["wir", "[[sind]]", "haben"],
+        ["ihr", "[[seid]]", "habt"],
+        ["sie / Sie", "[[sind]]", "haben"]
       ]
     },
-    tip: "Dikkat: heißen fiilinin geçmiş zamanı (Präteritum) hieß olur; heißt ise isim değil şimdiki zaman çekimidir.",
+    tip: "Dikkat: ihr için haben çekimi hast değil, habt olur (du hast, ihr habt).",
     example: {
-      de: "Wie heißt du? Sie sprechen gut Deutsch.",
-      tr: "Adın ne? Almancayı iyi konuşuyorsunuz."
-    }
-  },
-  {
-    id: "note_wer_was",
-    category: "general",
-    lesson: "Ders 4",
-    level: "A1",
-    badge: "Soru",
-    title: "Soru Sözcükleri: wer (Kişi) ve was (Nesne / Olay)",
-    summary:
-      "İnsanlar hakkında soru soruluyorsa wer (kim), insanlar dışındaki nesneler, kavramlar veya eylemler hakkında soru soruluyorsa was (ne) soru sözcüğü kullanılır.",
-    table: {
-      headers: ["Soru Sözcüğü", "Kullanım Alanı", "Örnek Soru", "Örnek Cevap"],
-      rows: [
-        ["wer (kim)", "İnsanlar / kişiler için", "Wer ist denn das?", "Das ist Lukas."],
-        ["was (ne)", "Nesneler, kavramlar ve eylemler için", "Was machst du hier?", "Ich trinke einen Tee."]
-      ]
-    },
-    tip: "Kısa kural: Cevapta bir kişi varsa wer, bir eşya, kavram veya eylem varsa was kullanılır.",
-    example: {
-      de: "Wer ist denn das? Und was ist das auf dem Tisch?",
-      tr: "Bu da kim? Ve masanın üzerindeki bu şey ne?"
-    }
-  },
-  {
-    id: "note_grammar_terms",
-    category: "general",
-    lesson: "Ders 4",
-    level: "A1",
-    badge: "Terimler",
-    title: "Temel Dil Bilgisi Terimleri: Nomen, Artikel ve Genus",
-    summary:
-      "Almanca isimlerin yapısını ve artikellerini anlamak için üç temel dil bilgisi terimi kullanılır: das Nomen (isim), der Artikel (artikel) ve das Genus (dil bilgisel cinsiyet).",
-    table: {
-      headers: ["Terim", "Diğer Adı / Türler", "Açıklama", "Örnek"],
-      rows: [
-        [
-          "das Nomen",
-          "das Substantiv / das Hauptwort",
-          "Canlıları, eşyaları veya olguları isim olarak tanımlar; Almancada isimler daima büyük harfle başlar.",
-          "das Flugzeug, die Lampe"
-        ],
-        [
-          "der Artikel",
-          "der · die · das",
-          "İsimden önce gelen ve isme eşlik eden sözcüklerdir; ismin dil bilgisel cinsiyetini gösterir.",
-          "der Mann, die Party, das Land"
-        ],
-        [
-          "das Genus",
-          "maskulin · feminin · neutral",
-          "Her ismin belirli bir dil bilgisel cinsiyeti vardır: eril (maskulin -> der), dişil (feminin -> die), nötr (neutral -> das).",
-          "der Kaffee (m) · die Lampe (f) · das Getränk (n)"
-        ]
-      ]
-    },
-    tip: "Dikkat: Almancada dil bilgisel cinsiyet (Genus) biyolojik cinsiyetten bağımsız olabilir; bu yüzden her ismi artikeliyle birlikte ezberlemek gerekir.",
-    example: {
-      de: "Die Lampe ist feminin, das Flugzeug ist neutral.",
-      tr: "Lamba dişil (die), uçak nötr (das) cinsiyettedir."
-    }
-  },
-  {
-    id: "note_vowel_change_e_i",
-    category: "irregular",
-    lesson: "Ders 4",
-    level: "A1",
-    badge: "Ünlü Değişimi",
-    title: "Ünlü Değişimi (e → i): essen ve nehmen",
-    summary:
-      "Bazı düzensiz fiillerde fiil kökündeki e ünlüsü yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) i'ye dönüşür; diğer şahıslar düzenli kalır. nehmen fiilinde ise ünlü değişimine ek olarak sonraki harf de değişir (hm → mm).",
-    table: {
-      headers: ["Zamir", "essen (yemek yemek)", "nehmen (almak)"],
-      rows: [
-        ["ich", "ich esse", "ich nehme"],
-        ["du", "du [[i]]sst", "du n[[imm]]st"],
-        ["er / sie / es", "er/sie/es [[i]]sst", "er/sie/es n[[imm]]t"],
-        ["wir", "wir essen", "wir nehmen"],
-        ["ihr", "ihr esst", "ihr nehmt"],
-        ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen"]
-      ]
-    },
-    tip: "Dikkat: essen kökünde -ss bulunduğu için du isst şeklinde ek -s gelmez. nehmen fiilinde ise yalnızca du nimmst ve er/sie/es nimmt biçimlerinde ünlü ve sonraki harf değişir; ich nehme ve ihr nehmt düzenlidir.",
-    example: {
-      de: "Was isst du gern? Ich nehme heute eine Pizza mit Salami.",
-      tr: "Ne yemeyi seversin? Ben bugün salamlı bir pizza alıyorum."
+      de: "Du bist Emma. Ich habe keine Ahnung.",
+      tr: "Sen Emma'sın. Hiçbir fikrim yok."
     }
   },
   {
@@ -708,30 +599,96 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
-    id: "note_wo_wohin_woher",
-    category: "general",
+    id: "note_vowel_change_e_i",
+    category: "irregular",
+    lesson: "Ders 4",
     level: "A1",
-    badge: "Yer & Yön",
-    title: "Yer ve Yön Edatları: Wo (in), Wohin (nach), Woher (aus)",
+    badge: "Ünlü Değişimi",
+    title: "Ünlü Değişimi (e → i): essen ve nehmen",
     summary:
-      "Artikeli olmayan şehirler ve ülkelerle konuşurken yer bildirmek için in (Wo?), gidilen yön için nach (Wohin?), gelinen yer için ise aus (Woher?) edatı kullanılır.",
+      "Bazı düzensiz fiillerde fiil kökündeki e ünlüsü yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) i'ye dönüşür; diğer şahıslar düzenli kalır. nehmen fiilinde ise ünlü değişimine ek olarak sonraki harf de değişir (hm → mm).",
     table: {
-      headers: ["Soru", "Edat", "Örnek", "Türkçe"],
+      headers: ["Zamir", "essen (yemek yemek)", "nehmen (almak)"],
       rows: [
-        ["[[Wo]] ...? (Nerede?)", "[[in]]", "Ich wohne [[in]] Berlin.", "Berlin'de oturuyorum."],
-        ["[[Wohin]] ...? (Nereye?)", "[[nach]]", "Ich fliege [[nach]] Deutschland.", "Almanya'ya uçuyorum."],
-        ["[[Woher]] ...? (Nereden?)", "[[aus]]", "Ich komme [[aus]] Spanien.", "İspanya'dan geliyorum."]
+        ["ich", "ich esse", "ich nehme"],
+        ["du", "du [[i]]sst", "du n[[imm]]st"],
+        ["er / sie / es", "er/sie/es [[i]]sst", "er/sie/es n[[imm]]t"],
+        ["wir", "wir essen", "wir nehmen"],
+        ["ihr", "ihr esst", "ihr nehmt"],
+        ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen"]
       ]
     },
-    tip: "Dikkat: Bu kural artikelsiz şehir ve ülkeler içindir (Berlin, Deutschland, Spanien). Artikelli ülkelerde (ör. die Türkei, die Schweiz) farklı kullanılır: in der Türkei (nerede), in die Türkei (nereye), aus der Türkei (nereden).",
+    tip: "Dikkat: essen kökünde -ss bulunduğu için du isst şeklinde ek -s gelmez. nehmen fiilinde ise yalnızca du nimmst ve er/sie/es nimmt biçimlerinde ünlü ve sonraki harf değişir; ich nehme ve ihr nehmt düzenlidir.",
     example: {
-      de: "Woher kommst du? Ich komme aus Spanien und wohne jetzt in Deutschland.",
-      tr: "Nereden geliyorsun? İspanya'dan geliyorum ve şimdi Almanya'da oturuyorum."
+      de: "Was isst du gern? Ich nehme heute eine Pizza mit Salami.",
+      tr: "Ne yemeyi seversin? Ben bugün salamlı bir pizza alıyorum."
+    }
+  },
+  {
+    id: "note_stem_change",
+    category: "irregular",
+    lesson: "Ders 2",
+    level: "A1",
+    badge: "Kök & Zaman",
+    title: "Ünlü Değişimi (e -> i) ve -ß Kuralı",
+    summary:
+      "Bazı güçlü fiillerde (sprechen, helfen) şimdiki zamanda yalnızca du ve er/sie/es çekimlerinde kökteki e harfi i olur. Kökü -ß ile biten heißen fiilinde ise du çekiminde ekstra -s yazılmaz.",
+    table: {
+      headers: ["Mastar", "du / er-sie-es", "ihr", "3 Temel Biçim (Präsens · Präteritum · Perfekt)"],
+      rows: [
+        ["sprechen", "spr[[i]]chst / spr[[i]]cht", "sprecht", "spricht · sprach · hat gesprochen"],
+        ["helfen", "h[[i]]lfst / h[[i]]lft", "helft", "hilft · half · hat geholfen"],
+        ["heißen", "hei[[ßt]] / heißt", "heißt", "heißt · hieß · hat geheißen"]
+      ]
+    },
+    tip: "Dikkat: heißen fiilinin geçmiş zamanı (Präteritum) hieß olur; heißt ise isim değil şimdiki zaman çekimidir.",
+    example: {
+      de: "Wie heißt du? Sie sprechen gut Deutsch.",
+      tr: "Adın ne? Almancayı iyi konuşuyorsunuz."
+    }
+  },
+  {
+    id: "note_grammar_terms",
+    category: "general",
+    lesson: "Ders 4",
+    level: "A1",
+    badge: "Terimler",
+    title: "Temel Dil Bilgisi Terimleri: Nomen, Artikel ve Genus",
+    summary:
+      "Almanca isimlerin yapısını ve artikellerini anlamak için üç temel dil bilgisi terimi kullanılır: das Nomen (isim), der Artikel (artikel) ve das Genus (dil bilgisel cinsiyet).",
+    table: {
+      headers: ["Terim", "Diğer Adı / Türler", "Açıklama", "Örnek"],
+      rows: [
+        [
+          "das Nomen",
+          "das Substantiv / das Hauptwort",
+          "Canlıları, eşyaları veya olguları isim olarak tanımlar; Almancada isimler daima büyük harfle başlar.",
+          "das Flugzeug, die Lampe"
+        ],
+        [
+          "der Artikel",
+          "der · die · das",
+          "İsimden önce gelen ve isme eşlik eden sözcüklerdir; ismin dil bilgisel cinsiyetini gösterir.",
+          "der Mann, die Party, das Land"
+        ],
+        [
+          "das Genus",
+          "maskulin · feminin · neutral",
+          "Her ismin belirli bir dil bilgisel cinsiyeti vardır: eril (maskulin -> der), dişil (feminin -> die), nötr (neutral -> das).",
+          "der Kaffee (m) · die Lampe (f) · das Getränk (n)"
+        ]
+      ]
+    },
+    tip: "Dikkat: Almancada dil bilgisel cinsiyet (Genus) biyolojik cinsiyetten bağımsız olabilir; bu yüzden her ismi artikeliyle birlikte ezberlemek gerekir.",
+    example: {
+      de: "Die Lampe ist feminin, das Flugzeug ist neutral.",
+      tr: "Lamba dişil (die), uçak nötr (das) cinsiyettedir."
     }
   },
   {
     id: "note_artikel_usage",
     category: "general",
+    wide: true,
     level: "A1",
     badge: "Artikel",
     title: "Artikel Ne Zaman Kullanılır? (Belirli, Belirsiz ve Artikelsiz)",
@@ -752,6 +709,50 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Ich nehme einen Kaffee ohne Zucker und ein Glas Wasser.",
       tr: "Şekersiz bir kahve ve bir bardak su alıyorum."
+    }
+  },
+  {
+    id: "note_wer_was",
+    category: "general",
+    lesson: "Ders 4",
+    level: "A1",
+    badge: "Soru",
+    title: "Soru Sözcükleri: wer (Kişi) ve was (Nesne / Olay)",
+    summary:
+      "İnsanlar hakkında soru soruluyorsa wer (kim), insanlar dışındaki nesneler, kavramlar veya eylemler hakkında soru soruluyorsa was (ne) soru sözcüğü kullanılır.",
+    table: {
+      headers: ["Soru Sözcüğü", "Kullanım Alanı", "Örnek Soru", "Örnek Cevap"],
+      rows: [
+        ["wer (kim)", "İnsanlar / kişiler için", "Wer ist denn das?", "Das ist Lukas."],
+        ["was (ne)", "Nesneler, kavramlar ve eylemler için", "Was machst du hier?", "Ich trinke einen Tee."]
+      ]
+    },
+    tip: "Kısa kural: Cevapta bir kişi varsa wer, bir eşya, kavram veya eylem varsa was kullanılır.",
+    example: {
+      de: "Wer ist denn das? Und was ist das auf dem Tisch?",
+      tr: "Bu da kim? Ve masanın üzerindeki bu şey ne?"
+    }
+  },
+  {
+    id: "note_wo_wohin_woher",
+    category: "general",
+    level: "A1",
+    badge: "Yer & Yön",
+    title: "Yer ve Yön Edatları: Wo (in), Wohin (nach), Woher (aus)",
+    summary:
+      "Artikeli olmayan şehirler ve ülkelerle konuşurken yer bildirmek için in (Wo?), gidilen yön için nach (Wohin?), gelinen yer için ise aus (Woher?) edatı kullanılır.",
+    table: {
+      headers: ["Soru", "Edat", "Örnek", "Türkçe"],
+      rows: [
+        ["[[Wo]] ...? (Nerede?)", "[[in]]", "Ich wohne [[in]] Berlin.", "Berlin'de oturuyorum."],
+        ["[[Wohin]] ...? (Nereye?)", "[[nach]]", "Ich fliege [[nach]] Deutschland.", "Almanya'ya uçuyorum."],
+        ["[[Woher]] ...? (Nereden?)", "[[aus]]", "Ich komme [[aus]] Spanien.", "İspanya'dan geliyorum."]
+      ]
+    },
+    tip: "Dikkat: Bu kural artikelsiz şehir ve ülkeler içindir (Berlin, Deutschland, Spanien). Artikelli ülkelerde (ör. die Türkei, die Schweiz) farklı kullanılır: in der Türkei (nerede), in die Türkei (nereye), aus der Türkei (nereden).",
+    example: {
+      de: "Woher kommst du? Ich komme aus Spanien und wohne jetzt in Deutschland.",
+      tr: "Nereden geliyorsun? İspanya'dan geliyorum ve şimdi Almanya'da oturuyorum."
     }
   }
 ];

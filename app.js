@@ -5341,6 +5341,9 @@ function renderGrammarNotes() {
   for (const note of visibleNotes) {
     const card = document.createElement("article");
     card.className = "grammar-note-card";
+    if (note.wide || (note.table?.headers?.length || 0) >= 4) {
+      card.classList.add("is-wide");
+    }
 
     const head = document.createElement("div");
     head.className = "grammar-note-head";
