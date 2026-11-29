@@ -2317,6 +2317,17 @@ button {
   color: var(--ink);
 }
 
+.dict-popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dict-popover-speak {
+  flex-shrink: 0;
+}
+
 .dict-popover-tr {
   font-family: var(--font-body);
   font-size: 0.875rem;

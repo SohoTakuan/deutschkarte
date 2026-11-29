@@ -3855,10 +3855,29 @@ function openDictExamplePopover(triggerEl, word) {
   const pop = preparePopoverTrigger(triggerEl);
   if (!pop) return;
 
+  const headEl = document.createElement("div");
+  headEl.className = "dict-popover-head";
+
   const trEl = document.createElement("div");
   trEl.className = "dict-popover-tr";
   trEl.textContent = word.example.tr;
-  pop.appendChild(trEl);
+  headEl.appendChild(trEl);
+
+  if (word.example?.de && isSpeechSupported()) {
+    const speakBtn = document.createElement("button");
+    speakBtn.type = "button";
+    speakBtn.className = "speak-btn speak-btn-sm dict-popover-speak";
+    speakBtn.title = "Örnek cümleyi dinle";
+    speakBtn.setAttribute("aria-label", `${word.example.de} cümlesini dinle`);
+    speakBtn.appendChild(createSpeakerSvg());
+    speakBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakGerman(word.example.de);
+    });
+    headEl.appendChild(speakBtn);
+  }
+
+  pop.appendChild(headEl);
 
   appendChunkTiles(pop, word.id);
 
