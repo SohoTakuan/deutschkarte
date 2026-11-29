@@ -706,5 +706,27 @@ export const GRAMMAR_NOTES = [
       de: "Ich weiß es nicht. Was tust du heute?",
       tr: "Bilmiyorum. Bugün ne yapıyorsun?"
     }
+  },
+  {
+    id: "note_wo_wohin_woher",
+    category: "general",
+    level: "A1",
+    badge: "Yer & Yön",
+    title: "Yer ve Yön Edatları: Wo (in), Wohin (nach), Woher (aus)",
+    summary:
+      "Artikeli olmayan şehirler ve ülkelerle konuşurken yer bildirmek için in (Wo?), gidilen yön için nach (Wohin?), gelinen yer için ise aus (Woher?) edatı kullanılır.",
+    table: {
+      headers: ["Soru", "Edat", "Örnek", "Türkçe"],
+      rows: [
+        ["[[Wo]] ...? (Nerede?)", "[[in]]", "Ich wohne [[in]] Berlin.", "Berlin'de oturuyorum."],
+        ["[[Wohin]] ...? (Nereye?)", "[[nach]]", "Ich fliege [[nach]] Deutschland.", "Almanya'ya uçuyorum."],
+        ["[[Woher]] ...? (Nereden?)", "[[aus]]", "Ich komme [[aus]] Spanien.", "İspanya'dan geliyorum."]
+      ]
+    },
+    tip: "Dikkat: Bu kural artikelsiz şehir ve ülkeler içindir (Berlin, Deutschland, Spanien). Artikelli ülkelerde (ör. die Türkei, die Schweiz) farklı kullanılır: in der Türkei (nerede), in die Türkei (nereye), aus der Türkei (nereden).",
+    example: {
+      de: "Woher kommst du? Ich komme aus Spanien und wohne jetzt in Deutschland.",
+      tr: "Nereden geliyorsun? İspanya'dan geliyorum ve şimdi Almanya'da oturuyorum."
+    }
   }
 ];
