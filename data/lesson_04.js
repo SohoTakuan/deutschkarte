@@ -1066,7 +1066,8 @@ export const lesson04 = {
       lesson: "Ders 4",
       tr: "Ne kadar? (fiyatı)",
       de: "Was kostet ...?",
-      alt: ["Was kostet"],
+      alt: ["Was kostet", "Wie viel kostet ...?", "Wie viel kostet"],
+      note: "Duden'a göre tekil fiyat sorarken 'Was kostet ...?' ile 'Wie viel kostet ...?' eş anlamlıdır ve ikisi de geçerlidir.",
       example: {
         de: "Entschuldigung, was kostet ein großer Kaffee?",
         tr: "Affedersiniz, büyük bir kahve ne kadar?"
@@ -1090,8 +1091,8 @@ export const lesson04 = {
       lesson: "Ders 4",
       tr: "Ne kadar tutuyor?",
       de: "Wie viel kostet ...?",
-      alt: ["Wie viel kostet"],
-      note: "Duden'a göre tekil fiyat sorarken 'Wie viel kostet ...?' kullanılır ('Wie viele kostet' yanlış olur).",
+      alt: ["Wie viel kostet", "Was kostet ...?", "Was kostet"],
+      note: "Duden'a göre tekil fiyat sorarken 'Wie viel kostet ...?' ile 'Was kostet ...?' eş anlamlıdır ('Wie viele kostet' yanlış olur).",
       example: {
         de: "Entschuldigung, wie viel kostet diese Tasche?",
         tr: "Affedersiniz, bu çanta ne kadar tutuyor?"
