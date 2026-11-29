@@ -728,5 +728,30 @@ export const GRAMMAR_NOTES = [
       de: "Woher kommst du? Ich komme aus Spanien und wohne jetzt in Deutschland.",
       tr: "Nereden geliyorsun? İspanya'dan geliyorum ve şimdi Almanya'da oturuyorum."
     }
+  },
+  {
+    id: "note_artikel_usage",
+    category: "general",
+    level: "A1",
+    badge: "Artikel",
+    title: "Artikel Ne Zaman Kullanılır? (Belirli, Belirsiz ve Artikelsiz)",
+    summary:
+      "Tekil ve sayılabilen isimlerin önüne neredeyse her zaman bir belirleyici (der/die/das, ein/eine, mein, kein) gelir. Sayılamayan, soyut, meslek/dil veya çoğul belirsiz isimler ise artikelsiz (Nullartikel) kullanılır.",
+    table: {
+      headers: ["Durum", "Ne Zaman?", "Örnek"],
+      rows: [
+        ["Belirli ([[der / die / das]])", "İki tarafın da bildiği, belli nesne", "[[Die]] Lampe im Wohnzimmer ist hell."],
+        ["Belirsiz ([[ein / eine]])", "İlk kez bahsedilen tekil, sayılabilen", "Ich habe [[eine]] Idee. · Ich nehme [[einen]] Kaffee."],
+        ["Artikelsiz ([[Nullartikel]])", "Sayılamayan içecek / madde", "Ich trinke gern [[Kaffee]] ohne [[Zucker]]."],
+        ["Artikelsiz ([[Nullartikel]])", "İhtiyaç ve soyut durum (haben)", "Ich habe [[Hunger]] / [[Durst]] / [[Zeit]]."],
+        ["Artikelsiz ([[Nullartikel]])", "Çoğul belirsiz isimler", "Wir machen [[Fotos]]. · Ich esse gern [[Tomaten]]."],
+        ["Artikelsiz ([[Nullartikel]])", "Meslek, dil, çoğu şehir ve ülke", "Er ist [[Taxifahrer]]. · Wir lernen [[Deutsch]]. · in [[Berlin]]"]
+      ]
+    },
+    tip: "Altın kural: ein/eine'nin çoğulu yoktur; çoğulda artikel düşer (eine Tomate → Tomaten). Artikelli ülkeler (die Türkei, die Schweiz) hariç şehir ve ülkeler artikelsizdir.",
+    example: {
+      de: "Ich nehme einen Kaffee ohne Zucker und ein Glas Wasser.",
+      tr: "Şekersiz bir kahve ve bir bardak su alıyorum."
+    }
   }
 ];
