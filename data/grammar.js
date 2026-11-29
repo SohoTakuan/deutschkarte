@@ -18,6 +18,7 @@ export const GRAMMAR_NOTE_CATEGORIES = [
   { id: "all", label: "Tümü" },
   { id: "regular", label: "Düzenli & Çekim Kuralları" },
   { id: "irregular", label: "Düzensiz Fiiller" },
+  { id: "tenses", label: "Zamanlar" },
   { id: "general", label: "Genel Kurallar" }
 ];
 
@@ -645,6 +646,31 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Wie heißt du? Sie sprechen gut Deutsch.",
       tr: "Adın ne? Almancayı iyi konuşuyorsunuz."
+    }
+  },
+  {
+    id: "note_praeteritum_sein",
+    category: "tenses",
+    level: "A1",
+    badge: "Präteritum",
+    title: "Geçmiş Zaman (Präteritum): sein",
+    summary:
+      "das Präsens (şimdiki zaman) şu anki durumları, das Präteritum (geçmiş zaman) ise geçmişteki olay ve durumları anlatır. Präteritum çoğunlukla yazı dilinde kullanılır; ancak sein ve haben konuşma dilinde de çok sık Präteritum ile kullanılır.",
+    table: {
+      headers: ["Zamir", "Präsens (Şimdiki)", "Präteritum (Geçmiş)"],
+      rows: [
+        ["ich", "bin", "[[war]]"],
+        ["du", "bist", "warst"],
+        ["er / sie / es", "ist", "[[war]]"],
+        ["wir", "sind", "waren"],
+        ["ihr", "seid", "wart"],
+        ["sie / Sie", "sind", "waren"]
+      ]
+    },
+    tip: "İpucu: Präteritum'da ich ve er/sie/es çekimleri eksiz ve aynıdır (ich war, er/sie/es war); diğerleri war- köküne standart -st, -en, -t eklerini alır.",
+    example: {
+      de: "Jetzt bin ich in Deutschland. Letztes Jahr war ich in Spanien.",
+      tr: "Şimdi Almanya'dayım. Geçen yıl İspanya'daydım."
     }
   },
   {
