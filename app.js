@@ -7,6 +7,7 @@ import {
 } from "./data/index.js";
 import {
   CONJUGATION_VERBS,
+  GRAMMAR_NOTE_CATEGORIES,
   GRAMMAR_NOTES,
   PRONOUN_SLOTS
 } from "./data/grammar.js";
@@ -427,7 +428,7 @@ const runtime = {
   dictLesson: "all",
   dictQuery: "",
   grammarSubTab: "drill",
-  grammarNoteLesson: "all",
+  grammarNoteCategory: "all",
   grammarInitialized: false,
   grammarNotesRendered: false,
   conjGroup: "all",
@@ -5262,11 +5263,11 @@ function finalizeConjugation(isCorrect, customTip) {
 }
 
 function getFilteredGrammarNotes() {
-  if (!runtime.grammarNoteLesson || runtime.grammarNoteLesson === "all") {
+  if (!runtime.grammarNoteCategory || runtime.grammarNoteCategory === "all") {
     return GRAMMAR_NOTES;
   }
   return GRAMMAR_NOTES.filter(
-    (note) => note.lesson === runtime.grammarNoteLesson
+    (note) => note.category === runtime.grammarNoteCategory
   );
 }
 
@@ -5274,37 +5275,32 @@ function renderGrammarNoteFilters() {
   if (!els.grammarNotesFilters) {
     return;
   }
-  const lessons = [];
-  for (const note of GRAMMAR_NOTES) {
-    if (note.lesson && !lessons.includes(note.lesson)) {
-      lessons.push(note.lesson);
-    }
-  }
+  const presentCategories = new Set(
+    GRAMMAR_NOTES.map((note) => note.category).filter(Boolean)
+  );
+  const options = GRAMMAR_NOTE_CATEGORIES.filter(
+    (cat) => cat.id === "all" || presentCategories.has(cat.id)
+  );
   if (
-    runtime.grammarNoteLesson !== "all" &&
-    !lessons.includes(runtime.grammarNoteLesson)
+    runtime.grammarNoteCategory !== "all" &&
+    !options.some((opt) => opt.id === runtime.grammarNoteCategory)
   ) {
-    runtime.grammarNoteLesson = "all";
+    runtime.grammarNoteCategory = "all";
   }
 
   els.grammarNotesFilters.innerHTML = "";
-  const options = [
-    { value: "all", label: "Tümü" },
-    ...lessons.map((lesson) => ({ value: lesson, label: lesson }))
-  ];
-
   for (const opt of options) {
     const btn = document.createElement("button");
     btn.type = "button";
-    const isActive = runtime.grammarNoteLesson === opt.value;
+    const isActive = runtime.grammarNoteCategory === opt.id;
     btn.className = isActive ? "filter-chip is-active" : "filter-chip";
     btn.setAttribute("aria-pressed", String(isActive));
     btn.textContent = opt.label;
     btn.addEventListener("click", () => {
-      if (runtime.grammarNoteLesson === opt.value) {
+      if (runtime.grammarNoteCategory === opt.id) {
         return;
       }
-      runtime.grammarNoteLesson = opt.value;
+      runtime.grammarNoteCategory = opt.id;
       renderGrammarNotes();
       aiTutor?.refreshContext();
     });
@@ -5335,9 +5331,7 @@ function renderGrammarNotes() {
 
     const badge = document.createElement("span");
     badge.className = "grammar-note-badge";
-    badge.textContent = note.lesson
-      ? `${note.level} · ${note.lesson} · ${note.badge}`
-      : `${note.level} · ${note.badge}`;
+    badge.textContent = `${note.level} · ${note.badge}`;
 
     head.appendChild(title);
     head.appendChild(badge);
@@ -6252,19 +6246,20 @@ function buildAiScreenContext() {
     if (runtime.grammarSubTab === "notes") {
       const visibleNotes = getFilteredGrammarNotes();
       const scopeLabel =
-        runtime.grammarNoteLesson === "all" ? "Tümü" : runtime.grammarNoteLesson;
+        GRAMMAR_NOTE_CATEGORIES.find((c) => c.id === runtime.grammarNoteCategory)
+          ?.label || "Tümü";
       const noteSummaries = visibleNotes
         .map(
           (n, idx) =>
-            `${idx + 1}. ${n.title} (${n.lesson ? `${n.lesson} · ` : ""}${n.badge}): ${n.summary}${n.tip ? ` İpucu: ${n.tip}` : ""}`
+            `${idx + 1}. ${n.title} (${n.level} · ${n.badge}): ${n.summary}${n.tip ? ` İpucu: ${n.tip}` : ""}`
         )
         .join("\n");
       return {
         tab: "grammar",
         subTab: "notes",
         answered: true,
-        label: `Ders Notları ve Tablolar (${scopeLabel})`,
-        summary: `Sekme: Çekim ve Notlar -> Ders Notları ve Tablolar (${scopeLabel})\nEkrandaki not başlıkları:\n${noteSummaries}`
+        label: `Gramer Notları ve Tablolar (${scopeLabel})`,
+        summary: `Sekme: Çekim ve Notlar -> Gramer Notları ve Tablolar (${scopeLabel})\nEkrandaki not başlıkları:\n${noteSummaries}`
       };
     }
 

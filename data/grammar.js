@@ -14,6 +14,13 @@ export const VERB_GROUPS = [
   { id: "irregular", label: "Düzensiz" }
 ];
 
+export const GRAMMAR_NOTE_CATEGORIES = [
+  { id: "all", label: "Tümü" },
+  { id: "regular", label: "Düzenli & Çekim Kuralları" },
+  { id: "irregular", label: "Düzensiz Fiiller" },
+  { id: "general", label: "Genel Kurallar" }
+];
+
 export const CONJUGATION_VERBS = [
   {
     id: "v_machen",
@@ -463,6 +470,7 @@ export const CONJUGATION_VERBS = [
 export const GRAMMAR_NOTES = [
   {
     id: "note_regular",
+    category: "regular",
     lesson: "Ders 2",
     level: "A1",
     badge: "Temel Kural",
@@ -488,6 +496,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_sein_haben",
+    category: "irregular",
     lesson: "Ders 2",
     level: "A1",
     badge: "Düzensiz",
@@ -513,6 +522,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_td_rule",
+    category: "regular",
     lesson: "Ders 2",
     level: "A1",
     badge: "-e- Kaynaştırma",
@@ -538,6 +548,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_stem_change",
+    category: "irregular",
     lesson: "Ders 2",
     level: "A1",
     badge: "Kök & Zaman",
@@ -560,6 +571,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_wer_was",
+    category: "general",
     lesson: "Ders 4",
     level: "A1",
     badge: "Soru",
@@ -581,6 +593,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_grammar_terms",
+    category: "general",
     lesson: "Ders 4",
     level: "A1",
     badge: "Terimler",
@@ -618,6 +631,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_vowel_change_e_i",
+    category: "irregular",
     lesson: "Ders 4",
     level: "A1",
     badge: "Ünlü Değişimi",
@@ -643,6 +657,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_moechten_moegen",
+    category: "irregular",
     lesson: "Ders 4",
     level: "A1",
     badge: "Düzensiz",
@@ -668,6 +683,7 @@ export const GRAMMAR_NOTES = [
   },
   {
     id: "note_wissen_tun",
+    category: "irregular",
     lesson: "Ders 4",
     level: "A1",
     badge: "Düzensiz",
