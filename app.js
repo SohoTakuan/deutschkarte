@@ -5308,6 +5308,26 @@ function renderGrammarNoteFilters() {
   }
 }
 
+function appendGrammarCellText(container, text) {
+  const str = String(text ?? "");
+  const rx = /\[\[([^\]]+)\]\]/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = rx.exec(str)) !== null) {
+    if (match.index > lastIndex) {
+      container.appendChild(document.createTextNode(str.slice(lastIndex, match.index)));
+    }
+    const mark = document.createElement("mark");
+    mark.className = "grammar-change";
+    mark.textContent = match[1];
+    container.appendChild(mark);
+    lastIndex = rx.lastIndex;
+  }
+  if (lastIndex < str.length) {
+    container.appendChild(document.createTextNode(str.slice(lastIndex)));
+  }
+}
+
 function renderGrammarNotes() {
   if (!els.grammarNotesList) {
     return;
@@ -5369,7 +5389,7 @@ function renderGrammarNotes() {
         const tr = document.createElement("tr");
         for (const cellText of rowCells) {
           const td = document.createElement("td");
-          td.textContent = cellText;
+          appendGrammarCellText(td, cellText);
           tr.appendChild(td);
         }
         tbody.appendChild(tr);

@@ -480,12 +480,12 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Zamir", "Ek", "Örnek (machen)", "Türkçe"],
       rows: [
-        ["ich", "-e", "ich mache", "yapıyorum"],
-        ["du", "-st", "du machst", "yapıyorsun"],
-        ["er / sie / es", "-t", "er macht", "o yapıyor"],
-        ["wir", "-en", "wir machen", "yapıyoruz"],
-        ["ihr", "-t", "ihr macht", "yapıyorsunuz (samimi)"],
-        ["sie / Sie", "-en", "sie / Sie machen", "onlar yapıyor / siz yapıyorsunuz (resmi)"]
+        ["ich", "-e", "ich mach[[e]]", "yapıyorum"],
+        ["du", "-st", "du mach[[st]]", "yapıyorsun"],
+        ["er / sie / es", "-t", "er mach[[t]]", "o yapıyor"],
+        ["wir", "-en", "wir mach[[en]]", "yapıyoruz"],
+        ["ihr", "-t", "ihr mach[[t]]", "yapıyorsunuz (samimi)"],
+        ["sie / Sie", "-en", "sie / Sie mach[[en]]", "onlar yapıyor / siz yapıyorsunuz (resmi)"]
       ]
     },
     tip: "Dikkat: kommen fiilinde er/sie/es çekiminde kökteki çift m korunur: kommt (komt değil).",
@@ -506,12 +506,12 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Zamir", "sein (olmak)", "haben (sahip olmak)"],
       rows: [
-        ["ich", "bin", "habe"],
-        ["du", "bist", "hast"],
-        ["er / sie / es", "ist", "hat"],
-        ["wir", "sind", "haben"],
-        ["ihr", "seid", "habt"],
-        ["sie / Sie", "sind", "haben"]
+        ["ich", "[[bin]]", "habe"],
+        ["du", "[[bist]]", "[[hast]]"],
+        ["er / sie / es", "[[ist]]", "[[hat]]"],
+        ["wir", "[[sind]]", "haben"],
+        ["ihr", "[[seid]]", "habt"],
+        ["sie / Sie", "[[sind]]", "haben"]
       ]
     },
     tip: "Dikkat: ihr için haben çekimi hast değil, habt olur (du hast, ihr habt).",
@@ -533,10 +533,10 @@ export const GRAMMAR_NOTES = [
       headers: ["Zamir", "arbeiten", "antworten", "finden", "warten"],
       rows: [
         ["ich (-e)", "arbeite", "antworte", "finde", "warte"],
-        ["du (-est)", "arbeitest", "antwortest", "findest", "wartest"],
-        ["er / sie / es (-et)", "arbeitet", "antwortet", "findet", "wartet"],
+        ["du (-est)", "arbeit[[e]]st", "antwort[[e]]st", "find[[e]]st", "wart[[e]]st"],
+        ["er / sie / es (-et)", "arbeit[[e]]t", "antwort[[e]]t", "find[[e]]t", "wart[[e]]t"],
         ["wir (-en)", "arbeiten", "antworten", "finden", "warten"],
-        ["ihr (-et)", "arbeitet", "antwortet", "findet", "wartet"],
+        ["ihr (-et)", "arbeit[[e]]t", "antwort[[e]]t", "find[[e]]t", "wart[[e]]t"],
         ["sie / Sie (-en)", "arbeiten", "antworten", "finden", "warten"]
       ]
     },
@@ -558,9 +558,9 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Mastar", "du / er-sie-es", "ihr", "3 Temel Biçim (Präsens · Präteritum · Perfekt)"],
       rows: [
-        ["sprechen", "sprichst / spricht", "sprecht", "spricht · sprach · hat gesprochen"],
-        ["helfen", "hilfst / hilft", "helft", "hilft · half · hat geholfen"],
-        ["heißen", "heißt / heißt", "heißt", "heißt · hieß · hat geheißen"]
+        ["sprechen", "spr[[i]]chst / spr[[i]]cht", "sprecht", "spricht · sprach · hat gesprochen"],
+        ["helfen", "h[[i]]lfst / h[[i]]lft", "helft", "hilft · half · hat geholfen"],
+        ["heißen", "hei[[ßt]] / heißt", "heißt", "heißt · hieß · hat geheißen"]
       ]
     },
     tip: "Dikkat: heißen fiilinin geçmiş zamanı (Präteritum) hieß olur; heißt ise isim değil şimdiki zaman çekimidir.",
@@ -642,8 +642,8 @@ export const GRAMMAR_NOTES = [
       headers: ["Zamir", "essen (yemek yemek)", "nehmen (almak)"],
       rows: [
         ["ich", "ich esse", "ich nehme"],
-        ["du", "du isst", "du nimmst"],
-        ["er / sie / es", "er/sie/es isst", "er/sie/es nimmt"],
+        ["du", "du [[i]]sst", "du n[[imm]]st"],
+        ["er / sie / es", "er/sie/es [[i]]sst", "er/sie/es n[[imm]]t"],
         ["wir", "wir essen", "wir nehmen"],
         ["ihr", "ihr esst", "ihr nehmt"],
         ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen"]
@@ -667,9 +667,9 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Zamir", "möchten (istemek)", "mögen (sevmek / hoşlanmak)"],
       rows: [
-        ["ich", "möchte", "mag"],
-        ["du", "möchtest", "magst"],
-        ["er / sie / es", "möchte", "mag"],
+        ["ich", "möchte", "[[mag]]"],
+        ["du", "möchtest", "[[mag]]st"],
+        ["er / sie / es", "[[möchte]]", "[[mag]]"],
         ["wir", "möchten", "mögen"],
         ["ihr", "möchtet", "mögt"],
         ["sie / Sie", "möchten", "mögen"]
@@ -693,12 +693,12 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Zamir", "wissen (bilmek)", "tun (yapmak / etmek)"],
       rows: [
-        ["ich", "weiß", "tue"],
-        ["du", "weißt", "tust"],
-        ["er / sie / es", "weiß", "tut"],
-        ["wir", "wissen", "tun"],
+        ["ich", "[[weiß]]", "tue"],
+        ["du", "[[weiß]]t", "tust"],
+        ["er / sie / es", "[[weiß]]", "tut"],
+        ["wir", "wissen", "[[tun]]"],
         ["ihr", "wisst", "tut"],
-        ["sie / Sie", "wissen", "tun"]
+        ["sie / Sie", "wissen", "[[tun]]"]
       ]
     },
     tip: "Dikkat: wissen tekilde ß ile (weiß, weißt), çoğulda ss ile (wissen, wisst) yazılır; tun için wir/sie/Sie tun (tuen değil!).",
