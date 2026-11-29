@@ -69,7 +69,6 @@
   --warn-text: #7A4406;
   --warn-hover-bg: #FDEBD1;
   --grammar-change-text: #8A4B08;
-  --grammar-change-bg: rgba(180, 100, 10, 0.11);
 
   --placeholder: #5E6E82;
   --focus-ring: rgba(19, 32, 51, 0.14);
@@ -155,7 +154,6 @@
   --warn-text: #F5CE8E;
   --warn-hover-bg: #453118;
   --grammar-change-text: #F5C97B;
-  --grammar-change-bg: rgba(245, 201, 123, 0.14);
 
   --placeholder: #8B95A5;
   --focus-ring: rgba(230, 236, 244, 0.22);
@@ -3487,11 +3485,10 @@ button {
 }
 
 .grammar-change {
-  background-color: var(--grammar-change-bg);
+  background: transparent;
   color: var(--grammar-change-text);
   font-weight: 700;
-  border-radius: 3px;
-  padding: 1px 1.5px;
+  padding: 0;
 }
 
 /* Floating AI Tutor */
