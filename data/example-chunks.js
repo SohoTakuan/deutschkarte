@@ -1580,5 +1580,160 @@ export const EXAMPLE_CHUNKS = {
     ["Entschuldigung", "Affedersiniz"],
     ["wie viel kostet", "ne kadar tutuyor"],
     ["diese Tasche?", "bu çanta?"]
+  ],
+
+  // Ders 5 (l5_01 - l5_30)
+  l5_01: [
+    ["Ich weiß", "Bilmiyorum"],
+    ["die richtige Antwort", "doğru cevabı"],
+    ["leider nicht.", "maalesef."]
+  ],
+  l5_02: [
+    ["Zur Begrüßung", "Selamlaşmada"],
+    ["geben wir uns", "birbirimize veririz"],
+    ["die Hand.", "el (el sıkışırız)."]
+  ],
+  l5_03: [
+    ["Der Kölner Dom", "Köln Katedrali"],
+    ["ist sehr berühmt.", "çok ünlüdür."]
+  ],
+  l5_04: [
+    ["Meine Eltern", "Anne babam"],
+    ["wohnen", "oturuyor"],
+    ["in einer kleinen Stadt.", "küçük bir şehirde."]
+  ],
+  l5_05: [
+    ["Entschuldigung", "Affedersiniz"],
+    ["ich habe", "var"],
+    ["noch eine Frage.", "bir sorum daha."]
+  ],
+  l5_06: [
+    ["Die Semperoper", "Semperoper"],
+    ["ist eine berühmte Oper", "ünlü bir operadır"],
+    ["in Dresden.", "Dresden'de."]
+  ],
+  l5_07: [
+    ["Letztes Jahr", "Geçen yıl"],
+    ["war ich", "idim (bulundum)"],
+    ["im Urlaub", "tatilde"],
+    ["in Österreich.", "Avusturya'da."]
+  ],
+  l5_08: [
+    ["Wir besichtigen", "Geziyoruz"],
+    ["morgen", "yarın"],
+    ["ein altes Schloss.", "eski bir şatoyu."]
+  ],
+  l5_09: [
+    ["Meine Tante", "Teyzem"],
+    ["wohnt", "oturuyor"],
+    ["seit zwei Jahren", "iki yıldır"],
+    ["in der Schweiz.", "İsviçre'de."]
+  ],
+  l5_10: [
+    ["Das Brandenburger Tor", "Brandenburg Kapısı"],
+    ["ist eine bekannte", "tanınmış bir"],
+    ["Sehenswürdigkeit.", "turistik yerdir."]
+  ],
+  l5_11: [
+    ["Das Spiel", "Maç"],
+    ["beginnt", "başlıyor"],
+    ["heute Abend", "bu akşam"],
+    ["um acht Uhr.", "saat sekizde."]
+  ],
+  l5_12: [
+    ["Dresden ist", "Dresden"],
+    ["eine sehr schöne Stadt", "çok güzel bir şehirdir"],
+    ["in Deutschland.", "Almanya'da."]
+  ],
+  l5_13: [
+    ["Viele Touristen", "Birçok turist"],
+    ["machen Fotos", "fotoğraf çekiyor"],
+    ["vor dem alten Tor.", "eski kapının önünde."]
+  ],
+  l5_14: [
+    ["Zur Verabschiedung", "Vedalaşırken"],
+    ["sagen wir", "deriz"],
+    ["'Auf Wiedersehen!'.", "'Hoşça kalın!'."]
+  ],
+  l5_15: [
+    ["Wir begrüßen", "Selamlıyoruz"],
+    ["unsere Gäste", "misafirlerimizi"],
+    ["sehr herzlich.", "çok içtenlikle."]
+  ],
+  l5_16: [
+    ["In Berlin", "Berlin'de"],
+    ["möchten wir", "istiyoruz"],
+    ["viele Museen besichtigen.", "birçok müze gezmek."]
+  ],
+  l5_17: [
+    ["Am Wochenende", "Hafta sonu"],
+    ["fahren wir", "gidiyoruz"],
+    ["mit dem Zug", "trenle"],
+    ["nach Dresden.", "Dresden'e."]
+  ],
+  l5_18: [
+    ["Die Kinder spielen", "Çocuklar oynuyorlar"],
+    ["am Nachmittag", "öğleden sonra"],
+    ["gern", "severek"],
+    ["im Park.", "parkta."]
+  ],
+  l5_19: [
+    ["Ist dieses Wort", "Bu kelime mi"],
+    ["deutsch", "Almanca"],
+    ["oder englisch?", "yoksa İngilizce mi?"]
+  ],
+  l5_20: [
+    ["Ich kenne Dresden sehr gut", "Dresden'i çok iyi tanıyorum"],
+    ["ich war", "bulundum"],
+    ["schon oft dort.", "orada zaten sık sık."]
+  ],
+  l5_21: [
+    ["Wo warst du", "Neredeydin"],
+    ["gestern am Abend?", "dün akşam?"]
+  ],
+  l5_22: [
+    ["Im Moment", "Şu anda"],
+    ["habe ich", "sahibim (var)"],
+    ["leider keine Zeit.", "maalesef hiç vaktim yok."]
+  ],
+  l5_23: [
+    ["Letztes Jahr", "Geçen yıl"],
+    ["war ich", "idim"],
+    ["zum ersten Mal", "ilk kez"],
+    ["in Österreich.", "Avusturya'da."]
+  ],
+  l5_24: [
+    ["Morgen fliegen wir", "Yarın uçuyoruz"],
+    ["für eine Woche", "bir haftalığına"],
+    ["nach Spanien.", "İspanya'ya."]
+  ],
+  l5_25: [
+    ["Ich war leider", "Maalesef bulundum (değildim)"],
+    ["noch nie", "şimdiye kadar hiç"],
+    ["in der Schweiz.", "İsviçre'de."]
+  ],
+  l5_26: [
+    ["Warst du", "Bulundun mu"],
+    ["schon mal", "daha önce hiç"],
+    ["in München?", "Münih'te?"]
+  ],
+  l5_27: [
+    ["Unsere Reise", "Gezimiz"],
+    ["nach Wien", "Viyana'ya"],
+    ["war wirklich toll!", "gerçekten harikaydı!"]
+  ],
+  l5_28: [
+    ["Schau mal", "Baksana"],
+    ["was ist das", "bu nedir"],
+    ["dort auf dem Platz?", "orada meydanda?"]
+  ],
+  l5_29: [
+    ["Welche Stadt", "Hangi şehir"],
+    ["in Deutschland", "Almanya'da"],
+    ["gefällt dir am besten?", "en çok hoşuna gidiyor?"]
+  ],
+  l5_30: [
+    ["Wohin fahrt ihr", "Nereye gidiyorsunuz"],
+    ["in diesem Sommer?", "bu yaz?"]
   ]
 };
