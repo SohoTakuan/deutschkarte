@@ -907,8 +907,8 @@ export const lesson04 = {
       lesson: "Ders 4",
       tr: "Ödemek (bir şeyi)",
       de: "bezahlen",
-      alt: ["etwas bezahlen"],
-      note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas bezahlen), Perfekt'te 'ge-' almaz: er/sie/es bezahlt, Präteritum: bezahlte, Perfekt: hat bezahlt.",
+      alt: ["etwas bezahlen", "zahlen"],
+      note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas bezahlen), Perfekt'te 'ge-' almaz: er/sie/es bezahlt, Präteritum: bezahlte, Perfekt: hat bezahlt. Duden'a göre 'die Rechnung zahlen' biçimi de geçerlidir.",
       example: {
         de: "Ich möchte jetzt bitte die Rechnung bezahlen.",
         tr: "Şimdi lütfen hesabı ödemek istiyorum."
@@ -933,7 +933,8 @@ export const lesson04 = {
       lesson: "Ders 4",
       tr: "Ödemek",
       de: "zahlen",
-      note: "Düzenli fiil (restoranda sıkça 'Zahlen, bitte!' şeklinde kullanılır): ich zahle, er/sie/es zahlt, Präteritum: zahlte, Perfekt: hat gezahlt.",
+      alt: ["bezahlen"],
+      note: "Düzenli fiil (restoranda nesnesiz 'Zahlen, bitte!' veya 'mit Karte / bar zahlen' şeklinde çok sık kullanılır; 'mit Karte bezahlen' da geçerlidir): ich zahle, er/sie/es zahlt, Präteritum: zahlte, Perfekt: hat gezahlt.",
       example: {
         de: "Entschuldigung, ich möchte gern mit Karte zahlen.",
         tr: "Affedersiniz, kartla ödemek istiyorum."
