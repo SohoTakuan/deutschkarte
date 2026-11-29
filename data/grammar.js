@@ -361,6 +361,102 @@ export const CONJUGATION_VERBS = [
       de: "Ich nehme eine Pizza mit Thunfisch. Und was nimmst du?",
       tr: "Ton balıklı bir pizza alıyorum. Ya sen ne alıyorsun?"
     }
+  },
+  {
+    id: "v_moechten",
+    infinitive: "möchten",
+    tr: "istemek (kibar)",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "möcht-",
+    forms: {
+      ich: "möchte",
+      du: "möchtest",
+      er: "möchte",
+      wir: "möchten",
+      ihr: "möchtet",
+      sie: "möchten"
+    },
+    principalParts: "möchte · wollte · hat gewollt",
+    ruleTip:
+      "mögen fiilinin kibar istek biçimidir (Konjunktiv II). ich möchte ve er/sie/es möchte aynıdır (sonuna -t almaz).",
+    example: {
+      de: "Ich möchte bitte einen Kaffee.",
+      tr: "Lütfen bir kahve istiyorum."
+    }
+  },
+  {
+    id: "v_moegen",
+    infinitive: "mögen",
+    tr: "sevmek / hoşlanmak",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "mög- / mag-",
+    forms: {
+      ich: "mag",
+      du: "magst",
+      er: "mag",
+      wir: "mögen",
+      ihr: "mögt",
+      sie: "mögen"
+    },
+    principalParts: "mag · mochte · hat gemocht",
+    ruleTip:
+      "Modal fiil düzeniyle çekimlenir: tekilde kök mag- olur ve ich mag ile er/sie/es mag aynıdır; çoğulda mög- korunur (wir mögen, ihr mögt).",
+    example: {
+      de: "Ich mag Pizza mit Käse und Tomaten.",
+      tr: "Peynirli ve domatesli pizzayı severim."
+    }
+  },
+  {
+    id: "v_wissen",
+    infinitive: "wissen",
+    tr: "bilmek",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "wiss- / weiß-",
+    forms: {
+      ich: "weiß",
+      du: "weißt",
+      er: "weiß",
+      wir: "wissen",
+      ihr: "wisst",
+      sie: "wissen"
+    },
+    principalParts: "weiß · wusste · hat gewusst",
+    ruleTip:
+      "Tekilde kök weiß- (ß) olur ve ich weiß ile er/sie/es weiß aynıdır; çoğulda ss yazılır (wir wissen, ihr wisst).",
+    example: {
+      de: "Ich weiß die Antwort leider nicht.",
+      tr: "Cevabı maalesef bilmiyorum."
+    }
+  },
+  {
+    id: "v_tun",
+    infinitive: "tun",
+    tr: "yapmak / etmek",
+    lesson: "Ders 4",
+    level: "A1",
+    group: "irregular",
+    stem: "tu-",
+    forms: {
+      ich: "tue",
+      du: "tust",
+      er: "tut",
+      wir: "tun",
+      ihr: "tut",
+      sie: "tun"
+    },
+    principalParts: "tut · tat · hat getan",
+    ruleTip:
+      "Yalnızca ich tue biçiminde -e bulunur; diğer tüm çekimler kısadır: du tust, er/sie/es tut, wir/sie/Sie tun (tuen değil!).",
+    example: {
+      de: "Was tust du am Wochenende?",
+      tr: "Hafta sonu ne yapıyorsun?"
+    }
   }
 ];
 
@@ -543,6 +639,56 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Was isst du gern? Ich nehme heute eine Pizza mit Salami.",
       tr: "Ne yemeyi seversin? Ben bugün salamlı bir pizza alıyorum."
+    }
+  },
+  {
+    id: "note_moechten_moegen",
+    lesson: "Ders 4",
+    level: "A1",
+    badge: "Düzensiz",
+    title: "İstek ve Beğeni Fiilleri: möchten ve mögen",
+    summary:
+      "möchten, mögen fiilinin kibar istek biçimidir ('isterim'). İkisinde de 1. (ich) ve 3. tekil şahıs (er/sie/es) çekimleri birbirinin aynısıdır.",
+    table: {
+      headers: ["Zamir", "möchten (istemek)", "mögen (sevmek / hoşlanmak)"],
+      rows: [
+        ["ich", "möchte", "mag"],
+        ["du", "möchtest", "magst"],
+        ["er / sie / es", "möchte", "mag"],
+        ["wir", "möchten", "mögen"],
+        ["ihr", "möchtet", "mögt"],
+        ["sie / Sie", "möchten", "mögen"]
+      ]
+    },
+    tip: "İpucu: ich ve er/sie/es biçimleri aynıdır (möchte / möchte; mag / mag) — ek -t gelmez.",
+    example: {
+      de: "Ich mag Pizza und ich möchte bitte einen Kaffee.",
+      tr: "Pizzayı severim ve lütfen bir kahve istiyorum."
+    }
+  },
+  {
+    id: "note_wissen_tun",
+    lesson: "Ders 4",
+    level: "A1",
+    badge: "Düzensiz",
+    title: "Özel Düzensiz Fiiller: wissen ve tun",
+    summary:
+      "wissen (bir bilgiyi/gerçeği bilmek) tekil çekimlerde kök değiştirir (ich/er weiß). tun (yapmak / etmek) fiilinde ise yalnızca ich tue biçiminde -e- kalır; diğer çekimler kısadır.",
+    table: {
+      headers: ["Zamir", "wissen (bilmek)", "tun (yapmak / etmek)"],
+      rows: [
+        ["ich", "weiß", "tue"],
+        ["du", "weißt", "tust"],
+        ["er / sie / es", "weiß", "tut"],
+        ["wir", "wissen", "tun"],
+        ["ihr", "wisst", "tut"],
+        ["sie / Sie", "wissen", "tun"]
+      ]
+    },
+    tip: "Dikkat: wissen tekilde ß ile (weiß, weißt), çoğulda ss ile (wissen, wisst) yazılır; tun için wir/sie/Sie tun (tuen değil!).",
+    example: {
+      de: "Ich weiß es nicht. Was tust du heute?",
+      tr: "Bilmiyorum. Bugün ne yapıyorsun?"
     }
   }
 ];
