@@ -745,7 +745,7 @@ export const GRAMMAR_NOTES = [
         ["Artikelsiz ([[Nullartikel]])", "Sayılamayan içecek / madde", "Ich trinke gern [[Kaffee]] ohne [[Zucker]]."],
         ["Artikelsiz ([[Nullartikel]])", "İhtiyaç ve soyut durum (haben)", "Ich habe [[Hunger]] / [[Durst]] / [[Zeit]]."],
         ["Artikelsiz ([[Nullartikel]])", "Çoğul belirsiz isimler", "Wir machen [[Fotos]]. · Ich esse gern [[Tomaten]]."],
-        ["Artikelsiz ([[Nullartikel]])", "Meslek, dil, çoğu şehir ve ülke", "Er ist [[Taxifahrer]]. · Wir lernen [[Deutsch]]. · in [[Berlin]]"]
+        ["Artikelsiz ([[Nullartikel]])", "Meslek, dil, çoğu şehir ve ülke", "Er ist [[Taxifahrer]]. · Wir lernen [[Deutsch]]. · in [[Berlin]] · aus [[Spanien]]"]
       ]
     },
     tip: "Altın kural: ein/eine'nin çoğulu yoktur; çoğulda artikel düşer (eine Tomate → Tomaten). Artikelli ülkeler (die Türkei, die Schweiz) hariç şehir ve ülkeler artikelsizdir.",
