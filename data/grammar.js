@@ -738,6 +738,110 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_sentence_order",
+    category: "general",
+    level: "A1",
+    badge: "Cümle Yapısı",
+    title: "Cümle Dizilimi: Bildirme ve Soru Cümleleri",
+    summary:
+      "Türkçede fiil genellikle cümle sonundadır; Almancada ise çekimli fiilin yeri cümle türüne göre kesin kurallara bağlıdır. Düz bildirme cümlesinde (der Aussagesatz) ve açık uçlu W-sorusunda (die W-Frage) çekimli fiil her zaman 2. sırada, evet–hayır sorusunda (die Satzfrage) ise her zaman 1. sırada (en başta) yer alır.",
+    table: {
+      headers: ["Cümle Türü", "1. Sıra", "2. Sıra", "3. Sıra ve Devamı"],
+      rows: [
+        [
+          "Bildirme (Aussagesatz)",
+          "Ich (özne)",
+          "[[komme]] (fiil)",
+          "aus Spanien."
+        ],
+        [
+          "Bildirme (Aussagesatz)",
+          "Hamburg (özne)",
+          "[[liegt]] (fiil)",
+          "im Norden von Deutschland."
+        ],
+        [
+          "Bildirme (vurgulu öge başta)",
+          "Heute (zaman)",
+          "[[wohne]] (fiil)",
+          "ich in Berlin. (özne fiilden hemen sonra)"
+        ],
+        [
+          "W-Sorusu (W-Frage)",
+          "Woher (W-sözcüğü)",
+          "[[kommst]] (fiil)",
+          "du? (özne)"
+        ],
+        [
+          "W-Sorusu (W-Frage)",
+          "Wo (W-sözcüğü)",
+          "[[liegt]] (fiil)",
+          "Hamburg? (özne)"
+        ],
+        [
+          "Evet–Hayır (Satzfrage)",
+          "[[Kommst]] (fiil)",
+          "du (özne)",
+          "aus Spanien?"
+        ],
+        [
+          "Evet–Hayır (Satzfrage)",
+          "[[Ist]] (fiil)",
+          "Berlin (özne)",
+          "eine Stadt?"
+        ]
+      ]
+    },
+    tip: "Dönüşüm kuralı: Bir bildirme cümlesini evet–hayır sorusuna çevirmek için özne ile çekimli fiilin yerini değiştirin (Berlin ist eine Stadt. → Ist Berlin eine Stadt?). Kişi değişiyorsa fiil çekimini yeni özneye göre güncelleyin (Ich wohne in Sevilla. → Wohnst du in Sevilla?). W-sorularına (Wo, Woher, Wie, Wer, Was) asla Ja/Nein ile cevap verilmez; doğrudan istenen bilgi söylenir.",
+    example: {
+      de: "Woher kommst du? – Ich komme aus Spanien. Wohnst du in Sevilla? – Ja, ich wohne in Sevilla.",
+      tr: "Nereden geliyorsun? – İspanya'dan geliyorum. Sevilla'da mı oturuyorsun? – Evet, Sevilla'da oturuyorum."
+    }
+  },
+  {
+    id: "note_sentence_terms",
+    category: "general",
+    level: "A1",
+    badge: "Terimler",
+    title: "Cümle Terimleri: Subjekt, Aussagesatz, W-Frage ve Satzfrage",
+    summary:
+      "Almanca dil bilgisi kaynaklarında ve alıştırmalarda cümlenin öznesi ile üç temel cümle türü bu dört terimle adlandırılır. Terimleri artikelleriyle bilmek, cümlede fiilin 1. sırada mı yoksa 2. sırada mı duracağını anında ayırt etmenizi sağlar.",
+    table: {
+      headers: ["Terim", "Türkçe / Diğer Adı", "Açıklama", "Örnek"],
+      rows: [
+        [
+          "[[das Subjekt]]",
+          "Özne (der Satzgegenstand)",
+          "Cümlede eylemi yapan veya merkezde olan kişi, nesne ya da olgudur; genelde isim veya zamirdir ve fiilin çekimini belirler.",
+          "[[Ich]] wohne in Sevilla. · [[Hamburg]] liegt im Norden."
+        ],
+        [
+          "[[der Aussagesatz]]",
+          "Bildirme (düz) cümlesi",
+          "Bir olgu hakkında bilgi verir veya bir durumu tanımlar. Çekimli fiil daima 2. sıradadır; 1. sırada genelde özne bulunur.",
+          "Berlin [[ist]] eine Stadt."
+        ],
+        [
+          "[[die W-Frage]]",
+          "W-sorusu (açık uçlu soru)",
+          "Belirli bir bilgi sorar; \"Ja\" veya \"Nein\" ile cevaplanamaz. W ile başlayan soru sözcüğü 1. sırada, çekimli fiil 2. sıradadır.",
+          "[[Woher]] kommst du? – Ich komme aus Spanien."
+        ],
+        [
+          "[[die Satzfrage]]",
+          "Evet–hayır sorusu (die Ja-Nein-Frage)",
+          "\"Ja\" (evet) veya \"Nein\" (hayır) ile cevaplanabilir. Soru sözcüğü yoktur; çekimli fiil 1. sırada, özne 2. sıradadır.",
+          "[[Kommst]] du aus Italien? – Nein, ich komme aus Spanien."
+        ]
+      ]
+    },
+    tip: "Hızlı kontrol: Cümle Wo/Woher/Wie/Wer/Was ile başlıyorsa die W-Frage (fiil 2. sırada), doğrudan çekimli fiille başlıyorsa die Satzfrage (cevap Ja/Nein), özne veya zaman/yer ögesiyle başlıyorsa der Aussagesatz (fiil 2. sırada) kurulmuştur.",
+    example: {
+      de: "Liegt Hamburg im Norden von Deutschland? – Ja, Hamburg liegt im Norden.",
+      tr: "Hamburg Almanya'nın kuzeyinde mi bulunuyor? – Evet, Hamburg kuzeyde bulunuyor."
+    }
+  },
+  {
     id: "note_wer_was",
     category: "general",
     lesson: "Ders 4",
