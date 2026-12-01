@@ -799,6 +799,32 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_statement_inversion",
+    category: "general",
+    level: "A1",
+    badge: "Söz Dizimi",
+    title: "Bildirme Cümlesinde Vurgu: Zaman, Yer veya Nesne Başta",
+    summary:
+      "Bildirme cümlesinde çekimli fiilin yeri daima 2. sıradadır; ancak 1. sırada her zaman özne olmak zorunda değildir. Zaman, yer veya nesneyi vurgulamak için cümle başına alabilirsiniz. Bu durumda fiil 2. sıradaki yerini korur, özne ise hemen fiilden sonra (3. sıraya) geçer.",
+    table: {
+      headers: ["1. Sıra (Tek Öge)", "2. Sıra (Fiil)", "3. Sıra", "4. Sıra ve Devamı"],
+      rows: [
+        ["Ich (özne)", "[[bin]]", "jetzt", "in Deutschland."],
+        ["Jetzt (zaman vurgusu)", "[[bin]]", "[[ich]]", "in Deutschland."],
+        ["Man (özne)", "[[isst]]", "in Frankreich", "viel Käse."],
+        ["In Frankreich (yer vurgusu)", "[[isst]]", "[[man]]", "viel Käse."],
+        ["Man (özne)", "[[isst]]", "in Italien", "Pizza."],
+        ["In Italien (yer vurgusu)", "[[isst]]", "[[man]]", "Pizza."],
+        ["Pizza (nesne vurgusu)", "[[isst]]", "[[man]]", "in Italien."]
+      ]
+    },
+    tip: "Kritik kural: 1. sıra 'tek kelime' değil, 'tek cümle ögesi' demektir. 'In Frankreich' veya 'In Italien' iki sözcükten oluşsa da ayrılmaz tek bir yer ögesidir; ikisi birlikte 1. sırayı doldurur ve çekimli fiil hemen ardından 2. sırada gelir (In Frankreich isst man..., In Frankreich man isst değil!).",
+    example: {
+      de: "Ich bin jetzt in Deutschland. Jetzt bin ich in Deutschland. In Frankreich isst man viel Käse.",
+      tr: "Ben şimdi Almanya'dayım. Şimdi Almanya'dayım. Fransa'da çok peynir yenir."
+    }
+  },
+  {
     id: "note_sentence_terms",
     category: "general",
     level: "A1",
@@ -839,6 +865,49 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Liegt Hamburg im Norden von Deutschland? – Ja, Hamburg liegt im Norden.",
       tr: "Hamburg Almanya'nın kuzeyinde mi bulunuyor? – Evet, Hamburg kuzeyde bulunuyor."
+    }
+  },
+  {
+    id: "note_pronoun_man",
+    category: "general",
+    level: "A1",
+    badge: "Belgisiz Zamir",
+    title: "Belgisiz Zamir: man (Indefinitpronomen) ve der Mann Farkı",
+    summary:
+      "das Indefinitpronomen (belgisiz zamir), bir eylemi tam olarak kimin veya kaç kişinin yaptığının bilinmediği ya da genel tutulduğu durumlarda kullanılır. Almancada en yaygın belgisiz zamir olan man ('insanlar / herkes / genel olarak ... yapılır'), çoğul bir grubu anlatsa bile dil bilgisi bakımından her zaman 3. tekil şahıs (er/sie/es) gibi çekimlenir.",
+    table: {
+      headers: ["Kullanım / Karşılaştırma", "Özellik", "Örnek Cümle", "Türkçe Anlamı"],
+      rows: [
+        [
+          "Belirli kişi (Nico / er)",
+          "3. tekil şahıs çekimi",
+          "Nico / Er [[isst]] gern Gazpacho.",
+          "Nico / O severek gazpaço yer."
+        ],
+        [
+          "Genel bildirim ([[man]])",
+          "Her zaman er/sie/es gibi tekil çekim",
+          "[[Man]] [[isst]] in Spanien gern Gazpacho.",
+          "İspanya'da severek gazpaço yenir."
+        ],
+        [
+          "Vurgulu cümlede ([[man]])",
+          "Fiil 2. sırada, man fiilden sonra 3. sırada",
+          "In Deutschland [[spricht]] [[man]] Deutsch.",
+          "Almanya'da Almanca konuşulur."
+        ],
+        [
+          "[[man]] vs [[der Mann]]",
+          "man: tek n, küçük harf, zamir · der Mann: çift nn, büyük harf, isim",
+          "[[Man]] trinkt hier Kaffee. · [[Der Mann]] trinkt Kaffee.",
+          "Burada kahve içilir. · Adam kahve içiyor."
+        ]
+      ]
+    },
+    tip: "Yazım tuzağına dikkat: Tek n ile yazılan 'man' belgisiz zamirdir (cümle başı hariç küçük harfle yazılır, artikeli yoktur). Çift nn ile yazılan 'der Mann' ise 'adam / erkek' anlamına gelen isimdir ve her zaman büyük harfle başlar. Ayrıca 'man' ile fiil hiçbir zaman çoğul çekimlenmez (man essen değil, man isst!).",
+    example: {
+      de: "Man isst in Spanien gern Gazpacho und in Deutschland spricht man Deutsch.",
+      tr: "İspanya'da severek gazpaço yenir ve Almanya'da Almanca konuşulur."
     }
   },
   {
