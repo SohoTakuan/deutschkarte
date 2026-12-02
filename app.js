@@ -1831,6 +1831,34 @@ function populateBoxPips(container, wordId) {
   container.setAttribute("aria-label", label);
   container.title = label;
 
+  if (isBox5) {
+    const badge = document.createElement("span");
+    badge.className = "box5-badge";
+    badge.setAttribute("aria-hidden", "true");
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const star = document.createElementNS(svgNS, "svg");
+    star.setAttribute("viewBox", "0 0 24 24");
+    star.setAttribute("class", "box5-star");
+    star.setAttribute("aria-hidden", "true");
+
+    const polygon = document.createElementNS(svgNS, "polygon");
+    polygon.setAttribute(
+      "points",
+      "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+    );
+    star.appendChild(polygon);
+
+    const text = document.createElement("span");
+    text.className = "box5-badge-label";
+    text.textContent = "Kalıcı";
+
+    badge.appendChild(star);
+    badge.appendChild(text);
+    container.appendChild(badge);
+    return;
+  }
+
   for (let i = 1; i <= 5; i += 1) {
     const pip = document.createElement("span");
     let cls = "box-pip";
@@ -1840,14 +1868,6 @@ function populateBoxPips(container, wordId) {
     pip.className = cls;
     pip.setAttribute("aria-hidden", "true");
     container.appendChild(pip);
-  }
-
-  if (isBox5) {
-    const seal = document.createElement("span");
-    seal.className = "box5-seal";
-    seal.setAttribute("aria-hidden", "true");
-    seal.textContent = "★";
-    container.appendChild(seal);
   }
 }
 

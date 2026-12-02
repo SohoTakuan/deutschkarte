@@ -27,6 +27,12 @@
   --accent-due-border: rgba(109, 59, 158, 0.28);
   --accent-due-ink: #FFFFFF;
 
+  --mastery-gold: #8A6412;
+  --mastery-star: #C49116;
+  --mastery-bg: rgba(196, 145, 22, 0.12);
+  --mastery-border: rgba(168, 121, 14, 0.36);
+  --mastery-wash: rgba(196, 145, 22, 0.065);
+
   --wash-der: rgba(26, 75, 184, 0.055);
   --wash-die: rgba(188, 30, 60, 0.055);
   --wash-das: rgba(19, 117, 71, 0.06);
@@ -111,6 +117,12 @@
   --accent-due-soft: rgba(183, 148, 246, 0.14);
   --accent-due-border: rgba(183, 148, 246, 0.34);
   --accent-due-ink: #16111F;
+
+  --mastery-gold: #F5D67B;
+  --mastery-star: #F6C94C;
+  --mastery-bg: rgba(246, 201, 76, 0.14);
+  --mastery-border: rgba(246, 201, 76, 0.38);
+  --mastery-wash: rgba(246, 201, 76, 0.075);
 
   --wash-der: rgba(120, 165, 248, 0.1);
   --wash-die: rgba(242, 100, 125, 0.1);
@@ -899,9 +911,10 @@ button {
   animation: cardSnap 180ms ease-out;
 }
 
-.study-card.is-mastered-box5 {
+.study-card.is-mastered-box5:not(.is-round-summary) {
+  border-color: var(--mastery-border);
   box-shadow:
-    inset 0 0 0 1px rgba(19, 32, 51, 0.14),
+    inset 0 0 0 1px var(--mastery-bg),
     0 1px 2px rgba(19, 32, 51, 0.05),
     0 12px 30px -18px rgba(19, 32, 51, 0.16),
     0 2px 0 var(--card-stack-1),
@@ -909,32 +922,33 @@ button {
     0 6px 0 -2px var(--card-stack-3);
 }
 
-[data-theme="dark"] .study-card.is-mastered-box5 {
-  box-shadow:
-    inset 0 0 0 1px rgba(240, 242, 245, 0.14),
-    0 1px 2px rgba(19, 32, 51, 0.05),
-    0 12px 30px -18px rgba(19, 32, 51, 0.16),
-    0 2px 0 var(--card-stack-1),
-    0 5px 0 -2px var(--card-stack-2),
-    0 6px 0 -2px var(--card-stack-3);
+.study-card.is-mastered-box5:not(.is-round-summary)[data-gender="neutral"] {
+  background-image: linear-gradient(180deg, var(--mastery-wash) 0%, transparent 110px);
 }
 
-.study-card.is-mastered-box5 .card-meta {
-  border-bottom: 3px double var(--rule);
+.study-card.is-mastered-box5:not(.is-round-summary) .card-meta {
+  border-bottom: 3px double var(--mastery-border);
 }
 
-.study-card.is-box5-graduated .box-pips.is-box5 .box5-seal {
-  animation: box5SealPulse 420ms ease-out;
+.study-card.is-box5-graduated .box5-badge {
+  animation: box5SealPulse 460ms ease-out;
 }
 
 @keyframes box5SealPulse {
   0% {
-    opacity: 0.45;
-    transform: scale(1.45);
+    opacity: 0.65;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--mastery-bg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px var(--mastery-bg);
   }
   100% {
     opacity: 1;
     transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
@@ -962,6 +976,10 @@ button {
 
 .study-card.is-mistakes-mode[data-gender="neutral"] .card-accent-bar {
   background-color: var(--accent-pl);
+}
+
+.study-card.is-mastered-box5:not(.is-round-summary)[data-gender="neutral"] .card-accent-bar {
+  background-color: var(--mastery-star);
 }
 
 .study-card[data-gender="der"] .card-accent-bar {
@@ -1107,12 +1125,26 @@ button {
   gap: 4px;
 }
 
-.box5-seal {
-  display: inline-block;
-  font-size: 0.78rem;
-  line-height: 1;
-  color: var(--ink);
-  margin-left: 2px;
+.box5-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--mastery-bg);
+  border: 1px solid var(--mastery-border);
+  color: var(--mastery-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.box5-star {
+  width: 11px;
+  height: 11px;
+  fill: var(--mastery-star);
+  flex-shrink: 0;
 }
 
 .meta-kind {
@@ -2497,9 +2529,15 @@ button {
   height: 6px;
 }
 
-.dict-box-pips .box5-seal {
-  font-size: 0.68rem;
-  margin-left: 1px;
+.dict-box-pips .box5-badge {
+  padding: 1px 6px 1px 5px;
+  font-size: 0.7rem;
+  gap: 3px;
+}
+
+.dict-box-pips .box5-star {
+  width: 10px;
+  height: 10px;
 }
 
 .dict-lesson-tag {
@@ -4203,7 +4241,7 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .study-card.is-advancing,
-  .study-card.is-box5-graduated .box-pips.is-box5 .box5-seal,
+  .study-card.is-box5-graduated .box5-badge,
   .practice-mode-tray,
   .dict-filter-tray {
     animation: none;
