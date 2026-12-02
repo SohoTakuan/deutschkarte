@@ -560,6 +560,256 @@ export const lesson05 = {
         de: "Potsdam liegt ganz in der Nähe von Berlin.",
         tr: "Potsdam, Berlin'in hemen yakınında yer alır."
       }
+    },
+    // Avrupa, Ülkeler, Yemek ve Günlük İfadeler (In Europa)
+    {
+      id: "l5_43",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Çin",
+      article: "das",
+      singular: "China",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das China, nur Singular); günlük dilde neredeyse her zaman artikelsiz kullanılır: in China, nach China, aus China.",
+      example: {
+        de: "Nächstes Jahr fliegt meine Schwester nach China.",
+        tr: "Gelecek yıl kız kardeşim Çin'e uçuyor."
+      }
+    },
+    {
+      id: "l5_44",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Fransa",
+      article: "das",
+      singular: "Frankreich",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Frankreich, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Frankreich, nach Frankreich, aus Frankreich.",
+      example: {
+        de: "In Frankreich isst man besonders gern Käse.",
+        tr: "Fransa'da özellikle severek peynir yenir."
+      }
+    },
+    {
+      id: "l5_45",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Hamburger",
+      article: "der",
+      singular: "Hamburger",
+      plural: "Hamburger",
+      example: {
+        de: "Zum Mittagessen nehme ich einen Hamburger mit Pommes.",
+        tr: "Öğle yemeği için patates kızartmalı bir hamburger alıyorum."
+      }
+    },
+    {
+      id: "l5_46",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İtalya",
+      article: "das",
+      singular: "Italien",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Italien, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Italien, nach Italien, aus Italien.",
+      example: {
+        de: "Im Sommer machen viele Familien Urlaub in Italien.",
+        tr: "Yazın birçok aile İtalya'da tatil yapar."
+      }
+    },
+    {
+      id: "l5_47",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Japonya",
+      article: "das",
+      singular: "Japan",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Japan, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Japan, nach Japan, aus Japan.",
+      example: {
+        de: "Mein Freund möchte eines Tages nach Japan reisen.",
+        tr: "Arkadaşım bir gün Japonya'ya seyahat etmek istiyor."
+      }
+    },
+    {
+      id: "l5_48",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İş / Meslek (günlük)",
+      article: "der",
+      singular: "Job",
+      plural: "Jobs",
+      hint: "Günlük dilde iş (İngilizce kökenli)",
+      note: "İngilizce kökenli günlük sözcüktür: einen Job finden / haben.",
+      example: {
+        de: "Nach dem Studium hat sie sofort einen guten Job gefunden.",
+        tr: "Üniversiteden sonra hemen iyi bir iş buldu."
+      }
+    },
+    {
+      id: "l5_49",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "En sevilen yemek",
+      article: "das",
+      singular: "Lieblingsessen",
+      plural: "Lieblingsessen",
+      example: {
+        de: "Pizza mit Käse und Tomaten ist mein Lieblingsessen.",
+        tr: "Peynirli ve domatesli pizza benim en sevdiğim yemektir."
+      }
+    },
+    {
+      id: "l5_50",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Norveç",
+      article: "das",
+      singular: "Norwegen",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Norwegen, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Norwegen, nach Norwegen, aus Norwegen.",
+      example: {
+        de: "Norwegen liegt im Norden von Europa.",
+        tr: "Norveç Avrupa'nın kuzeyinde yer alır."
+      }
+    },
+    {
+      id: "l5_51",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İsveç",
+      article: "das",
+      singular: "Schweden",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Schweden, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Schweden, nach Schweden, aus Schweden.",
+      example: {
+        de: "In Schweden gibt es sehr viele Seen und Wälder.",
+        tr: "İsveç'te çok fazla göl ve orman vardır."
+      }
+    },
+    {
+      id: "l5_52",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Yöresel lezzet / Spesiyalite",
+      article: "die",
+      singular: "Spezialität",
+      plural: "Spezialitäten",
+      example: {
+        de: "Gazpacho ist eine bekannte Spezialität aus Spanien.",
+        tr: "Gazpaço İspanya'dan bilinen bir yöresel lezzettir."
+      }
+    },
+    {
+      id: "l5_53",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "ABD",
+      article: "nur Pl.",
+      singular: null,
+      plural: "USA",
+      onlyPlural: true,
+      note: "Duden'a göre daima çoğul ve artikelle kullanılır (die USA, nur Plural): in den USA (nerede), in die USA (nereye), aus den USA (nereden).",
+      example: {
+        de: "Viele Studierende reisen für ein Jahr in die USA.",
+        tr: "Birçok üniversite öğrencisi bir yıllığına ABD'ye gider."
+      }
+    },
+    {
+      id: "l5_54",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Sevmek / Hoşlanmak",
+      de: "mögen",
+      alt: ["etwas mögen"],
+      hint: "Yiyecek, eşya veya etkinlikten hoşlanmak",
+      note: "Düzensiz fiil (+ Akkusativ: etwas mögen): ich mag, du magst, er/sie/es mag, wir mögen, ihr mögt. Temel biçimler: mag · mochte · hat gemocht.",
+      example: {
+        de: "Wir mögen italienisches Essen sehr gern.",
+        tr: "İtalyan yemeklerini çok severiz."
+      }
+    },
+    {
+      id: "l5_55",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Şarkı söylemek",
+      de: "singen",
+      alt: ["etwas singen"],
+      note: "Düzensiz fiil (+ Akkusativ: etwas singen). Temel biçimler (Stammformen): singt · sang · hat gesungen.",
+      example: {
+        de: "Die Kinder singen im Musikunterricht ein schönes Lied.",
+        tr: "Çocuklar müzik dersinde güzel bir şarkı söylüyorlar."
+      }
+    },
+    {
+      id: "l5_56",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Bizde / Bizim oralarda",
+      de: "Bei uns",
+      alt: ["Bei uns ...", "bei uns"],
+      note: "Bir ülke, şehir veya evdeki alışkanlıkları anlatırken cümle başında sık kullanılır: Bei uns isst man spät.",
+      example: {
+        de: "Bei uns trinkt man morgens meistens Tee.",
+        tr: "Bizde sabahları genellikle çay içilir."
+      }
+    },
+    {
+      id: "l5_57",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Çok iyi / Havalı",
+      de: "cool",
+      hint: "İngilizce kökenli günlük sıfat",
+      note: "İngilizce kökenlidir. Derecelendirme (Steigerung): cool → cooler → am coolsten.",
+      example: {
+        de: "Deine neue Jacke sieht wirklich cool aus!",
+        tr: "Yeni ceketin gerçekten çok havalı görünüyor!"
+      }
+    },
+    {
+      id: "l5_58",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "İnsan(lar) / Herkes / Genel olarak (belgisiz zamir)",
+      de: "man",
+      hint: "Belgisiz zamir; tekil çekimlenir",
+      note: "Belgisiz zamirdir (das Indefinitpronomen); her zaman 3. tekil şahıs (er/sie/es) gibi çekimlenir. Tek n ve küçük harfle yazılır ('der Mann' = adam ile karıştırmayın).",
+      example: {
+        de: "In Deutschland spricht man Deutsch.",
+        tr: "Almanya'da Almanca konuşulur (insanlar Almanca konuşur)."
+      }
+    },
+    {
+      id: "l5_59",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Gelecek yıl",
+      de: "nächstes Jahr",
+      note: "Zaman ifadesi olarak Akkusativ kullanılır (das Jahr → nächstes Jahr). Cümle başında gelirse fiil 2. sırada kalır: Nächstes Jahr fahren wir nach Norwegen.",
+      example: {
+        de: "Nächstes Jahr fahren wir im Sommer nach Schweden.",
+        tr: "Gelecek yıl yazın İsveç'e gidiyoruz."
+      }
+    },
+    {
+      id: "l5_60",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Farklı / Çeşitli",
+      de: "verschieden",
+      note: "Derecelendirme (Steigerung): verschieden → verschiedener → am verschiedensten. Çoğul isimlerin önünde sıkça 'verschiedene' biçiminde kullanılır.",
+      example: {
+        de: "Die Kulturen in Europa sind sehr verschieden.",
+        tr: "Avrupa'daki kültürler birbirinden çok farklıdır."
+      }
     }
   ]
 };

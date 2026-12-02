@@ -1795,5 +1795,93 @@ export const EXAMPLE_CHUNKS = {
     ["Potsdam liegt", "Potsdam yer alır"],
     ["ganz in der Nähe", "hemen yakınında"],
     ["von Berlin.", "Berlin'in."]
+  ],
+  l5_43: [
+    ["Nächstes Jahr", "Gelecek yıl"],
+    ["fliegt meine Schwester", "kız kardeşim uçuyor"],
+    ["nach China.", "Çin'e."]
+  ],
+  l5_44: [
+    ["In Frankreich", "Fransa'da"],
+    ["isst man", "yenir (insanlar yer)"],
+    ["besonders gern Käse.", "özellikle severek peynir."]
+  ],
+  l5_45: [
+    ["Zum Mittagessen", "Öğle yemeği için"],
+    ["nehme ich", "alıyorum"],
+    ["einen Hamburger mit Pommes.", "patates kızartmalı bir hamburger."]
+  ],
+  l5_46: [
+    ["Im Sommer", "Yazın"],
+    ["machen viele Familien", "birçok aile yapar"],
+    ["Urlaub in Italien.", "İtalya'da tatil."]
+  ],
+  l5_47: [
+    ["Mein Freund möchte", "Arkadaşım istiyor"],
+    ["eines Tages", "bir gün"],
+    ["nach Japan reisen.", "Japonya'ya seyahat etmek."]
+  ],
+  l5_48: [
+    ["Nach dem Studium", "Üniversiteden sonra"],
+    ["hat sie sofort", "hemen ... (buldu)"],
+    ["einen guten Job gefunden.", "iyi bir iş buldu."]
+  ],
+  l5_49: [
+    ["Pizza mit Käse und Tomaten", "Peynirli ve domatesli pizza"],
+    ["ist", "... (dir)"],
+    ["mein Lieblingsessen.", "benim en sevdiğim yemek."]
+  ],
+  l5_50: [
+    ["Norwegen liegt", "Norveç yer alır"],
+    ["im Norden", "kuzeyinde"],
+    ["von Europa.", "Avrupa'nın."]
+  ],
+  l5_51: [
+    ["In Schweden", "İsveç'te"],
+    ["gibt es", "vardır"],
+    ["sehr viele Seen und Wälder.", "çok fazla göl ve orman."]
+  ],
+  l5_52: [
+    ["Gazpacho ist", "Gazpaço ... (dir)"],
+    ["eine bekannte Spezialität", "bilinen bir yöresel lezzet"],
+    ["aus Spanien.", "İspanya'dan."]
+  ],
+  l5_53: [
+    ["Viele Studierende", "Birçok üniversite öğrencisi"],
+    ["reisen für ein Jahr", "bir yıllığına gider"],
+    ["in die USA.", "ABD'ye."]
+  ],
+  l5_54: [
+    ["Wir mögen", "Severiz"],
+    ["italienisches Essen", "İtalyan yemeklerini"],
+    ["sehr gern.", "çok."]
+  ],
+  l5_55: [
+    ["Die Kinder singen", "Çocuklar söylüyorlar"],
+    ["im Musikunterricht", "müzik dersinde"],
+    ["ein schönes Lied.", "güzel bir şarkı."]
+  ],
+  l5_56: [
+    ["Bei uns", "Bizde"],
+    ["trinkt man morgens", "sabahları içilir"],
+    ["meistens Tee.", "genellikle çay."]
+  ],
+  l5_57: [
+    ["Deine neue Jacke", "Yeni ceketin"],
+    ["sieht wirklich cool aus!", "gerçekten çok havalı görünüyor!"]
+  ],
+  l5_58: [
+    ["In Deutschland", "Almanya'da"],
+    ["spricht man", "konuşulur (insanlar konuşur)"],
+    ["Deutsch.", "Almanca."]
+  ],
+  l5_59: [
+    ["Nächstes Jahr", "Gelecek yıl"],
+    ["fahren wir im Sommer", "yazın gidiyoruz"],
+    ["nach Schweden.", "İsveç'e."]
+  ],
+  l5_60: [
+    ["Die Kulturen in Europa", "Avrupa'daki kültürler"],
+    ["sind sehr verschieden.", "çok farklıdır."]
   ]
 };
