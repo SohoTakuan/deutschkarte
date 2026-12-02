@@ -278,7 +278,7 @@ function sanitizeMistakes(rawMistakes) {
 }
 
 function sanitizeMasteryStreak(val, box) {
-  if (box < 5) {
+  if (box < 4) {
     return 0;
   }
   const num = Number(val);
@@ -3217,17 +3217,20 @@ function recordCardReview(
       }
     } else if (prev.box >= 3 && !prevIsDue && !thresholdUnlocked) {
       nextBox = prev.box;
+      nextMasteryStreak = prev.box >= 4 ? prevMasteryStreak : 0;
       heldByCooldown = true;
       nextReviewAt = prev.nextReviewAt;
     } else {
       nextBox = nextCandidateBox;
-      nextMasteryStreak = 0;
       if (nextBox === 5) {
-        const intervalDays = BOX5_INTERVAL_DAYS[0];
+        nextMasteryStreak = prevMasteryStreak;
+        const intervalDays =
+          BOX5_INTERVAL_DAYS[nextMasteryStreak] ?? BOX5_INTERVAL_DAYS[0];
         nextReviewAt = getNextReviewTimestamp(intervalDays, now);
         graduatedToBox5 = prev.box < 5;
         nextBox5IntervalDays = intervalDays;
       } else {
+        nextMasteryStreak = 0;
         const intervalDays = SRS_INTERVAL_DAYS[nextBox] ?? 0;
         nextReviewAt = getNextReviewTimestamp(intervalDays, now);
       }
@@ -3236,6 +3239,10 @@ function recordCardReview(
     if (prev.box === 1) {
       nextBox = 1;
       nextDebt = prev.correct === 0 ? Math.max(-3, prevDebt - 1) : prevDebt;
+    } else if (prev.box >= 5) {
+      nextBox = 4;
+      nextDebt = 0;
+      nextMasteryStreak = Math.max(0, prevMasteryStreak - 1);
     } else {
       nextBox = Math.max(1, prev.box - 2);
       nextDebt = 0;
@@ -3281,6 +3288,7 @@ function recordCardReview(
     heldByCooldown,
     graduatedToLearned: isCorrect && prev.box < 4 && nextBox >= 4,
     graduatedToBox5,
+    returnedToBox5: graduatedToBox5 && prevMaxBox >= 5,
     box5Escalated,
     nextBox5IntervalDays
   };
@@ -3353,7 +3361,9 @@ function finalizeTurn(word, isCorrect, details) {
       ? `${finalDetails.tip} ${cooldownTip}`
       : cooldownTip;
   } else if (reviewResult.graduatedToBox5) {
-    const box5Tip = `Kalıcı hafızaya eklendi (Kutu 5) · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`;
+    const box5Tip = reviewResult.returnedToBox5
+      ? `Kalıcı hafızaya geri döndü (Kutu 5) · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`
+      : `Kalıcı hafızaya eklendi (Kutu 5) · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`;
     finalDetails.tip = finalDetails.tip
       ? `${finalDetails.tip} ${box5Tip}`
       : box5Tip;

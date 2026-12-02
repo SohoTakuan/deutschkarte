@@ -23,7 +23,7 @@ function sanitizeDebt(val) {
 }
 
 function sanitizeMasteryStreak(val, box) {
-  if (box < 5) {
+  if (box < 4) {
     return 0;
   }
   const num = Number(val);
@@ -175,12 +175,11 @@ function pickNewerCard(a, b) {
     winner.box || 1
   );
   let masteryStreak = 0;
-  if ((winner.box || 1) >= 5) {
+  if ((winner.box || 1) >= 4) {
     if (
       a.lastSeenAt === b.lastSeenAt &&
       a.seen === b.seen &&
-      a.box === 5 &&
-      b.box === 5
+      a.box === b.box
     ) {
       masteryStreak = Math.max(a.masteryStreak || 0, b.masteryStreak || 0);
     } else {
