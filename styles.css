@@ -899,6 +899,45 @@ button {
   animation: cardSnap 180ms ease-out;
 }
 
+.study-card.is-mastered-box5 {
+  box-shadow:
+    inset 0 0 0 1px rgba(19, 32, 51, 0.14),
+    0 1px 2px rgba(19, 32, 51, 0.05),
+    0 12px 30px -18px rgba(19, 32, 51, 0.16),
+    0 2px 0 var(--card-stack-1),
+    0 5px 0 -2px var(--card-stack-2),
+    0 6px 0 -2px var(--card-stack-3);
+}
+
+[data-theme="dark"] .study-card.is-mastered-box5 {
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 242, 245, 0.14),
+    0 1px 2px rgba(19, 32, 51, 0.05),
+    0 12px 30px -18px rgba(19, 32, 51, 0.16),
+    0 2px 0 var(--card-stack-1),
+    0 5px 0 -2px var(--card-stack-2),
+    0 6px 0 -2px var(--card-stack-3);
+}
+
+.study-card.is-mastered-box5 .card-meta {
+  border-bottom: 3px double var(--rule);
+}
+
+.study-card.is-box5-graduated .box-pips.is-box5 .box5-seal {
+  animation: box5SealPulse 420ms ease-out;
+}
+
+@keyframes box5SealPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes cardSnap {
   from {
     opacity: 0.84;
@@ -1064,6 +1103,18 @@ button {
   border-color: var(--ink);
 }
 
+.box-pips.is-box5 {
+  gap: 4px;
+}
+
+.box5-seal {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-left: 2px;
+}
+
 .meta-kind {
   padding: 0;
   color: var(--ink-muted);
@@ -1139,6 +1190,36 @@ button {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink-muted);
+}
+
+.hint-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background-color: var(--desk-subtle);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.hint-reveal-btn[hidden] {
+  display: none;
+}
+
+.hint-reveal-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+.hint-reveal-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* Pronunciation Button */
@@ -2414,6 +2495,11 @@ button {
 .dict-box-pips .box-pip {
   width: 6px;
   height: 6px;
+}
+
+.dict-box-pips .box5-seal {
+  font-size: 0.68rem;
+  margin-left: 1px;
 }
 
 .dict-lesson-tag {
@@ -4117,6 +4203,7 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .study-card.is-advancing,
+  .study-card.is-box5-graduated .box-pips.is-box5 .box5-seal,
   .practice-mode-tray,
   .dict-filter-tray {
     animation: none;

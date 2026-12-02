@@ -47,6 +47,7 @@ const DICT_TYPE_LABELS = {
   phrase: "Kalıp ve Fiiller",
   mistakes: "Zorlandıklarım",
   unlearned: "Kalanlar",
+  mastered: "Kalıcı (Kutu 5)",
   hidden: "Gizlenenler"
 };
 const DICT_ARTICLE_LABELS = {
@@ -66,6 +67,7 @@ const VALID_DAILY_GOALS = [10, 20, 30, 50];
 const VALID_ROUND_SIZES = ["off", "10", "20"];
 const VALID_SPEECH_ENGINES = ["browser", "gemini"];
 const SRS_INTERVAL_DAYS = { 1: 0, 2: 1, 3: 1, 4: 7, 5: 21 };
+const BOX5_INTERVAL_DAYS = [21, 60, 120];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HEATMAP_DAYS = 28;
 const TR_SHORT_MONTHS = [
@@ -275,6 +277,31 @@ function sanitizeMistakes(rawMistakes) {
   return clean;
 }
 
+function sanitizeMasteryStreak(val, box) {
+  if (box < 5) {
+    return 0;
+  }
+  const num = Number(val);
+  return Number.isFinite(num)
+    ? Math.max(0, Math.min(BOX5_INTERVAL_DAYS.length - 1, Math.floor(num)))
+    : 0;
+}
+
+function isCardBox5Mastered(card) {
+  return Boolean(
+    card &&
+      card.seen > 0 &&
+      card.correct > 0 &&
+      sanitizeDebt(card.debt) === 0 &&
+      card.box >= 5
+  );
+}
+
+function getBox5IntervalDays(card) {
+  const idx = sanitizeMasteryStreak(card?.masteryStreak, card?.box ?? 1);
+  return BOX5_INTERVAL_DAYS[idx] ?? BOX5_INTERVAL_DAYS[0];
+}
+
 function sanitizeCards(rawCards) {
   const clean = {};
   if (!rawCards || typeof rawCards !== "object") {
@@ -291,11 +318,21 @@ function sanitizeCards(rawCards) {
       ? Math.max(box, Math.min(5, Math.floor(rawMaxBox)))
       : box;
     const debt = sanitizeDebt(entry.debt);
+    const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
     const seen = toNonNegativeInt(entry.seen);
     const correct = Math.min(seen, toNonNegativeInt(entry.correct));
     const lastSeenAt = toNonNegativeInt(entry.lastSeenAt);
     const nextReviewAt = toNonNegativeInt(entry.nextReviewAt);
-    clean[id] = { box, maxBox, debt, seen, correct, lastSeenAt, nextReviewAt };
+    clean[id] = {
+      box,
+      maxBox,
+      debt,
+      masteryStreak,
+      seen,
+      correct,
+      lastSeenAt,
+      nextReviewAt
+    };
   }
   return clean;
 }
@@ -538,6 +575,7 @@ const els = {
   cardKindLabel: document.getElementById("card-kind-label"),
   promptTr: document.getElementById("prompt-tr"),
   promptHint: document.getElementById("prompt-hint"),
+  btnRevealHint: document.getElementById("btn-reveal-hint"),
   btnSpeakPrompt: document.getElementById("btn-speak-prompt"),
 
   typingArea: document.getElementById("typing-area"),
@@ -1775,16 +1813,20 @@ function populateBoxPips(container, wordId) {
   const rawBox = card && card.seen ? card.box : 0;
   const debt = sanitizeDebt(card?.debt);
   const activeCount = card && card.correct > 0 && debt === 0 ? rawBox : 0;
+  const isBox5 = activeCount === 5;
+  container.classList.toggle("is-box5", isBox5);
   const label =
     activeCount === 0
       ? card && card.seen
         ? "Pekiştirme aşaması: 0 / 5"
         : "Yeni kelime"
-      : activeCount >= 4
-        ? `Öğrenildi (${activeCount} / 5)`
-        : activeCount === 3
-          ? "Pekiştirme aşaması: 3 / 5 (Yazmalı veya Boşluk ile Öğrenildi olur)"
-          : `Pekiştirme aşaması: ${activeCount} / 5`;
+      : isBox5
+        ? `Kalıcı hafıza (5 / 5 · ${getBox5IntervalDays(card)} gün)`
+        : activeCount >= 4
+          ? `Öğrenildi (${activeCount} / 5)`
+          : activeCount === 3
+            ? "Pekiştirme aşaması: 3 / 5 (Yazmalı veya Boşluk ile Öğrenildi olur)"
+            : `Pekiştirme aşaması: ${activeCount} / 5`;
 
   container.setAttribute("aria-label", label);
   container.title = label;
@@ -1798,6 +1840,14 @@ function populateBoxPips(container, wordId) {
     pip.className = cls;
     pip.setAttribute("aria-hidden", "true");
     container.appendChild(pip);
+  }
+
+  if (isBox5) {
+    const seal = document.createElement("span");
+    seal.className = "box5-seal";
+    seal.setAttribute("aria-hidden", "true");
+    seal.textContent = "★";
+    container.appendChild(seal);
   }
 }
 
@@ -2060,6 +2110,10 @@ function showNextCard({ preserveWord = false } = {}) {
   void els.studyCard.offsetWidth;
   els.studyCard.classList.add("is-advancing");
 
+  const isMasteredBox5 = isCardBox5Mastered(appState.cards[word.id]);
+  els.studyCard.classList.toggle("is-mastered-box5", isMasteredBox5);
+  els.studyCard.classList.remove("is-box5-graduated");
+
   els.cardLessonLabel.textContent = `${word.level}, ${word.lesson}`;
   renderCardBoxPips(word.id);
   els.cardKindLabel.textContent =
@@ -2085,22 +2139,41 @@ function showNextCard({ preserveWord = false } = {}) {
     }
     els.promptHint.textContent = clozeData.trCue;
     els.promptHint.hidden = !clozeData.trCue;
+    if (els.btnRevealHint) {
+      els.btnRevealHint.hidden = true;
+    }
     els.btnSpeakPrompt.hidden = true;
   } else if (questionType === "articles") {
     els.studyCard.dataset.gender = "neutral";
     els.promptTr.textContent = getSpokenGermanForWord(word, false);
     els.promptHint.textContent = word.tr;
     els.promptHint.hidden = false;
+    if (els.btnRevealHint) {
+      els.btnRevealHint.hidden = true;
+    }
     els.btnSpeakPrompt.hidden = !speechReady;
   } else {
     els.studyCard.dataset.gender = "neutral";
     els.promptTr.textContent = word.tr;
     if (word.hint) {
       els.promptHint.textContent = word.hint;
-      els.promptHint.hidden = false;
+      if (isMasteredBox5) {
+        els.promptHint.hidden = true;
+        if (els.btnRevealHint) {
+          els.btnRevealHint.hidden = false;
+        }
+      } else {
+        els.promptHint.hidden = false;
+        if (els.btnRevealHint) {
+          els.btnRevealHint.hidden = true;
+        }
+      }
     } else {
       els.promptHint.hidden = true;
       els.promptHint.textContent = "";
+      if (els.btnRevealHint) {
+        els.btnRevealHint.hidden = true;
+      }
     }
     els.btnSpeakPrompt.hidden = true;
   }
@@ -3066,6 +3139,7 @@ function recordCardReview(
     box: 1,
     maxBox: 1,
     debt: 0,
+    masteryStreak: 0,
     seen: 0,
     correct: 0,
     lastSeenAt: 0,
@@ -3076,6 +3150,7 @@ function recordCardReview(
   const prevMaxBox = Number.isFinite(rawPrevMax)
     ? Math.max(prev.box, Math.min(5, Math.floor(rawPrevMax)))
     : prev.box;
+  const prevMasteryStreak = sanitizeMasteryStreak(prev.masteryStreak, prev.box);
   const wasDueToday = prev.seen > 0 && isCardDue(prev, now);
   const prevIsDue = !prev.seen || wasDueToday;
   const nextCandidateBox = Math.min(5, prev.box + 1);
@@ -3083,8 +3158,12 @@ function recordCardReview(
 
   let nextBox = 1;
   let nextDebt = 0;
+  let nextMasteryStreak = 0;
   let heldAtBox3 = false;
   let heldByCooldown = false;
+  let graduatedToBox5 = false;
+  let box5Escalated = false;
+  let nextBox5IntervalDays = 0;
   let nextReviewAt = now;
 
   if (isCorrect) {
@@ -3099,14 +3178,39 @@ function recordCardReview(
       nextBox = 3;
       heldAtBox3 = true;
       nextReviewAt = prev.nextReviewAt || now;
+    } else if (prev.box >= 5) {
+      nextBox = 5;
+      if (prevIsDue) {
+        nextMasteryStreak = Math.min(
+          BOX5_INTERVAL_DAYS.length - 1,
+          prevMasteryStreak + 1
+        );
+        const intervalDays = BOX5_INTERVAL_DAYS[nextMasteryStreak];
+        nextReviewAt = getNextReviewTimestamp(intervalDays, now);
+        box5Escalated = nextMasteryStreak > prevMasteryStreak;
+        nextBox5IntervalDays = intervalDays;
+      } else {
+        nextMasteryStreak = prevMasteryStreak;
+        nextReviewAt =
+          prev.nextReviewAt ||
+          getNextReviewTimestamp(BOX5_INTERVAL_DAYS[prevMasteryStreak], now);
+      }
     } else if (prev.box >= 3 && !prevIsDue && !thresholdUnlocked) {
       nextBox = prev.box;
       heldByCooldown = true;
       nextReviewAt = prev.nextReviewAt;
     } else {
       nextBox = nextCandidateBox;
-      const intervalDays = SRS_INTERVAL_DAYS[nextBox] ?? 0;
-      nextReviewAt = getNextReviewTimestamp(intervalDays, now);
+      nextMasteryStreak = 0;
+      if (nextBox === 5) {
+        const intervalDays = BOX5_INTERVAL_DAYS[0];
+        nextReviewAt = getNextReviewTimestamp(intervalDays, now);
+        graduatedToBox5 = prev.box < 5;
+        nextBox5IntervalDays = intervalDays;
+      } else {
+        const intervalDays = SRS_INTERVAL_DAYS[nextBox] ?? 0;
+        nextReviewAt = getNextReviewTimestamp(intervalDays, now);
+      }
     }
   } else {
     if (prev.box === 1) {
@@ -3124,6 +3228,7 @@ function recordCardReview(
     box: nextBox,
     maxBox: Math.max(prevMaxBox, nextBox),
     debt: nextDebt,
+    masteryStreak: nextMasteryStreak,
     seen: prev.seen + 1,
     correct: prev.correct + (isCorrect ? 1 : 0),
     lastSeenAt: now,
@@ -3154,7 +3259,10 @@ function recordCardReview(
     nextBox,
     heldAtBox3,
     heldByCooldown,
-    graduatedToLearned: isCorrect && prev.box < 4 && nextBox >= 4
+    graduatedToLearned: isCorrect && prev.box < 4 && nextBox >= 4,
+    graduatedToBox5,
+    box5Escalated,
+    nextBox5IntervalDays
   };
 }
 
@@ -3207,6 +3315,10 @@ function finalizeTurn(word, isCorrect, details) {
     }
   }
 
+  if (els.btnRevealHint) {
+    els.btnRevealHint.hidden = true;
+  }
+
   const finalDetails = { ...details };
   if (reviewResult.heldAtBox3) {
     const gateTip =
@@ -3220,6 +3332,16 @@ function finalizeTurn(word, isCorrect, details) {
     finalDetails.tip = finalDetails.tip
       ? `${finalDetails.tip} ${cooldownTip}`
       : cooldownTip;
+  } else if (reviewResult.graduatedToBox5) {
+    const box5Tip = `Kalıcı hafızaya eklendi (Kutu 5) · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`;
+    finalDetails.tip = finalDetails.tip
+      ? `${finalDetails.tip} ${box5Tip}`
+      : box5Tip;
+  } else if (reviewResult.box5Escalated) {
+    const box5EscTip = `Kalıcı hafıza güçlendi · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`;
+    finalDetails.tip = finalDetails.tip
+      ? `${finalDetails.tip} ${box5EscTip}`
+      : box5EscTip;
   }
 
   let mistakeStatusText = "";
@@ -3255,6 +3377,14 @@ function finalizeTurn(word, isCorrect, details) {
   updateTopControls();
   updateRoundProgressBar();
   renderCardBoxPips(word.id);
+
+  const isNowBox5 = isCardBox5Mastered(appState.cards[word.id]);
+  els.studyCard.classList.toggle("is-mastered-box5", isNowBox5);
+  if (reviewResult.graduatedToBox5 || reviewResult.box5Escalated) {
+    els.studyCard.classList.remove("is-box5-graduated");
+    void els.studyCard.offsetWidth;
+    els.studyCard.classList.add("is-box5-graduated");
+  }
 
   if (
     runtime.currentQuestionType === "typing" ||
@@ -3709,6 +3839,12 @@ function getFilteredDictionaryWords() {
     ) {
       return false;
     }
+    if (
+      runtime.dictFilter === "mastered" &&
+      !isCardBox5Mastered(appState.cards[word.id])
+    ) {
+      return false;
+    }
 
     if (!query) {
       return true;
@@ -3952,6 +4088,11 @@ function renderDictionary() {
         runtime.dictQuery.trim() === ""
       ) {
         els.dictEmptyText.textContent = "Bu kapsamda öğrenilmemiş kelime kalmadı!";
+      } else if (
+        runtime.dictFilter === "mastered" &&
+        runtime.dictQuery.trim() === ""
+      ) {
+        els.dictEmptyText.textContent = "Bu kapsamda henüz Kutu 5 (Kalıcı) kelime yok.";
       } else {
         els.dictEmptyText.textContent = "Arama ölçütünüze uygun kelime bulunamadı.";
       }
@@ -5507,6 +5648,13 @@ function bindEvents() {
   els.tabStudy?.addEventListener("click", () => switchTab("study"));
   els.tabGrammar?.addEventListener("click", () => switchTab("grammar"));
   els.tabDictionary?.addEventListener("click", () => switchTab("dictionary"));
+
+  els.btnRevealHint?.addEventListener("click", () => {
+    els.btnRevealHint.hidden = true;
+    if (els.promptHint && els.promptHint.textContent) {
+      els.promptHint.hidden = false;
+    }
+  });
 
   els.grammarSubDrill?.addEventListener("click", () =>
     switchGrammarSubTab("drill")

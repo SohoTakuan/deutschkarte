@@ -22,6 +22,14 @@ function sanitizeDebt(val) {
   return Number.isFinite(num) ? Math.max(-3, Math.min(0, Math.trunc(num))) : 0;
 }
 
+function sanitizeMasteryStreak(val, box) {
+  if (box < 5) {
+    return 0;
+  }
+  const num = Number(val);
+  return Number.isFinite(num) ? Math.max(0, Math.min(2, Math.floor(num))) : 0;
+}
+
 function getLocalDateKeyOffset(daysAgo = 0) {
   const now = new Date();
   const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
@@ -129,11 +137,12 @@ function sanitizeCardEntry(entry) {
     ? Math.max(box, Math.min(5, Math.floor(rawMaxBox)))
     : box;
   const debt = sanitizeDebt(entry.debt);
+  const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
   const seen = toNonNegativeInt(entry.seen);
   const correct = Math.min(seen, toNonNegativeInt(entry.correct));
   const lastSeenAt = toNonNegativeInt(entry.lastSeenAt);
   const nextReviewAt = toNonNegativeInt(entry.nextReviewAt);
-  return { box, maxBox, debt, seen, correct, lastSeenAt, nextReviewAt };
+  return { box, maxBox, debt, masteryStreak, seen, correct, lastSeenAt, nextReviewAt };
 }
 
 function sanitizeMistakeEntry(entry) {
@@ -165,7 +174,20 @@ function pickNewerCard(a, b) {
     b.maxBox || b.box || 1,
     winner.box || 1
   );
-  return { ...winner, maxBox };
+  let masteryStreak = 0;
+  if ((winner.box || 1) >= 5) {
+    if (
+      a.lastSeenAt === b.lastSeenAt &&
+      a.seen === b.seen &&
+      a.box === 5 &&
+      b.box === 5
+    ) {
+      masteryStreak = Math.max(a.masteryStreak || 0, b.masteryStreak || 0);
+    } else {
+      masteryStreak = sanitizeMasteryStreak(winner.masteryStreak, winner.box);
+    }
+  }
+  return { ...winner, maxBox, masteryStreak };
 }
 
 function pickSharedSnapshot(state) {
