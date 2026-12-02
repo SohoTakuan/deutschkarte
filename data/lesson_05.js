@@ -2,7 +2,7 @@ export const lesson05 = {
   id: "lesson_05",
   level: "A1",
   title: "Ders 5",
-  subtitle: "Şehirler, gezilecek yerler, seyahat ve selamlaşma",
+  subtitle: "Şehirler, yönler, konum, gezilecek yerler ve seyahat",
   items: [
     // İsimler (Nomen)
     {
@@ -389,6 +389,176 @@ export const lesson05 = {
       example: {
         de: "Wohin fahrt ihr in diesem Sommer?",
         tr: "Bu yaz nereye gidiyorsunuz?"
+      }
+    },
+    // Yönler, Konum ve Ek Kelimeler (Wo liegt das?)
+    {
+      id: "l5_31",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Doğu (yön — isim)",
+      article: "der",
+      singular: "Osten",
+      plural: "",
+      onlySingular: true,
+      hint: "Yön adı (isim); sıfat/zarf biçimi değil",
+      note: "Duden'a göre yalnızca tekil kullanılır (der Osten, nur Singular) ve genellikle 'im Osten (von ...)' kalıbıyla geçer. 'östlich (von ...)' ise sıfat/zarf biçimidir ('...nın doğusunda').",
+      example: {
+        de: "Dresden liegt im Osten von Deutschland.",
+        tr: "Dresden Almanya'nın doğusunda yer alır."
+      }
+    },
+    {
+      id: "l5_32",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Güney (yön — isim)",
+      article: "der",
+      singular: "Süden",
+      plural: "",
+      onlySingular: true,
+      hint: "Yön adı (isim); sıfat/zarf biçimi değil",
+      note: "Duden'a göre yalnızca tekil kullanılır (der Süden, nur Singular) ve genellikle 'im Süden (von ...)' kalıbıyla geçer. 'südlich (von ...)' ise sıfat/zarf biçimidir ('...nın güneyinde').",
+      example: {
+        de: "München liegt im Süden von Deutschland.",
+        tr: "Münih Almanya'nın güneyinde yer alır."
+      }
+    },
+    {
+      id: "l5_33",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Batı (yön — isim)",
+      article: "der",
+      singular: "Westen",
+      plural: "",
+      onlySingular: true,
+      hint: "Yön adı (isim); sıfat/zarf biçimi değil",
+      note: "Duden'a göre yalnızca tekil kullanılır (der Westen, nur Singular) ve genellikle 'im Westen (von ...)' kalıbıyla geçer. 'westlich (von ...)' ise sıfat/zarf biçimidir ('...nın batısında').",
+      example: {
+        de: "Köln liegt im Westen von Deutschland.",
+        tr: "Köln Almanya'nın batısında yer alır."
+      }
+    },
+    {
+      id: "l5_34",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Kuzey (yön — isim)",
+      article: "der",
+      singular: "Norden",
+      plural: "",
+      onlySingular: true,
+      hint: "Yön adı (isim); sıfat/zarf biçimi değil",
+      note: "Duden'a göre yalnızca tekil kullanılır (der Norden, nur Singular) ve genellikle 'im Norden (von ...)' kalıbıyla geçer. 'nördlich (von ...)' ise sıfat/zarf biçimidir ('...nın kuzeyinde').",
+      example: {
+        de: "Hamburg liegt im Norden von Deutschland.",
+        tr: "Hamburg Almanya'nın kuzeyinde yer alır."
+      }
+    },
+    {
+      id: "l5_35",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Avrupa",
+      article: "das",
+      singular: "Europa",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Europa, nur Singular); ancak günlük dilde neredeyse her zaman artikelsiz kullanılır: in Europa, nach Europa.",
+      example: {
+        de: "Deutschland liegt in der Mitte von Europa.",
+        tr: "Almanya Avrupa'nın ortasında yer alır."
+      }
+    },
+    {
+      id: "l5_36",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Göl",
+      article: "der",
+      singular: "See",
+      plural: "Seen",
+      note: "Dikkat: 'der See' (Pl. die Seen) 'göl' demektir; dişil 'die See' ise 'deniz' anlamına gelir.",
+      example: {
+        de: "Im Sommer schwimmen wir gern in einem kleinen See.",
+        tr: "Yazın küçük bir gölde yüzmeyi severiz."
+      }
+    },
+    {
+      id: "l5_37",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Takım / Ekip",
+      article: "das",
+      singular: "Team",
+      plural: "Teams",
+      example: {
+        de: "Unser Team arbeitet sehr gut zusammen.",
+        tr: "Takımımız birlikte çok iyi çalışıyor."
+      }
+    },
+    {
+      id: "l5_38",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Kazanmak",
+      de: "gewinnen",
+      alt: ["etwas gewinnen"],
+      note: "Temel biçimler (Stammformen): gewinnt · gewann · hat gewonnen. Genellikle nesne ile (etwas gewinnen) kullanılır.",
+      example: {
+        de: "Unsere Mannschaft möchte das Spiel heute gewinnen.",
+        tr: "Takımımız bugün maçı kazanmak istiyor."
+      }
+    },
+    {
+      id: "l5_39",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Yer almak / Bulunmak / Yatmak",
+      de: "liegen",
+      note: "Temel biçimler (Stammformen): liegt · lag · hat gelegen. Şehir ve yerlerin konumunu anlatırken sık kullanılır: Wo liegt Hamburg?",
+      example: {
+        de: "Die beiden Städte liegen im Süden von Deutschland.",
+        tr: "İki şehir Almanya'nın güneyinde yer alıyor."
+      }
+    },
+    {
+      id: "l5_40",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Dans etmek",
+      de: "tanzen",
+      note: "Temel biçimler (Stammformen): tanzt · tanzte · hat getanzt. Kök -z ile bittiği için 'du tanzt' olur (tanzst değil).",
+      example: {
+        de: "Wir tanzen am Wochenende gern auf der Party.",
+        tr: "Hafta sonu partide severek dans ederiz."
+      }
+    },
+    {
+      id: "l5_41",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Ortada / Ortasında",
+      de: "in der Mitte",
+      alt: ["in der Mitte von"],
+      note: "Bir yerin ortasında demek için 'in der Mitte von + yer' kalıbı kullanılır: in der Mitte von Deutschland.",
+      example: {
+        de: "Erfurt liegt fast in der Mitte von Deutschland.",
+        tr: "Erfurt neredeyse Almanya'nın ortasında yer alır."
+      }
+    },
+    {
+      id: "l5_42",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Yakında / Yakınında",
+      de: "in der Nähe",
+      alt: ["in der Nähe von"],
+      note: "Bir yerin yakınında demek için 'in der Nähe von + yer' kalıbı kullanılır: in der Nähe von Berlin.",
+      example: {
+        de: "Potsdam liegt ganz in der Nähe von Berlin.",
+        tr: "Potsdam, Berlin'in hemen yakınında yer alır."
       }
     }
   ]

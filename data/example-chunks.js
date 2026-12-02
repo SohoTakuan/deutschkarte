@@ -1735,5 +1735,65 @@ export const EXAMPLE_CHUNKS = {
   l5_30: [
     ["Wohin fahrt ihr", "Nereye gidiyorsunuz"],
     ["in diesem Sommer?", "bu yaz?"]
+  ],
+  l5_31: [
+    ["Dresden liegt", "Dresden yer alır"],
+    ["im Osten", "doğusunda"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_32: [
+    ["München liegt", "Münih yer alır"],
+    ["im Süden", "güneyinde"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_33: [
+    ["Köln liegt", "Köln yer alır"],
+    ["im Westen", "batısında"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_34: [
+    ["Hamburg liegt", "Hamburg yer alır"],
+    ["im Norden", "kuzeyinde"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_35: [
+    ["Deutschland liegt", "Almanya yer alır"],
+    ["in der Mitte", "ortasında"],
+    ["von Europa.", "Avrupa'nın."]
+  ],
+  l5_36: [
+    ["Im Sommer", "Yazın"],
+    ["schwimmen wir gern", "severek yüzeriz"],
+    ["in einem kleinen See.", "küçük bir gölde."]
+  ],
+  l5_37: [
+    ["Unser Team", "Takımımız"],
+    ["arbeitet sehr gut", "çok iyi çalışıyor"],
+    ["zusammen.", "birlikte."]
+  ],
+  l5_38: [
+    ["Unsere Mannschaft", "Takımımız"],
+    ["möchte heute", "bugün ... istiyor"],
+    ["das Spiel gewinnen.", "maçı kazanmak."]
+  ],
+  l5_39: [
+    ["Die beiden Städte", "İki şehir"],
+    ["liegen im Süden", "güneyinde yer alıyor"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_40: [
+    ["Wir tanzen", "Dans ederiz"],
+    ["am Wochenende gern", "hafta sonu severek"],
+    ["auf der Party.", "partide."]
+  ],
+  l5_41: [
+    ["Erfurt liegt", "Erfurt yer alır"],
+    ["fast in der Mitte", "neredeyse ortasında"],
+    ["von Deutschland.", "Almanya'nın."]
+  ],
+  l5_42: [
+    ["Potsdam liegt", "Potsdam yer alır"],
+    ["ganz in der Nähe", "hemen yakınında"],
+    ["von Berlin.", "Berlin'in."]
   ]
 };
