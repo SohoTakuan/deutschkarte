@@ -4261,6 +4261,15 @@ function renderDictionary() {
         saveState({ sync: true });
         updateTopControls();
         renderDictionary();
+        if (
+          appState.settings.mode === "mistakes" &&
+          (!runtime.currentWord ||
+            (!runtime.answered &&
+              runtime.currentWord.id === word.id &&
+              !appState.mistakes[word.id]))
+        ) {
+          showNextCard();
+        }
       });
 
       const hideBtn = document.createElement("button");
@@ -5650,7 +5659,19 @@ function switchTab(tabName) {
 
   closeDictExamplePopover();
 
-  if (isDict) {
+  if (isStudy) {
+    const pool = getActiveStudyPool();
+    const currentInPool =
+      runtime.currentWord &&
+      pool.some((item) => item.id === runtime.currentWord.id);
+    if (
+      (!runtime.currentWord && pool.length > 0) ||
+      (runtime.showingDueSummary && pool.length > 0) ||
+      (runtime.currentWord && !runtime.answered && !currentInPool)
+    ) {
+      showNextCard();
+    }
+  } else if (isDict) {
     renderDictionary();
   } else if (isGrammar) {
     if (!runtime.grammarInitialized) {
