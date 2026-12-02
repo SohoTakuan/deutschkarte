@@ -1883,5 +1883,132 @@ export const EXAMPLE_CHUNKS = {
   l5_60: [
     ["Die Kulturen in Europa", "Avrupa'daki kültürler"],
     ["sind sehr verschieden.", "çok farklıdır."]
+  ],
+  l5_61: [
+    ["Mein Nachbar spricht", "Komşum konuşuyor"],
+    ["fließend", "akıcı bir şekilde"],
+    ["Arabisch und Deutsch.", "Arapça ve Almanca."]
+  ],
+  l5_62: [
+    ["Für ein Studium", "Üniversite eğitimi için"],
+    ["in Deutschland", "Almanya'da"],
+    ["braucht man eine Aufenthaltserlaubnis.", "oturum izni gerekir."]
+  ],
+  l5_63: [
+    ["An der Universität", "Üniversitede"],
+    ["lernt Anna", "Anna öğreniyor"],
+    ["seit einem Jahr Chinesisch.", "bir yıldır Çince."]
+  ],
+  l5_64: [
+    ["In vielen internationalen Firmen", "Birçok uluslararası şirkette"],
+    ["spricht man täglich", "her gün konuşulur"],
+    ["Englisch.", "İngilizce."]
+  ],
+  l5_65: [
+    ["Die Stadt organisiert", "Şehir düzenliyor"],
+    ["kostenlose Deutschkurse", "ücretsiz Almanca kursları"],
+    ["für jeden Flüchtling.", "her sığınmacı için."]
+  ],
+  l5_66: [
+    ["In der Schule", "Okulda"],
+    ["hatte ich vier Jahre lang", "dört yıl boyunca aldım"],
+    ["Französisch.", "Fransızca (dersi)."]
+  ],
+  l5_67: [
+    ["Deutsch ist für mich", "Almanca benim için ... (dir)"],
+    ["eine sehr wichtige Fremdsprache.", "çok önemli bir yabancı dil."]
+  ],
+  l5_68: [
+    ["Vor der Reise nach Rom", "Roma gezisinden önce"],
+    ["übt Lisa", "Lisa pratik yapıyor"],
+    ["ein bisschen Italienisch.", "biraz İtalyanca."]
+  ],
+  l5_69: [
+    ["Mein Kollege liest gern", "İş arkadaşım severek okur"],
+    ["Comics auf Japanisch.", "Japonca çizgi roman."]
+  ],
+  l5_70: [
+    ["Türkisch ist meine Muttersprache", "Türkçe benim ana dilim"],
+    ["und ich lerne jetzt Deutsch.", "ve şimdi Almanca öğreniyorum."]
+  ],
+  l5_71: [
+    ["Weil er in Oslo arbeitet,", "Oslo'da çalıştığı için,"],
+    ["lernt er jetzt Norwegisch.", "şimdi Norveççe öğreniyor."]
+  ],
+  l5_72: [
+    ["Meine Großmutter", "Büyükannem"],
+    ["versteht Russisch", "Rusçayı anlıyor"],
+    ["sehr gut.", "çok iyi."]
+  ],
+  l5_73: [
+    ["Der Winter in Russland", "Rusya'da kış"],
+    ["ist oft lang", "genellikle uzundur"],
+    ["und sehr kalt.", "ve çok soğuktur."]
+  ],
+  l5_74: [
+    ["Nach zwei Semestern", "İki dönemin ardından"],
+    ["spricht Jonas schon", "Jonas şimdiden konuşuyor"],
+    ["gut Schwedisch.", "iyi İsveççe."]
+  ],
+  l5_75: [
+    ["Nico kommt aus Sevilla", "Nico Sevilla'dan geliyor"],
+    ["und spricht Spanisch", "ve İspanyolca konuşuyor"],
+    ["als Muttersprache.", "ana dili olarak."]
+  ],
+  l5_76: [
+    ["Unsere Nachbarin", "Komşumuz"],
+    ["kommt aus Bangkok", "Bangkok'tan geliyor"],
+    ["und spricht Thai.", "ve Tayca konuşuyor."]
+  ],
+  l5_77: [
+    ["Im Winter", "Kışın"],
+    ["machen viele Touristen", "birçok turist yapar"],
+    ["Urlaub in Thailand.", "Tayland'da tatil."]
+  ],
+  l5_78: [
+    ["Wir bleiben", "Kalıyoruz"],
+    ["heute Abend lieber", "bu akşam tercihen"],
+    ["zu Hause.", "evde."]
+  ],
+  l5_79: [
+    ["Kiel liegt", "Kiel yer alır"],
+    ["nördlich von Hamburg.", "Hamburg'un kuzeyinde."]
+  ],
+  l5_80: [
+    ["Polen liegt", "Polonya yer alır"],
+    ["östlich von Deutschland.", "Almanya'nın doğusunda."]
+  ],
+  l5_81: [
+    ["Österreich liegt", "Avusturya yer alır"],
+    ["südlich von Deutschland.", "Almanya'nın güneyinde."]
+  ],
+  l5_82: [
+    ["Frankreich liegt", "Fransa yer alır"],
+    ["westlich von Deutschland.", "Almanya'nın batısında."]
+  ],
+  l5_83: [
+    ["Ich spreche schon", "Şimdiden konuşuyorum"],
+    ["ein bisschen Deutsch.", "biraz Almanca."]
+  ],
+  l5_84: [
+    ["Berlin ist eine sehr große Stadt", "Berlin çok büyük bir şehirdir"],
+    ["und wirklich international.", "ve gerçekten uluslararasıdır."]
+  ],
+  l5_85: [
+    ["Heute ist das Wetter", "Bugün hava ... (dir)"],
+    ["leider sehr schlecht.", "maalesef çok kötü."]
+  ],
+  l5_86: [
+    ["Der Zug von Berlin nach München", "Berlin'den Münih'e giden tren"],
+    ["fährt sehr schnell.", "çok hızlı gider."]
+  ],
+  l5_87: [
+    ["Vielen Dank,", "Çok teşekkürler,"],
+    ["das Essen schmeckt", "yemek ... (tadı)"],
+    ["wirklich sehr gut!", "gerçekten çok lezzetli!"]
+  ],
+  l5_88: [
+    ["Hallo Lisa,", "Merhaba Lisa,"],
+    ["welche Sprachen sprichst du?", "hangi dilleri konuşuyorsun?"]
   ]
 };

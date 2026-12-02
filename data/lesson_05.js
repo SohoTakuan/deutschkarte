@@ -2,7 +2,7 @@ export const lesson05 = {
   id: "lesson_05",
   level: "A1",
   title: "Ders 5",
-  subtitle: "Şehirler, yönler, konum, gezilecek yerler ve seyahat",
+  subtitle: "Şehirler, yönler, diller, konum ve seyahat",
   items: [
     // İsimler (Nomen)
     {
@@ -809,6 +809,390 @@ export const lesson05 = {
       example: {
         de: "Die Kulturen in Europa sind sehr verschieden.",
         tr: "Avrupa'daki kültürler birbirinden çok farklıdır."
+      }
+    },
+    // Diller, Ülkeler ve Yön Sıfatları
+    {
+      id: "l5_61",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Arapça",
+      article: "das",
+      singular: "Arabisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Arabisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır: Arabisch sprechen / lernen.",
+      example: {
+        de: "Mein Nachbar spricht fließend Arabisch und Deutsch.",
+        tr: "Komşum akıcı bir şekilde Arapça ve Almanca konuşuyor."
+      }
+    },
+    {
+      id: "l5_62",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Oturum izni",
+      article: "die",
+      singular: "Aufenthaltserlaubnis",
+      plural: "Aufenthaltserlaubnisse",
+      example: {
+        de: "Für ein Studium in Deutschland braucht man eine Aufenthaltserlaubnis.",
+        tr: "Almanya'da üniversite eğitimi için oturum izni gerekir."
+      }
+    },
+    {
+      id: "l5_63",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Çince",
+      article: "das",
+      singular: "Chinesisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Chinesisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "An der Universität lernt Anna seit einem Jahr Chinesisch.",
+        tr: "Üniversitede Anna bir yıldır Çince öğreniyor."
+      }
+    },
+    {
+      id: "l5_64",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İngilizce",
+      article: "das",
+      singular: "Englisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Englisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "In vielen internationalen Firmen spricht man täglich Englisch.",
+        tr: "Birçok uluslararası şirkette her gün İngilizce konuşulur."
+      }
+    },
+    {
+      id: "l5_65",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Sığınmacı / Mülteci",
+      article: "der",
+      singular: "Flüchtling",
+      plural: "Flüchtlinge",
+      example: {
+        de: "Die Stadt organisiert kostenlose Deutschkurse für jeden Flüchtling.",
+        tr: "Şehir her sığınmacı için ücretsiz Almanca kursları düzenliyor."
+      }
+    },
+    {
+      id: "l5_66",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Fransızca",
+      article: "das",
+      singular: "Französisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Französisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "In der Schule hatte ich vier Jahre lang Französisch.",
+        tr: "Okulda dört yıl boyunca Fransızca dersi aldım."
+      }
+    },
+    {
+      id: "l5_67",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Yabancı dil",
+      article: "die",
+      singular: "Fremdsprache",
+      plural: "Fremdsprachen",
+      example: {
+        de: "Deutsch ist für mich eine sehr wichtige Fremdsprache.",
+        tr: "Almanca benim için çok önemli bir yabancı dildir."
+      }
+    },
+    {
+      id: "l5_68",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İtalyanca",
+      article: "das",
+      singular: "Italienisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Italienisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Vor der Reise nach Rom übt Lisa ein bisschen Italienisch.",
+        tr: "Roma gezisinden önce Lisa biraz İtalyanca pratik yapıyor."
+      }
+    },
+    {
+      id: "l5_69",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Japonca",
+      article: "das",
+      singular: "Japanisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Japanisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Mein Kollege liest gern Comics auf Japanisch.",
+        tr: "İş arkadaşım Japonca çizgi roman okumayı sever."
+      }
+    },
+    {
+      id: "l5_70",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Ana dil",
+      article: "die",
+      singular: "Muttersprache",
+      plural: "Muttersprachen",
+      example: {
+        de: "Türkisch ist meine Muttersprache und ich lerne jetzt Deutsch.",
+        tr: "Türkçe benim ana dilim ve şimdi Almanca öğreniyorum."
+      }
+    },
+    {
+      id: "l5_71",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Norveççe",
+      article: "das",
+      singular: "Norwegisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Norwegisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Weil er in Oslo arbeitet, lernt er jetzt Norwegisch.",
+        tr: "Oslo'da çalıştığı için şimdi Norveççe öğreniyor."
+      }
+    },
+    {
+      id: "l5_72",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Rusça",
+      article: "das",
+      singular: "Russisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Russisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Meine Großmutter versteht Russisch sehr gut.",
+        tr: "Büyükannem Rusçayı çok iyi anlıyor."
+      }
+    },
+    {
+      id: "l5_73",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Rusya",
+      article: "das",
+      singular: "Russland",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Russland, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Russland, nach Russland, aus Russland.",
+      example: {
+        de: "Der Winter in Russland ist oft lang und sehr kalt.",
+        tr: "Rusya'da kış genellikle uzun ve çok soğuktur."
+      }
+    },
+    {
+      id: "l5_74",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İsveççe",
+      article: "das",
+      singular: "Schwedisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Schwedisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Nach zwei Semestern spricht Jonas schon gut Schwedisch.",
+        tr: "İki dönemin ardından Jonas şimdiden iyi İsveççe konuşuyor."
+      }
+    },
+    {
+      id: "l5_75",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "İspanyolca",
+      article: "das",
+      singular: "Spanisch",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Spanisch, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Nico kommt aus Sevilla und spricht Spanisch als Muttersprache.",
+        tr: "Nico Sevilla'dan geliyor ve ana dili olarak İspanyolca konuşuyor."
+      }
+    },
+    {
+      id: "l5_76",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Tayca / Taylandca",
+      article: "das",
+      singular: "Thai",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Thai, nur Singular); günlük dilde genellikle artikelsiz kullanılır.",
+      example: {
+        de: "Unsere Nachbarin kommt aus Bangkok und spricht Thai.",
+        tr: "Komşumuz Bangkok'tan geliyor ve Tayca konuşuyor."
+      }
+    },
+    {
+      id: "l5_77",
+      category: "noun",
+      lesson: "Ders 5",
+      tr: "Tayland",
+      article: "das",
+      singular: "Thailand",
+      plural: "",
+      onlySingular: true,
+      note: "Duden'a göre nötr ve yalnızca tekildir (das Thailand, nur Singular); günlük dilde çoğunlukla artikelsiz kullanılır: in Thailand, nach Thailand, aus Thailand.",
+      example: {
+        de: "Im Winter machen viele Touristen Urlaub in Thailand.",
+        tr: "Kışın birçok turist Tayland'da tatil yapar."
+      }
+    },
+    {
+      id: "l5_78",
+      category: "verb",
+      lesson: "Ders 5",
+      tr: "Kalmak",
+      de: "bleiben",
+      note: "Düzensiz fiil, Perfekt'i 'sein' ile kurulur! Temel biçimler (Stammformen): bleibt · blieb · ist geblieben.",
+      example: {
+        de: "Wir bleiben heute Abend lieber zu Hause.",
+        tr: "Bu akşam evde kalmayı tercih ediyoruz."
+      }
+    },
+    {
+      id: "l5_79",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Kuzeyde / Kuzeyinde (sıfat — yön)",
+      de: "nördlich",
+      hint: "Sıfat/zarf biçimi; yön adı olan isim değil",
+      note: "Sıfat/zarf biçimidir ('nördlich von ...' = ...nın kuzeyinde). Derecelendirme: nördlich → nördlicher → am nördlichsten. İsim biçimi ise 'der Norden' ('im Norden von ...') şeklindedir.",
+      example: {
+        de: "Kiel liegt nördlich von Hamburg.",
+        tr: "Kiel, Hamburg'un kuzeyinde yer alır."
+      }
+    },
+    {
+      id: "l5_80",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Doğuda / Doğusunda (sıfat — yön)",
+      de: "östlich",
+      hint: "Sıfat/zarf biçimi; yön adı olan isim değil",
+      note: "Sıfat/zarf biçimidir ('östlich von ...' = ...nın doğusunda). Derecelendirme: östlich → östlicher → am östlichsten. İsim biçimi ise 'der Osten' ('im Osten von ...') şeklindedir.",
+      example: {
+        de: "Polen liegt östlich von Deutschland.",
+        tr: "Polonya, Almanya'nın doğusunda yer alır."
+      }
+    },
+    {
+      id: "l5_81",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Güneyde / Güneyinde (sıfat — yön)",
+      de: "südlich",
+      hint: "Sıfat/zarf biçimi; yön adı olan isim değil",
+      note: "Sıfat/zarf biçimidir ('südlich von ...' = ...nın güneyinde). Derecelendirme: südlich → südlicher → am südlichsten. İsim biçimi ise 'der Süden' ('im Süden von ...') şeklindedir.",
+      example: {
+        de: "Österreich liegt südlich von Deutschland.",
+        tr: "Avusturya, Almanya'nın güneyinde yer alır."
+      }
+    },
+    {
+      id: "l5_82",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Batıda / Batısında (sıfat — yön)",
+      de: "westlich",
+      hint: "Sıfat/zarf biçimi; yön adı olan isim değil",
+      note: "Sıfat/zarf biçimidir ('westlich von ...' = ...nın batısında). Derecelendirme: westlich → westlicher → am westlichsten. İsim biçimi ise 'der Westen' ('im Westen von ...') şeklindedir.",
+      example: {
+        de: "Frankreich liegt westlich von Deutschland.",
+        tr: "Fransa, Almanya'nın batısında yer alır."
+      }
+    },
+    {
+      id: "l5_83",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Biraz / Bir parça",
+      de: "ein bisschen",
+      example: {
+        de: "Ich spreche schon ein bisschen Deutsch.",
+        tr: "Şimdiden biraz Almanca konuşuyorum."
+      }
+    },
+    {
+      id: "l5_84",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Uluslararası",
+      de: "international",
+      example: {
+        de: "Berlin ist eine sehr große Stadt und wirklich international.",
+        tr: "Berlin çok büyük ve gerçekten uluslararası bir şehirdir."
+      }
+    },
+    {
+      id: "l5_85",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Kötü",
+      de: "schlecht",
+      note: "Derecelendirme (Steigerung): schlecht → schlechter → am schlechtesten.",
+      example: {
+        de: "Heute ist das Wetter leider sehr schlecht.",
+        tr: "Bugün hava maalesef çok kötü."
+      }
+    },
+    {
+      id: "l5_86",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Hızlı",
+      de: "schnell",
+      note: "Derecelendirme (Steigerung): schnell → schneller → am schnellsten.",
+      example: {
+        de: "Der Zug von Berlin nach München fährt sehr schnell.",
+        tr: "Berlin'den Münih'e giden tren çok hızlı gider."
+      }
+    },
+    {
+      id: "l5_87",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Çok",
+      de: "sehr",
+      hint: "Sıfat veya zarfı güçlendiren derece sözcüğü",
+      note: "Sıfat ve zarfların önünde derece belirtir (sehr gut, sehr schnell); isimlerin önünde miktar için 'viel' kullanılır.",
+      example: {
+        de: "Vielen Dank, das Essen schmeckt wirklich sehr gut!",
+        tr: "Çok teşekkürler, yemek gerçekten çok lezzetli!"
+      }
+    },
+    {
+      id: "l5_88",
+      category: "phrase",
+      lesson: "Ders 5",
+      tr: "Hangi dilleri konuşuyorsun?",
+      de: "Welche Sprachen sprichst du?",
+      alt: ["Welche Sprache sprichst du?"],
+      note: "Çoğulda 'Welche Sprachen sprichst du?', tekilde 'Welche Sprache sprichst du?', resmi hitapta ise 'Welche Sprachen sprechen Sie?' denir.",
+      example: {
+        de: "Hallo Lisa, welche Sprachen sprichst du?",
+        tr: "Merhaba Lisa, hangi dilleri konuşuyorsun?"
       }
     }
   ]
