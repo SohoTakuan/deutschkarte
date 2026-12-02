@@ -605,24 +605,34 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 4",
     level: "A1",
     badge: "Ünlü Değişimi",
-    title: "Ünlü Değişimi (e → i): essen ve nehmen",
+    title: "Ünlü Değişimi (e → i): essen, nehmen ve sprechen",
     summary:
-      "Bazı düzensiz fiillerde fiil kökündeki e ünlüsü yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) i'ye dönüşür; diğer şahıslar düzenli kalır. nehmen fiilinde ise ünlü değişimine ek olarak sonraki harf de değişir (hm → mm).",
+      "Bazı düzensiz fiillerde fiil kökündeki e ünlüsü yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) i'ye dönüşür; ich, wir, ihr ve sie/Sie çekimleri düzenli kalır. nehmen fiilinde ünlü değişimine ek olarak sonraki harf de değişir (hm → mm).",
     table: {
-      headers: ["Zamir", "essen (yemek yemek)", "nehmen (almak)"],
+      headers: [
+        "Zamir",
+        "essen (yemek yemek)",
+        "nehmen (almak)",
+        "sprechen (konuşmak)"
+      ],
       rows: [
-        ["ich", "ich esse", "ich nehme"],
-        ["du", "du [[i]]sst", "du n[[imm]]st"],
-        ["er / sie / es", "er/sie/es [[i]]sst", "er/sie/es n[[imm]]t"],
-        ["wir", "wir essen", "wir nehmen"],
-        ["ihr", "ihr esst", "ihr nehmt"],
-        ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen"]
+        ["ich", "ich esse", "ich nehme", "ich spreche"],
+        ["du", "du [[i]]sst", "du n[[imm]]st", "du spr[[i]]chst"],
+        [
+          "er / sie / es",
+          "er/sie/es [[i]]sst",
+          "er/sie/es n[[imm]]t",
+          "er/sie/es spr[[i]]cht"
+        ],
+        ["wir", "wir essen", "wir nehmen", "wir sprechen"],
+        ["ihr", "ihr esst", "ihr nehmt", "ihr sprecht"],
+        ["sie / Sie", "sie / Sie essen", "sie / Sie nehmen", "sie / Sie sprechen"]
       ]
     },
-    tip: "Dikkat: essen kökünde -ss bulunduğu için du isst şeklinde ek -s gelmez. nehmen fiilinde ise yalnızca du nimmst ve er/sie/es nimmt biçimlerinde ünlü ve sonraki harf değişir; ich nehme ve ihr nehmt düzenlidir.",
+    tip: "Dikkat: Ünlü değişimi (e → i) yalnızca du ve er/sie/es çekimlerinde olur; ihr çekiminde kök asla değişmez (ihr esst, ihr nehmt, ihr sprecht). Ayrıca essen kökünde -ss bulunduğu için du isst şeklinde ek -s gelmez.",
     example: {
-      de: "Was isst du gern? Ich nehme heute eine Pizza mit Salami.",
-      tr: "Ne yemeyi seversin? Ben bugün salamlı bir pizza alıyorum."
+      de: "Welche Sprachen sprichst du? – Ich spreche Deutsch und Englisch. Was isst du gern?",
+      tr: "Hangi dilleri konuşuyorsun? – Almanca ve İngilizce konuşuyorum. Ne yemeyi seversin?"
     }
   },
   {
