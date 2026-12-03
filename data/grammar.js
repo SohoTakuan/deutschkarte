@@ -465,6 +465,30 @@ export const CONJUGATION_VERBS = [
       de: "Was tust du am Wochenende?",
       tr: "Hafta sonu ne yapıyorsun?"
     }
+  },
+  {
+    id: "v_lesen",
+    infinitive: "lesen",
+    tr: "okumak",
+    lesson: "Ders 6",
+    level: "A1",
+    group: "irregular",
+    stem: "les- / lies-",
+    forms: {
+      ich: "lese",
+      du: "liest",
+      er: "liest",
+      wir: "lesen",
+      ihr: "lest",
+      sie: "lesen"
+    },
+    principalParts: "liest · las · hat gelesen",
+    ruleTip:
+      "Ünlü değişimi (e -> ie) yalnızca du (liest) ve er/sie/es (liest) çekimlerinde olur; kök -s ile bittiği için du çekiminde ek -s gelmez, ihr lest düzenli kalır.",
+    example: {
+      de: "Liest du gern? – Ja, ich lese gern.",
+      tr: "Okumayı sever misin? – Evet, severek okurum."
+    }
   }
 ];
 
@@ -636,6 +660,32 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_vowel_change_e_ie",
+    category: "irregular",
+    lesson: "Ders 6",
+    level: "A1",
+    badge: "Ünlü Değişimi",
+    title: "Ünlü Değişimi (e → ie): lesen",
+    summary:
+      "Bazı güçlü fiillerde fiil kökündeki e harfi yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) uzun i sesi veren ie'ye dönüşür. ich, wir, ihr ve sie/Sie çekimleri düzenli kalır. lesen fiilinin kökü -s ile bittiği için du çekiminde fazladan -s eklenmez (du liest).",
+    table: {
+      headers: ["Zamir", "lesen (okumak)", "Değişim", "Türkçe"],
+      rows: [
+        ["ich", "ich lese", "Düzenli (-e)", "okuyorum"],
+        ["du", "du l[[ie]]st", "e → ie (ek -s düşer)", "okuyorsun"],
+        ["er / sie / es", "er/sie/es l[[ie]]st", "e → ie", "o okuyor"],
+        ["wir", "wir lesen", "Düzenli (-en)", "okuyoruz"],
+        ["ihr", "ihr lest", "Düzenli (-t)", "okuyorsunuz (samimi)"],
+        ["sie / Sie", "sie / Sie lesen", "Düzenli (-en)", "onlar okuyor / siz okuyorsunuz (resmi)"]
+      ]
+    },
+    tip: "Dikkat: ie birleşimi Almancada uzun 'i' gibi okunur (liest ≈ list). du ve er/sie/es biçimleri aynıdır (liest); ihr çekiminde ünlü değişmez (ihr lest).",
+    example: {
+      de: "Liest du gern? – Ja, ich lese abends gern ein Buch.",
+      tr: "Okumayı sever misin? – Evet, akşamları severek kitap okurum."
+    }
+  },
+  {
     id: "note_stem_change",
     category: "irregular",
     lesson: "Ders 2",
@@ -759,6 +809,29 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_indefinite_article",
+    category: "general",
+    level: "A1",
+    badge: "Belirsiz Artikel",
+    title: "Belirsiz Artikel (ein, eine) ve Belirli–Belirsiz Farkı",
+    summary:
+      "Belirli bir eşya veya kişiden değil de herhangi bir nesneden ya da ilk kez bahsedilen bir şeyden söz ederken belirsiz artikel (der unbestimmte Artikel: ein / eine) kullanılır. Çoğulda ise belirsiz artikel yoktur; belirsiz çoğul isimler artikelsiz kullanılır. Kime ait olduğu veya ne olduğu her iki tarafça bilinen nesnelerde ise belirli artikel (der bestimmte Artikel: der / die / das) seçilir.",
+    table: {
+      headers: ["Cinsiyet / Sayı", "Belirli (der bestimmte Artikel)", "Belirsiz (der unbestimmte Artikel)", "Örnek Karşılaştırma"],
+      rows: [
+        ["Eril (tekil)", "[[der]] Stift", "[[ein]] Stift", "Das ist [[ein]] Stift. (herhangi bir kalem)"],
+        ["Dişil (tekil)", "[[die]] Brille", "[[eine]] Brille", "Das ist [[eine]] Tasche. · Das ist [[die]] Tasche von Jenny."],
+        ["Nötr (tekil)", "[[das]] Buch", "[[ein]] Buch", "Das ist [[ein]] Buch. (genel / ilk kez bahsedilen)"],
+        ["Çoğul (tümü)", "[[die]] Stifte · [[die]] Brillen · [[die]] Bücher", "[[—]] Stifte · Brillen · Bücher (artikelsiz)", "Das sind [[Stifte]] / [[Bücher]]."]
+      ]
+    },
+    tip: "Hızlı ayrım: 'Das ist eine Tasche.' (herhangi bir çanta, henüz tanınmıyor) — 'Das ist die Tasche von Jenny.' (kime ait olduğu belli, belirli çanta). Çoğulda ein/eine asla kullanılmaz.",
+    example: {
+      de: "Was ist das? – Das ist ein Stift. Und das ist die Tasche von Jenny.",
+      tr: "Bu nedir? – Bu bir kalem. Ve bu da Jenny'nin çantası."
+    }
+  },
+  {
     id: "note_artikel_usage",
     category: "general",
     wide: true,
@@ -782,6 +855,32 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Ich nehme einen Kaffee ohne Zucker und ein Glas Wasser.",
       tr: "Şekersiz bir kahve ve bir bardak su alıyorum."
+    }
+  },
+  {
+    id: "note_noun_plural",
+    category: "general",
+    level: "A1",
+    badge: "Çoğul (Plural)",
+    title: "İsimlerde Çoğul (der Singular / der Plural) ve Sözlük Kısaltmaları",
+    summary:
+      "Tek bir kişi ya da eşya için tekil (der Singular), iki veya daha fazlası için çoğul (der Plural) kullanılır. Almancada tek bir çoğul eki yoktur; beş temel ek (-n, -en, -e, -er, -s), eksiz çoğullar ve ünlü inceltmesi (Umlaut: ä, ö, ü) bulunur. Bu yüzden her ismi tekil artikeli ve çoğuluyla birlikte öğrenmek gerekir.",
+    table: {
+      headers: ["Çoğul Türü", "Sözlük Kısaltması", "Tekil → Çoğul", "Açıklama"],
+      rows: [
+        ["-n / -en", "Brille, [[-n]] · Zahl, [[-en]]", "die Brille → die Brille[[n]] · die Zahl → die Zahl[[en]]", "Çoğu dişil isim -n veya -en alır."],
+        ["-e", "Stift, [[-e]] (m.)", "der Stift → die Stift[[e]]", "Kısa tek heceli eril/nötr isimlerde yaygındır."],
+        ["-er", "Kind, [[-er]] (n.)", "das Kind → die Kind[[er]]", "Çoğunlukla nötr isimlerde görülür."],
+        ["-s", "Foto, [[-s]] (n.)", "das Foto → die Foto[[s]]", "Yabancı kökenli ve ünlüyle biten kelimelerde kullanılır."],
+        ["Ek almaz", "Lehrer, [[-]] (m.)", "der Lehrer → die [[Lehrer]]", "Sözcük değişmez; çoğul yalnızca 'die' artikelinden anlaşılır."],
+        ["Umlaut (¨)", "Buch, [[¨-er]] · Block, [[¨-e]] · Hafen, [[¨]]", "das Buch → die B[[ü]]ch[[er]] · der Notizblock → die Notizbl[[ö]]ck[[e]] · der Flughafen → die Flugh[[ä]]fen", "Sözlükteki '¨' işareti kökteki a/o/u ünlüsünün ä/ö/ü olacağını gösterir."],
+        ["Çift çoğul", "Pizza, [[-en / -s]]", "die Pizza → die Pizz[[en]] / die Pizz[[as]]", "Bazı isimlerin eş anlamlı iki geçerli çoğul biçimi vardır."]
+      ]
+    },
+    tip: "Sözlük okuma ipucu: Sözlükte 'Stift, -e (m.)' yazıyorsa eril (der) ve çoğulu 'die Stifte'; 'Buch, ¨-er (n.)' yazıyorsa nötr (das) ve çoğulu Umlaut + -er ile 'die Bücher' demektir.",
+    example: {
+      de: "Das ist ein Stift. Der Stift kostet 1,50 Euro. Das sind fünf Stifte. Die Stifte kosten 7,50 Euro.",
+      tr: "Bu bir kalem. Kalem 1,50 Euro. Bunlar beş kalem. Kalemler 7,50 Euro."
     }
   },
   {
