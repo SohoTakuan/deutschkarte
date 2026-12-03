@@ -722,6 +722,43 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_definite_article",
+    category: "general",
+    level: "A1",
+    badge: "Belirli Artikel",
+    title: "Belirli Artikel: der, die, das ve Çoğul (die)",
+    summary:
+      "Almancada her ismin bir dil bilgisel cinsiyeti vardır ve tekilde üç belirli artikel kullanılır: eril (der), dişil (die) ve nötr (das). Çoğulda ise cinsiyet ayrımı kalkar ve tüm isimler die belirli artikelini alır. Belirli artikel, konuşanın ve dinleyenin önceden bildiği, belli bir nesne veya kişiden bahsederken kullanılır (ör. 'Wo ist die Brille?' dendiğinde herhangi bir gözlük değil, o belirli gözlük kastedilir).",
+    table: {
+      headers: ["Cinsiyet (Genus)", "Tekil (Singular)", "Çoğul (Plural)", "Örnek Soru ve Cevap"],
+      rows: [
+        [
+          "Eril (maskulin)",
+          "[[der]] Stift",
+          "[[die]] Stifte",
+          "Wo ist [[der]] Stift? – Wo sind [[die]] Stifte?"
+        ],
+        [
+          "Dişil (feminin)",
+          "[[die]] Brille",
+          "[[die]] Brillen",
+          "Wo ist [[die]] Brille? – Wo sind [[die]] Brillen?"
+        ],
+        [
+          "Nötr (neutral)",
+          "[[das]] Buch",
+          "[[die]] Bücher",
+          "Wo ist [[das]] Buch? – Wo sind [[die]] Bücher?"
+        ]
+      ]
+    },
+    tip: "İki pratik kural: 1) Bir ismin tekil artikelini kestirmenin çoğu zaman kesin bir kuralı yoktur; bu yüzden her yeni ismi artikeli ve çoğul biçimiyle birlikte öğrenin. 2) Çoğulda cinsiyet ne olursa olsun belirli artikel her zaman 'die' olur ve fiil de çoğul çekimlenir (Wo ist das Buch? → Wo sind die Bücher?).",
+    example: {
+      de: "Wo ist die Brille? – Die Brille ist hier. Und wo sind die Bücher? – Die Bücher sind auf dem Tisch.",
+      tr: "Gözlük nerede? – Gözlük burada. Peki kitaplar nerede? – Kitaplar masanın üzerinde."
+    }
+  },
+  {
     id: "note_artikel_usage",
     category: "general",
     wide: true,
