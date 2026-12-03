@@ -2010,5 +2010,71 @@ export const EXAMPLE_CHUNKS = {
   l5_88: [
     ["Hallo Lisa,", "Merhaba Lisa,"],
     ["welche Sprachen sprichst du?", "hangi dilleri konuşuyorsun?"]
+  ],
+  l6_01: [
+    ["Ich schreibe die Notizen", "Notları yazıyorum"],
+    ["lieber", "tercihen"],
+    ["mit einem Bleistift.", "kurşun kalemle."]
+  ],
+  l6_02: [
+    ["Wo ist meine Brille?", "Gözlüğüm nerede?"],
+    ["Ich kann den Text nicht lesen.", "Metni okuyamıyorum."]
+  ],
+  l6_03: [
+    ["Das neue Buch", "Yeni kitap"],
+    ["über Deutschland", "Almanya hakkında"],
+    ["ist sehr interessant.", "çok ilginçtir."]
+  ],
+  l6_04: [
+    ["Unser Deutschkurs", "Almanca kursumuz"],
+    ["beginnt jeden Morgen", "her sabah başlıyor"],
+    ["um neun Uhr.", "saat dokuzda."]
+  ],
+  l6_05: [
+    ["Der Lehrer schreibt", "Erkek öğretmen yazıyor"],
+    ["die neuen Wörter", "yeni kelimeleri"],
+    ["an die Tafel.", "tahtaya."]
+  ],
+  l6_06: [
+    ["Die Lehrerin erklärt", "Kadın öğretmen açıklıyor"],
+    ["den Unterschied", "farkı"],
+    ["sehr geduldig.", "çok sabırlı bir şekilde."]
+  ],
+  l6_07: [
+    ["Ich habe immer", "Her zaman taşırım (var)"],
+    ["einen kleinen Notizblock", "küçük bir not defteri"],
+    ["in meiner Tasche.", "çantamda."]
+  ],
+  l6_08: [
+    ["Hast du bitte", "Var mı lütfen"],
+    ["ein Blatt Papier", "bir sayfa kağıt"],
+    ["für mich?", "benim için?"]
+  ],
+  l6_09: [
+    ["Kannst du mir kurz", "Bana kısa süreliğine ... misin"],
+    ["deinen Radiergummi leihen?", "silgini ödünç verebilir?"]
+  ],
+  l6_10: [
+    ["Ich finde", "Bulamıyorum (buluyorum ... değil)"],
+    ["meinen Schlüssel für die Wohnung", "ev anahtarımı"],
+    ["nicht.", "değil."]
+  ],
+  l6_11: [
+    ["Nico lernt Deutsch", "Nico Almanca öğreniyor"],
+    ["in einer kleinen Sprachschule", "küçük bir dil okulunda"],
+    ["in Köln.", "Köln'de."]
+  ],
+  l6_12: [
+    ["Hast du einen Stift?", "Kalemin var mı?"],
+    ["Ich muss schnell eine Nummer notieren.", "Hemen bir numara not etmem gerekiyor."]
+  ],
+  l6_13: [
+    ["Unsere beiden Lehrer", "İki öğretmenimiz"],
+    ["unterrichten seit fünf Jahren", "beş yıldır ders veriyor"],
+    ["Deutsch.", "Almanca."]
+  ],
+  l6_14: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["wie heißt das auf Deutsch?", "bu Almancada ne demek?"]
   ]
 };
