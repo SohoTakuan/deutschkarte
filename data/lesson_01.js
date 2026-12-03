@@ -108,7 +108,7 @@ export const lesson01 = {
       plural: "Piloten",
       example: {
         de: "Der Pilot fliegt heute nach Berlin.",
-        tr: "Pilot bugün Berlin'e uçuyor."
+        tr: "Erkek pilot bugün Berlin'e uçuyor."
       }
     },
     {
@@ -388,7 +388,7 @@ export const lesson01 = {
       plural: "Studenten",
       example: {
         de: "Der Student lernt Medizin an der Uni.",
-        tr: "Öğrenci üniversitede tıp okuyor."
+        tr: "Erkek öğrenci üniversitede tıp okuyor."
       }
     },
     {

@@ -162,7 +162,7 @@ export const lesson02 = {
       plural: "Polizisten",
       example: {
         de: "Der Polizist hilft den Touristen am Bahnhof.",
-        tr: "Polis tren garında turistlere yardım ediyor."
+        tr: "Erkek polis tren garında turistlere yardım ediyor."
       }
     },
     {
@@ -229,7 +229,7 @@ export const lesson02 = {
       plural: "Touristen",
       example: {
         de: "Der Tourist fotografiert das alte Museum.",
-        tr: "Turist eski müzenin fotoğrafını çekiyor."
+        tr: "Erkek turist eski müzenin fotoğrafını çekiyor."
       }
     },
     {
@@ -255,7 +255,7 @@ export const lesson02 = {
       plural: "Deutschlehrer",
       example: {
         de: "Unser Deutschlehrer erklärt die Grammatik sehr klar.",
-        tr: "Almanca öğretmenimiz dilbilgisini çok net anlatıyor."
+        tr: "Erkek Almanca öğretmenimiz dilbilgisini çok net anlatıyor."
       }
     },
     {
@@ -268,7 +268,7 @@ export const lesson02 = {
       plural: "Deutschlehrerinnen",
       example: {
         de: "Meine Deutschlehrerin kommt aus Hamburg.",
-        tr: "Almanca öğretmenim Hamburg'dan geliyor."
+        tr: "Kadın Almanca öğretmenim Hamburg'dan geliyor."
       }
     },
     {
@@ -349,7 +349,7 @@ export const lesson02 = {
       plural: "Taxifahrer",
       example: {
         de: "Der Taxifahrer kennt alle Straßen in der Stadt.",
-        tr: "Taksi şoförü şehirdeki tüm sokakları biliyor."
+        tr: "Erkek taksi şoförü şehirdeki tüm sokakları biliyor."
       }
     },
     {
