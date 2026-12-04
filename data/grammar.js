@@ -739,23 +739,64 @@ export const GRAMMAR_NOTES = [
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",
-    badge: "Nominativ & Akkusativ",
-    title: "İsmin Halleri (Kasus): Nominativ (Özne) ve Akkusativ (Nesne)",
+    badge: "Kasus Mantığı",
+    title: "İsmin 3 Temel Hâli: Nominativ, Akkusativ ve Dativ",
     summary:
-      "Almancada ismin dört hâli (der Kasus / die Fälle) vardır ve değişim en açık biçimde artikelde görülür. Cümledeki özne daima Nominativ (yalın hâl: Wer? / Was?), eylemden doğrudan etkilenen nesne (das Objekt) ise çoğu fiilde Akkusativ (-i hâli: Wen? / Was?) olur. Akkusativ'de yalnızca eril artikel değişir (der → den, ein → einen); dişil, nötr ve çoğul aynı kalır.",
+      "Almancada bir ismin cümledeki görevine göre (özne mi, doğrudan etkilenen nesne mi, yoksa yönelinen kişi/yer/edat sonrası mı?) artikeli şekil değiştirir. Bu üç temel hâlin (der Kasus) mantığını soruları üzerinden kavramak cümle kurmanın temelidir.",
     table: {
-      headers: ["Cinsiyet", "Nominativ (Özne)", "Akkusativ (Nesne)", "Örnek (Akkusativ)"],
+      headers: ["Hâl (Kasus)", "Soru", "Ne Zaman Kullanılır?", "Örnek"],
       rows: [
-        ["Eril (der)", "der / ein", "[[den]] / [[einen]]", "Ich schreibe [[einen]] Text. (der Text)"],
-        ["Dişil (die)", "die / eine", "die / eine", "Die Frau isst eine Pizza. (die Pizza)"],
-        ["Nötr (das)", "das / ein", "das / ein", "Nico liest ein Buch. (das Buch)"],
-        ["Çoğul (die)", "die / —", "die / —", "Wir lesen die Texte."]
+        [
+          "[[Nominativ]] (Yalın hâl)",
+          "Kim? / Ne? (Wer? / Was?)",
+          "İşi yapan özne veya sein ('Bu bir ...dır') ile tanıtım yapılırken; artikel sözlükteki yalın hâlinde kalır.",
+          "[[Der]] Stift ist neu. · Das ist [[ein]] Auto."
+        ],
+        [
+          "[[Akkusativ]] (-i hâli)",
+          "Kimi? / Neyi? (Wen? / Was?)",
+          "Fiilden doğrudan etkilenen nesnede (haben, kaufen, sehen, essen, trinken, nehmen, lesen, schreiben) veya für, ohne, gegen, durch edatlarından sonra.",
+          "Ich kaufe [[den]] Stift. · Ich habe [[einen]] Hund."
+        ],
+        [
+          "[[Dativ]] (-e / -de / -den)",
+          "Kime? / Nerede? / Neyle? (Wem? / Wo? / Womit?)",
+          "Yönelinen kişide (helfen, danken, folgen, geben, gehören fiilleriyle), Dativ edatlarından (aus, bei, mit, nach, seit, von, zu) ve sabit yer (Wo?) bildiren in, auf, an edatlarından sonra.",
+          "Ich helfe [[dem]] Mann. · Ich komme aus [[der]] Türkei. · Ich fahre mit [[dem]] Auto."
+        ]
       ]
     },
-    tip: "Sık kullanılan Akkusativ fiilleri: haben, essen, trinken, nehmen, lesen, schreiben, suchen, kennen, machen, lieben, anrufen, besuchen. Kısayol: Kişiler için özne Wer?, Akkusativ nesne Wen? sorusuna cevap verir.",
+    tip: "Kritik tuzak: 'sein' (olmak) fiili asla Akkusativ almaz, daima Nominativ alır ('Das ist ein Tisch', 'einen' değil!). Kısa özet anahtarı: Nominativ = işi yapan özne · Akkusativ = işten etkilenen nesne · Dativ = yönelinen kişi, sabit yer veya mit/aus/von/zu sonrası.",
     example: {
-      de: "Ich schreibe einen Text und Nico liest ein Buch.",
-      tr: "Ben bir metin yazıyorum, Nico da bir kitap okuyor."
+      de: "Der Mann kauft einen Stift und hilft dem Kind. Ich komme aus der Türkei.",
+      tr: "Adam bir kalem satın alıyor ve çocuğa yardım ediyor. Türkiye'den geliyorum."
+    }
+  },
+  {
+    id: "note_kasus_article_table",
+    category: "cases",
+    level: "A1",
+    badge: "Master Tablo",
+    title: "Artikel Dönüşüm Tablosu: Nominativ · Akkusativ · Dativ",
+    summary:
+      "Belirli (der, das, die) ve belirsiz (ein, eine) artikellerin Nominativ, Akkusativ ve Dativ hâllerindeki tüm biçimleri tek tabloda aşağıdadır. Yalnızca değişen biçimler vurgulanmıştır.",
+    table: {
+      headers: ["Cinsiyet / Tür", "Nominativ (Yalın)", "Akkusativ (-i Hâli)", "Dativ (-e / -de / -den)"],
+      rows: [
+        ["Eril (belirli)", "der", "[[den]]", "[[dem]]"],
+        ["Nötr (belirli)", "das", "das", "[[dem]]"],
+        ["Dişil (belirli)", "die", "die", "[[der]]"],
+        ["Çoğul (belirli)", "die", "die", "[[den]] (+ isme [[-n]])"],
+        ["Eril (belirsiz)", "ein", "[[einen]]", "[[einem]]"],
+        ["Nötr (belirsiz)", "ein", "ein", "[[einem]]"],
+        ["Dişil (belirsiz)", "eine", "eine", "[[einer]]"],
+        ["Çoğul (belirsiz)", "— (yok)", "— (yok)", "— (yok)"]
+      ]
+    },
+    tip: "3 altın kısayol: 1) Akkusativ'de yalnızca eril değişir (der → den, ein → einen); dişil, nötr ve çoğul aynı kalır. 2) Dativ'de eril ve nötr aynı olur (dem / einem), dişil ise der / einer olur (ör. aus der Türkei — buradaki 'der' eril değil, dişil Dativ'dir). 3) Dativ çoğulda isim sonuna -n eklenir (mit den Kindern), ancak çoğulu zaten -n veya -s ile biten kelimelere eklenmez (mit den Frauen, mit den Autos).",
+    example: {
+      de: "Ich sehe den Mann, spreche mit einer Frau und fahre mit dem Auto.",
+      tr: "Adamı görüyorum, bir kadınla konuşuyorum ve arabayla gidiyorum."
     }
   },
   {
