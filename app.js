@@ -85,6 +85,7 @@ const TR_SHORT_MONTHS = [
   "Ara"
 ];
 const WORD_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]));
+const NOTE_ID_SET = new Set(GRAMMAR_NOTES.map((note) => note.id));
 const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_IMPORT_BYTES = 1024 * 1024;
 let aiTutor = null;
@@ -226,6 +227,8 @@ function createDefaultState() {
     mistakeClearedAt: {},
     hiddenWords: {},
     hiddenRestoredAt: {},
+    starredNotes: {},
+    starredNotesRemovedAt: {},
     updatedAt: 0,
     resetAt: 0
   };
@@ -258,6 +261,35 @@ function sanitizeHiddenState(rawHidden, rawRestored) {
     }
   }
   return { hiddenWords, hiddenRestoredAt };
+}
+
+function sanitizeNoteTimestampMap(rawMap) {
+  const clean = {};
+  if (!rawMap || typeof rawMap !== "object") {
+    return clean;
+  }
+  for (const [id, ts] of Object.entries(rawMap)) {
+    if (!NOTE_ID_SET.has(id)) {
+      continue;
+    }
+    const num = Number(ts);
+    if (Number.isFinite(num) && num > 0) {
+      clean[id] = num;
+    }
+  }
+  return clean;
+}
+
+function sanitizeStarredNotesState(rawStarred, rawRemoved) {
+  const starredNotesRemovedAt = sanitizeNoteTimestampMap(rawRemoved);
+  const candidateStarred = sanitizeNoteTimestampMap(rawStarred);
+  const starredNotes = {};
+  for (const [id, ts] of Object.entries(candidateStarred)) {
+    if (ts > (starredNotesRemovedAt[id] || 0)) {
+      starredNotes[id] = ts;
+    }
+  }
+  return { starredNotes, starredNotesRemovedAt };
 }
 
 function sanitizeMistakes(rawMistakes) {
@@ -382,6 +414,10 @@ function loadState() {
       parsed.hiddenWords,
       parsed.hiddenRestoredAt
     );
+    const { starredNotes, starredNotesRemovedAt } = sanitizeStarredNotesState(
+      parsed.starredNotes,
+      parsed.starredNotesRemovedAt
+    );
 
     const normalizedDaily = normalizeDailyState(parsed.daily);
     const dailyHistory = sanitizeDailyHistory(parsed.dailyHistory);
@@ -412,6 +448,8 @@ function loadState() {
       mistakeClearedAt: sanitizeClearedAt(parsed.mistakeClearedAt),
       hiddenWords,
       hiddenRestoredAt,
+      starredNotes,
+      starredNotesRemovedAt,
       updatedAt: toNonNegativeInt(parsed.updatedAt),
       resetAt: toNonNegativeInt(parsed.resetAt)
     };
@@ -4759,6 +4797,7 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
       gistId: customToken ? "" : savedCfg.gistId,
       localState: appState,
       validWordIds,
+      validNoteIds: NOTE_ID_SET,
       normalizeDailyFn: normalizeDailyState
     });
 
@@ -4787,6 +4826,11 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
       }
       if (runtime.activeTab === "dictionary") {
         renderDictionary();
+      }
+      if (runtime.activeTab === "grammar" && runtime.grammarSubTab === "notes") {
+        renderGrammarNotes();
+      } else {
+        runtime.grammarNotesRendered = false;
       }
     }
 
@@ -4843,6 +4887,8 @@ function exportBackupJson() {
     mistakeClearedAt: appState.mistakeClearedAt,
     hiddenWords: appState.hiddenWords,
     hiddenRestoredAt: appState.hiddenRestoredAt,
+    starredNotes: appState.starredNotes,
+    starredNotesRemovedAt: appState.starredNotesRemovedAt,
     updatedAt: appState.updatedAt,
     resetAt: appState.resetAt
   };
@@ -4890,6 +4936,10 @@ async function importBackupJson(file) {
     const { hiddenWords, hiddenRestoredAt } = sanitizeHiddenState(
       parsed.hiddenWords,
       parsed.hiddenRestoredAt
+    );
+    const { starredNotes, starredNotesRemovedAt } = sanitizeStarredNotesState(
+      parsed.starredNotes,
+      parsed.starredNotesRemovedAt
     );
     const lessons = getLessonList().map((l) => l.title);
     const totalAnswered = toNonNegativeInt(parsed.progress.totalAnswered);
@@ -4943,6 +4993,8 @@ async function importBackupJson(file) {
       mistakeClearedAt: sanitizeClearedAt(parsed.mistakeClearedAt),
       hiddenWords,
       hiddenRestoredAt,
+      starredNotes,
+      starredNotesRemovedAt,
       updatedAt: Date.now(),
       resetAt: toNonNegativeInt(parsed.resetAt)
     };
@@ -4957,6 +5009,11 @@ async function importBackupJson(file) {
     showNextCard();
     if (runtime.activeTab === "dictionary") {
       renderDictionary();
+    }
+    if (runtime.activeTab === "grammar" && runtime.grammarSubTab === "notes") {
+      renderGrammarNotes();
+    } else {
+      runtime.grammarNotesRendered = false;
     }
     showBackupStatus("Yedek geri yüklendi.");
   } catch {
@@ -5461,9 +5518,73 @@ function finalizeConjugation(isCorrect, customTip) {
   }
 }
 
+function isNoteStarred(noteId) {
+  return Boolean(appState.starredNotes?.[noteId]);
+}
+
+function getStarredNoteCount() {
+  return Object.keys(appState.starredNotes || {}).length;
+}
+
+function toggleStarredNote(noteId) {
+  if (!NOTE_ID_SET.has(noteId)) {
+    return;
+  }
+  if (!appState.starredNotes || typeof appState.starredNotes !== "object") {
+    appState.starredNotes = {};
+  }
+  if (
+    !appState.starredNotesRemovedAt ||
+    typeof appState.starredNotesRemovedAt !== "object"
+  ) {
+    appState.starredNotesRemovedAt = {};
+  }
+
+  if (isNoteStarred(noteId)) {
+    const now = Math.max(Date.now(), (appState.starredNotes[noteId] || 0) + 1);
+    delete appState.starredNotes[noteId];
+    appState.starredNotesRemovedAt[noteId] = now;
+    announce("Not yıldızlılardan kaldırıldı.");
+  } else {
+    const now = Math.max(
+      Date.now(),
+      (appState.starredNotesRemovedAt[noteId] || 0) + 1
+    );
+    appState.starredNotes[noteId] = now;
+    announce("Not yıldızlandı.");
+  }
+
+  saveState({ sync: true });
+  renderGrammarNotes();
+  aiTutor?.refreshContext();
+}
+
+function createStarSvg(filled) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", filled ? "currentColor" : "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute(
+    "d",
+    "M12 2.75l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.3l-5.7 2.99 1.09-6.35-4.61-4.49 6.37-.93L12 2.75z"
+  );
+  svg.appendChild(path);
+  return svg;
+}
+
 function getFilteredGrammarNotes() {
   if (!runtime.grammarNoteCategory || runtime.grammarNoteCategory === "all") {
     return GRAMMAR_NOTES;
+  }
+  if (runtime.grammarNoteCategory === "starred") {
+    return GRAMMAR_NOTES.filter((note) => isNoteStarred(note.id));
   }
   return GRAMMAR_NOTES.filter(
     (note) => note.category === runtime.grammarNoteCategory
@@ -5478,7 +5599,10 @@ function renderGrammarNoteFilters() {
     GRAMMAR_NOTES.map((note) => note.category).filter(Boolean)
   );
   const options = GRAMMAR_NOTE_CATEGORIES.filter(
-    (cat) => cat.id === "all" || presentCategories.has(cat.id)
+    (cat) =>
+      cat.id === "all" ||
+      cat.id === "starred" ||
+      presentCategories.has(cat.id)
   );
   if (
     runtime.grammarNoteCategory !== "all" &&
@@ -5487,6 +5611,7 @@ function renderGrammarNoteFilters() {
     runtime.grammarNoteCategory = "all";
   }
 
+  const starredCount = getStarredNoteCount();
   els.grammarNotesFilters.innerHTML = "";
   for (const opt of options) {
     const btn = document.createElement("button");
@@ -5494,7 +5619,10 @@ function renderGrammarNoteFilters() {
     const isActive = runtime.grammarNoteCategory === opt.id;
     btn.className = isActive ? "filter-chip is-active" : "filter-chip";
     btn.setAttribute("aria-pressed", String(isActive));
-    btn.textContent = opt.label;
+    btn.textContent =
+      opt.id === "starred" && starredCount > 0
+        ? `${opt.label} (${starredCount})`
+        : opt.label;
     btn.addEventListener("click", () => {
       if (runtime.grammarNoteCategory === opt.id) {
         return;
@@ -5537,9 +5665,44 @@ function renderGrammarNotes() {
   const fragment = document.createDocumentFragment();
   const visibleNotes = getFilteredGrammarNotes();
 
+  if (visibleNotes.length === 0 && runtime.grammarNoteCategory === "starred") {
+    const empty = document.createElement("div");
+    empty.className = "grammar-notes-empty";
+
+    const emptyTitle = document.createElement("p");
+    emptyTitle.className = "grammar-notes-empty-title";
+    emptyTitle.textContent = "Henüz yıldızlı not yok.";
+
+    const emptyCopy = document.createElement("p");
+    emptyCopy.className = "grammar-notes-empty-copy";
+    emptyCopy.textContent =
+      "Sık dönmek istediğiniz kuralları kartların sağ üstündeki yıldız düğmesiyle kaydedebilirsiniz.";
+
+    const emptyBtn = document.createElement("button");
+    emptyBtn.type = "button";
+    emptyBtn.className = "btn-secondary grammar-notes-empty-btn";
+    emptyBtn.textContent = "Tüm notları göster";
+    emptyBtn.addEventListener("click", () => {
+      runtime.grammarNoteCategory = "all";
+      renderGrammarNotes();
+      aiTutor?.refreshContext();
+    });
+
+    empty.appendChild(emptyTitle);
+    empty.appendChild(emptyCopy);
+    empty.appendChild(emptyBtn);
+    els.grammarNotesList.appendChild(empty);
+    runtime.grammarNotesRendered = true;
+    return;
+  }
+
   for (const note of visibleNotes) {
+    const starred = isNoteStarred(note.id);
     const card = document.createElement("article");
     card.className = "grammar-note-card";
+    if (starred) {
+      card.classList.add("is-starred");
+    }
     if (note.wide || (note.table?.headers?.length || 0) >= 4) {
       card.classList.add("is-wide");
     }
@@ -5551,12 +5714,33 @@ function renderGrammarNotes() {
     title.className = "grammar-note-title";
     title.textContent = note.title;
 
+    const headActions = document.createElement("div");
+    headActions.className = "grammar-note-head-actions";
+
     const badge = document.createElement("span");
     badge.className = "grammar-note-badge";
     badge.textContent = `${note.level} · ${note.badge}`;
 
+    const starBtn = document.createElement("button");
+    starBtn.type = "button";
+    starBtn.className = starred
+      ? "grammar-note-star-btn is-starred"
+      : "grammar-note-star-btn";
+    starBtn.setAttribute("aria-pressed", String(starred));
+    starBtn.title = starred ? "Yıldızı kaldır" : "Notu yıldızla";
+    starBtn.setAttribute(
+      "aria-label",
+      starred
+        ? `${note.title} notundan yıldızı kaldır`
+        : `${note.title} notunu yıldızla`
+    );
+    starBtn.appendChild(createStarSvg(starred));
+    starBtn.addEventListener("click", () => toggleStarredNote(note.id));
+
+    headActions.appendChild(badge);
+    headActions.appendChild(starBtn);
     head.appendChild(title);
-    head.appendChild(badge);
+    head.appendChild(headActions);
     card.appendChild(head);
 
     if (note.summary) {
@@ -6258,6 +6442,11 @@ function bindEvents() {
     if (runtime.activeTab === "dictionary") {
       renderDictionary();
     }
+    if (runtime.activeTab === "grammar" && runtime.grammarSubTab === "notes") {
+      renderGrammarNotes();
+    } else {
+      runtime.grammarNotesRendered = false;
+    }
     showBackupStatus("Tüm ilerleme sıfırlandı.");
   });
 
@@ -6489,12 +6678,15 @@ function buildAiScreenContext() {
       const scopeLabel =
         GRAMMAR_NOTE_CATEGORIES.find((c) => c.id === runtime.grammarNoteCategory)
           ?.label || "Tümü";
-      const noteSummaries = visibleNotes
-        .map(
-          (n, idx) =>
-            `${idx + 1}. ${n.title} (${n.level} · ${n.badge}): ${n.summary}${n.tip ? ` İpucu: ${n.tip}` : ""}`
-        )
-        .join("\n");
+      const noteSummaries =
+        visibleNotes.length === 0
+          ? "Henüz yıldızlı not yok."
+          : visibleNotes
+              .map(
+                (n, idx) =>
+                  `${idx + 1}. ${n.title} (${n.level} · ${n.badge}): ${n.summary}${n.tip ? ` İpucu: ${n.tip}` : ""}`
+              )
+              .join("\n");
       return {
         tab: "grammar",
         subTab: "notes",

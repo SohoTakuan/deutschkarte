@@ -16,6 +16,7 @@ export const VERB_GROUPS = [
 
 export const GRAMMAR_NOTE_CATEGORIES = [
   { id: "all", label: "Tümü" },
+  { id: "starred", label: "Yıldızlı Notlar" },
   { id: "regular", label: "Düzenli & Çekim Kuralları" },
   { id: "irregular", label: "Düzensiz Fiiller" },
   { id: "tenses", label: "Zamanlar" },

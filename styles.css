@@ -3547,12 +3547,23 @@ button {
   gap: 12px;
 }
 
+.grammar-note-card.is-starred {
+  border-left-color: var(--ink);
+}
+
 .grammar-note-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.grammar-note-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .grammar-note-title {
@@ -3570,6 +3581,71 @@ button {
   color: var(--ink);
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+.grammar-note-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rule-strong);
+  background-color: var(--card);
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.grammar-note-star-btn:hover {
+  background-color: var(--desk-subtle);
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.grammar-note-star-btn.is-starred {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+}
+
+.grammar-note-star-btn.is-starred:hover {
+  opacity: 0.9;
+}
+
+.grammar-notes-empty {
+  grid-column: 1 / -1;
+  background-color: var(--card);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.grammar-notes-empty-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.grammar-notes-empty-copy {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.grammar-notes-empty-btn {
+  margin-top: 4px;
 }
 
 .grammar-note-summary {

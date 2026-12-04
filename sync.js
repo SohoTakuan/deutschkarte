@@ -212,7 +212,9 @@ function pickSharedSnapshot(state) {
     mistakes: state.mistakes || {},
     mistakeClearedAt: state.mistakeClearedAt || {},
     hiddenWords: state.hiddenWords || {},
-    hiddenRestoredAt: state.hiddenRestoredAt || {}
+    hiddenRestoredAt: state.hiddenRestoredAt || {},
+    starredNotes: state.starredNotes || {},
+    starredNotesRemovedAt: state.starredNotesRemovedAt || {}
   };
 }
 
@@ -229,14 +231,15 @@ function stableStringify(value) {
     .join(",")}}`;
 }
 
-function sanitizeTimestampMap(rawMap, validWordIds) {
+function sanitizeTimestampMap(rawMap, validIds) {
   const clean = {};
   if (!rawMap || typeof rawMap !== "object") {
     return clean;
   }
+  const hasFilter = validIds && typeof validIds.has === "function";
   for (const [id, ts] of Object.entries(rawMap)) {
     const num = Number(ts);
-    if (validWordIds.has(id) && Number.isFinite(num) && num > 0) {
+    if ((hasFilter ? validIds.has(id) : Boolean(id)) && Number.isFinite(num) && num > 0) {
       clean[id] = num;
     }
   }
@@ -278,7 +281,13 @@ function mergeHiddenState(
   return { mergedHiddenWords, mergedRestoredAt };
 }
 
-export function mergeStates(localState, remoteState, validWordIds, normalizeDailyFn) {
+export function mergeStates(
+  localState,
+  remoteState,
+  validWordIds,
+  normalizeDailyFn,
+  validNoteIds = null
+) {
   const normalizeDaily =
     typeof normalizeDailyFn === "function"
       ? normalizeDailyFn
@@ -327,6 +336,16 @@ export function mergeStates(localState, remoteState, validWordIds, normalizeDail
       null,
       validWordIds
     );
+    const {
+      mergedHiddenWords: adoptedStarredNotes,
+      mergedRestoredAt: adoptedStarredNotesRemovedAt
+    } = mergeHiddenState(
+      remoteState.starredNotes,
+      remoteState.starredNotesRemovedAt,
+      null,
+      null,
+      validNoteIds
+    );
     const adoptedTotalAnswered = toNonNegativeInt(remoteState.progress?.totalAnswered);
     const adopted = {
       settings: {
@@ -359,6 +378,8 @@ export function mergeStates(localState, remoteState, validWordIds, normalizeDail
       mistakeClearedAt: {},
       hiddenWords: adoptedHiddenWords,
       hiddenRestoredAt: adoptedHiddenRestoredAt,
+      starredNotes: adoptedStarredNotes,
+      starredNotesRemovedAt: adoptedStarredNotesRemovedAt,
       updatedAt: remoteUpdatedAt,
       resetAt: remoteResetAt
     };
@@ -516,6 +537,16 @@ export function mergeStates(localState, remoteState, validWordIds, normalizeDail
     remoteState.hiddenRestoredAt,
     validWordIds
   );
+  const {
+    mergedHiddenWords: mergedStarredNotes,
+    mergedRestoredAt: mergedStarredNotesRemovedAt
+  } = mergeHiddenState(
+    localState.starredNotes,
+    localState.starredNotesRemovedAt,
+    remoteState.starredNotes,
+    remoteState.starredNotesRemovedAt,
+    validNoteIds
+  );
 
   const mergedDailyHistory = mergeDailyHistory(
     localState.dailyHistory,
@@ -542,6 +573,8 @@ export function mergeStates(localState, remoteState, validWordIds, normalizeDail
     mistakeClearedAt: mergedClearedAt,
     hiddenWords: mergedHiddenWords,
     hiddenRestoredAt: mergedRestoredAt,
+    starredNotes: mergedStarredNotes,
+    starredNotesRemovedAt: mergedStarredNotesRemovedAt,
     updatedAt: Math.max(localUpdatedAt, remoteUpdatedAt),
     resetAt: Math.max(localResetAt, remoteResetAt)
   };
@@ -715,7 +748,9 @@ function buildRemotePayload(state) {
     mistakes: state.mistakes,
     mistakeClearedAt: state.mistakeClearedAt || {},
     hiddenWords: state.hiddenWords || {},
-    hiddenRestoredAt: state.hiddenRestoredAt || {}
+    hiddenRestoredAt: state.hiddenRestoredAt || {},
+    starredNotes: state.starredNotes || {},
+    starredNotesRemovedAt: state.starredNotesRemovedAt || {}
   };
 }
 
@@ -759,6 +794,7 @@ export async function syncWithGitHubGist({
   gistId,
   localState,
   validWordIds,
+  validNoteIds = null,
   normalizeDailyFn
 }) {
   const cleanToken = String(token || "").trim();
@@ -809,7 +845,8 @@ export async function syncWithGitHubGist({
     localState,
     remoteState,
     validWordIds,
-    normalizeDailyFn
+    normalizeDailyFn,
+    validNoteIds
   );
 
   if (remoteNeedsPush || !remoteState) {
