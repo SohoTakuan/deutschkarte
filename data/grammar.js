@@ -20,6 +20,7 @@ export const GRAMMAR_NOTE_CATEGORIES = [
   { id: "regular", label: "Düzenli & Çekim Kuralları" },
   { id: "irregular", label: "Düzensiz Fiiller" },
   { id: "tenses", label: "Zamanlar" },
+  { id: "cases", label: "İsmin Halleri (Kasus)" },
   { id: "general", label: "Genel Kurallar" }
 ];
 
@@ -732,6 +733,53 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Jetzt bin ich in Deutschland. Letztes Jahr war ich in Spanien.",
       tr: "Şimdi Almanya'dayım. Geçen yıl İspanya'daydım."
+    }
+  },
+  {
+    id: "note_nominativ_akkusativ",
+    category: "cases",
+    level: "A1",
+    badge: "Nominativ & Akkusativ",
+    title: "İsmin Halleri (Kasus): Nominativ (Özne) ve Akkusativ (Nesne)",
+    summary:
+      "Almancada ismin dört hâli (der Kasus / die Fälle) vardır ve değişim en açık biçimde artikelde görülür. Cümledeki özne daima Nominativ (yalın hâl: Wer? / Was?), eylemden doğrudan etkilenen nesne (das Objekt) ise çoğu fiilde Akkusativ (-i hâli: Wen? / Was?) olur. Akkusativ'de yalnızca eril artikel değişir (der → den, ein → einen); dişil, nötr ve çoğul aynı kalır.",
+    table: {
+      headers: ["Cinsiyet", "Nominativ (Özne)", "Akkusativ (Nesne)", "Örnek (Akkusativ)"],
+      rows: [
+        ["Eril (der)", "der / ein", "[[den]] / [[einen]]", "Ich schreibe [[einen]] Text. (der Text)"],
+        ["Dişil (die)", "die / eine", "die / eine", "Die Frau isst eine Pizza. (die Pizza)"],
+        ["Nötr (das)", "das / ein", "das / ein", "Nico liest ein Buch. (das Buch)"],
+        ["Çoğul (die)", "die / —", "die / —", "Wir lesen die Texte."]
+      ]
+    },
+    tip: "Sık kullanılan Akkusativ fiilleri: haben, essen, trinken, nehmen, lesen, schreiben, suchen, kennen, machen, lieben, anrufen, besuchen. Kısayol: Kişiler için özne Wer?, Akkusativ nesne Wen? sorusuna cevap verir.",
+    example: {
+      de: "Ich schreibe einen Text und Nico liest ein Buch.",
+      tr: "Ben bir metin yazıyorum, Nico da bir kitap okuyor."
+    }
+  },
+  {
+    id: "note_negative_article_kein",
+    category: "cases",
+    level: "A1",
+    badge: "Olumsuz Artikel",
+    title: "Olumsuz Artikel: kein, keine, keinen (Nominativ & Akkusativ)",
+    summary:
+      "kein, belirsiz artikeli olan (ein / eine) veya artikelsiz (çoğul ya da sayılamayan tekil) isimleri olumsuz yapar. Tekilde kein'ın ekleri ein ile birebir aynıdır; çoğulda ise ein olmamasına rağmen olumsuz biçim her zaman keine olur.",
+    table: {
+      headers: ["Cinsiyet / Sayı", "Nominativ", "Akkusativ", "Örnek (Olumlu → Olumsuz)"],
+      rows: [
+        ["Eril (der)", "ein → [[kein]]", "einen → [[keinen]]", "Hast du einen Stift? – Nein, ich habe [[keinen]] Stift."],
+        ["Dişil (die)", "eine → [[keine]]", "eine → [[keine]]", "Ist das eine Brille? – Nein, das ist [[keine]] Brille."],
+        ["Nötr (das)", "ein → [[kein]]", "ein → [[kein]]", "Ist das ein Buch? – Nein, das ist [[kein]] Buch."],
+        ["Çoğul (die)", "— → [[keine]]", "— → [[keine]]", "Sind das Stifte? – Nein, das sind [[keine]] Stifte."],
+        ["Artikelsiz tekil", "— → [[kein / keine]]", "— → [[keinen / keine / kein]]", "[[keinen]] Schinken (der) · [[keine]] Cola (die) · [[kein]] Bier (das)"]
+      ]
+    },
+    tip: "Artikelsiz tekil isimlerde de (ör. Schinken, Cola, Bier) kelimenin gerçek artikeline göre kein / keine / keinen seçilir. Belirli artikelli (der / die / das) isimler veya fiiller için kein değil, nicht kullanılır.",
+    example: {
+      de: "Hast du einen Stift? – Nein, ich habe keinen Stift und keine Brille.",
+      tr: "Bir kalemin var mı? – Hayır, kalemim ve gözlüğüm yok."
     }
   },
   {
