@@ -2076,5 +2076,115 @@ export const EXAMPLE_CHUNKS = {
   l6_14: [
     ["Entschuldigung,", "Affedersiniz,"],
     ["wie heißt das auf Deutsch?", "bu Almancada ne demek?"]
+  ],
+  l6_15: [
+    ["Die Bestellung", "Sipariş"],
+    ["für das neue Lehrbuch", "yeni ders kitabı için"],
+    ["ist heute angekommen.", "bugün ulaştı."]
+  ],
+  l6_16: [
+    ["Unser Deutschunterricht", "Almanca dersimiz"],
+    ["findet dienstags und donnerstags", "salı ve perşembe günleri"],
+    ["statt.", "yapılıyor."]
+  ],
+  l6_17: [
+    ["Nach dem Unterricht", "Dersten sonra"],
+    ["mache ich zuerst", "önce yapıyorum"],
+    ["meine Hausaufgaben.", "ödevlerimi."]
+  ],
+  l6_18: [
+    ["Ein Jahr", "Bir yıl"],
+    ["hat genau", "tam ... (sahiptir / vardır)"],
+    ["zwölf Monate.", "on iki ay."]
+  ],
+  l6_19: [
+    ["Der neue Kursteilnehmer", "Yeni erkek kurs katılımcısı"],
+    ["kommt aus Izmir", "İzmir'den geliyor"],
+    ["und lernt sehr schnell.", "ve çok hızlı öğreniyor."]
+  ],
+  l6_20: [
+    ["Die Kursteilnehmerin", "Kadın kurs katılımcısı"],
+    ["stellt der Lehrerin", "öğretmene soruyor"],
+    ["eine wichtige Frage.", "önemli bir soru."]
+  ],
+  l6_21: [
+    ["Am Nachmittag", "Öğleden sonra"],
+    ["habe ich noch", "hala ... var (bende)"],
+    ["einen Termin bei der Sprachschule.", "dil okulunda bir randevu."]
+  ],
+  l6_22: [
+    ["Ich habe dir gerade", "Sana az önce ..."],
+    ["eine kurze Nachricht", "kısa bir mesaj"],
+    ["auf dein Handy geschickt.", "telefonuna gönderdim."]
+  ],
+  l6_23: [
+    ["Alle Arbeitsblätter", "Tüm çalışma kağıtları"],
+    ["liegen ordentlich", "düzenli bir şekilde duruyor"],
+    ["in meinem blauen Ordner.", "mavi klasörümde."]
+  ],
+  l6_24: [
+    ["In der Pause", "Teneffüste"],
+    ["trinken wir zusammen", "birlikte içiyoruz"],
+    ["einen Kaffee auf dem Hof.", "bahçede bir kahve."]
+  ],
+  l6_25: [
+    ["Bitte lesen Sie", "Lütfen okuyunuz"],
+    ["den ersten Satz", "ilk cümleyi"],
+    ["noch einmal laut vor.", "bir kez daha sesli (olarak)."]
+  ],
+  l6_26: [
+    ["Die Lehrerin schreibt", "Kadın öğretmen yazıyor"],
+    ["die neuen Vokabeln", "yeni kelimeleri"],
+    ["an die Tafel.", "tahtaya."]
+  ],
+  l6_27: [
+    ["Wir lesen heute im Kurs", "Bugün kursta okuyoruz"],
+    ["einen kurzen Text", "kısa bir metin"],
+    ["über Berlin.", "Berlin hakkında."]
+  ],
+  l6_28: [
+    ["Wie schreibt man", "Nasıl yazılır"],
+    ["dieses neue Wort", "bu yeni kelime"],
+    ["auf Deutsch?", "Almancada?"]
+  ],
+  l6_29: [
+    ["Wenn ich ein Wort nicht kenne,", "Bir kelimeyi bilmediğimde,"],
+    ["schlage ich", "bakarım (araştırırım)"],
+    ["im Wörterbuch nach.", "sözlükten."]
+  ],
+  l6_30: [
+    ["Wir lesen im Deutschkurs", "Almanca kursunda okuyoruz"],
+    ["jeden Tag", "her gün"],
+    ["eine kurze Geschichte.", "kısa bir hikaye."]
+  ],
+  l6_31: [
+    ["Wir üben heute im Unterricht", "Bugün derste pratik yapıyoruz"],
+    ["die neue Grammatik.", "yeni dilbilgisini."]
+  ],
+  l6_32: [
+    ["Können Sie den letzten Satz", "Son cümleyi ... misiniz"],
+    ["bitte noch einmal", "lütfen bir kez daha"],
+    ["wiederholen?", "tekrarlayabilir?"]
+  ],
+  l6_33: [
+    ["Auf dem Tisch liegt", "Masanın üzerinde duruyor"],
+    ["ein Buch über Deutschland.", "Almanya hakkında bir kitap."]
+  ],
+  l6_34: [
+    ["In meiner Tasche", "Çantamda"],
+    ["ist eine Brille.", "bir gözlük var."]
+  ],
+  l6_35: [
+    ["Diese Antwort ist leider falsch,", "Bu cevap ne yazık ki yanlış,"],
+    ["versuch es bitte noch einmal.", "lütfen bir kez daha dene."]
+  ],
+  l6_36: [
+    ["Das ist", "Bu"],
+    ["das Wörterbuch", "sözlüğü"],
+    ["von meinem Lehrer.", "öğretmenimin."]
+  ],
+  l6_37: [
+    ["Ich lerne gern Fremdsprachen,", "Yabancı diller öğrenmeyi severim,"],
+    ["zum Beispiel Deutsch und Englisch.", "örneğin Almanca ve İngilizce."]
   ]
 };

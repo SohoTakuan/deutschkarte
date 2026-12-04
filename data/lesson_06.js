@@ -190,6 +190,308 @@ export const lesson06 = {
         de: "Entschuldigung, wie heißt das auf Deutsch?",
         tr: "Affedersiniz, bu Almancada ne demek?"
       }
+    },
+    {
+      id: "l6_15",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Sipariş",
+      article: "die",
+      singular: "Bestellung",
+      plural: "Bestellungen",
+      example: {
+        de: "Die Bestellung für das neue Lehrbuch ist heute angekommen.",
+        tr: "Yeni ders kitabı için verilen sipariş bugün ulaştı."
+      }
+    },
+    {
+      id: "l6_16",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Almanca dersi",
+      article: "der",
+      singular: "Deutschunterricht",
+      plural: "",
+      onlySingular: true,
+      example: {
+        de: "Unser Deutschunterricht findet dienstags und donnerstags statt.",
+        tr: "Almanca dersimiz salı ve perşembe günleri yapılıyor."
+      }
+    },
+    {
+      id: "l6_17",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Ödev",
+      article: "die",
+      singular: "Hausaufgabe",
+      plural: "Hausaufgaben",
+      note: "Genellikle çoğul olarak 'die Hausaufgaben' biçiminde kullanılır.",
+      example: {
+        de: "Nach dem Unterricht mache ich zuerst meine Hausaufgaben.",
+        tr: "Dersten sonra önce ödevlerimi yapıyorum."
+      }
+    },
+    {
+      id: "l6_18",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Yıl / Sene",
+      article: "das",
+      singular: "Jahr",
+      plural: "Jahre",
+      example: {
+        de: "Ein Jahr hat genau zwölf Monate.",
+        tr: "Bir yılda tam on iki ay vardır."
+      }
+    },
+    {
+      id: "l6_19",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Kurs katılımcısı (erkek)",
+      article: "der",
+      singular: "Kursteilnehmer",
+      plural: "Kursteilnehmer",
+      example: {
+        de: "Der neue Kursteilnehmer kommt aus Izmir und lernt sehr schnell.",
+        tr: "Yeni erkek kurs katılımcısı İzmir'den geliyor ve çok hızlı öğreniyor."
+      }
+    },
+    {
+      id: "l6_20",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Kurs katılımcısı (kadın)",
+      article: "die",
+      singular: "Kursteilnehmerin",
+      plural: "Kursteilnehmerinnen",
+      example: {
+        de: "Die Kursteilnehmerin stellt der Lehrerin eine wichtige Frage.",
+        tr: "Kadın kurs katılımcısı öğretmene önemli bir soru soruyor."
+      }
+    },
+    {
+      id: "l6_21",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Öğleden sonra",
+      article: "der",
+      singular: "Nachmittag",
+      plural: "Nachmittage",
+      example: {
+        de: "Am Nachmittag habe ich noch einen Termin bei der Sprachschule.",
+        tr: "Öğleden sonra dil okulunda bir randevum daha var."
+      }
+    },
+    {
+      id: "l6_22",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Mesaj",
+      article: "die",
+      singular: "Nachricht",
+      plural: "Nachrichten",
+      note: "Çoğul 'die Nachrichten' aynı zamanda 'haberler' (örneğin TV haberleri) anlamına da gelir.",
+      example: {
+        de: "Ich habe dir gerade eine kurze Nachricht auf dein Handy geschickt.",
+        tr: "Az önce telefonuna kısa bir mesaj gönderdim."
+      }
+    },
+    {
+      id: "l6_23",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Klasör",
+      article: "der",
+      singular: "Ordner",
+      plural: "Ordner",
+      example: {
+        de: "Alle Arbeitsblätter liegen ordentlich in meinem blauen Ordner.",
+        tr: "Tüm çalışma kağıtları düzenli bir şekilde mavi klasörümde duruyor."
+      }
+    },
+    {
+      id: "l6_24",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Teneffüs / Mola",
+      article: "die",
+      singular: "Pause",
+      plural: "Pausen",
+      example: {
+        de: "In der Pause trinken wir zusammen einen Kaffee auf dem Hof.",
+        tr: "Teneffüste bahçede birlikte bir kahve içiyoruz."
+      }
+    },
+    {
+      id: "l6_25",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Cümle",
+      article: "der",
+      singular: "Satz",
+      plural: "Sätze",
+      example: {
+        de: "Bitte lesen Sie den ersten Satz noch einmal laut vor.",
+        tr: "Lütfen ilk cümleyi bir kez daha sesli okuyunuz."
+      }
+    },
+    {
+      id: "l6_26",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Tahta",
+      article: "die",
+      singular: "Tafel",
+      plural: "Tafeln",
+      hint: "Sınıf tahtası",
+      example: {
+        de: "Die Lehrerin schreibt die neuen Vokabeln an die Tafel.",
+        tr: "Kadın öğretmen yeni kelimeleri tahtaya yazıyor."
+      }
+    },
+    {
+      id: "l6_27",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Metin",
+      article: "der",
+      singular: "Text",
+      plural: "Texte",
+      example: {
+        de: "Wir lesen heute im Kurs einen kurzen Text über Berlin.",
+        tr: "Bugün kursta Berlin hakkında kısa bir metin okuyoruz."
+      }
+    },
+    {
+      id: "l6_28",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Kelime / Sözcük",
+      article: "das",
+      singular: "Wort",
+      plural: "Wörter",
+      note: "Duden'a göre tek tek sözcükler için çoğul 'die Wörter', anlamlı bir bütün oluşturan sözler/ifadeler için 'die Worte' kullanılır.",
+      example: {
+        de: "Wie schreibt man dieses neue Wort auf Deutsch?",
+        tr: "Bu yeni kelime Almancada nasıl yazılır?"
+      }
+    },
+    {
+      id: "l6_29",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Sözlük",
+      article: "das",
+      singular: "Wörterbuch",
+      plural: "Wörterbücher",
+      example: {
+        de: "Wenn ich ein Wort nicht kenne, schlage ich im Wörterbuch nach.",
+        tr: "Bir kelimeyi bilmediğimde sözlüğe bakarım."
+      }
+    },
+    {
+      id: "l6_30",
+      category: "verb",
+      lesson: "Ders 6",
+      tr: "Okumak",
+      de: "lesen",
+      alt: ["etwas lesen"],
+      note: "Düzensiz fiil (e -> ie: du liest, er/sie/es liest; + Akkusativ: etwas lesen). Temel biçimler: liest · las · hat gelesen.",
+      example: {
+        de: "Wir lesen im Deutschkurs jeden Tag eine kurze Geschichte.",
+        tr: "Almanca kursunda her gün kısa bir hikaye okuyoruz."
+      }
+    },
+    {
+      id: "l6_31",
+      category: "verb",
+      lesson: "Ders 6",
+      tr: "Alıştırma yapmak / Pratik yapmak",
+      de: "üben",
+      alt: ["etwas üben"],
+      note: "Düzenli fiil (+ Akkusativ: etwas üben). Temel biçimler: übt · übte · hat geübt.",
+      example: {
+        de: "Wir üben heute im Unterricht die neue Grammatik.",
+        tr: "Bugün derste yeni dilbilgisini pratik yapıyoruz."
+      }
+    },
+    {
+      id: "l6_32",
+      category: "verb",
+      lesson: "Ders 6",
+      tr: "Tekrarlamak / Tekrar etmek",
+      de: "wiederholen",
+      alt: ["etwas wiederholen"],
+      note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas wiederholen), Perfekt'te 'ge-' almaz. Temel biçimler: wiederholt · wiederholte · hat wiederholt.",
+      example: {
+        de: "Können Sie den letzten Satz bitte noch einmal wiederholen?",
+        tr: "Son cümleyi lütfen bir kez daha tekrarlayabilir misiniz?"
+      }
+    },
+    {
+      id: "l6_33",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Bir (belirsiz artikel — eril/nötr)",
+      de: "ein",
+      hint: "Eril ve nötr isimler için belirsiz artikel",
+      note: "Yalın halde (Nominativ) eril (der) ve nötr (das) isimlerle kullanılan belirsiz artikeldir: ein Stift, ein Buch.",
+      example: {
+        de: "Auf dem Tisch liegt ein Buch über Deutschland.",
+        tr: "Masanın üzerinde Almanya hakkında bir kitap duruyor."
+      }
+    },
+    {
+      id: "l6_34",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Bir (belirsiz artikel — dişil)",
+      de: "eine",
+      hint: "Dişil isimler için belirsiz artikel",
+      note: "Yalın halde (Nominativ) ve ismin -i halinde (Akkusativ) dişil (die) isimlerle kullanılan belirsiz artikeldir: eine Brille, eine Tafel.",
+      example: {
+        de: "In meiner Tasche ist eine Brille.",
+        tr: "Çantamda bir gözlük var."
+      }
+    },
+    {
+      id: "l6_35",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Yanlış",
+      de: "falsch",
+      example: {
+        de: "Diese Antwort ist leider falsch, versuch es bitte noch einmal.",
+        tr: "Bu cevap ne yazık ki yanlış, lütfen bir kez daha dene."
+      }
+    },
+    {
+      id: "l6_36",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "-ın / -in (iyelik edatı)",
+      de: "von",
+      hint: "Aitlik / iyelik bildiren edat",
+      note: "Dativ alan edattır. A1'de sıkça iyelik/aitlik bildirmek için kullanılır: 'Das ist der Ordner von Lisa.' (Bu, Lisa'nın klasörü.)",
+      example: {
+        de: "Das ist das Wörterbuch von meinem Lehrer.",
+        tr: "Bu, öğretmenimin sözlüğü."
+      }
+    },
+    {
+      id: "l6_37",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Örneğin / Mesela",
+      de: "zum Beispiel",
+      alt: ["z. B.", "z.B."],
+      note: "Standart Duden kısaltması arada boşlukla 'z. B.' şeklindedir.",
+      example: {
+        de: "Ich lerne gern Fremdsprachen, zum Beispiel Deutsch und Englisch.",
+        tr: "Yabancı diller öğrenmeyi severim, örneğin Almanca ve İngilizce."
+      }
     }
   ]
 };
