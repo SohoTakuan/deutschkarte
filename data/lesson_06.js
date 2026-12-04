@@ -368,7 +368,7 @@ export const lesson06 = {
       id: "l6_28",
       category: "noun",
       lesson: "Ders 6",
-      tr: "Kelime / Sözcük",
+      tr: "Kelime",
       article: "das",
       singular: "Wort",
       plural: "Wörter",
