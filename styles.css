@@ -3695,6 +3695,20 @@ button {
   color: var(--ink);
 }
 
+.grammar-table tr.grammar-table-section th {
+  background-color: var(--desk-subtle);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.grammar-table tbody tr.grammar-table-section:first-child th {
+  border-top: 0;
+}
+
 .grammar-change {
   background: transparent;
   color: var(--grammar-change-text);

@@ -783,14 +783,16 @@ export const GRAMMAR_NOTES = [
     table: {
       headers: ["Cinsiyet / Tür", "Nominativ (Yalın)", "Akkusativ (-i Hâli)", "Dativ (-e / -de / -den)"],
       rows: [
-        ["Eril (belirli)", "der", "[[den]]", "[[dem]]"],
-        ["Nötr (belirli)", "das", "das", "[[dem]]"],
-        ["Dişil (belirli)", "die", "die", "[[der]]"],
-        ["Çoğul (belirli)", "die", "die", "[[den]] (+ isme [[-n]])"],
-        ["Eril (belirsiz)", "ein", "[[einen]]", "[[einem]]"],
-        ["Nötr (belirsiz)", "ein", "ein", "[[einem]]"],
-        ["Dişil (belirsiz)", "eine", "eine", "[[einer]]"],
-        ["Çoğul (belirsiz)", "— (yok)", "— (yok)", "— (yok)"]
+        { section: "Belirli Artikel (der / das / die)" },
+        ["Eril", "der", "[[den]]", "[[dem]]"],
+        ["Nötr", "das", "das", "[[dem]]"],
+        ["Dişil", "die", "die", "[[der]]"],
+        ["Çoğul", "die", "die", "[[den]] (+ isme [[-n]])"],
+        { section: "Belirsiz Artikel (ein / eine)" },
+        ["Eril", "ein", "[[einen]]", "[[einem]]"],
+        ["Nötr", "ein", "ein", "[[einem]]"],
+        ["Dişil", "eine", "eine", "[[einer]]"],
+        ["Çoğul", "— (yok)", "— (yok)", "— (yok)"]
       ]
     },
     tip: "3 altın kısayol: 1) Akkusativ'de yalnızca eril değişir (der → den, ein → einen); dişil, nötr ve çoğul aynı kalır. 2) Dativ'de eril ve nötr aynı olur (dem / einem), dişil ise der / einer olur (ör. aus der Türkei — buradaki 'der' eril değil, dişil Dativ'dir). 3) Dativ çoğulda isim sonuna -n eklenir (mit den Kindern), ancak çoğulu zaten -n veya -s ile biten kelimelere eklenmez (mit den Frauen, mit den Autos).",

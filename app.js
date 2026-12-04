@@ -5770,9 +5770,24 @@ function renderGrammarNotes() {
         table.appendChild(thead);
       }
 
+      const colCount = Math.max(1, note.table.headers?.length || 1);
       const tbody = document.createElement("tbody");
       for (const rowCells of note.table.rows) {
         const tr = document.createElement("tr");
+        if (
+          rowCells &&
+          !Array.isArray(rowCells) &&
+          typeof rowCells.section === "string"
+        ) {
+          tr.className = "grammar-table-section";
+          const th = document.createElement("th");
+          th.scope = "colgroup";
+          th.colSpan = colCount;
+          th.textContent = rowCells.section;
+          tr.appendChild(th);
+          tbody.appendChild(tr);
+          continue;
+        }
         for (const cellText of rowCells) {
           const td = document.createElement("td");
           appendGrammarCellText(td, cellText);
