@@ -804,23 +804,22 @@ export const GRAMMAR_NOTES = [
     category: "cases",
     level: "A1",
     badge: "Olumsuz Artikel",
-    title: "Olumsuz Artikel: kein, keine, keinen (Nominativ & Akkusativ)",
+    title: "Olumsuz Artikel (kein): Nominativ · Akkusativ · Dativ",
     summary:
-      "kein, belirsiz artikeli olan (ein / eine) veya artikelsiz (çoğul ya da sayılamayan tekil) isimleri olumsuz yapar. Tekilde kein'ın ekleri ein ile birebir aynıdır; çoğulda ise ein olmamasına rağmen olumsuz biçim her zaman keine olur.",
+      "kein, belirsiz artikelli (ein / eine) veya artikelsiz (çoğul ya da sayılamayan tekil) isimleri olumsuz yapar ('hiç / ... yok / ... değil'). Tekilde çekimi ein ile birebir aynıdır — sadece ein'ın başına k eklendiğini düşünün (ein → kein, einen → keinen, einem → keinem). Tek farkı, ein çoğulda yokken kein'ın çoğulda da kullanılmasıdır (keine / keinen).",
     table: {
-      headers: ["Cinsiyet / Sayı", "Nominativ", "Akkusativ", "Örnek (Olumlu → Olumsuz)"],
+      headers: ["Temel Artikel", "Nominativ (Yalın)", "Akkusativ (-i Hâli)", "Dativ (-e / -de / -den)"],
       rows: [
-        ["Eril (der)", "ein → [[kein]]", "einen → [[keinen]]", "Hast du einen Stift? – Nein, ich habe [[keinen]] Stift."],
-        ["Dişil (die)", "eine → [[keine]]", "eine → [[keine]]", "Ist das eine Brille? – Nein, das ist [[keine]] Brille."],
-        ["Nötr (das)", "ein → [[kein]]", "ein → [[kein]]", "Ist das ein Buch? – Nein, das ist [[kein]] Buch."],
-        ["Çoğul (die)", "— → [[keine]]", "— → [[keine]]", "Sind das Stifte? – Nein, das sind [[keine]] Stifte."],
-        ["Artikelsiz tekil", "— → [[kein / keine]]", "— → [[keinen / keine / kein]]", "[[keinen]] Schinken (der) · [[keine]] Cola (die) · [[kein]] Bier (das)"]
+        ["Eril (der)", "kein", "[[keinen]]", "[[keinem]]"],
+        ["Nötr (das)", "kein", "kein", "[[keinem]]"],
+        ["Dişil (die)", "keine", "keine", "[[keiner]]"],
+        ["Çoğul (die)", "keine", "keine", "[[keinen]] (+ isme [[-n]])"]
       ]
     },
-    tip: "Artikelsiz tekil isimlerde de (ör. Schinken, Cola, Bier) kelimenin gerçek artikeline göre kein / keine / keinen seçilir. Belirli artikelli (der / die / das) isimler veya fiiller için kein değil, nicht kullanılır.",
+    tip: "Örnekler: Das ist kein Stift (Nom.) · Ich habe keinen Stift / keine Tasche / kein Geld / keine Bücher (Akk.). Artikelsiz tekil isimlerde de gerçek artikeline göre seçilir (keinen Schinken, keine Cola, kein Bier). Belirli artikelli (der/die/das) isimler veya fiiller için kein değil, nicht kullanılır.",
     example: {
-      de: "Hast du einen Stift? – Nein, ich habe keinen Stift und keine Brille.",
-      tr: "Bir kalemin var mı? – Hayır, kalemim ve gözlüğüm yok."
+      de: "Ich habe keinen Stift, keine Tasche und kein Geld. Ich habe auch keine Bücher.",
+      tr: "Hiç kalemim, çantam ve param yok. Kitabım da yok."
     }
   },
   {
