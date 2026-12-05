@@ -2907,6 +2907,13 @@ function handleTypingSubmit() {
       ? inlineArticleMatch[1].toLowerCase()
       : null;
     const effectiveArticle = runtime.selectedArticle || inferredArticle;
+    if (!effectiveArticle) {
+      els.inputGuidance.textContent =
+        "Artikel seçilmedi. Lütfen kontrol etmeden önce bir artikel seçin (der, die, das, nur Pl. veya nur Sg.).";
+      els.inputGuidance.hidden = false;
+      announce("Artikel seçilmedi. Lütfen bir artikel seçin.");
+      return;
+    }
     const singularEvalInput = inlineArticleMatch
       ? collapseSpaces(inlineArticleMatch[2])
       : els.inputSingular.value;
@@ -6100,6 +6107,9 @@ function bindEvents() {
         item.setAttribute("aria-pressed", String(isSelected));
       }
       applyNounFieldLocks();
+      if (runtime.selectedArticle && els.inputGuidance) {
+        els.inputGuidance.hidden = true;
+      }
     });
   }
 
