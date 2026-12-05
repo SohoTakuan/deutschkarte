@@ -2933,15 +2933,6 @@ function handleTypingSubmit() {
       articleOk = effectiveArticle === word.article;
     }
 
-    const singularNorms = new Set(toArray(word.singular).map(normalizeTypoCompare));
-    const pluralNorms = new Set(toArray(word.plural).map(normalizeTypoCompare));
-    const forbiddenForSingular = toArray(word.plural).filter(
-      (p) => !singularNorms.has(normalizeTypoCompare(p))
-    );
-    const forbiddenForPlural = toArray(word.singular).filter(
-      (s) => !pluralNorms.has(normalizeTypoCompare(s))
-    );
-
     let singularResult;
     let extraOnlyPluralTip = false;
     if (word.onlyPlural) {
@@ -2969,7 +2960,7 @@ function handleTypingSubmit() {
           singularEvalInput,
           word.singular,
           word.article,
-          forbiddenForSingular
+          []
         )
       };
     }
@@ -3001,7 +2992,7 @@ function handleTypingSubmit() {
           els.inputPlural.value,
           word.plural,
           "die",
-          forbiddenForPlural
+          []
         )
       };
     }
