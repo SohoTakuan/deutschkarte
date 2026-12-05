@@ -170,12 +170,59 @@ function validateClozeUnambiguity(word, cloze) {
   return issues;
 }
 
+function getAcceptedFormsForItem(item) {
+  if (item.category === "noun") {
+    return item.onlyPlural ? toArray(item.plural) : toArray(item.singular);
+  }
+  return [item.de, ...toArray(item.alt)];
+}
+
+function validateDuplicateTurkishPrompts(allItems, errors) {
+  const byTr = new Map();
+  for (const item of allItems) {
+    const key = String(item.tr || "").trim().toLowerCase();
+    if (!key) {
+      continue;
+    }
+    if (!byTr.has(key)) {
+      byTr.set(key, []);
+    }
+    byTr.get(key).push(item);
+  }
+
+  for (const [trKey, group] of byTr.entries()) {
+    if (group.length < 2) {
+      continue;
+    }
+    for (const item of group) {
+      const accepted = new Set(
+        getAcceptedFormsForItem(item).map((v) => String(v || "").trim().toLowerCase())
+      );
+      for (const other of group) {
+        if (other.id === item.id) {
+          continue;
+        }
+        const otherPrimary = String(getAcceptedFormsForItem(other)[0] || "")
+          .trim()
+          .toLowerCase();
+        if (otherPrimary && !accepted.has(otherPrimary)) {
+          errors.push(
+            `[${item.id}] Aynı Türkçe soru metni ("${trKey}") [${other.id}] ile çakışıyor: "${otherPrimary}" biçimini de kabul etmeli ya da tr alanı ayırt edici olmalı.`
+          );
+        }
+      }
+    }
+  }
+}
+
 function validateLessons() {
   const errors = [];
   const seenIds = new Set();
+  const allItems = [];
 
   for (const lesson of LESSONS) {
     for (const item of lesson.items || []) {
+      allItems.push(item);
       if (!item.id) {
         errors.push(`[${lesson.id}] Eksik item.id bulundu.`);
         continue;
@@ -262,6 +309,8 @@ function validateLessons() {
       );
     }
   }
+
+  validateDuplicateTurkishPrompts(allItems, errors);
 
   if (errors.length > 0) {
     console.error(`HATA: ${errors.length} ders doğrulama sorunu bulundu:`);

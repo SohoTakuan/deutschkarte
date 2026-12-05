@@ -1173,7 +1173,7 @@ export const lesson05 = {
       id: "l5_87",
       category: "phrase",
       lesson: "Ders 5",
-      tr: "Çok",
+      tr: "Çok (derece)",
       de: "sehr",
       hint: "Sıfat veya zarfı güçlendiren derece sözcüğü",
       note: "Sıfat ve zarfların önünde derece belirtir (sehr gut, sehr schnell); isimlerin önünde miktar için 'viel' kullanılır.",

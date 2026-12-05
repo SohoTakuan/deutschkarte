@@ -531,8 +531,9 @@ export const lesson04 = {
       id: "l4_40",
       category: "phrase",
       lesson: "Ders 4",
-      tr: "Çok",
+      tr: "Çok (miktar)",
       de: "viel",
+      hint: "İsimlerin önünde miktar belirtir",
       note: "Derecelendirme (Steigerung): viel → mehr → am meisten.",
       example: {
         de: "Im Sommer trinke ich jeden Tag viel Wasser.",

@@ -128,12 +128,12 @@ export const lesson03 = {
       lesson: "Ders 3",
       tr: "Soyadı",
       article: "der",
-      singular: "Nachname",
-      plural: "Nachnamen",
-      note: "Eş anlamlısı: der Familienname.",
+      singular: ["Nachname", "Familienname"],
+      plural: ["Nachnamen", "Familiennamen"],
+      note: "Eş anlamlısı: der Familienname. Yazmalı ve boşluk doldurma modlarında ikisi de kabul edilir.",
       example: {
-        de: "Wie schreibt man Ihren Nachnamen?",
-        tr: "Soyadınız nasıl yazılır?"
+        de: "Mein Nachname steht direkt neben meinem Vornamen.",
+        tr: "Soyadım doğrudan adımın yanında yazıyor."
       }
     },
     {

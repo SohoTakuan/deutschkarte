@@ -306,8 +306,9 @@ export const lesson02 = {
       lesson: "Ders 2",
       tr: "Soyadı",
       article: "der",
-      singular: "Familienname",
-      plural: "Familiennamen",
+      singular: ["Familienname", "Nachname"],
+      plural: ["Familiennamen", "Nachnamen"],
+      note: "Eş anlamlısı: der Nachname. Yazmalı ve boşluk doldurma modlarında ikisi de kabul edilir.",
       example: {
         de: "Wie ist Ihr Familienname, bitte?",
         tr: "Soyadınız nedir, lütfen?"
