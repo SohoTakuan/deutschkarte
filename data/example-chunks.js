@@ -2263,5 +2263,62 @@ export const EXAMPLE_CHUNKS = {
   l6_54: [
     ["Leider hat unsere Wohnung", "Ne yazık ki dairemizin"],
     ["keine Terrasse.", "terası yok."]
+  ],
+  l6_55: [
+    ["Ich fahre im Sommer jeden Morgen", "Yazın her sabah gidiyorum"],
+    ["mit dem Fahrrad", "bisikletle"],
+    ["zur Sprachschule.", "dil okuluna."]
+  ],
+  l6_56: [
+    ["Das weiße T-Shirt", "Beyaz tişört"],
+    ["passt sehr gut", "çok yakışıyor"],
+    ["zu deiner Jeans.", "kot pantolonuna."]
+  ],
+  l6_57: [
+    ["Ich möchte um neun Uhr", "Saat dokuzda istiyorum"],
+    ["pünktlich da sein.", "tam vaktinde orada olmak."]
+  ],
+  l6_58: [
+    ["Mein Fahrrad ist schon sehr alt,", "Bisikletim artık çok eski,"],
+    ["aber es fährt noch gut.", "ama hâlâ iyi gidiyor."]
+  ],
+  l6_59: [
+    ["Ein Fahrrad ist alt,", "Bir bisiklet eski,"],
+    ["das andere ist ganz neu.", "diğeri tamamen yeni."]
+  ],
+  l6_60: [
+    ["Manche Fahrräder in diesem Laden", "Bu dükkândaki bazı bisikletler"],
+    ["sind wirklich billig.", "gerçekten ucuz."]
+  ],
+  l6_61: [
+    ["Die Sonne ist gelb", "Güneş sarı"],
+    ["und der Himmel ist heute ganz klar.", "ve gökyüzü bugün tamamen açık."]
+  ],
+  l6_62: [
+    ["Unsere neue Wohnung", "Yeni dairemiz"],
+    ["ist sehr groß", "çok büyük"],
+    ["und hat einen Balkon.", "ve bir balkonu var."]
+  ],
+  l6_63: [
+    ["Der Fahrradladen von Yara", "Yara'nın bisiklet dükkânı"],
+    ["ist klein,", "küçük,"],
+    ["aber sehr gemütlich.", "ama çok samimi."]
+  ],
+  l6_64: [
+    ["Dieses Wörterbuch", "Bu sözlük"],
+    ["ist ganz neu", "yepyeni"],
+    ["und sehr hilfreich.", "ve çok faydalı."]
+  ],
+  l6_65: [
+    ["Das Auto vor unserem Haus", "Evimizin önündeki araba"],
+    ["ist rot.", "kırmızı."]
+  ],
+  l6_66: [
+    ["Wohnungen im Zentrum von München", "Münih merkezindeki daireler"],
+    ["sind leider sehr teuer.", "ne yazık ki çok pahalı."]
+  ],
+  l6_67: [
+    ["Die Wände in meinem Zimmer", "Odamdaki duvarlar"],
+    ["sind alle weiß.", "hepsi beyaz."]
   ]
 };

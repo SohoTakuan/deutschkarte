@@ -2,7 +2,7 @@ export const lesson06 = {
   id: "lesson_06",
   level: "A1",
   title: "Ders 6",
-  subtitle: "Sınıf eşyaları, dil okulu ve ev / daire",
+  subtitle: "Sınıf, ev / daire, sıfatlar ve renkler",
   items: [
     // İsimler (Nomen)
     {
@@ -712,6 +712,164 @@ export const lesson06 = {
       example: {
         de: "Leider hat unsere Wohnung keine Terrasse.",
         tr: "Ne yazık ki dairemizin terası yok."
+      }
+    },
+    {
+      id: "l6_55",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Bisiklet",
+      article: "das",
+      singular: "Fahrrad",
+      plural: "Fahrräder",
+      note: "Kısa biçimi: das Rad, die Räder.",
+      example: {
+        de: "Ich fahre im Sommer jeden Morgen mit dem Fahrrad zur Sprachschule.",
+        tr: "Yazın her sabah dil okuluna bisikletle gidiyorum."
+      }
+    },
+    {
+      id: "l6_56",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Tişört",
+      article: "das",
+      singular: "T-Shirt",
+      plural: "T-Shirts",
+      example: {
+        de: "Das weiße T-Shirt passt sehr gut zu deiner Jeans.",
+        tr: "Beyaz tişört kot pantolonuna çok yakışıyor."
+      }
+    },
+    {
+      id: "l6_57",
+      category: "verb",
+      lesson: "Ders 6",
+      tr: "Bir yerde olmak / Orada olmak",
+      de: "da sein",
+      note: "Temel biçimler: ist da · war da · ist da gewesen. 'Endlich bist du da!' (Sonunda geldin / buradasın!) şeklinde de sık kullanılır.",
+      example: {
+        de: "Ich möchte um neun Uhr pünktlich da sein.",
+        tr: "Saat dokuzda tam vaktinde orada olmak istiyorum."
+      }
+    },
+    {
+      id: "l6_58",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Eski / Yaşlı",
+      de: "alt",
+      note: "Derecelendirme (Steigerung): alt → älter → am ältesten. Zıddı: neu / jung.",
+      example: {
+        de: "Mein Fahrrad ist schon sehr alt, aber es fährt noch gut.",
+        tr: "Bisikletim artık çok eski ama hâlâ iyi gidiyor."
+      }
+    },
+    {
+      id: "l6_59",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Başka / Diğer",
+      de: "andere",
+      alt: ["anderer", "anderes", "anderer, andere, anderes"],
+      note: "İsmin cinsiyetine göre çekimlenir: anderer (eril), andere (dişil/çoğul), anderes (nötr). Ör.: das andere Fahrrad.",
+      example: {
+        de: "Ein Fahrrad ist alt, das andere ist ganz neu.",
+        tr: "Bir bisiklet eski, diğeri tamamen yeni."
+      }
+    },
+    {
+      id: "l6_60",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Ucuz",
+      de: "billig",
+      note: "Derecelendirme (Steigerung): billig → billiger → am billigsten. Zıddı: teuer.",
+      example: {
+        de: "Manche Fahrräder in diesem Laden sind wirklich billig.",
+        tr: "Bu dükkândaki bazı bisikletler gerçekten ucuz."
+      }
+    },
+    {
+      id: "l6_61",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Sarı",
+      de: "gelb",
+      example: {
+        de: "Die Sonne ist gelb und der Himmel ist heute ganz klar.",
+        tr: "Güneş sarı ve gökyüzü bugün tamamen açık."
+      }
+    },
+    {
+      id: "l6_62",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Büyük / Uzun",
+      de: "groß",
+      note: "Derecelendirme (Steigerung): groß → größer → am größten. Zıddı: klein.",
+      example: {
+        de: "Unsere neue Wohnung ist sehr groß und hat einen Balkon.",
+        tr: "Yeni dairemiz çok büyük ve bir balkonu var."
+      }
+    },
+    {
+      id: "l6_63",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Küçük / Kısa",
+      de: "klein",
+      note: "Derecelendirme (Steigerung): klein → kleiner → am kleinsten. Zıddı: groß.",
+      example: {
+        de: "Der Fahrradladen von Yara ist klein, aber sehr gemütlich.",
+        tr: "Yara'nın bisiklet dükkânı küçük ama çok samimi."
+      }
+    },
+    {
+      id: "l6_64",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Yeni",
+      de: "neu",
+      note: "Derecelendirme (Steigerung): neu → neuer → am neusten / am neuesten. Zıddı: alt.",
+      example: {
+        de: "Dieses Wörterbuch ist ganz neu und sehr hilfreich.",
+        tr: "Bu sözlük yepyeni ve çok faydalı."
+      }
+    },
+    {
+      id: "l6_65",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Kırmızı",
+      de: "rot",
+      example: {
+        de: "Das Auto vor unserem Haus ist rot.",
+        tr: "Evimizin önündeki araba kırmızı."
+      }
+    },
+    {
+      id: "l6_66",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Pahalı",
+      de: "teuer",
+      note: "Derecelendirme (Steigerung): teuer → teurer → am teuersten (karşılaştırmada -e- düşer). Zıddı: billig.",
+      example: {
+        de: "Wohnungen im Zentrum von München sind leider sehr teuer.",
+        tr: "Münih merkezindeki daireler ne yazık ki çok pahalı."
+      }
+    },
+    {
+      id: "l6_67",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Beyaz",
+      de: "weiß",
+      note: "Renk sıfatıdır ve küçük harfle yazılır; wissen fiilinin çekimi olan 'ich weiß' (biliyorum) ile karıştırmayın.",
+      example: {
+        de: "Die Wände in meinem Zimmer sind alle weiß.",
+        tr: "Odadaki tüm duvarlar beyaz."
       }
     }
   ]
