@@ -344,11 +344,12 @@ function sanitizeCards(rawCards) {
       continue;
     }
     const boxNum = Number(entry.box);
-    const box = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
+    const rawBox = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
     const rawMaxBox = Number(entry.maxBox);
     const maxBox = Number.isFinite(rawMaxBox)
-      ? Math.max(box, Math.min(5, Math.floor(rawMaxBox)))
-      : box;
+      ? Math.max(rawBox, Math.min(5, Math.floor(rawMaxBox)))
+      : rawBox;
+    const box = maxBox >= 5 ? 5 : rawBox;
     const debt = sanitizeDebt(entry.debt);
     const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
     const seen = toNonNegativeInt(entry.seen);
@@ -3277,8 +3278,8 @@ function recordCardReview(
     if (prev.box === 1) {
       nextBox = 1;
       nextDebt = prev.correct === 0 ? Math.max(-3, prevDebt - 1) : prevDebt;
-    } else if (prev.box >= 5) {
-      nextBox = 4;
+    } else if (prev.box >= 5 || prevMaxBox >= 5) {
+      nextBox = 5;
       nextDebt = 0;
       nextMasteryStreak = Math.max(0, prevMasteryStreak - 1);
     } else {

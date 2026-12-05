@@ -131,11 +131,12 @@ function sanitizeCardEntry(entry) {
     return null;
   }
   const boxNum = Number(entry.box);
-  const box = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
+  const rawBox = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
   const rawMaxBox = Number(entry.maxBox);
   const maxBox = Number.isFinite(rawMaxBox)
-    ? Math.max(box, Math.min(5, Math.floor(rawMaxBox)))
-    : box;
+    ? Math.max(rawBox, Math.min(5, Math.floor(rawMaxBox)))
+    : rawBox;
+  const box = maxBox >= 5 ? 5 : rawBox;
   const debt = sanitizeDebt(entry.debt);
   const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
   const seen = toNonNegativeInt(entry.seen);
