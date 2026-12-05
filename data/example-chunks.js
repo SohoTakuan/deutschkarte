@@ -2320,5 +2320,141 @@ export const EXAMPLE_CHUNKS = {
   l6_67: [
     ["Die Wände in meinem Zimmer", "Odamdaki duvarlar"],
     ["sind alle weiß.", "hepsi beyaz."]
+  ],
+  // Ders 7 (l7_01 - l7_30)
+  l7_01: [
+    ["Unsere neue Wohnung", "Yeni dairemizin"],
+    ["hat einen sonnigen Balkon.", "güneşli bir balkonu var."]
+  ],
+  l7_02: [
+    ["Der Bekannte von Lukas", "Lukas'ın erkek tanıdığı"],
+    ["wohnt seit drei Jahren", "üç yıldır yaşıyor"],
+    ["in Köln.", "Köln'de."]
+  ],
+  l7_03: [
+    ["Die Bekannte meiner Schwester", "Kız kardeşimin kadın tanıdığı"],
+    ["arbeitet in einem Café.", "bir kafede çalışıyor."]
+  ],
+  l7_04: [
+    ["Hinter dem Haus", "Evin arkasında"],
+    ["gibt es einen schönen Garten", "güzel bir bahçe var"],
+    ["mit Blumen.", "çiçekli."]
+  ],
+  l7_05: [
+    ["Im Winter", "Kışın"],
+    ["ist die Heizung im Wohnzimmer", "oturma odasındaki kalorifer"],
+    ["immer an.", "her zaman açıktır."]
+  ],
+  l7_06: [
+    ["In der Großstadt", "Büyük şehirde"],
+    ["wohnen viele Familien", "birçok aile oturuyor"],
+    ["in einem Hochhaus.", "yüksek bir apartmanda."]
+  ],
+  l7_07: [
+    ["Auf unserer Reise nach Berlin", "Berlin yolculuğumuzda"],
+    ["übernachten wir", "konaklıyoruz"],
+    ["in einem günstigen Hostel.", "uygun fiyatlı bir hostelde."]
+  ],
+  l7_08: [
+    ["Die Jugendherberge liegt", "Gençlik hosteli bulunuyor"],
+    ["direkt am Fluss", "tam nehir kenarında"],
+    ["und ist sehr sauber.", "ve çok temiz."]
+  ],
+  l7_09: [
+    ["Das Kind spielt", "Çocuk oynuyor"],
+    ["jeden Nachmittag", "her öğleden sonra"],
+    ["im Park.", "parkta."]
+  ],
+  l7_10: [
+    ["Die Miete für diese Wohnung", "Bu dairenin kirası"],
+    ["ist leider ziemlich hoch.", "ne yazık ki oldukça yüksek."]
+  ],
+  l7_11: [
+    ["Mein Mitbewohner kocht", "Erkek ev arkadaşım yemek pişirir"],
+    ["abends oft", "akşamları sık sık"],
+    ["für die ganze WG.", "tüm ev için."]
+  ],
+  l7_12: [
+    ["Meine neue Mitbewohnerin", "Yeni kadın ev arkadaşım"],
+    ["studiert Medizin", "tıp okuyor"],
+    ["in Hamburg.", "Hamburg'da."]
+  ],
+  l7_13: [
+    ["Am Wochenende", "Hafta sonları"],
+    ["gehe ich gern", "severek giderim (yürürüm)"],
+    ["in der Natur spazieren.", "doğada yürüyüş yapmaya."]
+  ],
+  l7_14: [
+    ["Der Umzug in die neue Wohnung", "Yeni daireye taşınma"],
+    ["dauert das ganze Wochenende.", "tüm hafta sonu sürüyor."]
+  ],
+  l7_15: [
+    ["Im August fahren wir", "Ağustosta gidiyoruz"],
+    ["für zwei Wochen", "iki haftalığına"],
+    ["in den Urlaub.", "tatile."]
+  ],
+  l7_16: [
+    ["Wir hoffen", "Umuyoruz"],
+    ["auf gutes Wetter", "güzel hava olmasını"],
+    ["für unseren Urlaub.", "tatilimiz için."]
+  ],
+  l7_17: [
+    ["Wir können am Samstag", "Cumartesi günü yapabiliriz"],
+    ["zusammen die Wohnung ansehen.", "daireyi birlikte görebiliriz."]
+  ],
+  l7_18: [
+    ["Viele Menschen leben lieber", "Birçok insan yaşamayı tercih ediyor"],
+    ["auf dem Land", "köyde"],
+    ["als in der Stadt.", "şehirdekinden (şehirde değil)."]
+  ],
+  l7_19: [
+    ["In einer WG", "Ortak bir evde"],
+    ["teilen wir uns", "paylaşıyoruz"],
+    ["die Küche und das Bad.", "mutfağı ve banyoyu."]
+  ],
+  l7_20: [
+    ["Nächsten Monat möchten wir", "Gelecek ay istiyoruz"],
+    ["in eine größere Wohnung umziehen.", "daha büyük bir daireye taşınmak."]
+  ],
+  l7_21: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["ich kann diesen Satz", "bu cümleyi ... (yapamıyorum)"],
+    ["leider nicht verstehen.", "ne yazık ki anlayamıyorum."]
+  ],
+  l7_22: [
+    ["Meine Großeltern wohnen", "Büyükannemle büyükbabam yaşıyor"],
+    ["ruhig auf dem Land.", "sakin bir şekilde köyde."]
+  ],
+  l7_23: [
+    ["In der Stadt", "Şehirde"],
+    ["gibt es viele Cafés und Geschäfte.", "birçok kafe ve mağaza var."]
+  ],
+  l7_24: [
+    ["Die neue Wohnung gefällt mir", "Yeni daire hoşuma gidiyor"],
+    ["viel besser als die alte.", "eskisinden çok daha fazla."]
+  ],
+  l7_25: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["ist dieser Platz hier noch frei?", "buradaki bu yer hâlâ boş mu?"]
+  ],
+  l7_26: [
+    ["Am Sonntag bleiben wir", "Pazar günleri kalırız"],
+    ["meist gemütlich zu Hause.", "çoğunlukla rahatça evde."]
+  ],
+  l7_27: [
+    ["Unsere neuen Nachbarn", "Yeni komşularımız"],
+    ["sind wirklich sehr nett.", "gerçekten çok cana yakın."]
+  ],
+  l7_28: [
+    ["Wir treffen uns oft", "Sık sık buluşuyoruz"],
+    ["nach dem Deutschkurs im Park.", "Almanca kursundan sonra parkta."]
+  ],
+  l7_29: [
+    ["In unserem Kurs", "Kursumuzda"],
+    ["sind viele nette Teilnehmer.", "birçok cana yakın katılımcı var."]
+  ],
+  l7_30: [
+    ["Vielleicht fahren wir", "Belki gideriz"],
+    ["am Wochenende zusammen ans Meer.", "hafta sonu birlikte denize."]
   ]
 };
