@@ -975,6 +975,29 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_adjectives_sein",
+    category: "general",
+    level: "A1",
+    badge: "Sıfatlar",
+    title: "Sıfatlar (das Adjektiv) ve sein Fiiliyle Kullanımı",
+    summary:
+      "Sıfatlar (das Adjektiv) bir canlıyı, nesneyi veya durumu tarif eder ve cümle başı hariç daima küçük harfle yazılır. Sıkça çekimli sein fiilinden hemen sonra gelir (Özne + sein + sıfat); bu konumda sıfat hiçbir ek almaz, yalın hâlinde kalır.",
+    table: {
+      headers: ["Özne", "sein (çekimli)", "Sıfat", "Zıt Anlamlı Çift"],
+      rows: [
+        ["Nico", "ist", "[[groß]]", "[[groß]] (uzun / büyük) ↔ [[klein]] (kısa / küçük)"],
+        ["Das Auto", "ist", "[[alt]]", "[[alt]] (eski / yaşlı) ↔ [[neu]] (yeni)"],
+        ["Die Wohnung", "ist", "[[billig]]", "[[billig]] (ucuz) ↔ [[teuer]] (pahalı)"],
+        ["Das Haus", "ist", "[[alt]]", "Özne tekil/çoğul olsa da sıfat ek almaz"]
+      ]
+    },
+    tip: "İki pratik kural: 1) Sıfatları zıt anlamlılarıyla birlikte öğrenmek (groß ↔ klein, alt ↔ neu, billig ↔ teuer) hafızada tutmayı kolaylaştırır. 2) sein fiilinden sonra gelen sıfat öznenin cinsiyetine veya çoğul olmasına göre değişmez (Das Auto ist neu · Die Autos sind neu).",
+    example: {
+      de: "Nico ist groß und Emma ist klein. Das Auto ist alt, aber das Fahrrad ist neu.",
+      tr: "Nico uzun, Emma ise kısa. Araba eski ama bisiklet yeni."
+    }
+  },
+  {
     id: "note_sentence_order",
     category: "general",
     level: "A1",
