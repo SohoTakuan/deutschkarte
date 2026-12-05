@@ -747,13 +747,13 @@ export const GRAMMAR_NOTES = [
       headers: ["Hâl (Kasus)", "Soru", "Ne Zaman Kullanılır?", "Örnek"],
       rows: [
         [
-          "[[Nominativ]] (Yalın hâl)",
+          "[[Nominativ]] (Yalın)",
           "Kim? / Ne? (Wer? / Was?)",
-          "İşi yapan özne veya sein ('Bu bir ...dır') ile tanıtım yapılırken; artikel sözlükteki yalın hâlinde kalır.",
+          "İşi yapan özne veya sein ('Bu bir ...dır') ile tanıtım yapılırken; artikel sözlükteki Nominativ (Yalın) biçiminde kalır.",
           "[[Der]] Stift ist neu. · Das ist [[ein]] Auto."
         ],
         [
-          "[[Akkusativ]] (-i hâli)",
+          "[[Akkusativ]] (-i Hâli)",
           "Kimi? / Neyi? (Wen? / Was?)",
           "Fiilden doğrudan etkilenen nesnede (haben, kaufen, sehen, essen, trinken, nehmen, lesen, schreiben) veya für, ohne, gegen, durch edatlarından sonra.",
           "Ich kaufe [[den]] Stift. · Ich habe [[einen]] Hund."

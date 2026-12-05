@@ -437,7 +437,7 @@ export const lesson06 = {
       tr: "Bir (belirsiz artikel — eril/nötr)",
       de: "ein",
       hint: "Eril ve nötr isimler için belirsiz artikel",
-      note: "Yalın halde (Nominativ) eril (der) ve nötr (das) isimlerle kullanılan belirsiz artikeldir: ein Stift, ein Buch.",
+      note: "Nominativ (Yalın) hâlde eril (der) ve nötr (das) isimlerle kullanılan belirsiz artikeldir: ein Stift, ein Buch.",
       example: {
         de: "Auf dem Tisch liegt ein Buch über Deutschland.",
         tr: "Masanın üzerinde Almanya hakkında bir kitap duruyor."
@@ -450,7 +450,7 @@ export const lesson06 = {
       tr: "Bir (belirsiz artikel — dişil)",
       de: "eine",
       hint: "Dişil isimler için belirsiz artikel",
-      note: "Yalın halde (Nominativ) ve ismin -i halinde (Akkusativ) dişil (die) isimlerle kullanılan belirsiz artikeldir: eine Brille, eine Tafel.",
+      note: "Nominativ (Yalın) ve Akkusativ (-i Hâli) durumlarında dişil (die) isimlerle kullanılan belirsiz artikeldir: eine Brille, eine Tafel.",
       example: {
         de: "In meiner Tasche ist eine Brille.",
         tr: "Çantamda bir gözlük var."
@@ -474,7 +474,7 @@ export const lesson06 = {
       tr: "-ın / -in (iyelik edatı)",
       de: "von",
       hint: "Aitlik / iyelik bildiren edat",
-      note: "Dativ alan edattır. A1'de sıkça iyelik/aitlik bildirmek için kullanılır: 'Das ist der Ordner von Lisa.' (Bu, Lisa'nın klasörü.)",
+      note: "Dativ (-e / -de / -den) alan edattır. A1'de sıkça iyelik/aitlik bildirmek için kullanılır: 'Das ist der Ordner von Lisa.' (Bu, Lisa'nın klasörü.)",
       example: {
         de: "Das ist das Wörterbuch von meinem Lehrer.",
         tr: "Bu, öğretmenimin sözlüğü."
@@ -695,7 +695,7 @@ export const lesson06 = {
       tr: "Hiç / ... değil (olumsuz artikel — eril/nötr)",
       de: "kein",
       hint: "Eril ve nötr isimler için olumsuz belirsiz artikel",
-      note: "Yalın halde eril (der) ve nötr (das) isimleri olumsuz yapar: kein Stift, kein Haus.",
+      note: "Nominativ (Yalın) hâlde eril (der) ve nötr (das) isimleri olumsuz yapar: kein Stift, kein Haus.",
       example: {
         de: "Das ist kein Haus, sondern ein kleines Hotel.",
         tr: "Bu bir ev değil, küçük bir otel."
