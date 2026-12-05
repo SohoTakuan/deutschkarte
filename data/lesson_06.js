@@ -2,7 +2,7 @@ export const lesson06 = {
   id: "lesson_06",
   level: "A1",
   title: "Ders 6",
-  subtitle: "Sınıf eşyaları, dil okulu ve ders içi ifadeler",
+  subtitle: "Sınıf eşyaları, dil okulu ve ev / daire",
   items: [
     // İsimler (Nomen)
     {
@@ -491,6 +491,227 @@ export const lesson06 = {
       example: {
         de: "Ich lerne gern Fremdsprachen, zum Beispiel Deutsch und Englisch.",
         tr: "Yabancı diller öğrenmeyi severim, örneğin Almanca ve İngilizce."
+      }
+    },
+    {
+      id: "l6_38",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "İlan",
+      article: "die",
+      singular: "Anzeige",
+      plural: "Anzeigen",
+      example: {
+        de: "Ich habe eine interessante Anzeige für eine Wohnung gelesen.",
+        tr: "Bir daire için ilginç bir ilan okudum."
+      }
+    },
+    {
+      id: "l6_39",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Asansör",
+      article: "der",
+      singular: "Aufzug",
+      plural: "Aufzüge",
+      example: {
+        de: "Unsere Wohnung liegt im fünften Stock, aber es gibt einen Aufzug.",
+        tr: "Dairemiz beşinci katta ama bir asansör var."
+      }
+    },
+    {
+      id: "l6_40",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Gözlük kabı / Gözlük kılıfı",
+      article: "das",
+      singular: "Brillenetui",
+      plural: "Brillenetuis",
+      example: {
+        de: "Meine Brille liegt sicher in ihrem schwarzen Brillenetui.",
+        tr: "Gözlüğüm siyah gözlük kabının içinde güvende duruyor."
+      }
+    },
+    {
+      id: "l6_41",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Garaj",
+      article: "die",
+      singular: "Garage",
+      plural: "Garagen",
+      example: {
+        de: "Das Auto steht abends immer in der Garage.",
+        tr: "Araba akşamları her zaman garajda duruyor."
+      }
+    },
+    {
+      id: "l6_42",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Ev",
+      article: "das",
+      singular: "Haus",
+      plural: "Häuser",
+      example: {
+        de: "Das Haus meiner Großeltern hat einen großen Garten.",
+        tr: "Büyükannemle büyükbabamın evinin büyük bir bahçesi var."
+      }
+    },
+    {
+      id: "l6_43",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "İnternet",
+      article: "das",
+      singular: "Internet",
+      plural: "",
+      onlySingular: true,
+      example: {
+        de: "In der neuen Wohnung haben wir sehr schnelles Internet.",
+        tr: "Yeni dairede çok hızlı internetimiz var."
+      }
+    },
+    {
+      id: "l6_44",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Kiracı (erkek)",
+      article: "der",
+      singular: "Mieter",
+      plural: "Mieter",
+      example: {
+        de: "Der neue Mieter zieht nächste Woche in den dritten Stock ein.",
+        tr: "Yeni erkek kiracı gelecek hafta üçüncü kata taşınıyor."
+      }
+    },
+    {
+      id: "l6_45",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Teras",
+      article: "die",
+      singular: "Terrasse",
+      plural: "Terrassen",
+      example: {
+        de: "Im Sommer frühstücken wir am liebsten draußen auf der Terrasse.",
+        tr: "Yazın en çok dışarıda terasta kahvaltı yapmayı severiz."
+      }
+    },
+    {
+      id: "l6_46",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Ortak ev / Paylaşımlı daire",
+      article: "die",
+      singular: "WG",
+      plural: "WGs",
+      hint: "Ev arkadaşlarıyla paylaşılan daire (kısaltma)",
+      note: "die Wohngemeinschaft (ev arkadaşlığı / paylaşımlı ev) sözcüğünün kısaltmasıdır.",
+      example: {
+        de: "Viele Studenten wohnen zusammen in einer WG in der Stadtmitte.",
+        tr: "Birçok üniversite öğrencisi şehir merkezinde ortak bir evde birlikte oturuyor."
+      }
+    },
+    {
+      id: "l6_47",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Daire",
+      article: "die",
+      singular: "Wohnung",
+      plural: "Wohnungen",
+      note: "İlanlarda sıkça 'Whg.' şeklinde kısaltılır.",
+      example: {
+        de: "Die Wohnung ist hell und hat drei große Zimmer.",
+        tr: "Daire aydınlık ve üç büyük odası var."
+      }
+    },
+    {
+      id: "l6_48",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Not kağıdı",
+      article: "der",
+      singular: "Zettel",
+      plural: "Zettel",
+      example: {
+        de: "Ich schreibe die Adresse schnell auf einen kleinen Zettel.",
+        tr: "Adresi hızlıca küçük bir not kağıdına yazıyorum."
+      }
+    },
+    {
+      id: "l6_49",
+      category: "noun",
+      lesson: "Ders 6",
+      tr: "Oda",
+      article: "das",
+      singular: "Zimmer",
+      plural: "Zimmer",
+      example: {
+        de: "Mein Zimmer hat ein großes Fenster mit Blick auf den Park.",
+        tr: "Odamın parka bakan büyük bir penceresi var."
+      }
+    },
+    {
+      id: "l6_50",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Tamam / Anlaşıldı",
+      de: "Alles klar!",
+      alt: ["Alles klar", "Alles klar."],
+      example: {
+        de: "Wir treffen uns um fünf Uhr am Bahnhof. – Alles klar!",
+        tr: "Saat beşte istasyonda buluşuyoruz. – Tamam, anlaşıldı!"
+      }
+    },
+    {
+      id: "l6_51",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Bir saniye, lütfen",
+      de: "Einen Moment, bitte!",
+      alt: ["Einen Moment bitte", "Einen Moment, bitte", "Einen Moment bitte!"],
+      example: {
+        de: "Einen Moment, bitte! Ich hole schnell meinen Schlüssel.",
+        tr: "Bir saniye, lütfen! Hemen anahtarımı alıp geliyorum."
+      }
+    },
+    {
+      id: "l6_52",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Bugün",
+      de: "heute",
+      example: {
+        de: "Hast du heute Nachmittag Zeit für einen Kaffee?",
+        tr: "Bugün öğleden sonra bir kahve için vaktin var mı?"
+      }
+    },
+    {
+      id: "l6_53",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Hiç / ... değil (olumsuz artikel — eril/nötr)",
+      de: "kein",
+      hint: "Eril ve nötr isimler için olumsuz belirsiz artikel",
+      note: "Yalın halde eril (der) ve nötr (das) isimleri olumsuz yapar: kein Stift, kein Haus.",
+      example: {
+        de: "Das ist kein Haus, sondern ein kleines Hotel.",
+        tr: "Bu bir ev değil, küçük bir otel."
+      }
+    },
+    {
+      id: "l6_54",
+      category: "phrase",
+      lesson: "Ders 6",
+      tr: "Hiç / ... değil (olumsuz artikel — dişil/çoğul)",
+      de: "keine",
+      hint: "Dişil ve çoğul isimler için olumsuz belirsiz artikel",
+      note: "Dişil tekil (die) ve tüm çoğul isimleri olumsuz yapar: keine Wohnung, keine Zimmer.",
+      example: {
+        de: "Leider hat unsere Wohnung keine Terrasse.",
+        tr: "Ne yazık ki dairemizin terası yok."
       }
     }
   ]

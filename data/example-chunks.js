@@ -2187,5 +2187,81 @@ export const EXAMPLE_CHUNKS = {
   l6_37: [
     ["Ich lerne gern Fremdsprachen,", "Yabancı diller öğrenmeyi severim,"],
     ["zum Beispiel Deutsch und Englisch.", "örneğin Almanca ve İngilizce."]
+  ],
+  l6_38: [
+    ["Ich habe", "Okudum (sahibim/yaptım)"],
+    ["eine interessante Anzeige", "ilginç bir ilan"],
+    ["für eine Wohnung gelesen.", "bir daire için."]
+  ],
+  l6_39: [
+    ["Unsere Wohnung liegt", "Dairemiz bulunuyor"],
+    ["im fünften Stock,", "beşinci katta,"],
+    ["aber es gibt einen Aufzug.", "ama bir asansör var."]
+  ],
+  l6_40: [
+    ["Meine Brille liegt sicher", "Gözlüğüm güvende duruyor"],
+    ["in ihrem schwarzen Brillenetui.", "siyah gözlük kabının içinde."]
+  ],
+  l6_41: [
+    ["Das Auto steht abends", "Araba akşamları duruyor"],
+    ["immer in der Garage.", "her zaman garajda."]
+  ],
+  l6_42: [
+    ["Das Haus meiner Großeltern", "Büyükannemle büyükbabamın evi"],
+    ["hat einen großen Garten.", "büyük bir bahçeye sahip (var)."]
+  ],
+  l6_43: [
+    ["In der neuen Wohnung", "Yeni dairede"],
+    ["haben wir sehr schnelles Internet.", "çok hızlı internetimiz var."]
+  ],
+  l6_44: [
+    ["Der neue Mieter", "Yeni erkek kiracı"],
+    ["zieht nächste Woche", "gelecek hafta taşınıyor"],
+    ["in den dritten Stock ein.", "üçüncü kata."]
+  ],
+  l6_45: [
+    ["Im Sommer frühstücken wir", "Yazın kahvaltı yaparız"],
+    ["am liebsten draußen", "en çok dışarıda"],
+    ["auf der Terrasse.", "terasta."]
+  ],
+  l6_46: [
+    ["Viele Studenten wohnen zusammen", "Birçok üniversite öğrencisi birlikte oturuyor"],
+    ["in einer WG", "ortak bir evde"],
+    ["in der Stadtmitte.", "şehir merkezinde."]
+  ],
+  l6_47: [
+    ["Die Wohnung ist hell", "Daire aydınlık"],
+    ["und hat drei große Zimmer.", "ve üç büyük odası var."]
+  ],
+  l6_48: [
+    ["Ich schreibe die Adresse", "Adresi yazıyorum"],
+    ["schnell", "hızlıca"],
+    ["auf einen kleinen Zettel.", "küçük bir not kağıdına."]
+  ],
+  l6_49: [
+    ["Mein Zimmer hat", "Odamın var"],
+    ["ein großes Fenster", "büyük bir penceresi"],
+    ["mit Blick auf den Park.", "parka bakan."]
+  ],
+  l6_50: [
+    ["Wir treffen uns um fünf Uhr", "Saat beşte buluşuyoruz"],
+    ["am Bahnhof.", "istasyonda."],
+    ["– Alles klar!", "– Tamam, anlaşıldı!"]
+  ],
+  l6_51: [
+    ["Einen Moment, bitte!", "Bir saniye, lütfen!"],
+    ["Ich hole schnell meinen Schlüssel.", "Hemen anahtarımı alıp geliyorum."]
+  ],
+  l6_52: [
+    ["Hast du heute Nachmittag", "Bugün öğleden sonra ... var mı"],
+    ["Zeit für einen Kaffee?", "bir kahve için vaktin?"]
+  ],
+  l6_53: [
+    ["Das ist kein Haus,", "Bu bir ev değil,"],
+    ["sondern ein kleines Hotel.", "aksine küçük bir otel."]
+  ],
+  l6_54: [
+    ["Leider hat unsere Wohnung", "Ne yazık ki dairemizin"],
+    ["keine Terrasse.", "terası yok."]
   ]
 };
