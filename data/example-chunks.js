@@ -2568,5 +2568,125 @@ export const EXAMPLE_CHUNKS = {
   l7_57: [
     ["Im Wohnzimmer", "Oturma odasında"],
     ["steht ein bequemes Sofa.", "rahat bir kanepe duruyor."]
+  ],
+  l7_58: [
+    ["Dieser blaue Sessel", "Bu mavi tekli koltuk"],
+    ["ist wirklich sehr bequem.", "gerçekten çok rahat."]
+  ],
+  l7_59: [
+    ["Mein Bett steht", "Yatağım duruyor"],
+    ["direkt neben dem Fenster.", "doğrudan pencerenin yanında."]
+  ],
+  l7_60: [
+    ["Über dem Sofa", "Kanepenin üzerinde"],
+    ["hängt ein schönes Bild.", "güzel bir tablo asılı."]
+  ],
+  l7_61: [
+    ["Mein Bücherregal steht", "Kitaplığım duruyor"],
+    ["im Arbeitszimmer an der Wand.", "çalışma odasında duvarda."]
+  ],
+  l7_62: [
+    ["Ein guter Bürostuhl", "İyi bir büro sandalyesi"],
+    ["ist für langes Arbeiten wichtig.", "uzun çalışma için önemlidir."]
+  ],
+  l7_63: [
+    ["Auf der roten Couch", "Kırmızı kanepenin üzerinde"],
+    ["lese ich gern ein Buch.", "severek bir kitap okurum."]
+  ],
+  l7_64: [
+    ["Der Fernseher steht", "Televizyon duruyor"],
+    ["im Wohnzimmer auf dem Tisch.", "oturma odasında masanın üzerinde."]
+  ],
+  l7_65: [
+    ["Die weiße Gardine", "Beyaz perde"],
+    ["passt gut zum hellen Zimmer.", "aydınlık odaya iyi uyuyor."]
+  ],
+  l7_66: [
+    ["In der neuen Küche", "Yeni mutfakta"],
+    ["gibt es einen modernen Herd.", "modern bir ocak var."]
+  ],
+  l7_67: [
+    ["Auf dem Sofa", "Kanepenin üzerinde"],
+    ["liegen zwei weiche Kissen.", "iki yumuşak yastık duruyor."]
+  ],
+  l7_68: [
+    ["Mein großer Kleiderschrank", "Büyük elbise dolabım"],
+    ["steht im Schlafzimmer.", "yatak odasında duruyor."]
+  ],
+  l7_69: [
+    ["Die neuen Möbel", "Yeni mobilyalar"],
+    ["stehen schon im Flur.", "şimdiden koridorda duruyor."]
+  ],
+  l7_70: [
+    ["Auf dem Nachttisch", "Komodinin üzerinde"],
+    ["liegt mein Wecker.", "çalar saatim duruyor."]
+  ],
+  l7_71: [
+    ["Im Regal", "Rafta"],
+    ["stehen viele alte Fotos und Bücher.", "birçok eski fotoğraf ve kitap duruyor."]
+  ],
+  l7_72: [
+    ["Dieser alte Schrank", "Bu eski dolap"],
+    ["ist aus hellem Holz.", "açık renk ahşaptan yapılmış."]
+  ],
+  l7_73: [
+    ["Am Schreibtisch", "Çalışma masasında"],
+    ["lerne ich jeden Abend Deutsch.", "her akşam Almanca çalışıyorum."]
+  ],
+  l7_74: [
+    ["Mein neuer Schreibtischstuhl", "Yeni çalışma masası sandalyem"],
+    ["ist sehr bequem.", "çok rahat."]
+  ],
+  l7_75: [
+    ["Großvater liest", "Büyükbaba okur"],
+    ["abends gern im Sessel.", "akşamları severek tekli koltukta."]
+  ],
+  l7_76: [
+    ["Das neue Sofa", "Yeni kanepe"],
+    ["passt gut in unser Wohnzimmer.", "oturma odamıza iyi uyuyor."]
+  ],
+  l7_77: [
+    ["Im Bad hängt ein großer Spiegel", "Banyoda büyük bir ayna asılı"],
+    ["über dem Waschbecken.", "lavabonun üzerinde."]
+  ],
+  l7_78: [
+    ["Paul findet die alten Gardinen", "Paul eski perdeleri buluyor"],
+    ["ein bisschen spießig.", "biraz modası geçmiş."]
+  ],
+  l7_79: [
+    ["Die Tassen stehen", "Fincanlar duruyor"],
+    ["noch in der Spüle.", "hâlâ mutfak lavabosunda."]
+  ],
+  l7_80: [
+    ["Zwei große Pflanzen", "İki büyük bitki"],
+    ["stehen neben der Tür.", "kapının yanında duruyor."]
+  ],
+  l7_81: [
+    ["Die Stehlampe gibt", "Ayaklı lamba veriyor"],
+    ["am Abend ein warmes Licht.", "akşamları sıcak bir ışık."]
+  ],
+  l7_82: [
+    ["Am Küchentisch", "Mutfak masasının yanında"],
+    ["stehen vier braune Stühle.", "dört kahverengi sandalye duruyor."]
+  ],
+  l7_83: [
+    ["Im Wohnzimmer", "Oturma odasında"],
+    ["liegt ein weicher Teppich.", "yumuşak bir halı serili."]
+  ],
+  l7_84: [
+    ["Auf dem Tisch", "Masanın üzerinde"],
+    ["steht eine Vase mit Blumen.", "çiçekli bir vazo duruyor."]
+  ],
+  l7_85: [
+    ["Der alte Holzstuhl", "Eski ahşap sandalye"],
+    ["ist nach einer Stunde leider unbequem.", "bir saat sonra maalesef rahatsız oluyor."]
+  ],
+  l7_86: [
+    ["Die Waschmaschine steht", "Çamaşır makinesi duruyor"],
+    ["bei uns im Keller.", "bizde bodrumda."]
+  ],
+  l7_87: [
+    ["Dieser Schrank ist", "Bu dolap"],
+    ["für unser Zimmer leider zu groß.", "odamız için maalesef gereğinden çok büyük."]
   ]
 };

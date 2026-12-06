@@ -2,7 +2,7 @@ export const lesson07 = {
   id: "lesson_07",
   level: "A1",
   title: "Ders 7",
-  subtitle: "Yaşamak, odalar, daire özellikleri ve taşınma",
+  subtitle: "Yaşamak, odalar, mobilyalar ve taşınma",
   items: [
     // İsimler (Nomen)
     {
@@ -740,6 +740,399 @@ export const lesson07 = {
       example: {
         de: "Im Wohnzimmer steht ein bequemes Sofa.",
         tr: "Oturma odasında rahat bir kanepe duruyor."
+      }
+    },
+    {
+      id: "l7_58",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Rahat / Konforlu (oturma, giyim)",
+      de: "bequem",
+      hint: "Koltuk, yatak veya ayakkabı için rahat",
+      note: "Derecelendirme (Steigerung): bequem → bequemer → am bequemsten. Zıt anlamlısı: unbequem.",
+      example: {
+        de: "Dieser blaue Sessel ist wirklich sehr bequem.",
+        tr: "Bu mavi tekli koltuk gerçekten çok rahat."
+      }
+    },
+    {
+      id: "l7_59",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Yatak",
+      article: "das",
+      singular: "Bett",
+      plural: "Betten",
+      example: {
+        de: "Mein Bett steht direkt neben dem Fenster.",
+        tr: "Yatağım doğrudan pencerenin yanında duruyor."
+      }
+    },
+    {
+      id: "l7_60",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Resim / Tablo",
+      article: "das",
+      singular: "Bild",
+      plural: "Bilder",
+      example: {
+        de: "Über dem Sofa hängt ein schönes Bild.",
+        tr: "Kanepenin üzerinde güzel bir tablo asılı."
+      }
+    },
+    {
+      id: "l7_61",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Kitaplık",
+      article: "das",
+      singular: "Bücherregal",
+      plural: "Bücherregale",
+      example: {
+        de: "Mein Bücherregal steht im Arbeitszimmer an der Wand.",
+        tr: "Kitaplığım çalışma odasında duvarda duruyor."
+      }
+    },
+    {
+      id: "l7_62",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Büro sandalyesi / Ofis koltuğu",
+      article: "der",
+      singular: "Bürostuhl",
+      plural: "Bürostühle",
+      example: {
+        de: "Ein guter Bürostuhl ist für langes Arbeiten wichtig.",
+        tr: "İyi bir büro sandalyesi uzun çalışma için önemlidir."
+      }
+    },
+    {
+      id: "l7_63",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Kanepe / Divan (dişil)",
+      article: "die",
+      singular: "Couch",
+      plural: ["Couches", "Couchen"],
+      hint: "İngilizce kökenli eş anlamlı",
+      note: "Duden'a göre iki çoğul biçimi vardır: die Couches (yaygın) veya die Couchen. Eş anlamlısı: das Sofa.",
+      example: {
+        de: "Auf der roten Couch lese ich gern ein Buch.",
+        tr: "Kırmızı kanepenin üzerinde severek kitap okurum."
+      }
+    },
+    {
+      id: "l7_64",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Televizyon",
+      article: "der",
+      singular: "Fernseher",
+      plural: "Fernseher",
+      example: {
+        de: "Der Fernseher steht im Wohnzimmer auf dem Tisch.",
+        tr: "Televizyon oturma odasında masanın üzerinde duruyor."
+      }
+    },
+    {
+      id: "l7_65",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Perde / Tül perde",
+      article: "die",
+      singular: "Gardine",
+      plural: "Gardinen",
+      example: {
+        de: "Die weiße Gardine passt gut zum hellen Zimmer.",
+        tr: "Beyaz perde aydınlık odaya iyi uyuyor."
+      }
+    },
+    {
+      id: "l7_66",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Ocak / Fırınlı ocak",
+      article: "der",
+      singular: "Herd",
+      plural: "Herde",
+      example: {
+        de: "In der neuen Küche gibt es einen modernen Herd.",
+        tr: "Yeni mutfakta modern bir ocak var."
+      }
+    },
+    {
+      id: "l7_67",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Yastık / Minder",
+      article: "das",
+      singular: "Kissen",
+      plural: "Kissen",
+      example: {
+        de: "Auf dem Sofa liegen zwei weiche Kissen.",
+        tr: "Kanepenin üzerinde iki yumuşak yastık duruyor."
+      }
+    },
+    {
+      id: "l7_68",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Elbise dolabı / Gardırop",
+      article: "der",
+      singular: "Kleiderschrank",
+      plural: "Kleiderschränke",
+      example: {
+        de: "Mein großer Kleiderschrank steht im Schlafzimmer.",
+        tr: "Büyük elbise dolabım yatak odasında duruyor."
+      }
+    },
+    {
+      id: "l7_69",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Mobilya (genellikle çoğul)",
+      article: "das",
+      singular: "Möbel",
+      plural: "Möbel",
+      note: "Çoğunlukla çoğul (die Möbel) olarak kullanılır; tek bir parça için 'das Möbelstück' denir.",
+      example: {
+        de: "Die neuen Möbel stehen schon im Flur.",
+        tr: "Yeni mobilyalar şimdiden koridorda duruyor."
+      }
+    },
+    {
+      id: "l7_70",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Komodin",
+      article: "der",
+      singular: "Nachttisch",
+      plural: "Nachttische",
+      example: {
+        de: "Auf dem Nachttisch liegt mein Wecker.",
+        tr: "Komodinin üzerinde çalar saatim duruyor."
+      }
+    },
+    {
+      id: "l7_71",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Raf",
+      article: "das",
+      singular: "Regal",
+      plural: "Regale",
+      example: {
+        de: "Im Regal stehen viele alte Fotos und Bücher.",
+        tr: "Rafta birçok eski fotoğraf ve kitap duruyor."
+      }
+    },
+    {
+      id: "l7_72",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Dolap",
+      article: "der",
+      singular: "Schrank",
+      plural: "Schränke",
+      example: {
+        de: "Dieser alte Schrank ist aus hellem Holz.",
+        tr: "Bu eski dolap açık renk ahşaptan yapılmış."
+      }
+    },
+    {
+      id: "l7_73",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Çalışma masası",
+      article: "der",
+      singular: "Schreibtisch",
+      plural: "Schreibtische",
+      example: {
+        de: "Am Schreibtisch lerne ich jeden Abend Deutsch.",
+        tr: "Çalışma masasında her akşam Almanca çalışıyorum."
+      }
+    },
+    {
+      id: "l7_74",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Çalışma masası sandalyesi",
+      article: "der",
+      singular: "Schreibtischstuhl",
+      plural: "Schreibtischstühle",
+      example: {
+        de: "Mein neuer Schreibtischstuhl ist sehr bequem.",
+        tr: "Yeni çalışma masası sandalyem çok rahat."
+      }
+    },
+    {
+      id: "l7_75",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Tekli koltuk",
+      article: "der",
+      singular: "Sessel",
+      plural: "Sessel",
+      example: {
+        de: "Großvater liest abends gern im Sessel.",
+        tr: "Büyükbaba akşamları severek tekli koltukta okur."
+      }
+    },
+    {
+      id: "l7_76",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Kanepe (nötr)",
+      article: "das",
+      singular: "Sofa",
+      plural: "Sofas",
+      hint: "İki heceli yaygın eş anlamlı",
+      note: "Eş anlamlısı: die Couch.",
+      example: {
+        de: "Das neue Sofa passt gut in unser Wohnzimmer.",
+        tr: "Yeni kanepe oturma odamıza iyi uyuyor."
+      }
+    },
+    {
+      id: "l7_77",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Ayna",
+      article: "der",
+      singular: "Spiegel",
+      plural: "Spiegel",
+      example: {
+        de: "Im Bad hängt ein großer Spiegel über dem Waschbecken.",
+        tr: "Banyoda lavabonun üzerinde büyük bir ayna asılı."
+      }
+    },
+    {
+      id: "l7_78",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Modası geçmiş / Tutucu",
+      de: "spießig",
+      note: "Derecelendirme (Steigerung): spießig → spießiger → am spießigsten.",
+      example: {
+        de: "Paul findet die alten Gardinen ein bisschen spießig.",
+        tr: "Paul eski perdeleri biraz modası geçmiş buluyor."
+      }
+    },
+    {
+      id: "l7_79",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Mutfak lavabosu / Evye",
+      article: "die",
+      singular: "Spüle",
+      plural: "Spülen",
+      example: {
+        de: "Die Tassen stehen noch in der Spüle.",
+        tr: "Fincanlar hâlâ mutfak lavabosunda duruyor."
+      }
+    },
+    {
+      id: "l7_80",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Durmak / Ayakta durmak",
+      de: "stehen",
+      note: "Düzensiz fiil (du stehst, er/sie/es steht). Temel biçimler: steht · stand · hat gestanden (Güney Almanya ve Avusturya'da 'ist gestanden').",
+      example: {
+        de: "Zwei große Pflanzen stehen neben der Tür.",
+        tr: "İki büyük bitki kapının yanında duruyor."
+      }
+    },
+    {
+      id: "l7_81",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Ayaklı lamba / Lambader",
+      article: "die",
+      singular: "Stehlampe",
+      plural: "Stehlampen",
+      example: {
+        de: "Die Stehlampe gibt am Abend ein warmes Licht.",
+        tr: "Ayaklı lamba akşamları sıcak bir ışık veriyor."
+      }
+    },
+    {
+      id: "l7_82",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Sandalye",
+      article: "der",
+      singular: "Stuhl",
+      plural: "Stühle",
+      example: {
+        de: "Am Küchentisch stehen vier braune Stühle.",
+        tr: "Mutfak masasının yanında dört kahverengi sandalye duruyor."
+      }
+    },
+    {
+      id: "l7_83",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Halı",
+      article: "der",
+      singular: "Teppich",
+      plural: "Teppiche",
+      example: {
+        de: "Im Wohnzimmer liegt ein weicher Teppich.",
+        tr: "Oturma odasında yumuşak bir halı serili."
+      }
+    },
+    {
+      id: "l7_84",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Masa",
+      article: "der",
+      singular: "Tisch",
+      plural: "Tische",
+      example: {
+        de: "Auf dem Tisch steht eine Vase mit Blumen.",
+        tr: "Masanın üzerinde çiçekli bir vazo duruyor."
+      }
+    },
+    {
+      id: "l7_85",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Rahatsız / Rahat değil (oturma, giyim)",
+      de: "unbequem",
+      hint: "Koltuk, sandalye veya yatak için rahatsız",
+      note: "Derecelendirme (Steigerung): unbequem → unbequemer → am unbequemsten. Zıt anlamlısı: bequem.",
+      example: {
+        de: "Der alte Holzstuhl ist nach einer Stunde leider unbequem.",
+        tr: "Eski ahşap sandalye bir saat sonra maalesef rahatsız oluyor."
+      }
+    },
+    {
+      id: "l7_86",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Çamaşır makinesi",
+      article: "die",
+      singular: "Waschmaschine",
+      plural: "Waschmaschinen",
+      example: {
+        de: "Die Waschmaschine steht bei uns im Keller.",
+        tr: "Çamaşır makinesi bizde bodrumda duruyor."
+      }
+    },
+    {
+      id: "l7_87",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Aşırı / Fazla / Gereğinden çok",
+      de: "zu",
+      hint: "Sıfatın önünde 'gereğinden fazla' anlamı katar",
+      note: "Sıfat veya zarfın önünde 'gereğinden fazla / aşırı' anlamı verir (zu teuer, zu klein, zu laut). Ayrıca Dativ (-e / -de / -den) alan bir edattır (zum Bahnhof, zur Arbeit).",
+      example: {
+        de: "Dieser Schrank ist für unser Zimmer leider zu groß.",
+        tr: "Bu dolap odamız için maalesef gereğinden çok büyük."
       }
     }
   ]
