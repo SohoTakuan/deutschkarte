@@ -975,6 +975,61 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_compound_words",
+    category: "general",
+    wide: true,
+    level: "A1",
+    badge: "Sözcük Yapımı",
+    title: "Birleşik Sözcükler (das Kompositum) ve Artikel Kuralı",
+    summary:
+      "Almancada iki veya daha fazla sözcük birleştirilerek yeni anlamlı birleşik sözcükler (das Kompositum) kurulur. Sonda yer alan temel sözcük, birleşik sözcüğün hem sözcük türünü hem de artikelini belirler; baştaki belirleyici sözcük (isim, fiil kökü veya sıfat) ise anlamı ayrıntılandırır.",
+    table: {
+      headers: ["Bileşenler (Belirleyici + Temel)", "Birleşik Sözcük", "Anlam & Yapı"],
+      rows: [
+        [
+          "der Spiegel + [[der]] Schrank",
+          "[[der]] Spiegelschrank",
+          "Aynalı dolap (isim + isim)"
+        ],
+        [
+          "die Küche + [[der]] Schrank",
+          "[[der]] Küche[[n]]schrank",
+          "Mutfak dolabı (-e sonrası -n kaynaştırma sesi)"
+        ],
+        [
+          "das Schlafzimmer + [[der]] Schrank",
+          "[[der]] Schlafzimmerschrank",
+          "Yatak odası dolabı"
+        ],
+        [
+          "die Bücher + [[der]] Schrank",
+          "[[der]] Bücherschrank",
+          "Kitap dolabı / kitaplık"
+        ],
+        [
+          "schlafen + [[das]] Zimmer",
+          "[[das]] Schlafzimmer",
+          "Yatak odası (fiil kökü + isim)"
+        ],
+        [
+          "tanken + [[die]] Stelle",
+          "[[die]] Tankstelle",
+          "Benzin istasyonu (fiil kökü + isim)"
+        ],
+        [
+          "hoch + [[das]] Haus",
+          "[[das]] Hochhaus",
+          "Gökdelen (sıfat + isim)"
+        ]
+      ]
+    },
+    tip: "Altın kural: Birleşik ismin artikeli her zaman EN SONDAKİ temel sözcüğün artikelidir (die Küche + der Schrank → der Küchenschrank). İki sözcük arasında bazen -n-, -s-, -es-, -ens- veya -er- kaynaştırma sesi gelebilir; bunları ayrı kural olarak ezberlemek yerine sözcüğü bütün hâlinde öğrenmek yeterlidir.",
+    example: {
+      de: "Der Küchenschrank ist neu und das Schlafzimmer ist sehr ruhig.",
+      tr: "Mutfak dolabı yeni ve yatak odası çok sakin."
+    }
+  },
+  {
     id: "note_adjectives_sein",
     category: "general",
     level: "A1",
