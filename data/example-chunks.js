@@ -2456,5 +2456,117 @@ export const EXAMPLE_CHUNKS = {
   l7_30: [
     ["Vielleicht fahren wir", "Belki gideriz"],
     ["am Wochenende zusammen ans Meer.", "hafta sonu birlikte denize."]
+  ],
+  l7_31: [
+    ["Mein Arbeitszimmer", "Çalışma odam"],
+    ["hat einen großen Schreibtisch.", "büyük bir çalışma masasına sahip."]
+  ],
+  l7_32: [
+    ["Unser Bad ist klein,", "Banyomuz küçük,"],
+    ["aber sehr modern.", "ama çok modern."]
+  ],
+  l7_33: [
+    ["Das Badezimmer liegt", "Banyo (odası) bulunuyor"],
+    ["direkt neben dem Schlafzimmer.", "doğrudan yatak odasının yanında."]
+  ],
+  l7_34: [
+    ["Im Keller", "Bodrumda"],
+    ["ist es ohne Licht", "ışıksızken"],
+    ["sehr dunkel.", "çok karanlık."]
+  ],
+  l7_35: [
+    ["Es gibt", "Var / Bulunuyor"],
+    ["in der Wohnung", "dairede"],
+    ["drei helle Zimmer.", "üç aydınlık oda."]
+  ],
+  l7_36: [
+    ["Das Fenster im Wohnzimmer", "Oturma odasındaki pencere"],
+    ["ist sehr groß.", "çok büyük."]
+  ],
+  l7_37: [
+    ["Im Flur", "Koridorda"],
+    ["hängen unsere Jacken", "ceketlerimiz asılı"],
+    ["an der Wand.", "duvarda."]
+  ],
+  l7_38: [
+    ["Hallo, ich bin Lukas.", "Merhaba, ben Lukas."],
+    ["— Freut mich.", "— Memnun oldum."]
+  ],
+  l7_39: [
+    ["Unser Wohnzimmer ist", "Oturma odamız"],
+    ["abends besonders gemütlich.", "akşamları özellikle sıcak ve konforludur."]
+  ],
+  l7_40: [
+    ["Die Küche ist", "Mutfak"],
+    ["dank des großen Fensters", "büyük pencere sayesinde"],
+    ["sehr hell.", "çok aydınlık."]
+  ],
+  l7_41: [
+    ["Die Miete für diese Wohnung", "Bu dairenin kirası"],
+    ["ist leider sehr hoch.", "maalesef çok yüksek."]
+  ],
+  l7_42: [
+    ["Der Interessent", "İlgilenen aday (erkek)"],
+    ["besichtigt heute die Wohnung.", "bugün daireyi geziyor."]
+  ],
+  l7_43: [
+    ["Die Interessentin", "İlgilenen aday (kadın)"],
+    ["stellt viele Fragen zur Miete.", "kira hakkında birçok soru soruyor."]
+  ],
+  l7_44: [
+    ["Unsere Fahrräder", "Bisikletlerimiz"],
+    ["stehen sicher im Keller.", "bodrumda güvenle duruyor."]
+  ],
+  l7_45: [
+    ["In der Küche", "Mutfakta"],
+    ["kochen wir jeden Abend zusammen.", "her akşam birlikte yemek pişiriyoruz."]
+  ],
+  l7_46: [
+    ["Der Weg zur U-Bahn", "Metroya giden yol"],
+    ["ist zum Glück sehr kurz.", "neyse ki çok kısa."]
+  ],
+  l7_47: [
+    ["Unser Flur ist schmal,", "Koridorumuz dar,"],
+    ["aber ziemlich lang.", "ama oldukça uzun."]
+  ],
+  l7_48: [
+    ["An der Hauptstraße", "Ana cadde kenarında"],
+    ["ist es tagsüber oft sehr laut.", "gündüzleri sık sık çok gürültülü oluyor."]
+  ],
+  l7_49: [
+    ["Wir zahlen achthundert Euro Miete", "Sekiz yüz euro kira ödüyoruz"],
+    ["im Monat.", "ayda."]
+  ],
+  l7_50: [
+    ["Die Kinder essen", "Çocuklar yer"],
+    ["im Restaurant gern Pommes frites.", "restoranda severek patates kızartması."]
+  ],
+  l7_51: [
+    ["Die helle Wohnung", "Aydınlık daire"],
+    ["hat siebzig Quadratmeter.", "yetmiş metrekare büyüklüğünde."]
+  ],
+  l7_52: [
+    ["Unsere Straße liegt am Stadtrand", "Sokağımız şehir kenarında bulunuyor"],
+    ["und ist sehr ruhig.", "ve çok sakin."]
+  ],
+  l7_53: [
+    ["Das Schlafzimmer liegt ruhig", "Yatak odası sakin tarafta bulunuyor"],
+    ["zum Garten.", "bahçeye doğru."]
+  ],
+  l7_54: [
+    ["Vom Balkon aus", "Balkondan"],
+    ["kann man die Berge sehen.", "dağları görmek mümkün."]
+  ],
+  l7_55: [
+    ["Wir sitzen am Abend", "Akşamları oturuyoruz"],
+    ["oft zusammen auf dem Sofa.", "sık sık birlikte kanepede."]
+  ],
+  l7_56: [
+    ["Ohne Teppich und Lampen", "Halısız ve lambasız"],
+    ["wirkt das Zimmer ungemütlich.", "oda konforsuz görünüyor."]
+  ],
+  l7_57: [
+    ["Im Wohnzimmer", "Oturma odasında"],
+    ["steht ein bequemes Sofa.", "rahat bir kanepe duruyor."]
   ]
 };

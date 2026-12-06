@@ -2,7 +2,7 @@ export const lesson07 = {
   id: "lesson_07",
   level: "A1",
   title: "Ders 7",
-  subtitle: "Yaşamak, ev arkadaşlığı ve taşınma",
+  subtitle: "Yaşamak, odalar, daire özellikleri ve taşınma",
   items: [
     // İsimler (Nomen)
     {
@@ -389,6 +389,357 @@ export const lesson07 = {
       example: {
         de: "Vielleicht fahren wir am Wochenende zusammen ans Meer.",
         tr: "Belki hafta sonu birlikte denize gideriz."
+      }
+    },
+    {
+      id: "l7_31",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Çalışma odası",
+      article: "das",
+      singular: "Arbeitszimmer",
+      plural: "Arbeitszimmer",
+      example: {
+        de: "Mein Arbeitszimmer hat einen großen Schreibtisch.",
+        tr: "Çalışma odamda büyük bir çalışma masası var."
+      }
+    },
+    {
+      id: "l7_32",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Banyo (kısa ad)",
+      article: "das",
+      singular: "Bad",
+      plural: "Bäder",
+      hint: "Tek heceli kısa biçim",
+      note: "Daha kısa, yaygın adlandırmadır; uzun biçimi 'das Badezimmer' kelimesidir.",
+      example: {
+        de: "Unser Bad ist klein, aber sehr modern.",
+        tr: "Banyomuz küçük ama çok modern."
+      }
+    },
+    {
+      id: "l7_33",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Banyo (banyo odası)",
+      article: "das",
+      singular: "Badezimmer",
+      plural: "Badezimmer",
+      hint: "İki kelimeden oluşan uzun biçim",
+      note: "Uzun ve resmî biçimdir; günlük dilde kısaca 'das Bad' da denir.",
+      example: {
+        de: "Das Badezimmer liegt direkt neben dem Schlafzimmer.",
+        tr: "Banyo (odası) doğrudan yatak odasının yanında bulunuyor."
+      }
+    },
+    {
+      id: "l7_34",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Karanlık / Koyu",
+      de: "dunkel",
+      note: "Derecelendirme (Steigerung): dunkel → dunkler → am dunkelsten (karşılaştırmada sondaki -e- düşer).",
+      example: {
+        de: "Im Keller ist es ohne Licht sehr dunkel.",
+        tr: "Bodrumda ışıksızken ortam çok karanlık."
+      }
+    },
+    {
+      id: "l7_35",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Var / Bulunuyor (genel varlık ifadesi)",
+      de: "Es gibt",
+      alt: ["es gibt", "Es gibt ..."],
+      hint: "Genel varlık bildiren kalıp",
+      note: "Her zaman Akkusativ (-i Hâli) ile kullanılır: Es gibt einen Balkon / eine Küche / ein Wohnzimmer / viele Fenster.",
+      example: {
+        de: "Es gibt in der Wohnung drei helle Zimmer.",
+        tr: "Dairede üç aydınlık oda var."
+      }
+    },
+    {
+      id: "l7_36",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Pencere",
+      article: "das",
+      singular: "Fenster",
+      plural: "Fenster",
+      example: {
+        de: "Das Fenster im Wohnzimmer ist sehr groß.",
+        tr: "Oturma odasındaki pencere çok büyük."
+      }
+    },
+    {
+      id: "l7_37",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Koridor / Antre",
+      article: "der",
+      singular: "Flur",
+      plural: "Flure",
+      example: {
+        de: "Im Flur hängen unsere Jacken an der Wand.",
+        tr: "Koridorda ceketlerimiz duvarda asılı."
+      }
+    },
+    {
+      id: "l7_38",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Memnun oldum.",
+      de: "Freut mich.",
+      alt: ["Freut mich", "Das freut mich.", "Es freut mich."],
+      example: {
+        de: "Hallo, ich bin Lukas. — Freut mich.",
+        tr: "Merhaba, ben Lukas. — Memnun oldum."
+      }
+    },
+    {
+      id: "l7_39",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Rahat / Sıcak ve konforlu",
+      de: "gemütlich",
+      note: "Derecelendirme (Steigerung): gemütlich → gemütlicher → am gemütlichsten. Zıt anlamlısı: ungemütlich.",
+      example: {
+        de: "Unser Wohnzimmer ist abends besonders gemütlich.",
+        tr: "Oturma odamız akşamları özellikle sıcak ve konforludur."
+      }
+    },
+    {
+      id: "l7_40",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Aydınlık / Açık (renk)",
+      de: "hell",
+      note: "Derecelendirme (Steigerung): hell → heller → am hellsten. Zıt anlamlısı: dunkel.",
+      example: {
+        de: "Die Küche ist dank des großen Fensters sehr hell.",
+        tr: "Mutfak büyük pencere sayesinde çok aydınlık."
+      }
+    },
+    {
+      id: "l7_41",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Yüksek",
+      de: "hoch",
+      note: "Düzensiz derecelendirme (Steigerung): hoch → höher → am höchsten. İsim önünde çekimlendiğinde c düşer: ein hohes Haus.",
+      example: {
+        de: "Die Miete für diese Wohnung ist leider sehr hoch.",
+        tr: "Bu dairenin kirası maalesef çok yüksek."
+      }
+    },
+    {
+      id: "l7_42",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "İlgilenen kişi / Aday (erkek)",
+      article: "der",
+      singular: "Interessent",
+      plural: "Interessenten",
+      note: "Zayıf isim (n-Deklination): Nominativ (Yalın) der Interessent, Akkusativ (-i Hâli) den Interessenten, Dativ (-e / -de / -den) dem Interessenten. Kadın biçimi: die Interessentin.",
+      example: {
+        de: "Der Interessent besichtigt heute die Wohnung.",
+        tr: "İlgilenen aday (erkek) bugün daireyi geziyor."
+      }
+    },
+    {
+      id: "l7_43",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "İlgilenen kişi / Aday (kadın)",
+      article: "die",
+      singular: "Interessentin",
+      plural: "Interessentinnen",
+      note: "Kadın aday/ilgilenen kişi; erkek biçimi: der Interessent.",
+      example: {
+        de: "Die Interessentin stellt viele Fragen zur Miete.",
+        tr: "İlgilenen aday (kadın) kira hakkında birçok soru soruyor."
+      }
+    },
+    {
+      id: "l7_44",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Bodrum / Kiler",
+      article: "der",
+      singular: "Keller",
+      plural: "Keller",
+      example: {
+        de: "Unsere Fahrräder stehen sicher im Keller.",
+        tr: "Bisikletlerimiz bodrumda güvenle duruyor."
+      }
+    },
+    {
+      id: "l7_45",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Mutfak",
+      article: "die",
+      singular: "Küche",
+      plural: "Küchen",
+      example: {
+        de: "In der Küche kochen wir jeden Abend zusammen.",
+        tr: "Mutfakta her akşam birlikte yemek pişiriyoruz."
+      }
+    },
+    {
+      id: "l7_46",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Kısa",
+      de: "kurz",
+      note: "Derecelendirme (Steigerung): kurz → kürzer → am kürzesten.",
+      example: {
+        de: "Der Weg zur U-Bahn ist zum Glück sehr kurz.",
+        tr: "Metroya giden yol neyse ki çok kısa."
+      }
+    },
+    {
+      id: "l7_47",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Uzun",
+      de: "lang",
+      note: "Derecelendirme (Steigerung): lang → länger → am längsten.",
+      example: {
+        de: "Unser Flur ist schmal, aber ziemlich lang.",
+        tr: "Koridorumuz dar ama oldukça uzun."
+      }
+    },
+    {
+      id: "l7_48",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Gürültülü / Yüksek sesli",
+      de: "laut",
+      note: "Derecelendirme (Steigerung): laut → lauter → am lautesten. Zıt anlamlısı: leise / ruhig.",
+      example: {
+        de: "An der Hauptstraße ist es tagsüber oft sehr laut.",
+        tr: "Ana cadde kenarında gündüzleri sık sık çok gürültülü oluyor."
+      }
+    },
+    {
+      id: "l7_49",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Ay (takvim ayı)",
+      article: "der",
+      singular: "Monat",
+      plural: "Monate",
+      example: {
+        de: "Wir zahlen achthundert Euro Miete im Monat.",
+        tr: "Ayda sekiz yüz euro kira ödüyoruz."
+      }
+    },
+    {
+      id: "l7_50",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Patates kızartması",
+      article: "nur Pl.",
+      singular: null,
+      plural: ["Pommes frites", "Pommes"],
+      onlyPlural: true,
+      note: "Fransızca kökenlidir ve Almancada yalnızca çoğul (nur Plural) olarak kullanılır: die Pommes frites (kısaca: die Pommes).",
+      example: {
+        de: "Die Kinder essen im Restaurant gern Pommes frites.",
+        tr: "Çocuklar restoranda severek patates kızartması yer."
+      }
+    },
+    {
+      id: "l7_51",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Metrekare",
+      article: "der",
+      singular: "Quadratmeter",
+      plural: "Quadratmeter",
+      note: "Kısaltması (Abkürzung): qm veya m².",
+      example: {
+        de: "Die helle Wohnung hat siebzig Quadratmeter.",
+        tr: "Aydınlık daire yetmiş metrekare büyüklüğünde."
+      }
+    },
+    {
+      id: "l7_52",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Sakin / Sessiz",
+      de: "ruhig",
+      note: "Derecelendirme (Steigerung): ruhig → ruhiger → am ruhigsten.",
+      example: {
+        de: "Unsere Straße liegt am Stadtrand und ist sehr ruhig.",
+        tr: "Sokağımız şehir kenarında bulunuyor ve çok sakin."
+      }
+    },
+    {
+      id: "l7_53",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Yatak odası",
+      article: "das",
+      singular: "Schlafzimmer",
+      plural: "Schlafzimmer",
+      example: {
+        de: "Das Schlafzimmer liegt ruhig zum Garten.",
+        tr: "Yatak odası bahçeye bakan sakin tarafta bulunuyor."
+      }
+    },
+    {
+      id: "l7_54",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Görmek",
+      de: "sehen",
+      alt: ["etwas sehen", "jemanden sehen"],
+      note: "Düzensiz fiil (e → ie) (+ Akkusativ (-i Hâli): jemanden/etwas sehen): du siehst, er/sie/es sieht. Temel biçimler: sieht · sah · hat gesehen.",
+      example: {
+        de: "Vom Balkon aus kann man die Berge sehen.",
+        tr: "Balkondan dağları görmek mümkün."
+      }
+    },
+    {
+      id: "l7_55",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Oturmak (koltukta / masada)",
+      de: "sitzen",
+      hint: "Fiziksel olarak oturmak (ikamet etmek değil)",
+      note: "Düzensiz fiil (du sitzt, er/sie/es sitzt). İkamet etmek anlamındaki 'wohnen' ile karıştırmayın. Temel biçimler: sitzt · saß · hat gesessen.",
+      example: {
+        de: "Wir sitzen am Abend oft zusammen auf dem Sofa.",
+        tr: "Akşamları sık sık birlikte kanepede oturuyoruz."
+      }
+    },
+    {
+      id: "l7_56",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Konforsuz / Rahatsız",
+      de: "ungemütlich",
+      note: "Derecelendirme (Steigerung): ungemütlich → ungemütlicher → am ungemütlichsten. Zıt anlamlısı: gemütlich.",
+      example: {
+        de: "Ohne Teppich und Lampen wirkt das Zimmer ungemütlich.",
+        tr: "Halısız ve lambasız oda konforsuz görünüyor."
+      }
+    },
+    {
+      id: "l7_57",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Oturma odası / Salon",
+      article: "das",
+      singular: "Wohnzimmer",
+      plural: "Wohnzimmer",
+      example: {
+        de: "Im Wohnzimmer steht ein bequemes Sofa.",
+        tr: "Oturma odasında rahat bir kanepe duruyor."
       }
     }
   ]
