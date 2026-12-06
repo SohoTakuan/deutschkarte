@@ -495,6 +495,7 @@ const runtime = {
   currentDirection: "tr-de",
   currentOptions: [],
   answered: false,
+  lastWrongSnapshot: null,
   typoRetryUsed: false,
   selectedArticle: null,
   lastWordId: null,
@@ -2042,6 +2043,7 @@ function advanceAfterAnswer() {
 }
 
 function showNextCard({ preserveWord = false } = {}) {
+  runtime.lastWrongSnapshot = null;
   closeDictExamplePopover();
   const target = getEffectiveRoundTarget();
   if (target > 0 && runtime.roundAnswered >= target) {
@@ -3334,6 +3336,28 @@ function recordCardReview(
 function finalizeTurn(word, isCorrect, details) {
   const inTimedRound = getEffectiveRoundTarget() > 0;
   const inDueMode = appState.settings.mode === "due";
+  const todayKey = getLocalDateKey();
+  runtime.lastWrongSnapshot = !isCorrect
+    ? {
+        wordId: word.id,
+        card: appState.cards[word.id] ? { ...appState.cards[word.id] } : null,
+        mistake: appState.mistakes[word.id] ? { ...appState.mistakes[word.id] } : null,
+        hadMistakeClearedAt: Object.prototype.hasOwnProperty.call(
+          appState.mistakeClearedAt,
+          word.id
+        ),
+        mistakeClearedAtValue: appState.mistakeClearedAt[word.id],
+        sessionAnswered: runtime.sessionAnswered,
+        sessionStreak: runtime.sessionStreak,
+        roundAnswered: runtime.roundAnswered,
+        hadInRoundCorrect: runtime.roundCorrectWordIds.has(word.id),
+        totalAnswered: appState.progress.totalAnswered,
+        daily: { ...normalizeDailyState(appState.daily) },
+        todayKey,
+        todayHistoryCount: appState.dailyHistory[todayKey],
+        dailyDue: inDueMode ? { ...normalizeDailyDueState(appState.dailyDue) } : null
+      }
+    : null;
   runtime.answered = true;
   runtime.sessionAnswered += 1;
   if (inTimedRound) {
@@ -3515,6 +3539,91 @@ function finalizeTurn(word, isCorrect, details) {
     renderDictionary();
   }
   aiTutor?.refreshContext();
+}
+
+function undoLastWrongAnswer() {
+  if (
+    !runtime.answered ||
+    !runtime.currentWord ||
+    !runtime.lastWrongSnapshot ||
+    runtime.lastWrongSnapshot.wordId !== runtime.currentWord.id
+  ) {
+    return false;
+  }
+
+  const snap = runtime.lastWrongSnapshot;
+  runtime.lastWrongSnapshot = null;
+  const wordId = snap.wordId;
+
+  if (snap.card) {
+    appState.cards[wordId] = { ...snap.card };
+  } else {
+    delete appState.cards[wordId];
+  }
+
+  if (snap.mistake) {
+    appState.mistakes[wordId] = { ...snap.mistake };
+    if (snap.hadMistakeClearedAt) {
+      appState.mistakeClearedAt[wordId] = snap.mistakeClearedAtValue;
+    } else {
+      delete appState.mistakeClearedAt[wordId];
+    }
+  } else {
+    delete appState.mistakes[wordId];
+    appState.mistakeClearedAt[wordId] = Math.max(
+      snap.mistakeClearedAtValue || 0,
+      Date.now()
+    );
+  }
+
+  runtime.sessionAnswered = snap.sessionAnswered;
+  runtime.sessionStreak = snap.sessionStreak;
+  runtime.roundAnswered = snap.roundAnswered;
+  if (snap.hadInRoundCorrect) {
+    runtime.roundCorrectWordIds.add(wordId);
+  }
+  appState.progress.totalAnswered = snap.totalAnswered;
+  appState.daily = { ...snap.daily };
+  if (snap.todayHistoryCount === undefined) {
+    delete appState.dailyHistory[snap.todayKey];
+  } else {
+    appState.dailyHistory[snap.todayKey] = snap.todayHistoryCount;
+  }
+  if (snap.dailyDue) {
+    appState.dailyDue = { ...snap.dailyDue };
+  }
+
+  saveState({ sync: true });
+  updateTopControls();
+  updateRoundProgressBar();
+  renderCardBoxPips(wordId);
+
+  els.studyCard.classList.toggle(
+    "is-mastered-box5",
+    isCardBox5Mastered(appState.cards[wordId])
+  );
+
+  if (els.btnNext) {
+    els.btnNext.textContent = shouldTriggerDueSummary()
+      ? "Günlük özeti gör"
+      : shouldTriggerRoundSummary()
+        ? "Tur özetini gör"
+        : "Sonraki kart";
+  }
+
+  const undoMsg = snap.card
+    ? `Yanlış geri alındı (F10) · Kart önceki durumuna döndürüldü (Kutu ${snap.card.box}).`
+    : "Yanlış geri alındı (F10) · Kart önceki durumuna döndürüldü.";
+  if (els.feedbackMistakeStatus) {
+    els.feedbackMistakeStatus.textContent = undoMsg;
+    els.feedbackMistakeStatus.hidden = false;
+  }
+  announce(undoMsg);
+  if (runtime.activeTab === "dictionary") {
+    renderDictionary();
+  }
+  aiTutor?.refreshContext();
+  return true;
 }
 
 function resetAiCoachUI(word = null) {
@@ -6585,6 +6694,24 @@ function bindEvents() {
     }
 
     if (runtime.activeTab !== "study" || !runtime.currentWord) {
+      return;
+    }
+
+    if (
+      e.key === "F10" &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.shiftKey
+    ) {
+      if (
+        runtime.answered &&
+        runtime.lastWrongSnapshot &&
+        runtime.lastWrongSnapshot.wordId === runtime.currentWord.id
+      ) {
+        e.preventDefault();
+        undoLastWrongAnswer();
+      }
       return;
     }
 
