@@ -1038,6 +1038,46 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_zu_adjective",
+    category: "general",
+    wide: true,
+    level: "A1",
+    badge: "Sıfatlar",
+    title: "Derecelendirme: zu + Sıfat (Gereğinden Fazla)",
+    summary:
+      "Bir sıfatın hemen önüne 'zu' getirildiğinde bir şeyin ölçüsünün, büyüklüğünün veya yoğunluğunun uygun, yeterli ya da kabul edilebilir olmadığı anlatılır ('gereğinden fazla / aşırı ...'). Olumlu yoğunluk bildiren 'sehr' (çok) ile karıştırmayın: 'sehr groß' tarafsız/olumlu, 'zu groß' ise uyumsuzluk taşır.",
+    table: {
+      headers: ["Kalıp", "Örnek Cümle", "Taşıdığı Anlam"],
+      rows: [
+        [
+          "[[zu]] + klein",
+          "Das Haus ist schön, aber es ist [[zu]] klein.",
+          "Gereğinden fazla küçük (ihtiyaca yetmiyor)."
+        ],
+        [
+          "[[zu]] + groß",
+          "Das Haus ist schön, aber es ist [[zu]] groß.",
+          "Gereğinden fazla büyük (uygun değil)."
+        ],
+        [
+          "[[zu]] + teuer",
+          "Das Haus ist [[zu]] teuer.",
+          "Ölçüsüz pahalı veya bütçe yetmiyor."
+        ],
+        [
+          "[[sehr]] ↔ [[zu]]",
+          "Die Wohnung ist [[sehr]] groß. ↔ Die Wohnung ist [[zu]] groß.",
+          "sehr = çok (olumlu/tarafsız) · zu = aşırı (uygun değil)."
+        ]
+      ]
+    },
+    tip: "İki olası anlam: 'Das Haus ist zu teuer' hem (1) fiyatın ölçüsüz yüksek olduğunu hem de (2) fiyat normal olsa bile bütçenin yetmediğini anlatabilir. 'zu' her zaman sıfatın hemen önüne gelir.",
+    example: {
+      de: "Das Haus ist schön, aber es ist zu groß und leider zu teuer.",
+      tr: "Ev güzel ama gereğinden fazla büyük ve maalesef aşırı pahalı."
+    }
+  },
+  {
     id: "note_sentence_order",
     category: "general",
     level: "A1",
