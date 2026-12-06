@@ -998,6 +998,46 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_negation_nicht",
+    category: "general",
+    wide: true,
+    level: "A1",
+    badge: "Olumsuzluk",
+    title: "Olumsuzluk: nicht (Sıfatlar, Fiiller ve kein Farkı)",
+    summary:
+      "Sıfatlar 'nicht' ile olumsuz hâle getirilir ve 'nicht' doğrudan olumsuzlanan sıfatın hemen önüne konur (Das Zimmer ist nicht groß.). Aynı şekilde fiilleri, zarfları ve belirli artikelli (der/die/das) isimleri de 'nicht' olumsuz yapar; belirsiz veya artikelsiz isimler için ise 'kein' kullanılır.",
+    table: {
+      headers: ["Olumsuzlanan Öğe", "Olumlu / Karşıt Cümle", "nicht ile Olumsuz"],
+      rows: [
+        [
+          "Sıfat (Adjektiv)",
+          "Das Zimmer ist klein.",
+          "Das Zimmer ist [[nicht]] groß."
+        ],
+        [
+          "Sıfat (Adjektiv)",
+          "Das Zimmer ist dunkel.",
+          "Das Zimmer ist [[nicht]] hell."
+        ],
+        [
+          "Fiil (Verb)",
+          "Ich komme heute.",
+          "Ich komme heute [[nicht]]."
+        ],
+        [
+          "Belirli artikelli isim",
+          "Das ist das Auto von Lisa.",
+          "Das ist [[nicht]] das Auto von Lisa."
+        ]
+      ]
+    },
+    tip: "Kısa ayrım: Sıfatları, fiilleri ve belirli artikelli (der/die/das) isimleri 'nicht' olumsuz yapar ve sıfatın hemen önüne gelir. Belirsiz (ein/eine) veya artikelsiz isimleri ise 'kein' olumsuz yapar (Das ist kein Fahrrad).",
+    example: {
+      de: "Das Zimmer ist nicht groß und nicht hell — es ist klein und dunkel.",
+      tr: "Oda büyük ve aydınlık değil — küçük ve karanlık."
+    }
+  },
+  {
     id: "note_sentence_order",
     category: "general",
     level: "A1",
