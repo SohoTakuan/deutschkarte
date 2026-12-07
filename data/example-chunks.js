@@ -2688,5 +2688,121 @@ export const EXAMPLE_CHUNKS = {
   l7_87: [
     ["Dieser Schrank ist", "Bu dolap"],
     ["für unser Zimmer leider zu groß.", "odamız için maalesef gereğinden çok büyük."]
+  ],
+  l7_88: [
+    ["Alle Zimmer in unserer Wohnung", "Dairemizdeki bütün odalar"],
+    ["haben große Fenster.", "büyük pencerelere sahip."]
+  ],
+  l7_89: [
+    ["Meine neue Armbanduhr", "Yeni kol saatim"],
+    ["liegt auf dem Nachttisch.", "komodinin üzerinde duruyor."]
+  ],
+  l7_90: [
+    ["Wir ziehen bald", "Yakında taşınıyoruz"],
+    ["in unsere neue Wohnung um.", "yeni dairemize."]
+  ],
+  l7_91: [
+    ["Dort steht das Bett,", "Orada yatak duruyor,"],
+    ["und daneben steht mein Schreibtisch.", "onun yanında da çalışma masam duruyor."]
+  ],
+  l7_92: [
+    ["Ist dein Zimmer", "Senin odan"],
+    ["im zweiten Stock ruhig?", "ikinci katta sakin mi?"]
+  ],
+  l7_93: [
+    ["Hast du keinen Schlüssel?", "Anahtarın yok mu?"],
+    ["— Doch, ich habe ihn in der Tasche.", "— Aksine, çantamda."]
+  ],
+  l7_94: [
+    ["Nach dem Umzug", "Taşınmadan sonra"],
+    ["sind alle Fenster leider sehr dreckig.", "bütün pencereler maalesef çok kirli."]
+  ],
+  l7_95: [
+    ["Am Morgen", "Sabahları"],
+    ["dusche ich immer schnell im Bad.", "banyoda her zaman hızlıca duş alırım."]
+  ],
+  l7_96: [
+    ["Hallo Kinder,", "Merhaba çocuklar,"],
+    ["ist euer Kinderzimmer schon sauber?", "sizin çocuk odanız temiz mi?"]
+  ],
+  l7_97: [
+    ["Der neue Föhn", "Yeni saç kurutma makinesi"],
+    ["liegt im Badezimmer im Schrank.", "banyoda dolabın içinde duruyor."]
+  ],
+  l7_98: [
+    ["Im Bad hängt", "Banyoda asılı"],
+    ["ein sauberes blaues Handtuch.", "temiz mavi bir el havlusu."]
+  ],
+  l7_99: [
+    ["Anna hat eine Wohnung.", "Anna'nın bir dairesi var."],
+    ["Ihre Wohnung ist sehr hell.", "Onun dairesi çok aydınlık."]
+  ],
+  l7_100: [
+    ["Guten Tag, Frau Weber!", "İyi günler Bayan Weber!"],
+    ["Ist das Ihre Tasche?", "Bu sizin çantanız mı?"]
+  ],
+  l7_101: [
+    ["In der Küche ist es", "Mutfakta"],
+    ["am Abend immer warm und gemütlich.", "akşamları her zaman sıcak ve rahat oluyor."]
+  ],
+  l7_102: [
+    ["Im Kinderzimmer", "Çocuk odasında"],
+    ["stehen zwei kleine Betten und ein Regal.", "iki küçük yatak ve bir raf duruyor."]
+  ],
+  l7_103: [
+    ["Hallo Lukas, schön, dass du da bist", "Merhaba Lukas, geldiğine sevindim"],
+    ["— komm rein!", "— içeri gel!"]
+  ],
+  l7_104: [
+    ["Gehen wir heute noch ins Kino?", "Bugün sinemaya gidecek miyiz?"],
+    ["— Kommt drauf an.", "— Duruma göre değişir."]
+  ],
+  l7_105: [
+    ["Das ist mein Schreibtisch", "Bu benim çalışma masam"],
+    ["und das ist meine neue Lampe.", "ve bu da benim yeni lambam."]
+  ],
+  l7_106: [
+    ["Möchtest du etwas trinken?", "Bir şey içmek ister misin?"],
+    ["Ich habe Wasser und Apfelsaft.", "Suyum ve elma suyum var."]
+  ],
+  l7_107: [
+    ["Unser Nachbar", "Komşumuz (erkek)"],
+    ["hilft uns heute beim Umzug.", "bugün taşınmamıza yardım ediyor."]
+  ],
+  l7_108: [
+    ["Unsere neue Nachbarin", "Yeni komşumuz (kadın)"],
+    ["wohnt direkt über uns.", "doğrudan bizim üstümüzde oturuyor."]
+  ],
+  l7_109: [
+    ["Am Samstag putzen wir", "Cumartesi günü temizliyoruz"],
+    ["zusammen die Küche und das Bad.", "birlikte mutfağı ve banyoyu."]
+  ],
+  l7_110: [
+    ["Nach dem Putzen", "Temizlikten sonra"],
+    ["ist die ganze Wohnung endlich sauber.", "bütün daire nihayet temiz."]
+  ],
+  l7_111: [
+    ["Im ruhigen Schlafzimmer", "Sakin yatak odasında"],
+    ["kann man sehr gut schlafen.", "insan çok güzel uyuyabiliyor."]
+  ],
+  l7_112: [
+    ["Lukas hat ein Auto.", "Lukas'ın bir arabası var."],
+    ["Sein Auto ist blau.", "Onun arabası mavi."]
+  ],
+  l7_113: [
+    ["Über der Tür im Flur", "Koridorda kapının üzerinde"],
+    ["hängt eine große alte Uhr.", "büyük eski bir saat asılı."]
+  ],
+  l7_114: [
+    ["Unser Wohnzimmer ist groß", "Bizim oturma odamız büyük"],
+    ["und hat einen Balkon.", "ve bir balkonu var."]
+  ],
+  l7_115: [
+    ["Im Kleiderschrank", "Elbise dolabında"],
+    ["liegt eine saubere Unterhose.", "temiz bir iç çamaşırı duruyor."]
+  ],
+  l7_116: [
+    ["Dank der Heizung", "Kalorifer sayesinde"],
+    ["ist es im Winter im Zimmer schön warm.", "kışın oda güzelce sıcak oluyor."]
   ]
 };

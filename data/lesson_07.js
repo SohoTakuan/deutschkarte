@@ -1134,6 +1134,382 @@ export const lesson07 = {
         de: "Dieser Schrank ist für unser Zimmer leider zu groß.",
         tr: "Bu dolap odamız için maalesef gereğinden çok büyük."
       }
+    },
+    {
+      id: "l7_88",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Bütün / Tüm / Herkes",
+      de: "alle",
+      note: "Çoğul isimlerin önünde 'bütün / tüm' (alle Zimmer), tek başına özne/nesne olarak ise 'herkes' (Alle sind da) anlamına gelir.",
+      example: {
+        de: "Alle Zimmer in unserer Wohnung haben große Fenster.",
+        tr: "Dairemizdeki bütün odaların büyük pencereleri var."
+      }
+    },
+    {
+      id: "l7_89",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Kol saati",
+      article: "die",
+      singular: "Armbanduhr",
+      plural: "Armbanduhren",
+      example: {
+        de: "Meine neue Armbanduhr liegt auf dem Nachttisch.",
+        tr: "Yeni kol saatim komodinin üzerinde duruyor."
+      }
+    },
+    {
+      id: "l7_90",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Yakında / Az sonra",
+      de: "bald",
+      example: {
+        de: "Wir ziehen bald in unsere neue Wohnung um.",
+        tr: "Yakında yeni dairemize taşınıyoruz."
+      }
+    },
+    {
+      id: "l7_91",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Bunun yanında / Onun yanında",
+      de: "daneben",
+      example: {
+        de: "Dort steht das Bett, und daneben steht mein Schreibtisch.",
+        tr: "Orada yatak duruyor, onun yanında da çalışma masam duruyor."
+      }
+    },
+    {
+      id: "l7_92",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Senin",
+      de: "dein / deine",
+      alt: ["dein", "deine", "dein(e)"],
+      hint: "2. tekil iyelik artikeli",
+      note: "Eril (der) ve nötr (das) isimlerle 'dein', dişil (die) ve çoğul isimlerle 'deine' kullanılır (Nominativ (Yalın)).",
+      example: {
+        de: "Ist dein Zimmer im zweiten Stock ruhig?",
+        tr: "İkinci kattaki senin odan sakin mi?"
+      }
+    },
+    {
+      id: "l7_93",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Bilakis / Aksine (olumsuz soruya olumlu yanıt)",
+      de: "doch",
+      hint: "Olumsuz soruyu çürütüp olumlu yanıt verirken",
+      note: "Olumsuz bir soruya veya olumsuz bir ifadeye 'hayır, tam tersine / elbette' diye olumlu cevap vermek için 'ja' yerine 'doch' kullanılır.",
+      example: {
+        de: "Hast du keinen Schlüssel? — Doch, ich habe ihn in der Tasche.",
+        tr: "Anahtarın yok mu? — Aksine (var), çantamda."
+      }
+    },
+    {
+      id: "l7_94",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Kirli / Pis",
+      de: "dreckig",
+      note: "Derecelendirme (Steigerung): dreckig → dreckiger → am dreckigsten. Zıt anlamlısı: sauber.",
+      example: {
+        de: "Nach dem Umzug sind alle Fenster leider sehr dreckig.",
+        tr: "Taşınmadan sonra bütün pencereler maalesef çok kirli."
+      }
+    },
+    {
+      id: "l7_95",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Duş almak",
+      de: "duschen",
+      alt: ["sich duschen"],
+      note: "Düzenli fiil (du duschst, er/sie/es duscht); dönüşlü (sich duschen) veya dönüşsüz kullanılabilir. Temel biçimler: duscht · duschte · hat geduscht.",
+      example: {
+        de: "Am Morgen dusche ich immer schnell im Bad.",
+        tr: "Sabahları banyoda her zaman hızlıca duş alırım."
+      }
+    },
+    {
+      id: "l7_96",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Sizin (samimi, çoğul)",
+      de: "euer / eure",
+      alt: ["euer", "eure"],
+      hint: "2. çoğul iyelik artikeli",
+      note: "Eril/nötr isimlerle 'euer', dişil ve çoğul isimlerle ise ortadaki -e- düşerek 'eure' olur (euer Tisch, eure Lampe).",
+      example: {
+        de: "Hallo Kinder, ist euer Kinderzimmer schon sauber?",
+        tr: "Merhaba çocuklar, sizin çocuk odanız temiz mi?"
+      }
+    },
+    {
+      id: "l7_97",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Saç kurutma makinesi",
+      article: "der",
+      singular: "Föhn",
+      plural: "Föhne",
+      example: {
+        de: "Der neue Föhn liegt im Badezimmer im Schrank.",
+        tr: "Yeni saç kurutma makinesi banyoda dolabın içinde duruyor."
+      }
+    },
+    {
+      id: "l7_98",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "El havlusu / Havlu",
+      article: "das",
+      singular: "Handtuch",
+      plural: "Handtücher",
+      example: {
+        de: "Im Bad hängt ein sauberes blaues Handtuch.",
+        tr: "Banyoda temiz mavi bir el havlusu asılı."
+      }
+    },
+    {
+      id: "l7_99",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Onun (kadın / dişil) / Onların",
+      de: "ihr / ihre",
+      alt: ["ihr", "ihre", "ihr(e)"],
+      hint: "3. tekil dişil veya 3. çoğul iyelik artikeli",
+      note: "Hem 'onun (kadın/dişil)' hem de 'onların' anlamına gelir; eril/nötr isimde 'ihr', dişil/çoğul isimde 'ihre' kullanılır. Resmî 'Ihr(e)' ise büyük harfle yazılır.",
+      example: {
+        de: "Anna hat eine Wohnung. Ihre Wohnung ist sehr hell.",
+        tr: "Anna'nın bir dairesi var. Onun dairesi çok aydınlık."
+      }
+    },
+    {
+      id: "l7_100",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Sizin (resmî)",
+      de: "Ihr / Ihre",
+      alt: ["Ihr", "Ihre", "Ihr(e)"],
+      hint: "Resmî hitap iyelik artikeli (daima büyük harf)",
+      note: "Tekil ve çoğul resmî hitapta cümle ortasında daima büyük harfle yazılır: Ihr (eril/nötr), Ihre (dişil/çoğul).",
+      example: {
+        de: "Guten Tag, Frau Weber! Ist das Ihre Tasche?",
+        tr: "İyi günler Bayan Weber! Bu sizin çantanız mı?"
+      }
+    },
+    {
+      id: "l7_101",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Her zaman / Daima",
+      de: "immer",
+      example: {
+        de: "In der Küche ist es am Abend immer warm und gemütlich.",
+        tr: "Mutfakta akşamları her zaman sıcak ve rahat oluyor."
+      }
+    },
+    {
+      id: "l7_102",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Çocuk odası",
+      article: "das",
+      singular: "Kinderzimmer",
+      plural: "Kinderzimmer",
+      example: {
+        de: "Im Kinderzimmer stehen zwei kleine Betten und ein Regal.",
+        tr: "Çocuk odasında iki küçük yatak ve bir raf duruyor."
+      }
+    },
+    {
+      id: "l7_103",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "İçeri gel!",
+      de: "Komm rein!",
+      alt: ["Komm rein"],
+      note: "Tekil samimi emir kipidir (du). Resmî biçimi: Kommen Sie rein! (reinkommen = içeri girmek).",
+      example: {
+        de: "Hallo Lukas, schön, dass du da bist — komm rein!",
+        tr: "Merhaba Lukas, geldiğine sevindim — içeri gel!"
+      }
+    },
+    {
+      id: "l7_104",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Duruma göre değişir.",
+      de: "Kommt drauf an.",
+      alt: ["Kommt drauf an", "Das kommt drauf an.", "Es kommt drauf an."],
+      note: "Tam biçimi 'Das kommt darauf an.' şeklindedir; günlük konuşmada kısaca 'Kommt drauf an.' denir.",
+      example: {
+        de: "Gehen wir heute noch ins Kino? — Kommt drauf an.",
+        tr: "Bugün sinemaya gidecek miyiz? — Duruma göre değişir."
+      }
+    },
+    {
+      id: "l7_105",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Benim",
+      de: "mein / meine",
+      alt: ["mein", "meine", "mein(e)"],
+      hint: "1. tekil iyelik artikeli",
+      note: "Eril (der) ve nötr (das) isimlerle 'mein', dişil (die) ve çoğul isimlerle 'meine' kullanılır (Nominativ (Yalın)).",
+      example: {
+        de: "Das ist mein Schreibtisch und das ist meine neue Lampe.",
+        tr: "Bu benim çalışma masam ve bu da benim yeni lambam."
+      }
+    },
+    {
+      id: "l7_106",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Bir şey içmek ister misin?",
+      de: "Möchtest du etwas trinken?",
+      alt: ["Möchtest du etwas trinken"],
+      note: "Resmî biçimi: Möchten Sie etwas trinken?",
+      example: {
+        de: "Möchtest du etwas trinken? Ich habe Wasser und Apfelsaft.",
+        tr: "Bir şey içmek ister misin? Suyum ve elma suyum var."
+      }
+    },
+    {
+      id: "l7_107",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Komşu (erkek)",
+      article: "der",
+      singular: "Nachbar",
+      plural: "Nachbarn",
+      note: "Zayıf isim (n-Deklination): Nominativ (Yalın) der Nachbar, Akkusativ (-i Hâli) den Nachbarn, Dativ (-e / -de / -den) dem Nachbarn. Kadın biçimi: die Nachbarin.",
+      example: {
+        de: "Unser Nachbar hilft uns heute beim Umzug.",
+        tr: "Komşumuz (erkek) bugün taşınmamıza yardım ediyor."
+      }
+    },
+    {
+      id: "l7_108",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Komşu (kadın)",
+      article: "die",
+      singular: "Nachbarin",
+      plural: "Nachbarinnen",
+      note: "Kadın komşu; erkek biçimi: der Nachbar.",
+      example: {
+        de: "Unsere neue Nachbarin wohnt direkt über uns.",
+        tr: "Yeni komşumuz (kadın) doğrudan bizim üstümüzde oturuyor."
+      }
+    },
+    {
+      id: "l7_109",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Temizlemek",
+      de: "putzen",
+      alt: ["etwas putzen"],
+      note: "Düzenli fiil (+ Akkusativ (-i Hâli): etwas putzen): du putzt, er/sie/es putzt. Temel biçimler: putzt · putzte · hat geputzt.",
+      example: {
+        de: "Am Samstag putzen wir zusammen die Küche und das Bad.",
+        tr: "Cumartesi günü birlikte mutfağı ve banyoyu temizliyoruz."
+      }
+    },
+    {
+      id: "l7_110",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Temiz",
+      de: "sauber",
+      note: "Derecelendirme (Steigerung): sauber → sauberer → am saubersten. Zıt anlamlısı: dreckig.",
+      example: {
+        de: "Nach dem Putzen ist die ganze Wohnung endlich sauber.",
+        tr: "Temizlikten sonra bütün daire nihayet temiz."
+      }
+    },
+    {
+      id: "l7_111",
+      category: "verb",
+      lesson: "Ders 7",
+      tr: "Uyumak",
+      de: "schlafen",
+      note: "Düzensiz fiil (a → ä): du schläfst, er/sie/es schläft. Temel biçimler: schläft · schlief · hat geschlafen.",
+      example: {
+        de: "Im ruhigen Schlafzimmer kann man sehr gut schlafen.",
+        tr: "Sakin yatak odasında insan çok güzel uyuyabiliyor."
+      }
+    },
+    {
+      id: "l7_112",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Onun (erkek / nötr)",
+      de: "sein / seine",
+      alt: ["sein", "seine", "sein(e)"],
+      hint: "3. tekil eril veya nötr iyelik artikeli",
+      note: "Sahibi erkek/nötr olduğunda kullanılır: ismin artikeline göre 'sein' (eril/nötr) veya 'seine' (dişil/çoğul) olur.",
+      example: {
+        de: "Lukas hat ein Auto. Sein Auto ist blau.",
+        tr: "Lukas'ın bir arabası var. Onun arabası mavi."
+      }
+    },
+    {
+      id: "l7_113",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "Saat (cihaz / zaman)",
+      article: "die",
+      singular: "Uhr",
+      plural: "Uhren",
+      note: "Saat zamanı bildirirken çoğul almaz (Es ist drei Uhr); duvar/kol saati anlamında çoğulu 'die Uhren' olur.",
+      example: {
+        de: "Über der Tür im Flur hängt eine große alte Uhr.",
+        tr: "Koridorda kapının üzerinde büyük eski bir saat asılı."
+      }
+    },
+    {
+      id: "l7_114",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Bizim",
+      de: "unser / unsere",
+      alt: ["unser", "unsere", "unser(e)"],
+      hint: "1. çoğul iyelik artikeli",
+      note: "Eril (der) ve nötr (das) isimlerle 'unser', dişil (die) ve çoğul isimlerle 'unsere' kullanılır (Nominativ (Yalın)).",
+      example: {
+        de: "Unser Wohnzimmer ist groß und hat einen Balkon.",
+        tr: "Bizim oturma odamız büyük ve bir balkonu var."
+      }
+    },
+    {
+      id: "l7_115",
+      category: "noun",
+      lesson: "Ders 7",
+      tr: "İç çamaşırı / Külot",
+      article: "die",
+      singular: "Unterhose",
+      plural: "Unterhosen",
+      example: {
+        de: "Im Kleiderschrank liegt eine saubere Unterhose.",
+        tr: "Elbise dolabında temiz bir iç çamaşırı duruyor."
+      }
+    },
+    {
+      id: "l7_116",
+      category: "phrase",
+      lesson: "Ders 7",
+      tr: "Sıcak / Ilık",
+      de: "warm",
+      note: "Derecelendirme (Steigerung): warm → wärmer → am wärmsten. Zıt anlamlısı: kalt.",
+      example: {
+        de: "Dank der Heizung ist es im Winter im Zimmer schön warm.",
+        tr: "Kalorifer sayesinde kışın oda güzelce sıcak oluyor."
+      }
     }
   ]
 };
