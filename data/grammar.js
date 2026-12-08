@@ -949,6 +949,39 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_possessive_articles",
+    category: "general",
+    level: "A1",
+    badge: "İyelik Sıfatı",
+    title: "İyelik Sıfatları (der Possessivartikel): Nominativ (Yalın)",
+    summary:
+      "İyelik sıfatı (der Possessivartikel), bir sahipliği veya aidiyeti ifade etmek için belirli (der/die/das) ya da belirsiz (ein/eine) artikel yerine kullanılır. Nominativ (Yalın) hâlde eril (der) ve nötr (das) tekil isimlerde eksiz kalır; dişil (die) tekil isimlerde ve tüm çoğul (die) isimlerde sonuna -e eki alır.",
+    table: {
+      headers: ["Şahıs / Cinsiyet", "Eril & Nötr (der / das)", "Dişil & Çoğul (die)", "Örnek — Nominativ (Yalın)"],
+      rows: [
+        { section: "Cinsiyet ve Çoğul Kuralı (mein Örneği)" },
+        ["Eril (der Föhn)", "[[mein]] Föhn", "—", "Das ist [[mein]] Föhn."],
+        ["Nötr (das Zimmer)", "[[mein]] Zimmer", "—", "Das ist [[mein]] Zimmer."],
+        ["Dişil (die Unterhose)", "—", "mein[[e]] Unterhose", "Das ist mein[[e]] Unterhose."],
+        ["Çoğul (die Bücher)", "—", "mein[[e]] Bücher", "Das sind mein[[e]] Bücher."],
+        { section: "Şahıslara Göre İyelik Sıfatları (der Possessivartikel)" },
+        ["ich (ben)", "mein", "mein[[e]]", "Das ist mein[[e]] Unterhose."],
+        ["du (sen)", "dein", "dein[[e]]", "Ist das dein[[e]] Unterhose?"],
+        ["er / es (o — eril / nötr)", "[[sein]]", "[[seine]]", "Das ist [[sein]] Zimmer. (Sebastian)"],
+        ["sie (o — dişil)", "[[ihr]]", "[[ihre]]", "Das ist [[ihr]] Zimmer. (Lisa)"],
+        ["wir (biz)", "unser", "unser[[e]]", "Das ist unser Zimmer."],
+        ["ihr (siz — samimi)", "euer", "[[eure]]", "Das sind [[eure]] Bücher."],
+        ["sie (onlar)", "ihr", "ihr[[e]]", "Das ist ihr Zimmer."],
+        ["Sie (siz — resmî)", "[[Ihr]]", "[[Ihre]]", "Ist das [[Ihr]] Föhn?"]
+      ]
+    },
+    tip: "Kritik ayrımlar: 1) sein ve ihr farkı, nesnenin değil sahibinin cinsiyetine göre belirlenir: Sebastian (er) → 'Das ist das Zimmer von Sebastian. Das ist sein Zimmer.' · Lisa (sie) → 'Das ist das Zimmer von Lisa. Das ist ihr Zimmer.' 2) 'euer' biçimi -e eki alınca ortadaki 'e' düşer (euer → eure, 'euere' değil). 3) Resmî 'Sie' için 'Ihr(e)' her zaman büyük harfle yazılır.",
+    example: {
+      de: "Ist das deine Unterhose? – Nein, das ist nicht seine Unterhose, das ist meine Unterhose.",
+      tr: "Bu senin külotun mu? – Hayır, bu onun külotu değil, benim külotum."
+    }
+  },
+  {
     id: "note_noun_plural",
     category: "general",
     level: "A1",
