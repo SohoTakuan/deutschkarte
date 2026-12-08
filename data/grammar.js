@@ -1381,5 +1381,40 @@ export const GRAMMAR_NOTES = [
       de: "Woher kommst du? Ich komme aus Spanien und wohne jetzt in Deutschland.",
       tr: "Nereden geliyorsun? İspanya'dan geliyorum ve şimdi Almanya'da oturuyorum."
     }
+  },
+  {
+    id: "note_time_informal_1",
+    category: "general",
+    level: "A1",
+    badge: "Saatler",
+    title: "Saat: Resmî Olmayan Biçim (1) — Tam Saatler ve Buçuk",
+    summary:
+      "Almancada saatler resmî (24 saatlik) ve resmî olmayan (12 saatlik) biçimde söylenir; günlük konuşmada neredeyse her zaman resmî olmayan biçim kullanılır. Tam saatlerde 1'den 12'ye kadar sayılar söylenir ve 'Uhr' sözcüğü isteğe bağlıdır. Sabah/akşam ayrımı için zaman zarfı eklendiğinde 'Uhr' her zaman kullanılır; buçuklarda ise bir sonraki tam saate göre 'halb' denir ve 'Uhr' kullanılmaz.",
+    table: {
+      headers: ["Saat", "Resmî Olmayan Söyleyiş", "Kural / Zarf", "Türkçe"],
+      rows: [
+        { section: "Saat Başları (1–12, Uhr İsteğe Bağlı)" },
+        ["01:00 / 13:00", "Es ist [[ein]] Uhr. / Es ist [[eins]].", "Uhr varsa ein, yoksa eins", "Saat bir."],
+        ["02:00 / 14:00", "Es ist zwei (Uhr).", "Uhr isteğe bağlı", "Saat iki."],
+        ["03:00 / 15:00", "Es ist drei (Uhr).", "Uhr isteğe bağlı", "Saat üç."],
+        ["04:00 / 16:00", "Es ist vier (Uhr).", "Uhr isteğe bağlı", "Saat dört."],
+        ["12:00 / 00:00", "Es ist zwölf (Uhr).", "Uhr isteğe bağlı", "Saat on iki."],
+        { section: "Günün Zamanı ile Belirtme (Uhr Zorunlu)" },
+        ["08:00", "Es ist acht [[Uhr morgens]].", "morgens (sabah)", "Sabah saat sekiz."],
+        ["10:00", "Es ist zehn [[Uhr vormittags]].", "vormittags (öğleden önce)", "Öğleden önce saat on."],
+        ["12:00", "Es ist zwölf [[Uhr mittags]].", "mittags (öğlen)", "Öğlen saat on iki."],
+        ["15:00", "Es ist drei [[Uhr nachmittags]].", "nachmittags (öğleden sonra)", "Öğleden sonra saat üç."],
+        ["20:00", "Es ist acht [[Uhr abends]].", "abends (akşam)", "Akşam saat sekiz."],
+        ["00:00", "Es ist zwölf [[Uhr nachts]].", "nachts (gece)", "Gece saat on iki."],
+        { section: "Buçuklar (halb + Sonraki Saat, Uhr Yok)" },
+        ["07:30", "Es ist [[halb acht]].", "8'in yarısı (Uhr kullanılmaz)", "Saat yedi buçuk."],
+        ["14:30", "Es ist [[halb drei]].", "3'ün yarısı (Uhr kullanılmaz)", "Saat iki buçuk."]
+      ]
+    },
+    tip: "Üç kritik nokta: 1) Saat 1'de 'Uhr' varsa 'ein Uhr', yoksa 'eins' denir (Es ist ein Uhr / Es ist eins). 2) Buçuklarda Türkçenin tersine bir sonraki saat söylenir: 07:30 = 'halb acht' (sekizin yarısı), 14:30 = 'halb drei' (üçün yarısı) — ve 'halb' ile asla 'Uhr' kullanılmaz. 3) Günün zamanını belirten zarflar (morgens, vormittags, mittags, nachmittags, abends, nachts) küçük harfle yazılır ve bunlardan önce 'Uhr' her zaman söylenir.",
+    example: {
+      de: "Wie spät ist es? – Es ist halb acht. Und der Film beginnt um acht Uhr abends.",
+      tr: "Saat kaç? – Saat yedi buçuk. Ve film akşam saat sekizde başlıyor."
+    }
   }
 ];
