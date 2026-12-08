@@ -1416,5 +1416,29 @@ export const GRAMMAR_NOTES = [
       de: "Wie spät ist es? – Es ist halb acht. Und der Film beginnt um acht Uhr abends.",
       tr: "Saat kaç? – Saat yedi buçuk. Ve film akşam saat sekizde başlıyor."
     }
+  },
+  {
+    id: "note_time_prepositions",
+    category: "general",
+    level: "A1",
+    badge: "Zaman Edatları",
+    title: "Zaman Edatları: wann, um ve von … bis (die Präposition)",
+    summary:
+      "Zaman sorulurken çoğunlukla 'wann' (ne zaman) soru sözcüğü kullanılır. Cevapta belirli tek bir saat veriliyorsa 'um' edatı, belirli bir başlangıç–bitiş aralığı veriliyorsa 'von … bis …' edat kalıbı kullanılır. Edatlar (die Präposition), sözcükleri veya sözcük gruplarını birbirine bağlayarak aralarındaki zaman, yer veya yön ilişkisini tanımlar.",
+    table: {
+      headers: ["Kullanım / Soru", "Edat / Sözcük", "Örnek Cümle", "Türkçe"],
+      rows: [
+        ["Zaman sorma", "[[wann]]", "[[Wann]] beginnt der Kurs?", "Kurs ne zaman başlıyor?"],
+        ["Zaman sorma", "[[wann]]", "[[Wann]] arbeitest du?", "Ne zaman çalışıyorsun?"],
+        ["Belirli tek saat", "[[um]]", "Der Kurs beginnt [[um]] neun (Uhr).", "Kurs saat dokuzda başlıyor."],
+        ["Zaman aralığı (başlangıç–bitiş)", "[[von]] … [[bis]] …", "Ich arbeite [[von]] acht [[bis]] fünf (Uhr).", "Saat sekizden beşe kadar çalışıyorum."],
+        ["Dil bilgisi terimi", "[[die Präposition]]", "um, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"]
+      ]
+    },
+    tip: "Kısa ayrım: Tek bir saat noktası için daima 'um' (um neun, um halb acht), başlangıç ve bitiş aralığı için 'von … bis …' (von acht bis fünf) kullanılır. Saat başlarında 'Uhr' sözcüğü günlük konuşmada isteğe bağlıdır; ancak 'von acht bis fünf Uhr' derken 'Uhr' yalnızca sona bir kez konur.",
+    example: {
+      de: "Wann beginnt der Kurs? – Der Kurs beginnt um neun, und ich arbeite von acht bis fünf.",
+      tr: "Kurs ne zaman başlıyor? – Kurs saat dokuzda başlıyor, ben de sekizden beşe kadar çalışıyorum."
+    }
   }
 ];
