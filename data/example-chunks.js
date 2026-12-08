@@ -2914,9 +2914,5 @@ export const EXAMPLE_CHUNKS = {
   l8_23: [
     ["Entschuldigung,", "Affedersiniz,"],
     ["wie spät ist es jetzt?", "şu an saat kaç?"]
-  ],
-  l8_24: [
-    ["Sag mal,", "Söylesene,"],
-    ["wie viel Uhr ist es eigentlich?", "aslında saat kaç?"]
   ]
 };

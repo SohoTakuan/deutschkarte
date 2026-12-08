@@ -183,7 +183,6 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Bu olmaz.",
       de: "Das geht nicht.",
-      alt: ["Das geht nicht"],
       example: {
         de: "Tut mir leid, aber am Montag um acht Uhr: Das geht nicht.",
         tr: "Üzgünüm ama pazartesi saat sekizde: Bu olmaz."
@@ -195,7 +194,6 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Ne yazık ki bilmiyorum.",
       de: "Das weiß ich leider nicht.",
-      alt: ["Das weiß ich leider nicht"],
       example: {
         de: "Wann kommt der Zug? – Das weiß ich leider nicht.",
         tr: "Tren ne zaman geliyor? – Ne yazık ki bilmiyorum."
@@ -243,7 +241,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Üzgünüm.",
       de: "Tut mir leid.",
-      alt: ["Tut mir leid", "Es tut mir leid.", "Es tut mir leid"],
+      alt: ["Es tut mir leid."],
       note: "Tam biçimi 'Es tut mir leid.' şeklindedir; günlük konuşmada kısaca 'Tut mir leid.' sık kullanılır.",
       example: {
         de: "Tut mir leid, ich habe heute leider keine Zeit.",
@@ -294,24 +292,11 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Saat kaç?",
       de: "Wie spät ist es?",
-      alt: ["Wie spät ist es", "Wie viel Uhr ist es?", "Wie viel Uhr ist es"],
-      note: "Eş anlamlı yaygın kullanım: 'Wie viel Uhr ist es?'.",
+      alt: ["Wie viel Uhr ist es?"],
+      note: "Günlük dilde iki kalıp da aynı anlamda sıkça kullanılır: 'Wie spät ist es?' ve 'Wie viel Uhr ist es?'.",
       example: {
         de: "Entschuldigung, wie spät ist es jetzt?",
         tr: "Affedersiniz, şu an saat kaç?"
-      }
-    },
-    {
-      id: "l8_24",
-      category: "phrase",
-      lesson: "Ders 8",
-      tr: "Saat kaç?",
-      de: "Wie viel Uhr ist es?",
-      alt: ["Wie viel Uhr ist es", "Wie spät ist es?", "Wie spät ist es"],
-      note: "Eş anlamlı yaygın kullanım: 'Wie spät ist es?'.",
-      example: {
-        de: "Sag mal, wie viel Uhr ist es eigentlich?",
-        tr: "Söylesene, aslında saat kaç?"
       }
     }
   ]
