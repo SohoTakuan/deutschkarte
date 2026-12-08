@@ -2804,5 +2804,119 @@ export const EXAMPLE_CHUNKS = {
   l7_116: [
     ["Dank der Heizung", "Kalorifer sayesinde"],
     ["ist es im Winter im Zimmer schön warm.", "kışın oda güzelce sıcak oluyor."]
+  ],
+  l8_01: [
+    ["Der Arzt", "Doktor (erkek)"],
+    ["untersucht den Patienten", "hastayı muayene ediyor"],
+    ["und verschreibt ein Medikament.", "ve bir ilaç yazıyor."]
+  ],
+  l8_02: [
+    ["Die Ärztin", "Doktor (kadın)"],
+    ["arbeitet in einer großen Klinik", "büyük bir klinikte çalışıyor"],
+    ["in München.", "Münih'te."]
+  ],
+  l8_03: [
+    ["Am Freitagabend", "Cuma akşamı"],
+    ["kommt der Babysitter", "çocuk bakıcısı (erkek) geliyor"],
+    ["zu den Kindern.", "çocukların yanına."]
+  ],
+  l8_04: [
+    ["Die Babysitterin", "Çocuk bakıcısı (kadın)"],
+    ["spielt gern mit den Kindern", "çocuklarla oynamayı seviyor"],
+    ["im Garten.", "bahçede."]
+  ],
+  l8_05: [
+    ["Wir suchen zusammen", "Birlikte arıyoruz"],
+    ["eine gute Lösung", "iyi bir çözüm"],
+    ["für das Problem.", "sorun için."]
+  ],
+  l8_06: [
+    ["In der Mittagspause", "Öğle molasında"],
+    ["essen wir oft zusammen", "sık sık birlikte yemek yeriz"],
+    ["in der Kantine.", "kantinde."]
+  ],
+  l8_07: [
+    ["Der Unterricht in der Schule", "Okuldaki ders"],
+    ["beginnt jeden Morgen", "her sabah başlıyor"],
+    ["um acht Uhr.", "saat sekizde."]
+  ],
+  l8_08: [
+    ["Heute ist ein schöner Tag", "Bugün güzel bir gün"],
+    ["für einen Spaziergang", "bir yürüyüş için"],
+    ["im Park.", "parkta."]
+  ],
+  l8_09: [
+    ["Ich habe morgen", "Yarın var"],
+    ["um zehn Uhr", "saat onda"],
+    ["einen Termin beim Arzt.", "doktorda bir randevum."]
+  ],
+  l8_10: [
+    ["Das Training im Sportverein", "Spor kulübündeki idman"],
+    ["dauert heute", "bugün sürüyor"],
+    ["zwei Stunden.", "iki saat."]
+  ],
+  l8_11: [
+    ["Am Dienstagabend", "Salı akşamı"],
+    ["beginnt das Volleyballtraining", "voleybol idmanı başlıyor"],
+    ["um halb sieben.", "saat altı buçukta."]
+  ],
+  l8_12: [
+    ["Die Kurse beginnen", "Kurslar başlıyor"],
+    ["am Montag", "pazartesi günü"],
+    ["pünktlich um neun Uhr.", "tam saat dokuzda."]
+  ],
+  l8_13: [
+    ["Ich arbeite heute", "Bugün çalışıyorum"],
+    ["von neun bis siebzehn Uhr.", "saat dokuzdan on yediye kadar."]
+  ],
+  l8_14: [
+    ["Tut mir leid,", "Üzgünüm,"],
+    ["aber am Montag um acht Uhr:", "ama pazartesi saat sekizde:"],
+    ["Das geht nicht.", "Bu olmaz."]
+  ],
+  l8_15: [
+    ["Wann kommt der Zug?", "Tren ne zaman geliyor?"],
+    ["Das weiß ich leider nicht.", "Ne yazık ki bilmiyorum."]
+  ],
+  l8_16: [
+    ["Wir treffen uns morgen", "Yarın buluşuyoruz"],
+    ["um halb acht", "saat yedi buçukta"],
+    ["vor der Schule.", "okulun önünde."]
+  ],
+  l8_17: [
+    ["Mein Kollege ist heute", "İş arkadaşım bugün"],
+    ["leider krank", "ne yazık ki hasta"],
+    ["und bleibt zu Hause.", "ve evde kalıyor."]
+  ],
+  l8_18: [
+    ["Ich habe morgen", "Yarın"],
+    ["leider keine Zeit", "ne yazık ki vaktim yok"],
+    ["für ein Treffen.", "bir buluşma için."]
+  ],
+  l8_19: [
+    ["Tut mir leid,", "Üzgünüm,"],
+    ["ich habe heute leider keine Zeit.", "bugün ne yazık ki vaktim yok."]
+  ],
+  l8_20: [
+    ["Der Film im Kino", "Sinemadaki film"],
+    ["beginnt genau", "tam başlıyor"],
+    ["um zwanzig Uhr.", "saat yirmide."]
+  ],
+  l8_21: [
+    ["Die Mittagspause dauert", "Öğle molası sürüyor"],
+    ["von zwölf bis dreizehn Uhr.", "saat on ikiden on üçe kadar."]
+  ],
+  l8_22: [
+    ["Wann beginnt", "Ne zaman başlıyor"],
+    ["das Training", "idman"],
+    ["heute Nachmittag?", "bugün öğleden sonra?"]
+  ],
+  l8_23: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["wie spät ist es jetzt?", "şu an saat kaç?"]
+  ],
+  l8_24: [
+    ["Sag mal,", "Söylesene,"],
+    ["wie viel Uhr ist es eigentlich?", "aslında saat kaç?"]
   ]
 };

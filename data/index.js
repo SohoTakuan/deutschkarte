@@ -5,9 +5,10 @@ import { lesson04 } from "./lesson_04.js";
 import { lesson05 } from "./lesson_05.js";
 import { lesson06 } from "./lesson_06.js";
 import { lesson07 } from "./lesson_07.js";
+import { lesson08 } from "./lesson_08.js";
 
 export const LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"];
-export const LESSONS = [lesson01, lesson02, lesson03, lesson04, lesson05, lesson06, lesson07];
+export const LESSONS = [lesson01, lesson02, lesson03, lesson04, lesson05, lesson06, lesson07, lesson08];
 
 const seenIds = new Set();
 
