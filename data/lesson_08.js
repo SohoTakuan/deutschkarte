@@ -293,7 +293,7 @@ export const lesson08 = {
       tr: "Saat kaç?",
       de: "Wie spät ist es?",
       alt: ["Wie viel Uhr ist es?"],
-      note: "Günlük dilde iki kalıp da aynı anlamda sıkça kullanılır: 'Wie spät ist es?' ve 'Wie viel Uhr ist es?'.",
+      note: "Günlük dilde iki kalıp da aynı anlamda sıkça kullanılır: 'Wie spät ist es?' ve 'Wie viel Uhr ist es?'. Daha kibar sormak için 'Wissen Sie, wie spät es ist?' ('Saatin kaç olduğunu biliyor musunuz?') kullanılır.",
       example: {
         de: "Entschuldigung, wie spät ist es jetzt?",
         tr: "Affedersiniz, şu an saat kaç?"

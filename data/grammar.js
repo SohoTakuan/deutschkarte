@@ -1411,7 +1411,7 @@ export const GRAMMAR_NOTES = [
         ["14:30", "Es ist [[halb drei]].", "3'ün yarısı (Uhr kullanılmaz)", "Saat iki buçuk."]
       ]
     },
-    tip: "Üç kritik nokta: 1) Saat 1'de 'Uhr' varsa 'ein Uhr', yoksa 'eins' denir (Es ist ein Uhr / Es ist eins). 2) Buçuklarda Türkçenin tersine bir sonraki saat söylenir: 07:30 = 'halb acht' (sekizin yarısı), 14:30 = 'halb drei' (üçün yarısı) — ve 'halb' ile asla 'Uhr' kullanılmaz. 3) Günün zamanını belirten zarflar (morgens, vormittags, mittags, nachmittags, abends, nachts) küçük harfle yazılır ve bunlardan önce 'Uhr' her zaman söylenir.",
+    tip: "Dört kritik nokta: 1) Saat 1'de 'Uhr' varsa 'ein Uhr', yoksa 'eins' denir (Es ist ein Uhr / Es ist eins). 2) Buçuklarda Türkçenin tersine bir sonraki saat söylenir: 07:30 = 'halb acht' (sekizin yarısı), 14:30 = 'halb drei' (üçün yarısı) — ve 'halb' ile asla 'Uhr' kullanılmaz. 3) Günün zamanını belirten zarflar (morgens, vormittags, mittags, nachmittags, abends, nachts) küçük harfle yazılır ve bunlardan önce 'Uhr' her zaman söylenir. 4) Daha kibar bir soru için 'Wissen Sie, wie spät es ist?' ('Saatin kaç olduğunu biliyor musunuz?') kullanılır. Pratik ipucu: Bir saat gördüğünüzde Almancasını sesli söyleyin.",
     example: {
       de: "Wie spät ist es? – Es ist halb acht. Und der Film beginnt um acht Uhr abends.",
       tr: "Saat kaç? – Saat yedi buçuk. Ve film akşam saat sekizde başlıyor."
