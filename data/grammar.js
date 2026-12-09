@@ -1529,5 +1529,42 @@ export const GRAMMAR_NOTES = [
       de: "Emma macht immer die Hausaufgaben, aber Lotte macht nie die Hausaufgaben.",
       tr: "Emma ödevlerini her zaman yapar, ama Lotte ödevlerini hiçbir zaman yapmaz."
     }
+  },
+  {
+    id: "note_sequence_adverbs",
+    category: "general",
+    level: "A1",
+    badge: "Sıralama Zarfları",
+    title: "Zarflar (das Adverb): Sıralama (zuerst, dann, danach)",
+    summary:
+      "Bir işi veya olayları hangi sırada yaptığınızı anlatmak için zuerst (ilk önce), dann ve danach (sonra / ardından) zaman zarfları kullanılır. Bu zarflar genellikle cümlenin başında (1. sırada), çekimli fiilden hemen önce yer alır; çekimli fiil 2. sıradaki yerini korur, özne ise fiilden sonra (3. sıraya) geçer.",
+    table: {
+      headers: ["Sıra", "Zarf (1. Sıra)", "Örnek Cümle (Fiil 2. Sırada)", "Türkçe"],
+      rows: [
+        [
+          "1. adım",
+          "[[zuerst]] (ilk önce)",
+          "[[Zuerst]] [[sehen]] Nico und Emma fern.",
+          "İlk önce Nico ve Emma televizyon izliyorlar."
+        ],
+        [
+          "2. adım",
+          "[[dann]] / [[danach]] (sonra)",
+          "[[Dann]] / [[Danach]] [[essen]] Nico und Emma Eis.",
+          "Sonra / Ardından Nico ve Emma dondurma yiyorlar."
+        ],
+        [
+          "3. adım",
+          "[[dann]] / [[danach]] (ardından)",
+          "[[Dann]] / [[Danach]] [[spielen]] sie zusammen.",
+          "Sonra / Ardından birlikte oynuyorlar."
+        ]
+      ]
+    },
+    tip: "İki temel nokta: 1) 'dann' ve 'danach' aynı anlama gelir; hangisini kullandığınız fark etmez, anlatımda tekrar düşmemek için dönüşümlü kullanabilirsiniz. 2) Bu zarflar 1. sırayı doldurduğu için çekimli fiil hemen ardından 2. sırada gelir, özne ise 3. sıraya kayar ('Zuerst sehen Nico und Emma fern.', 'Zuerst Nico und Emma sehen...' değil!).",
+    example: {
+      de: "Zuerst sehen Nico und Emma fern. Dann essen sie Eis. Danach spielen sie zusammen.",
+      tr: "İlk önce Nico ve Emma televizyon izliyorlar. Sonra dondurma yiyorlar. Ardından birlikte oynuyorlar."
+    }
   }
 ];
