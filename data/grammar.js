@@ -1468,5 +1468,31 @@ export const GRAMMAR_NOTES = [
       de: "Wann beginnt der Kurs? – Der Kurs beginnt um neun, und ich arbeite von acht bis fünf.",
       tr: "Kurs ne zaman başlıyor? – Kurs saat dokuzda başlıyor, ben de sekizden beşe kadar çalışıyorum."
     }
+  },
+  {
+    id: "note_frequency_adverbs_1",
+    category: "general",
+    level: "A1",
+    badge: "Sıklık Zarfları",
+    title: "Zarflar (das Adverb): Sıklık Belirtme (immer → nie)",
+    summary:
+      "Bir eylemi ne sıklıkta yaptığınızı anlatmak için zaman/sıklık zarfları (das Adverb) kullanılır. Bu zarflar cümlede çoğunlukla çekimli fiilin hemen arkasından gelir. Zarf (das Adverb), bir şeyin ne zaman, nerede veya nasıl olduğunu açıklayarak cümledeki fiili, sıfatı ya da tüm cümleyi niteler ve çekimlenmez.",
+    table: {
+      headers: ["Sıklık (Azalan Sıra)", "Zarf (das Adverb)", "Türkçe", "Örnek Cümle"],
+      rows: [
+        ["%100", "[[immer]]", "her zaman", "Emma macht [[immer]] die Hausaufgaben."],
+        ["~%90", "[[fast immer]]", "hemen hemen her zaman", "Ich komme [[fast immer]] pünktlich."],
+        ["~%70", "[[oft]]", "sıklıkla / sık sık", "Wir essen [[oft]] zusammen."],
+        ["~%40", "[[manchmal]]", "bazen", "Ich gehe [[manchmal]] ins Café."],
+        ["~%20", "[[selten]]", "nadiren", "Er sieht [[selten]] fern."],
+        ["~%5", "[[fast nie]]", "neredeyse hiç", "Sie trinkt [[fast nie]] Kaffee."],
+        ["%0", "[[nie]]", "asla / hiçbir zaman", "Lotte macht [[nie]] die Hausaufgaben."]
+      ]
+    },
+    tip: "Konum ve terim kuralı: 1) Sıklık zarfları düz cümlede genelde çekimli fiilden hemen sonra gelir (Emma macht immer die Hausaufgaben.). 2) 'nie' zaten olumsuz anlam taşır; bu yüzden cümlede ayrıca 'nicht' veya 'kein' kullanılmaz ('Lotte macht nie die Hausaufgaben.', 'nicht nie' değil!). 3) Zarflar (das Adverb) sıfatların aksine isimden önce çekim eki almaz.",
+    example: {
+      de: "Emma macht immer die Hausaufgaben, aber Lotte macht nie die Hausaufgaben.",
+      tr: "Emma ödevlerini her zaman yapar, ama Lotte ödevlerini hiçbir zaman yapmaz."
+    }
   }
 ];
