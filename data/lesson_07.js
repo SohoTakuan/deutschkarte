@@ -263,7 +263,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Taşınmak",
       de: "umziehen",
-      note: "Ayrılabilen (trennbar) düzensiz fiil (ich ziehe um), Perfekt'te 'sein' ile kurulur. Temel biçimler: zieht um · zog um · ist umgezogen.",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (um|ziehen — ich ziehe um), Perfekt'te 'sein' ile kurulur. Temel biçimler: zieht um · zog um · ist umgezogen.",
       example: {
         de: "Nächsten Monat möchten wir in eine größere Wohnung umziehen.",
         tr: "Gelecek ay daha büyük bir daireye taşınmak istiyoruz."

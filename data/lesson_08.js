@@ -156,7 +156,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Başlamak",
       de: "beginnen",
-      note: "Temel biçimler: beginnt · begann · hat begonnen.",
+      note: "Ayrılamayan (untrennbar) düzensiz fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz). Temel biçimler: beginnt · begann · hat begonnen.",
       example: {
         de: "Die Kurse beginnen am Montag pünktlich um neun Uhr.",
         tr: "Kurslar pazartesi günü tam saat dokuzda başlıyor."

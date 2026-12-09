@@ -377,7 +377,7 @@ export const lesson03 = {
       tr: "Bir şeyi kaybetmek",
       de: "etwas verlieren",
       alt: ["verlieren"],
-      note: "verliert · verlor · hat verloren",
+      note: "Ayrılamayan (untrennbar) düzensiz fiil (ver- ön eki ayrılmaz, Perfekt'te 'ge-' almaz). Temel biçimler: verliert · verlor · hat verloren.",
       example: {
         de: "Pass auf, sonst kannst du deinen Pass verlieren.",
         tr: "Dikkat et, yoksa pasaportunu kaybedebilirsin."

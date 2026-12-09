@@ -505,7 +505,7 @@ export const lesson05 = {
       tr: "Kazanmak",
       de: "gewinnen",
       alt: ["etwas gewinnen"],
-      note: "Temel biçimler (Stammformen): gewinnt · gewann · hat gewonnen. Genellikle nesne ile (etwas gewinnen) kullanılır.",
+      note: "Ayrılamayan (untrennbar) düzensiz fiil (ge- ön eki ayrılmaz, Perfekt'te ekstra 'ge-' almaz). Temel biçimler (Stammformen): gewinnt · gewann · hat gewonnen. Genellikle nesne ile (etwas gewinnen) kullanılır.",
       example: {
         de: "Unsere Mannschaft möchte das Spiel heute gewinnen.",
         tr: "Takımımız bugün maçı kazanmak istiyor."

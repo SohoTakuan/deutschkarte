@@ -569,7 +569,7 @@ export const GRAMMAR_NOTES = [
         ["İki türlü de olabilir", "[[durch-]], [[über-]], [[um-]], [[unter-]]", "anlama ve vurguya göre değişir", "Vurguluysa ayrılır, vurgusuzsa ayrılmaz."]
       ]
     },
-    tip: "Telaffuz ipucu: Bir fiilin ayrılabilir olup olmadığını söylenişindeki vurgudan anlayabilirsiniz. Ayrılabilen fiillerde vurgu daima ÖN EKTE olur ('EİNkaufen' → ayrılır); ayrılamayan fiillerde ise vurgu kökte olur ('verKAUfen' → ayrılmaz, 'Er verkauft das Auto.').",
+    tip: "Telaffuz ve çalışma ipucu: 1) Ayrılabilen fiillerde vurgu daima ÖN EKTE olur ('EİNkaufen' → ayrılır); ayrılamayan fiillerde ise vurgu kökte olur ('verKAUfen' → ayrılmaz, 'Er verkauft das Auto.'). 2) Yeni bir fiil öğrenirken ayrılabilir mi yoksa ayrılamaz mı olduğunu hemen belirleyin; ayrılabilen fiilleri not alırken ön ek ile kök arasına dik çizgi koyun (auf|räumen, ein|kaufen, an|rufen).",
     example: {
       de: "Lisa kauft immer im Supermarkt ein und steht morgens um sieben Uhr auf.",
       tr: "Lisa her zaman süpermarkette alışveriş yapar ve sabahları saat yedide kalkar."
