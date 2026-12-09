@@ -1470,6 +1470,31 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_times_of_day",
+    category: "general",
+    level: "A1",
+    badge: "Günün Zamanları",
+    title: "Gün İçindeki Zamanlar ve Saat Aralıkları (am … / in der Nacht)",
+    summary:
+      "Almancada gün altı zaman dilimine ayrılır. İlk beş bölüm eril (der) artikel alır ve 'ne zaman?' sorusunda 'am' (an + dem) ile kullanılır; yalnızca gece (die Nacht) dişil olduğu için 'in der Nacht' şeklinde kullanılır. Küçük harfli ve -s ekli biçimleri (morgens, abends, nachts) düzenli tekrar eden alışkanlıkları anlatır.",
+    table: {
+      headers: ["Saat Aralığı", "İsim (Artikel)", "Ne Zaman? (Edatlı)", "Her Zaman / Zarf (-s)"],
+      rows: [
+        ["06:00 – 10:00", "der [[Morgen]]", "[[am]] Morgen", "[[morgens]] (sabahları)"],
+        ["10:00 – 12:00", "der [[Vor]]mittag", "[[am]] Vormittag", "[[vormittags]] (öğleden önceleri)"],
+        ["12:00 – 14:00", "der [[Mittag]]", "[[am]] Mittag", "[[mittags]] (öğleleri)"],
+        ["14:00 – 18:00", "der [[Nach]]mittag", "[[am]] Nachmittag", "[[nachmittags]] (öğleden sonraları)"],
+        ["18:00 – 22:00", "der [[Abend]]", "[[am]] Abend", "[[abends]] (akşamları)"],
+        ["22:00 – 06:00", "die [[Nacht]]", "[[in der]] Nacht", "[[nachts]] (geceleri)"]
+      ]
+    },
+    tip: "Ön ek ipucu: 'Vor-' = önce, 'Nach-' = sonra demektir. Bu yüzden der Mittag (öğle) → der Vormittag (öğleden önce, 10:00–12:00) ve der Nachmittag (öğleden sonra, 14:00–18:00) olur. İstisna: Günün tüm bölümleri 'am' alırken yalnızca gece 'in der Nacht' (Dativ (-e / -de / -den)) olur.",
+    example: {
+      de: "Am Vormittag habe ich Unterricht, am Nachmittag lerne ich und in der Nacht schlafe ich.",
+      tr: "Öğleden önce dersim var, öğleden sonra çalışıyorum ve geceleyin uyuyorum."
+    }
+  },
+  {
     id: "note_frequency_adverbs_1",
     category: "general",
     level: "A1",
