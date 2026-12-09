@@ -491,6 +491,78 @@ export const CONJUGATION_VERBS = [
       de: "Liest du gern? – Ja, ich lese gern.",
       tr: "Okumayı sever misin? – Evet, severek okurum."
     }
+  },
+  {
+    id: "v_fahren",
+    infinitive: "fahren",
+    tr: "gitmek (araçla) / sürmek",
+    lesson: "Ders 8",
+    level: "A1",
+    group: "irregular",
+    stem: "fahr- / fähr-",
+    forms: {
+      ich: "fahre",
+      du: "fährst",
+      er: "fährt",
+      wir: "fahren",
+      ihr: "fahrt",
+      sie: "fahren"
+    },
+    principalParts: "fährt · fuhr · ist gefahren",
+    ruleTip:
+      "Ünlü değişimi (a → ä) yalnızca du (fährst) ve er/sie/es (fährt) çekimlerinde olur; ich fahre, ihr fahrt ve wir/sie/Sie fahren düzenli kalır.",
+    example: {
+      de: "Ich fahre nach Berlin. Und wohin fährst du, Lisa?",
+      tr: "Berlin'e gidiyorum. Peki sen nereye gidiyorsun, Lisa?"
+    }
+  },
+  {
+    id: "v_schlafen",
+    infinitive: "schlafen",
+    tr: "uyumak",
+    lesson: "Ders 8",
+    level: "A1",
+    group: "irregular",
+    stem: "schlaf- / schläf-",
+    forms: {
+      ich: "schlafe",
+      du: "schläfst",
+      er: "schläft",
+      wir: "schlafen",
+      ihr: "schlaft",
+      sie: "schlafen"
+    },
+    principalParts: "schläft · schlief · hat geschlafen",
+    ruleTip:
+      "Ünlü değişimi (a → ä) yalnızca du (schläfst) ve er/sie/es (schläft) çekimlerinde olur; ihr schlaft düzenli kalır.",
+    example: {
+      de: "Am Wochenende schläft er immer lange.",
+      tr: "Hafta sonu her zaman uzun uyur."
+    }
+  },
+  {
+    id: "v_waschen",
+    infinitive: "waschen",
+    tr: "yıkamak",
+    lesson: "Ders 8",
+    level: "A1",
+    group: "irregular",
+    stem: "wasch- / wäsch-",
+    forms: {
+      ich: "wasche",
+      du: "wäschst",
+      er: "wäscht",
+      wir: "waschen",
+      ihr: "wascht",
+      sie: "waschen"
+    },
+    principalParts: "wäscht · wusch · hat gewaschen",
+    ruleTip:
+      "Ünlü değişimi (a → ä) yalnızca du (wäschst) ve er/sie/es (wäscht) çekimlerinde olur; ihr wascht düzenli kalır.",
+    example: {
+      de: "Sie wäscht am Samstag ihre Wäsche.",
+      tr: "Cumartesi günü çamaşırlarını yıkıyor."
+    }
   }
 ];
 
@@ -713,6 +785,32 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Liest du gern? – Ja, ich lese abends gern ein Buch.",
       tr: "Okumayı sever misin? – Evet, akşamları severek kitap okurum."
+    }
+  },
+  {
+    id: "note_vowel_change_a_ae",
+    category: "irregular",
+    lesson: "Ders 8",
+    level: "A1",
+    badge: "Ünlü Değişimi",
+    title: "Ünlü Değişimi (a → ä): fahren, schlafen, waschen ve an|fangen",
+    summary:
+      "Bazı düzensiz fiillerde fiil kökündeki a ünlüsü şimdiki zamanda (Präsens) yalnızca 2. (du) ve 3. tekil şahıslarda (er/sie/es) ä'ye dönüşür; ich, wir, ihr ve sie/Sie çekimleri düzenli kalır. an|fangen fiili hem a → ä değişimine uğrar hem de ayrılabilen bir fiildir (ön ek cümle sonuna gider).",
+    table: {
+      headers: ["Zamir", "fahren (gitmek)", "schlafen (uyumak)", "waschen (yıkamak)", "an|fangen (başlamak)"],
+      rows: [
+        ["ich", "fahre", "schlafe", "wasche", "fange [[an]]"],
+        ["du", "f[[ä]]hrst", "schl[[ä]]fst", "w[[ä]]schst", "f[[ä]]ngst [[an]]"],
+        ["er / sie / es", "f[[ä]]hrt", "schl[[ä]]ft", "w[[ä]]scht", "f[[ä]]ngt [[an]]"],
+        ["wir", "fahren", "schlafen", "waschen", "fangen [[an]]"],
+        ["ihr", "fahrt", "schlaft", "wascht", "fangt [[an]]"],
+        ["sie / Sie", "fahren", "schlafen", "waschen", "fangen [[an]]"]
+      ]
+    },
+    tip: "Dikkat: 1) Ünlü değişimi (a → ä) yalnızca du ve er/sie/es çekimlerinde olur; ihr çekiminde kök asla değişmez (ihr fahrt, ihr schlaft, ihr wascht, ihr fangt an). 2) an|fangen ayrılabilen fiildir: çekimli kök 2. sırada, 'an' ön eki cümlenin en sonunda durur ('Wann fängt der Film an? – Der Film fängt um 15:00 Uhr an. Die Kinderfilme fangen immer um 15:00 Uhr an.').",
+    example: {
+      de: "Ich fahre nach Berlin. Und wohin fährst du, Lisa? – Der Film fängt um 15:00 Uhr an.",
+      tr: "Berlin'e gidiyorum. Peki sen nereye gidiyorsun, Lisa? – Film saat 15.00'te başlıyor."
     }
   },
   {
