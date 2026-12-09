@@ -548,6 +548,34 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_separable_verbs_1",
+    category: "regular",
+    level: "A1",
+    badge: "Ayrılabilir Fiil",
+    title: "Ayrılabilen Fiiller (das trennbare Verb): Yapı ve Ön Ekler",
+    summary:
+      "Almancada basit bir fiilin önüne bir ön ek (Präfix) getirilerek yeni anlamlı fiiller oluşturulur (fern + sehen = fernsehen, ein + kaufen = einkaufen). Ayrılabilen fiillerde (das trennbare Verb) şimdiki zamanda esas fiil çekimlenerek cümlede 2. sırada yer alır, ayrılan ön ek ise daima cümlenin en sonuna gider.",
+    table: {
+      headers: ["Tür / Yapı", "Ön Ek / Fiil", "Örnek Cümle (2. Sıra → Son)", "Açıklama"],
+      rows: [
+        { section: "Cümle İçi Konum (Präsens)" },
+        ["ein + kaufen", "[[ein]]kaufen", "Lisa [[kauft]] [[ein]].", "Çekimli fiil 2. sırada, ön ek sonda."],
+        ["ein + kaufen", "[[ein]]kaufen", "Lisa [[kauft]] im Supermarkt [[ein]].", "Araya yer/zaman girse de ön ek en sonda."],
+        ["ein + kaufen", "[[ein]]kaufen", "Lisa [[kauft]] immer im Supermarkt [[ein]].", "Cümle ne kadar uzarsa uzasın ön ek sonda kalır."],
+        ["fern + sehen", "[[fern]]sehen", "Er [[sieht]] abends gern [[fern]].", "Kökte e → ie değişimi (sieht), ön ek sonda."],
+        { section: "Ön Eke Göre Ayrılma Kuralı" },
+        ["Her zaman ayrılır", "[[ab-]], [[an-]], [[auf-]], [[aus-]], [[ein-]], [[mit-]], [[nach-]], [[weg-]], [[zu-]]", "aufstehen · anrufen · [[ein]]kaufen", "Ön ek vurgulu okunur (EİNkaufen)."],
+        ["Asla ayrılmaz", "[[be-]], [[ent-]], [[er-]], [[ver-]], [[zer-]]", "verstehen · bezahlen · [[ver]]kaufen", "Ön ek vurgusuzdur (verKAUfen)."],
+        ["İki türlü de olabilir", "[[durch-]], [[über-]], [[um-]], [[unter-]]", "anlama ve vurguya göre değişir", "Vurguluysa ayrılır, vurgusuzsa ayrılmaz."]
+      ]
+    },
+    tip: "Telaffuz ipucu: Bir fiilin ayrılabilir olup olmadığını söylenişindeki vurgudan anlayabilirsiniz. Ayrılabilen fiillerde vurgu daima ÖN EKTE olur ('EİNkaufen' → ayrılır); ayrılamayan fiillerde ise vurgu kökte olur ('verKAUfen' → ayrılmaz, 'Er verkauft das Auto.').",
+    example: {
+      de: "Lisa kauft immer im Supermarkt ein und steht morgens um sieben Uhr auf.",
+      tr: "Lisa her zaman süpermarkette alışveriş yapar ve sabahları saat yedide kalkar."
+    }
+  },
+  {
     id: "note_sein_haben",
     category: "irregular",
     lesson: "Ders 2",
