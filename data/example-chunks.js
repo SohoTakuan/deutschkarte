@@ -3053,5 +3053,141 @@ export const EXAMPLE_CHUNKS = {
   l8_52: [
     ["Wir gehen unter der Woche", "Hafta içi gidiyoruz"],
     ["nur selten ins Kino.", "nadiren sinemaya."]
+  ],
+  l8_53: [
+    ["Am Montag", "Pazartesi günü"],
+    ["beginnt meine Arbeitswoche", "iş haftam başlıyor"],
+    ["schon um acht Uhr.", "saat sekizde."]
+  ],
+  l8_54: [
+    ["Am Dienstag", "Salı günü"],
+    ["habe ich nach der Arbeit", "işten sonra var"],
+    ["Volleyballtraining.", "voleybol idmanım."]
+  ],
+  l8_55: [
+    ["Am Mittwoch", "Çarşamba günü"],
+    ["treffen wir uns nachmittags", "öğleden sonra buluşuyoruz"],
+    ["in der Bibliothek.", "kütüphanede."]
+  ],
+  l8_56: [
+    ["Am Donnerstag", "Perşembe günü"],
+    ["habe ich um elf Uhr", "saat on birde var"],
+    ["einen Termin beim Arzt.", "doktorda bir randevum."]
+  ],
+  l8_57: [
+    ["Am Freitag", "Cuma günü"],
+    ["gehen wir nach der Arbeit", "işten sonra gidiyoruz"],
+    ["oft zusammen essen.", "sık sık birlikte yemeğe."]
+  ],
+  l8_58: [
+    ["Am Samstag", "Cumartesi günü"],
+    ["schlafe ich gern lange", "uzun süre uyumayı seviyorum"],
+    ["und gehe danach einkaufen.", "ve ardından alışverişe gidiyorum."]
+  ],
+  l8_59: [
+    ["Der Sonntag ist", "Pazar günü"],
+    ["für viele Menschen", "birçok insan için"],
+    ["ein ruhiger Tag zu Hause.", "evde sakin bir gündür."]
+  ],
+  l8_60: [
+    ["Am Wochenende", "Hafta sonu"],
+    ["spielen meine Freunde im Park", "arkadaşlarım parkta oynuyor"],
+    ["gern Fußball.", "severek futbol."]
+  ],
+  l8_61: [
+    ["Am Sonntag", "Pazar günü"],
+    ["besuchen wir meinen Opa", "dedemi ziyaret ediyoruz"],
+    ["und trinken zusammen Kaffee.", "ve birlikte kahve içiyoruz."]
+  ],
+  l8_62: [
+    ["Der Schüler liest", "Öğrenci (erkek) okuyor"],
+    ["den neuen Text laut", "yeni metni sesli"],
+    ["in der Klasse vor.", "sınıfta."]
+  ],
+  l8_63: [
+    ["Die Schülerin schreibt", "Öğrenci (kadın) not alıyor"],
+    ["alle wichtigen Wörter", "tüm önemli kelimeleri"],
+    ["im Unterricht mit.", "derste birlikte."]
+  ],
+  l8_64: [
+    ["Diese Übung", "Bu alıştırma"],
+    ["zur Grammatik", "dil bilgisi (üzerine)"],
+    ["ist wirklich sehr leicht.", "gerçekten çok kolay."]
+  ],
+  l8_65: [
+    ["Unser Unterricht", "Dersimiz"],
+    ["in der Sprachschule", "dil okulundaki"],
+    ["dauert drei Stunden.", "üç saat sürüyor."]
+  ],
+  l8_66: [
+    ["Ich habe heute Abend", "Bu akşam var"],
+    ["endlich genug Zeit", "nihayet yeterince zamanım"],
+    ["für meine Freunde.", "arkadaşlarım için."]
+  ],
+  l8_67: [
+    ["Wir möchten pünktlich", "Tam vaktinde istiyoruz"],
+    ["um neun Uhr", "saat dokuzda"],
+    ["mit dem Kurs anfangen.", "kursa başlamak."]
+  ],
+  l8_68: [
+    ["Wann muss man heute", "Bugün ne zaman gerekiyor"],
+    ["mit der Arbeit aufhören?", "işi bırakmak?"]
+  ],
+  l8_69: [
+    ["Viele Menschen glauben,", "Birçok insan inanıyor,"],
+    ["dass Deutsch am Anfang", "Almancanın başlangıçta"],
+    ["schwer ist.", "zor olduğuna."]
+  ],
+  l8_70: [
+    ["Am Abend möchten wir", "Akşam istiyoruz"],
+    ["zusammen Pasta mit Gemüse", "birlikte sebzeli makarna"],
+    ["kochen.", "pişirmek."]
+  ],
+  l8_71: [
+    ["Die Lehrerin möchte", "Öğretmen istiyor"],
+    ["nach dem Test", "sınavdan sonra"],
+    ["alle Übungen korrigieren.", "tüm alıştırmaları düzeltmek."]
+  ],
+  l8_72: [
+    ["Wir gehen ins Kino —", "Sinemaya gidiyoruz —"],
+    ["möchtest du mitkommen?", "bizimle birlikte gelmek ister misin?"]
+  ],
+  l8_73: [
+    ["Im Unterricht sollten alle Schüler", "Derste tüm öğrenciler"],
+    ["die neuen Beispiele", "yeni örnekleri"],
+    ["mitschreiben.", "birlikte yazmalı / not almalı."]
+  ],
+  l8_74: [
+    ["Am Sonntag möchte ich", "Pazar günü istiyorum"],
+    ["das Abendessen für meine Familie", "ailem için akşam yemeğini"],
+    ["vorbereiten.", "hazırlamak."]
+  ],
+  l8_75: [
+    ["Abends möchte der Opa", "Akşamları dede istiyor"],
+    ["den Kindern eine Geschichte", "çocuklara bir hikâye"],
+    ["vorlesen.", "sesli okumak."]
+  ],
+  l8_76: [
+    ["Am Samstag muss ich", "Cumartesi günü zorundayım"],
+    ["unbedingt meine Kleidung", "mutlaka kıyafetlerimi"],
+    ["waschen.", "yıkamak."]
+  ],
+  l8_77: [
+    ["Am Sonntag", "Pazar günü"],
+    ["frühstücken wir immer gemütlich", "her zaman rahatça kahvaltı ederiz"],
+    ["mit der Familie.", "aileyle."]
+  ],
+  l8_78: [
+    ["Ich bin endlich", "Nihayet (oldum)"],
+    ["mit meinen Hausaufgaben", "ödevlerimle"],
+    ["fertig.", "bitirdim / hazır."]
+  ],
+  l8_79: [
+    ["Wie lange dauert der Film", "Film ne kadar uzun süre devam ediyor"],
+    ["heute Abend im Kino?", "bu akşam sinemada?"]
+  ],
+  l8_80: [
+    ["Es ist schon sehr spät,", "Vakit şimdiden çok geç,"],
+    ["wir müssen jetzt nach Hause gehen.", "şimdi eve gitmeliyiz."]
   ]
 };

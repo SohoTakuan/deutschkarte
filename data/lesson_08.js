@@ -664,6 +664,369 @@ export const lesson08 = {
         de: "Wir gehen unter der Woche nur selten ins Kino.",
         tr: "Hafta içi nadiren sinemaya gidiyoruz."
       }
+    },
+
+    // İsimler (Nomen — Haftanın Günleri ve Okul / Günlük Yaşam)
+    {
+      id: "l8_53",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Pazartesi",
+      article: "der",
+      singular: "Montag",
+      plural: "Montage",
+      example: {
+        de: "Am Montag beginnt meine Arbeitswoche schon um acht Uhr.",
+        tr: "Pazartesi günü iş haftam saat sekizde başlıyor."
+      }
+    },
+    {
+      id: "l8_54",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Salı",
+      article: "der",
+      singular: "Dienstag",
+      plural: "Dienstage",
+      example: {
+        de: "Am Dienstag habe ich nach der Arbeit Volleyballtraining.",
+        tr: "Salı günü işten sonra voleybol idmanım var."
+      }
+    },
+    {
+      id: "l8_55",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Çarşamba",
+      article: "der",
+      singular: "Mittwoch",
+      plural: "Mittwoche",
+      example: {
+        de: "Am Mittwoch treffen wir uns nachmittags in der Bibliothek.",
+        tr: "Çarşamba günü öğleden sonra kütüphanede buluşuyoruz."
+      }
+    },
+    {
+      id: "l8_56",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Perşembe",
+      article: "der",
+      singular: "Donnerstag",
+      plural: "Donnerstage",
+      example: {
+        de: "Am Donnerstag habe ich um elf Uhr einen Termin beim Arzt.",
+        tr: "Perşembe günü saat on birde doktorda bir randevum var."
+      }
+    },
+    {
+      id: "l8_57",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Cuma",
+      article: "der",
+      singular: "Freitag",
+      plural: "Freitage",
+      example: {
+        de: "Am Freitag gehen wir nach der Arbeit oft zusammen essen.",
+        tr: "Cuma günü işten sonra sık sık birlikte yemeğe gidiyoruz."
+      }
+    },
+    {
+      id: "l8_58",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Cumartesi",
+      article: "der",
+      singular: "Samstag",
+      plural: "Samstage",
+      example: {
+        de: "Am Samstag schlafe ich gern lange und gehe danach einkaufen.",
+        tr: "Cumartesi günü uzun süre uyumayı seviyorum ve ardından alışverişe gidiyorum."
+      }
+    },
+    {
+      id: "l8_59",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Pazar",
+      article: "der",
+      singular: "Sonntag",
+      plural: "Sonntage",
+      example: {
+        de: "Der Sonntag ist für viele Menschen ein ruhiger Tag zu Hause.",
+        tr: "Pazar günü birçok insan için evde sakin bir gündür."
+      }
+    },
+    {
+      id: "l8_60",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Futbol",
+      article: "der",
+      singular: "Fußball",
+      plural: "",
+      onlySingular: true,
+      note: "Spor dalı anlamında yalnızca tekil (nur Singular) ve genelde artikelsiz kullanılır (Fußball spielen). Top anlamında çoğulu 'die Fußbälle' olur.",
+      example: {
+        de: "Am Wochenende spielen meine Freunde im Park gern Fußball.",
+        tr: "Hafta sonu arkadaşlarım parkta severek futbol oynuyor."
+      }
+    },
+    {
+      id: "l8_61",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Büyükbaba / Dede",
+      article: "der",
+      singular: "Opa",
+      plural: "Opas",
+      example: {
+        de: "Am Sonntag besuchen wir meinen Opa und trinken zusammen Kaffee.",
+        tr: "Pazar günü dedemi ziyaret ediyoruz ve birlikte kahve içiyoruz."
+      }
+    },
+    {
+      id: "l8_62",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Öğrenci (erkek)",
+      article: "der",
+      singular: "Schüler",
+      plural: "Schüler",
+      note: "İlkokul, ortaokul veya lise öğrencisi için kullanılır (üniversite öğrencisi: der Student).",
+      example: {
+        de: "Der Schüler liest den neuen Text laut in der Klasse vor.",
+        tr: "Öğrenci (erkek) sınıfta yeni metni sesli okuyor."
+      }
+    },
+    {
+      id: "l8_63",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Öğrenci (kadın)",
+      article: "die",
+      singular: "Schülerin",
+      plural: "Schülerinnen",
+      note: "İlkokul, ortaokul veya lise öğrencisi için kullanılır (üniversite öğrencisi: die Studentin).",
+      example: {
+        de: "Die Schülerin schreibt alle wichtigen Wörter im Unterricht mit.",
+        tr: "Öğrenci (kadın) derste tüm önemli kelimeleri birlikte not alıyor."
+      }
+    },
+    {
+      id: "l8_64",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Alıştırma",
+      article: "die",
+      singular: "Übung",
+      plural: "Übungen",
+      example: {
+        de: "Diese Übung zur Grammatik ist wirklich sehr leicht.",
+        tr: "Bu dil bilgisi alıştırması gerçekten çok kolay."
+      }
+    },
+    {
+      id: "l8_65",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Ders",
+      article: "der",
+      singular: "Unterricht",
+      plural: "",
+      onlySingular: true,
+      note: "Yalnızca tekil (nur Singular) kullanılır.",
+      example: {
+        de: "Unser Unterricht in der Sprachschule dauert drei Stunden.",
+        tr: "Dil okulundaki dersimiz üç saat sürüyor."
+      }
+    },
+    {
+      id: "l8_66",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Zaman",
+      article: "die",
+      singular: "Zeit",
+      plural: "",
+      onlySingular: true,
+      note: "Genel 'zaman' anlamında yalnızca tekil (nur Singular) kullanılır (Ich habe keine Zeit.). Dönem/çağ anlamında çoğulu 'die Zeiten' olur.",
+      example: {
+        de: "Ich habe heute Abend endlich genug Zeit für meine Freunde.",
+        tr: "Bu akşam nihayet arkadaşlarım için yeterince zamanım var."
+      }
+    },
+
+    // Fiiller (Verben — Ayrılabilir ve Günlük Fiiller)
+    {
+      id: "l8_67",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Başlamak (ayrılabilir fiil)",
+      de: "an|fangen",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (a → ä: du fängst an, er/sie/es fängt an). Temel biçimler: fängt an · fing an · hat angefangen. 'beginnen' ile eş anlamlıdır, günlük konuşmada çok yaygındır.",
+      example: {
+        de: "Wir möchten pünktlich um neun Uhr mit dem Kurs anfangen.",
+        tr: "Kursa tam saat dokuzda başlamak istiyoruz."
+      }
+    },
+    {
+      id: "l8_68",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Bırakmak / Bitmek",
+      de: "auf|hören",
+      note: "Ayrılabilen (trennbar) düzenli fiil. Temel biçimler: hört auf · hörte auf · hat aufgehört.",
+      example: {
+        de: "Wann muss man heute mit der Arbeit aufhören?",
+        tr: "Bugün işi ne zaman bırakmak gerekiyor?"
+      }
+    },
+    {
+      id: "l8_69",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "İnanmak / Zannetmek",
+      de: "glauben",
+      note: "Düzenli fiil. Temel biçimler: glaubt · glaubte · hat geglaubt.",
+      example: {
+        de: "Viele Menschen glauben, dass Deutsch am Anfang schwer ist.",
+        tr: "Birçok insan Almancanın başlangıçta zor olduğuna inanıyor."
+      }
+    },
+    {
+      id: "l8_70",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Yemek pişirmek",
+      de: "kochen",
+      note: "Düzenli fiil. Temel biçimler: kocht · kochte · hat gekocht.",
+      example: {
+        de: "Am Abend möchten wir zusammen Pasta mit Gemüse kochen.",
+        tr: "Akşam birlikte sebzeli makarna pişirmek istiyoruz."
+      }
+    },
+    {
+      id: "l8_71",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Düzeltmek",
+      de: "korrigieren",
+      note: "'-ieren' ile biten düzenli fiil (+ Akkusativ (-i Hâli): etwas korrigieren), Perfekt'te 'ge-' almaz. Temel biçimler: korrigiert · korrigierte · hat korrigiert.",
+      example: {
+        de: "Die Lehrerin möchte nach dem Test alle Übungen korrigieren.",
+        tr: "Öğretmen sınavdan sonra tüm alıştırmaları düzeltmek istiyor."
+      }
+    },
+    {
+      id: "l8_72",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Birlikte gitmek / Gelmek",
+      de: "mit|kommen",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (mit jemandem mitkommen — 'mit' Dativ (-e / -de / -den) alır). Temel biçimler: kommt mit · kam mit · ist mitgekommen.",
+      example: {
+        de: "Wir gehen ins Kino — möchtest du mitkommen?",
+        tr: "Sinemaya gidiyoruz — bizimle birlikte gelmek ister misin?"
+      }
+    },
+    {
+      id: "l8_73",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Birlikte yazmak / Not almak",
+      de: "mit|schreiben",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (+ Akkusativ (-i Hâli): etwas mitschreiben). Temel biçimler: schreibt mit · schrieb mit · hat mitgeschrieben.",
+      example: {
+        de: "Im Unterricht sollten alle Schüler die neuen Beispiele mitschreiben.",
+        tr: "Derste tüm öğrenciler yeni örnekleri birlikte yazmalı / not almalı."
+      }
+    },
+    {
+      id: "l8_74",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Hazırlamak",
+      de: "vor|bereiten",
+      note: "Ayrılabilen (trennbar) düzenli fiil (+ Akkusativ (-i Hâli): etwas vorbereiten), Perfekt'te araya '-ge-' almaz (be- ön eki nedeniyle). Temel biçimler: bereitet vor · bereitete vor · hat vorbereitet.",
+      example: {
+        de: "Am Sonntag möchte ich das Abendessen für meine Familie vorbereiten.",
+        tr: "Pazar günü ailem için akşam yemeğini hazırlamak istiyorum."
+      }
+    },
+    {
+      id: "l8_75",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Sesli okumak",
+      de: "vor|lesen",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (e → ie: du liest vor, er/sie/es liest vor; jemandem [Dativ (-e / -de / -den)] etwas [Akkusativ (-i Hâli)] vorlesen). Temel biçimler: liest vor · las vor · hat vorgelesen.",
+      example: {
+        de: "Abends möchte der Opa den Kindern eine Geschichte vorlesen.",
+        tr: "Akşamları dede çocuklara bir hikâye sesli okumak istiyor."
+      }
+    },
+    {
+      id: "l8_76",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Yıkamak",
+      de: "waschen",
+      note: "Düzensiz fiil (a → ä: du wäschst, er/sie/es wäscht; + Akkusativ (-i Hâli): etwas waschen). Temel biçimler: wäscht · wusch · hat gewaschen.",
+      example: {
+        de: "Am Samstag muss ich unbedingt meine Kleidung waschen.",
+        tr: "Cumartesi günü mutlaka kıyafetlerimi yıkamak zorundayım."
+      }
+    },
+
+    // İfadeler, Sıfatlar ve Zarflar
+    {
+      id: "l8_77",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Pazar günü",
+      de: "am Sonntag",
+      note: "Haftanın tüm günleriyle 'am' (an + dem) kullanılır: am Montag, am Dienstag, ..., am Sonntag.",
+      example: {
+        de: "Am Sonntag frühstücken wir immer gemütlich mit der Familie.",
+        tr: "Pazar günü her zaman aileyle rahatça kahvaltı ederiz."
+      }
+    },
+    {
+      id: "l8_78",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Bitirmiş olmak / Bitmiş",
+      de: "fertig",
+      example: {
+        de: "Ich bin endlich mit meinen Hausaufgaben fertig.",
+        tr: "Ödevlerimi nihayet bitirdim."
+      }
+    },
+    {
+      id: "l8_79",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Uzun süre",
+      de: "lange",
+      note: "Zaman zarfıdır ('uzun süre'); uzunluk sıfatı olan 'lang' ile karıştırmayın.",
+      example: {
+        de: "Wie lange dauert der Film heute Abend im Kino?",
+        tr: "Bu akşam sinemadaki film ne kadar uzun süre devam ediyor?"
+      }
+    },
+    {
+      id: "l8_80",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Geç",
+      de: "spät",
+      note: "Derecelendirme: spät · später · am spätesten.",
+      example: {
+        de: "Es ist schon sehr spät, wir müssen jetzt nach Hause gehen.",
+        tr: "Vakit şimdiden çok geç, şimdi eve gitmeliyiz."
+      }
     }
   ]
 };
