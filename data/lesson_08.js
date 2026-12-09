@@ -504,6 +504,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Dışarı çıkmak",
       de: "aus|gehen",
+      hint: "Sosyal olarak dışarı çıkmak (arkadaşlarla / akşam)",
       note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen.",
       example: {
         de: "Am Wochenende möchten wir zusammen mit Freunden ausgehen.",
@@ -1028,6 +1029,334 @@ export const lesson08 = {
       example: {
         de: "Es ist schon sehr spät, wir müssen jetzt nach Hause gehen.",
         tr: "Vakit şimdiden çok geç, şimdi eve gitmeliyiz."
+      }
+    },
+
+    // İsimler (Nomen — Hafta Sonu ve Boş Zaman)
+    {
+      id: "l8_81",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Film",
+      article: "der",
+      singular: "Film",
+      plural: "Filme",
+      example: {
+        de: "Am Freitagabend sehen wir im Kino einen spannenden Film.",
+        tr: "Cuma akşamı sinemada heyecanlı bir film izliyoruz."
+      }
+    },
+    {
+      id: "l8_82",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Krem şokola / Çikolatalı krema",
+      article: "die",
+      singular: "Schokoladencreme",
+      plural: "Schokoladencremes",
+      example: {
+        de: "Zum Frühstück esse ich gern Brot mit Schokoladencreme.",
+        tr: "Kahvaltıda severek krem şokolalı ekmek yerim."
+      }
+    },
+    {
+      id: "l8_83",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Tenis",
+      article: "das",
+      singular: "Tennis",
+      plural: "",
+      onlySingular: true,
+      note: "Yalnızca tekil (nur Singular) kullanılır.",
+      example: {
+        de: "Im Sommer spielen wir am Wochenende oft zusammen Tennis.",
+        tr: "Yazın hafta sonları sık sık birlikte tenis oynuyoruz."
+      }
+    },
+    {
+      id: "l8_84",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Hafta sonu",
+      article: "das",
+      singular: "Wochenende",
+      plural: "Wochenenden",
+      example: {
+        de: "Das Wochenende beginnt für mich am Freitagnachmittag.",
+        tr: "Hafta sonu benim için cuma öğleden sonra başlıyor."
+      }
+    },
+
+    // Fiiller ve Fiil Kalıpları (Verben — Hafta Sonu ve Günlük Aktiviteler)
+    {
+      id: "l8_85",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Geç kalkmak / Uzun uyumak",
+      de: "aus|schlafen",
+      note: "Ayrılabilen (trennbar) düzensiz fiil (a → ä: du schläfst aus, er/sie/es schläft aus). Temel biçimler: schläft aus · schlief aus · hat ausgeschlafen.",
+      example: {
+        de: "Am Sonntag möchte ich endlich einmal richtig ausschlafen.",
+        tr: "Pazar günü nihayet bir kez iyice uzun uyumak istiyorum."
+      }
+    },
+    {
+      id: "l8_86",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Ziyaret etmek",
+      de: "besuchen",
+      note: "Ayrılamayan (untrennbar) düzenli fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz; + Akkusativ (-i Hâli): jemanden/etwas besuchen). Temel biçimler: besucht · besuchte · hat besucht.",
+      example: {
+        de: "Am Wochenende möchten wir unsere Großeltern in Hamburg besuchen.",
+        tr: "Hafta sonu Hamburg'daki büyükannemizi ve büyükbabamızı ziyaret etmek istiyoruz."
+      }
+    },
+    {
+      id: "l8_87",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Düşünmek",
+      de: "denken",
+      note: "Düzensiz fiil. Temel biçimler: denkt · dachte · hat gedacht.",
+      example: {
+        de: "Vor einer wichtigen Entscheidung muss man lange denken.",
+        tr: "Önemli bir karardan önce uzun süre düşünmek gerekir."
+      }
+    },
+    {
+      id: "l8_88",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Bisiklete binmek",
+      de: "Fahrrad fahren",
+      note: "Temel biçimler: fährt · fuhr · ist gefahren (a → ä: du fährst, er/sie/es fährt).",
+      example: {
+        de: "Bei schönem Wetter möchten wir im Park Fahrrad fahren.",
+        tr: "Güzel havada parkta bisiklete binmek istiyoruz."
+      }
+    },
+    {
+      id: "l8_89",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Kahvaltı hazırlamak",
+      de: "Frühstück machen",
+      note: "Temel biçimler: macht · machte · hat gemacht.",
+      example: {
+        de: "Am Sonntagmorgen möchte ich für alle Frühstück machen.",
+        tr: "Pazar sabahı herkes için kahvaltı hazırlamak istiyorum."
+      }
+    },
+    {
+      id: "l8_90",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Gitmek (yürüyerek)",
+      de: "gehen",
+      note: "Düzensiz fiil, Perfekt'te 'sein' ile kurulur. Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Nach dem Abendessen möchten wir noch ein wenig spazieren gehen.",
+        tr: "Akşam yemeğinden sonra hâlâ biraz yürüyüşe gitmek istiyoruz."
+      }
+    },
+    {
+      id: "l8_91",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Yatağa gitmek / Yatmak",
+      de: "ins Bett gehen",
+      note: "'ins' = in + das (Akkusativ (-i Hâli), yön bildirir). Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Ich bin sehr müde und möchte heute früh ins Bett gehen.",
+        tr: "Çok yorgunum ve bugün erken yatmak istiyorum."
+      }
+    },
+    {
+      id: "l8_92",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Sinemaya gitmek",
+      de: "ins Kino gehen",
+      note: "'ins' = in + das (Akkusativ (-i Hâli), yön bildirir). Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Am Samstagabend möchten wir mit Freunden ins Kino gehen.",
+        tr: "Cumartesi akşamı arkadaşlarla sinemaya gitmek istiyoruz."
+      }
+    },
+    {
+      id: "l8_93",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Tiyatroya gitmek",
+      de: "ins Theater gehen",
+      note: "'ins' = in + das (Akkusativ (-i Hâli), yön bildirir). Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Meine Eltern möchten am Wochenende gern ins Theater gehen.",
+        tr: "Annemle babam hafta sonu severek tiyatroya gitmek istiyor."
+      }
+    },
+    {
+      id: "l8_94",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Dışarıya çıkmak (açık havaya, kalıp)",
+      de: "nach draußen gehen",
+      hint: "Üç sözcüklü ifade (açık havaya / dışarıya)",
+      note: "Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Die Sonne scheint, also möchten die Kinder nach draußen gehen.",
+        tr: "Güneş parlıyor, bu yüzden çocuklar dışarıya çıkmak istiyor."
+      }
+    },
+    {
+      id: "l8_95",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Eve gitmek",
+      de: "nach Hause gehen",
+      note: "'nach Hause' yön bildirir (eve); evde bulunmak için 'zu Hause' kullanılır. Temel biçimler: geht · ging · ist gegangen.",
+      example: {
+        de: "Es ist schon spät, wir müssen jetzt nach Hause gehen.",
+        tr: "Vakit şimdiden geç, şimdi eve gitmeliyiz."
+      }
+    },
+    {
+      id: "l8_96",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Dışarı çıkmak (açık havaya, ayrılabilir fiil)",
+      de: "raus|gehen",
+      hint: "Tek sözcüklü ayrılabilir fiil (evden dışarı / açık havaya)",
+      note: "Ayrılabilen (trennbar) düzensiz fiil ('hinausgehen' / 'herausgehen' günlük kısaltması). Temel biçimler: geht raus · ging raus · ist rausgegangen.",
+      example: {
+        de: "Bei diesem schönen Wetter möchte ich unbedingt rausgehen.",
+        tr: "Bu güzel havada mutlaka dışarı çıkmak istiyorum."
+      }
+    },
+    {
+      id: "l8_97",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Yüzmek",
+      de: "schwimmen",
+      note: "Düzensiz fiil, yer değiştirme anlamında Perfekt'te 'sein' ile kurulur. Temel biçimler: schwimmt · schwamm · ist geschwommen.",
+      example: {
+        de: "Im Sommer möchte ich jeden Tag im Meer schwimmen.",
+        tr: "Yazın her gün denizde yüzmek istiyorum."
+      }
+    },
+    {
+      id: "l8_98",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Zamanı olmak",
+      de: "Zeit haben",
+      note: "Temel biçimler: hat · hatte · hat gehabt.",
+      example: {
+        de: "Am Wochenende möchte ich endlich mehr Zeit haben.",
+        tr: "Hafta sonu nihayet daha fazla zamanım olsun istiyorum."
+      }
+    },
+
+    // İfadeler, Zarflar ve Sıfatlar (Sıralama ve Günlük İfadeler)
+    {
+      id: "l8_99",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Hafta sonunda",
+      de: "am Wochenende",
+      note: "'das Wochenende' nötrdür; an + dem = am (Dativ (-e / -de / -den)).",
+      example: {
+        de: "Am Wochenende fahren wir oft aufs Land oder besuchen Freunde.",
+        tr: "Hafta sonunda sık sık kırsala gider ya da arkadaşlarımızı ziyaret ederiz."
+      }
+    },
+    {
+      id: "l8_100",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Sonra da / Bunun ardından",
+      de: "danach",
+      hint: "Zaman zarfı (belirli bir olaydan sonra)",
+      note: "Sıralama zarfıdır (zuerst → dann → danach). Cümle başında gelirse çekimli fiil 2. sırada kalır (Danach gehe ich einkaufen.).",
+      example: {
+        de: "Zuerst frühstücke ich in Ruhe und danach gehe ich spazieren.",
+        tr: "Önce sakin sakin kahvaltı ederim, sonra da yürüyüşe çıkarım."
+      }
+    },
+    {
+      id: "l8_101",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Sonra / Ondan sonra",
+      de: "dann",
+      hint: "Zaman zarfı (ardından / o zaman)",
+      note: "Sıralama zarfıdır (zuerst → dann → danach).",
+      example: {
+        de: "Ich räume zuerst mein Zimmer auf und dann lerne ich Deutsch.",
+        tr: "Önce odamı topluyorum, sonra da Almanca çalışıyorum."
+      }
+    },
+    {
+      id: "l8_102",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Dışarısı / Dışarıda",
+      de: "draußen",
+      note: "Zıt anlamlısı: drinnen (içeride / içerisi).",
+      example: {
+        de: "Draußen ist es heute sehr kalt und windig.",
+        tr: "Dışarıda hava bugün çok soğuk ve rüzgârlı."
+      }
+    },
+    {
+      id: "l8_103",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "İçerisi / İçeride",
+      de: "drinnen",
+      note: "Zıt anlamlısı: draußen (dışarıda / dışarısı).",
+      example: {
+        de: "Es regnet stark, deshalb bleiben wir heute lieber drinnen.",
+        tr: "Şiddetli yağmur yağıyor, bu yüzden bugün içeride kalmayı tercih ediyoruz."
+      }
+    },
+    {
+      id: "l8_104",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Erken",
+      de: "früh",
+      note: "Derecelendirme: früh · früher · am frühesten (veya am frühsten). Zıt anlamlısı: spät (geç).",
+      example: {
+        de: "Unter der Woche stehe ich immer sehr früh auf.",
+        tr: "Hafta içi her zaman çok erken kalkarım."
+      }
+    },
+    {
+      id: "l8_105",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Midem bulanıyor.",
+      de: "Mir ist schlecht.",
+      note: "'mir' Dativ (-e / -de / -den) şahıs zamiridir (ich → mir); 'Es ist mir schlecht' biçiminin günlük kısa hâlidir.",
+      example: {
+        de: "Ich möchte kurz an die frische Luft: Mir ist schlecht.",
+        tr: "Kısaca temiz havaya çıkmak istiyorum: Midem bulanıyor."
+      }
+    },
+    {
+      id: "l8_106",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "İlk önce / Önce",
+      de: "zuerst",
+      note: "Kısa biçimi 'erst' olarak da kullanılır. Sıralama kalıbı: zuerst (ilk önce) → dann (sonra) → danach (sonra da).",
+      example: {
+        de: "Zuerst trinke ich einen Kaffee und dann lese ich die Nachrichten.",
+        tr: "İlk önce bir kahve içiyorum, sonra haberleri okuyorum."
       }
     }
   ]

@@ -3189,5 +3189,128 @@ export const EXAMPLE_CHUNKS = {
   l8_80: [
     ["Es ist schon sehr spät,", "Vakit şimdiden çok geç,"],
     ["wir müssen jetzt nach Hause gehen.", "şimdi eve gitmeliyiz."]
+  ],
+  l8_81: [
+    ["Am Freitagabend", "Cuma akşamı"],
+    ["sehen wir im Kino", "sinemada izliyoruz"],
+    ["einen spannenden Film.", "heyecanlı bir film."]
+  ],
+  l8_82: [
+    ["Zum Frühstück", "Kahvaltıda"],
+    ["esse ich gern Brot", "severek ekmek yerim"],
+    ["mit Schokoladencreme.", "krem şokolalı."]
+  ],
+  l8_83: [
+    ["Im Sommer", "Yazın"],
+    ["spielen wir am Wochenende", "hafta sonları oynuyoruz"],
+    ["oft zusammen Tennis.", "sık sık birlikte tenis."]
+  ],
+  l8_84: [
+    ["Das Wochenende beginnt", "Hafta sonu başlıyor"],
+    ["für mich", "benim için"],
+    ["am Freitagnachmittag.", "cuma öğleden sonra."]
+  ],
+  l8_85: [
+    ["Am Sonntag möchte ich", "Pazar günü istiyorum"],
+    ["endlich einmal", "nihayet bir kez"],
+    ["richtig ausschlafen.", "iyice uzun uyumak."]
+  ],
+  l8_86: [
+    ["Am Wochenende möchten wir", "Hafta sonu istiyoruz"],
+    ["unsere Großeltern in Hamburg", "Hamburg'daki büyükannemizi ve büyükbabamızı"],
+    ["besuchen.", "ziyaret etmek."]
+  ],
+  l8_87: [
+    ["Vor einer wichtigen Entscheidung", "Önemli bir karardan önce"],
+    ["muss man lange denken.", "uzun süre düşünmek gerekir."]
+  ],
+  l8_88: [
+    ["Bei schönem Wetter", "Güzel havada"],
+    ["möchten wir im Park", "parkta istiyoruz"],
+    ["Fahrrad fahren.", "bisiklete binmek."]
+  ],
+  l8_89: [
+    ["Am Sonntagmorgen", "Pazar sabahı"],
+    ["möchte ich für alle", "herkes için istiyorum"],
+    ["Frühstück machen.", "kahvaltı hazırlamak."]
+  ],
+  l8_90: [
+    ["Nach dem Abendessen", "Akşam yemeğinden sonra"],
+    ["möchten wir noch ein wenig", "hâlâ biraz istiyoruz"],
+    ["spazieren gehen.", "yürüyüşe gitmek."]
+  ],
+  l8_91: [
+    ["Ich bin sehr müde", "Çok yorgunum"],
+    ["und möchte heute früh", "ve bugün erken istiyorum"],
+    ["ins Bett gehen.", "yatmak."]
+  ],
+  l8_92: [
+    ["Am Samstagabend", "Cumartesi akşamı"],
+    ["möchten wir mit Freunden", "arkadaşlarla istiyoruz"],
+    ["ins Kino gehen.", "sinemaya gitmek."]
+  ],
+  l8_93: [
+    ["Meine Eltern möchten", "Annemle babam istiyor"],
+    ["am Wochenende gern", "hafta sonu severek"],
+    ["ins Theater gehen.", "tiyatroya gitmek."]
+  ],
+  l8_94: [
+    ["Die Sonne scheint,", "Güneş parlıyor,"],
+    ["also möchten die Kinder", "bu yüzden çocuklar istiyor"],
+    ["nach draußen gehen.", "dışarıya çıkmak."]
+  ],
+  l8_95: [
+    ["Es ist schon spät,", "Vakit şimdiden geç,"],
+    ["wir müssen jetzt", "şimdi zorundayız"],
+    ["nach Hause gehen.", "eve gitmek."]
+  ],
+  l8_96: [
+    ["Bei diesem schönen Wetter", "Bu güzel havada"],
+    ["möchte ich unbedingt", "mutlaka istiyorum"],
+    ["rausgehen.", "dışarı çıkmak."]
+  ],
+  l8_97: [
+    ["Im Sommer möchte ich", "Yazın istiyorum"],
+    ["jeden Tag im Meer", "her gün denizde"],
+    ["schwimmen.", "yüzmek."]
+  ],
+  l8_98: [
+    ["Am Wochenende möchte ich", "Hafta sonu istiyorum"],
+    ["endlich mehr Zeit haben.", "nihayet daha fazla zamanım olsun."]
+  ],
+  l8_99: [
+    ["Am Wochenende", "Hafta sonunda"],
+    ["fahren wir oft aufs Land", "sık sık kırsala gideriz"],
+    ["oder besuchen Freunde.", "ya da arkadaşlarımızı ziyaret ederiz."]
+  ],
+  l8_100: [
+    ["Zuerst frühstücke ich in Ruhe", "Önce sakin sakin kahvaltı ederim"],
+    ["und danach gehe ich spazieren.", "ve sonra da yürüyüşe çıkarım."]
+  ],
+  l8_101: [
+    ["Ich räume zuerst mein Zimmer auf", "Önce odamı topluyorum"],
+    ["und dann lerne ich Deutsch.", "ve sonra da Almanca çalışıyorum."]
+  ],
+  l8_102: [
+    ["Draußen ist es heute", "Dışarıda hava bugün"],
+    ["sehr kalt und windig.", "çok soğuk ve rüzgârlı."]
+  ],
+  l8_103: [
+    ["Es regnet stark,", "Şiddetli yağmur yağıyor,"],
+    ["deshalb bleiben wir heute", "bu yüzden bugün kalıyoruz"],
+    ["lieber drinnen.", "tercihen içeride."]
+  ],
+  l8_104: [
+    ["Unter der Woche", "Hafta içi"],
+    ["stehe ich immer", "her zaman kalkarım"],
+    ["sehr früh auf.", "çok erken."]
+  ],
+  l8_105: [
+    ["Ich möchte kurz an die frische Luft:", "Kısaca temiz havaya çıkmak istiyorum:"],
+    ["Mir ist schlecht.", "Midem bulanıyor."]
+  ],
+  l8_106: [
+    ["Zuerst trinke ich einen Kaffee", "İlk önce bir kahve içiyorum"],
+    ["und dann lese ich die Nachrichten.", "ve sonra haberleri okuyorum."]
   ]
 };
