@@ -2914,5 +2914,144 @@ export const EXAMPLE_CHUNKS = {
   l8_23: [
     ["Entschuldigung,", "Affedersiniz,"],
     ["wie spät ist es jetzt?", "şu an saat kaç?"]
+  ],
+  l8_24: [
+    ["Am Abend", "Akşam"],
+    ["essen wir oft zusammen", "sık sık birlikte yemek yeriz"],
+    ["und sprechen über den Tag.", "ve gün hakkında konuşuruz."]
+  ],
+  l8_25: [
+    ["Das Abendessen", "Akşam yemeği"],
+    ["steht um neunzehn Uhr", "saat on dokuzda oluyor"],
+    ["auf dem Tisch.", "masada."]
+  ],
+  l8_26: [
+    ["Ich esse jeden Tag", "Her gün yiyorum"],
+    ["in der Pause", "molada"],
+    ["einen frischen Apfel.", "taze bir elma."]
+  ],
+  l8_27: [
+    ["Meine kleine Schwester", "Küçük kız kardeşim"],
+    ["spielt seit einem Jahr", "bir yıldır çalıyor"],
+    ["sehr gut Flöte.", "çok iyi flüt."]
+  ],
+  l8_28: [
+    ["Zum Frühstück", "Kahvaltıda"],
+    ["trinke ich gern Kaffee", "severek kahve içerim"],
+    ["und esse ein Brötchen.", "ve bir küçük ekmek yerim."]
+  ],
+  l8_29: [
+    ["Auf dem Markt", "Pazardan"],
+    ["kaufen wir immer frisches Gemüse", "her zaman taze sebze alıyoruz"],
+    ["für das Abendessen.", "akşam yemeği için."]
+  ],
+  l8_30: [
+    ["Am Mittag", "Öğleyin"],
+    ["machen wir eine Stunde Pause", "bir saat mola veriyoruz"],
+    ["und gehen spazieren.", "ve yürüyüşe çıkıyoruz."]
+  ],
+  l8_31: [
+    ["Das Mittagessen in der Kantine", "Kantindeki öğle yemeği"],
+    ["ist heute", "bugün"],
+    ["besonders lecker.", "özellikle lezzetli."]
+  ],
+  l8_32: [
+    ["Der Morgen ist sehr ruhig", "Sabah çok sakin"],
+    ["und die Sonne scheint schon.", "ve güneş şimdiden parlıyor."]
+  ],
+  l8_33: [
+    ["Morgens esse ich gern Müsli", "Sabahları severek müsli yerim"],
+    ["mit Milch und einem Apfel.", "sütlü ve elmalı."]
+  ],
+  l8_34: [
+    ["In der Nacht", "Geceleyin"],
+    ["ist die Straße vor unserem Haus", "evimizin önündeki sokak"],
+    ["ganz still.", "tamamen sessiz oluyor."]
+  ],
+  l8_35: [
+    ["Am Vormittag", "Öğleden önce"],
+    ["habe ich Deutschkurs", "Almanca kursum var"],
+    ["von neun bis zwölf Uhr.", "saat dokuzdan on ikiye kadar."]
+  ],
+  l8_36: [
+    ["Ich möchte heute Abend", "Bu akşam istiyorum"],
+    ["meine Mutter anrufen.", "anneme telefon etmek."]
+  ],
+  l8_37: [
+    ["Am Samstag", "Cumartesi günü"],
+    ["muss ich zuerst", "önce zorundayım"],
+    ["mein Zimmer aufräumen.", "odamı toplamak."]
+  ],
+  l8_38: [
+    ["Morgen muss ich leider", "Yarın ne yazık ki zorundayım"],
+    ["schon um sechs Uhr", "sabah altıda"],
+    ["aufstehen.", "kalkmak."]
+  ],
+  l8_39: [
+    ["Am Wochenende", "Hafta sonu"],
+    ["möchten wir zusammen mit Freunden", "arkadaşlarla birlikte istiyoruz"],
+    ["ausgehen.", "dışarı çıkmak."]
+  ],
+  l8_40: [
+    ["Nach der Arbeit", "İşten sonra"],
+    ["muss ich noch", "hâlâ gerekiyor"],
+    ["im Supermarkt einkaufen.", "süpermarkette alışveriş yapmam."]
+  ],
+  l8_41: [
+    ["Am Abend", "Akşam"],
+    ["möchte ich nach dem Essen", "yemekten sonra istiyorum"],
+    ["kurz fernsehen.", "kısaca televizyon seyretmek."]
+  ],
+  l8_42: [
+    ["Am Sonntag", "Pazar günü"],
+    ["frühstücken wir gern zusammen", "birlikte kahvaltı etmeyi seviyoruz"],
+    ["auf dem Balkon.", "balkonda."]
+  ],
+  l8_43: [
+    ["Viele Studenten wissen", "Birçok öğrenci biliyor"],
+    ["die Antwort", "cevabı"],
+    ["auf diese Frage.", "bu sorunun."]
+  ],
+  l8_44: [
+    ["Vor dem Schlafen", "Uyumadan önce"],
+    ["muss man immer", "her zaman gerekir"],
+    ["gründlich Zähne putzen.", "iyice diş fırçalamak."]
+  ],
+  l8_45: [
+    ["Am Morgen", "Sabahleyin"],
+    ["trinke ich zuerst", "önce içiyorum"],
+    ["eine große Tasse Kaffee.", "büyük bir fincan kahve."]
+  ],
+  l8_46: [
+    ["Ich komme fast immer", "Hemen hemen her zaman geliyorum"],
+    ["pünktlich zum Deutschkurs.", "Almanca kursuna vaktinde."]
+  ],
+  l8_47: [
+    ["Ich lerne jeden Tag", "Her gün çalışıyorum"],
+    ["mindestens dreißig Minuten", "en az otuz dakika"],
+    ["Deutsch.", "Almanca."]
+  ],
+  l8_48: [
+    ["Manchmal gehe ich", "Bazen gidiyorum"],
+    ["nach dem Unterricht", "dersten sonra"],
+    ["noch ins Café.", "hâlâ kafeye."]
+  ],
+  l8_49: [
+    ["Nach dem Frühstück", "Kahvaltıdan sonra"],
+    ["gehe ich direkt", "doğrudan gidiyorum"],
+    ["zur Schule.", "okula."]
+  ],
+  l8_50: [
+    ["Ich trinke am späten Abend", "Akşam geç saatte içmem"],
+    ["nie Kaffee.", "asla kahve."]
+  ],
+  l8_51: [
+    ["Normalerweise stehe ich", "Normal olarak kalkarım"],
+    ["unter der Woche", "hafta içi"],
+    ["um sieben Uhr auf.", "saat yedide."]
+  ],
+  l8_52: [
+    ["Wir gehen unter der Woche", "Hafta içi gidiyoruz"],
+    ["nur selten ins Kino.", "nadiren sinemaya."]
   ]
 };

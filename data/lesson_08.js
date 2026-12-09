@@ -2,7 +2,7 @@ export const lesson08 = {
   id: "lesson_08",
   level: "A1",
   title: "Ders 8",
-  subtitle: "Saatler, randevular ve günlük plan",
+  subtitle: "Saatler, randevular, günlük rutin ve sıklık zarfları",
   items: [
     // İsimler (Nomen)
     {
@@ -297,6 +297,372 @@ export const lesson08 = {
       example: {
         de: "Entschuldigung, wie spät ist es jetzt?",
         tr: "Affedersiniz, şu an saat kaç?"
+      }
+    },
+
+    // İsimler (Nomen — Günlük Rutin ve Günün Bölümleri)
+    {
+      id: "l8_24",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Akşam",
+      article: "der",
+      singular: "Abend",
+      plural: "Abende",
+      example: {
+        de: "Am Abend essen wir oft zusammen und sprechen über den Tag.",
+        tr: "Akşam sık sık birlikte yemek yer ve gün hakkında konuşuruz."
+      }
+    },
+    {
+      id: "l8_25",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Akşam yemeği",
+      article: "das",
+      singular: "Abendessen",
+      plural: "Abendessen",
+      example: {
+        de: "Das Abendessen steht um neunzehn Uhr auf dem Tisch.",
+        tr: "Akşam yemeği saat on dokuzda masada oluyor."
+      }
+    },
+    {
+      id: "l8_26",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Elma",
+      article: "der",
+      singular: "Apfel",
+      plural: "Äpfel",
+      example: {
+        de: "Ich esse jeden Tag in der Pause einen frischen Apfel.",
+        tr: "Her gün molada taze bir elma yiyorum."
+      }
+    },
+    {
+      id: "l8_27",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Flüt",
+      article: "die",
+      singular: "Flöte",
+      plural: "Flöten",
+      example: {
+        de: "Meine kleine Schwester spielt seit einem Jahr sehr gut Flöte.",
+        tr: "Küçük kız kardeşim bir yıldır çok iyi flüt çalıyor."
+      }
+    },
+    {
+      id: "l8_28",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Kahvaltı",
+      article: "das",
+      singular: "Frühstück",
+      plural: "Frühstücke",
+      example: {
+        de: "Zum Frühstück trinke ich gern Kaffee und esse ein Brötchen.",
+        tr: "Kahvaltıda severek kahve içer ve bir küçük ekmek yerim."
+      }
+    },
+    {
+      id: "l8_29",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Sebze",
+      article: "das",
+      singular: "Gemüse",
+      plural: "",
+      onlySingular: true,
+      note: "Yalnızca tekil (nur Singular) kullanılır.",
+      example: {
+        de: "Auf dem Markt kaufen wir immer frisches Gemüse für das Abendessen.",
+        tr: "Pazardan akşam yemeği için her zaman taze sebze alıyoruz."
+      }
+    },
+    {
+      id: "l8_30",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Öğle",
+      article: "der",
+      singular: "Mittag",
+      plural: "Mittage",
+      example: {
+        de: "Am Mittag machen wir eine Stunde Pause und gehen spazieren.",
+        tr: "Öğleyin bir saat mola veriyoruz ve yürüyüşe çıkıyoruz."
+      }
+    },
+    {
+      id: "l8_31",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Öğle yemeği",
+      article: "das",
+      singular: "Mittagessen",
+      plural: "Mittagessen",
+      example: {
+        de: "Das Mittagessen in der Kantine ist heute besonders lecker.",
+        tr: "Kantindeki öğle yemeği bugün özellikle lezzetli."
+      }
+    },
+    {
+      id: "l8_32",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Sabah",
+      article: "der",
+      singular: "Morgen",
+      plural: "Morgen",
+      note: "Büyük harfle 'der Morgen' isimdir (sabah); küçük harfle 'morgen' zarftır (yarın).",
+      example: {
+        de: "Der Morgen ist sehr ruhig und die Sonne scheint schon.",
+        tr: "Sabah çok sakin ve güneş şimdiden parlıyor."
+      }
+    },
+    {
+      id: "l8_33",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Müsli",
+      article: "das",
+      singular: "Müsli",
+      plural: "Müslis",
+      example: {
+        de: "Morgens esse ich gern Müsli mit Milch und einem Apfel.",
+        tr: "Sabahları sütlü ve elmalı müsli yemeyi seviyorum."
+      }
+    },
+    {
+      id: "l8_34",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Gece",
+      article: "die",
+      singular: "Nacht",
+      plural: "Nächte",
+      example: {
+        de: "In der Nacht ist die Straße vor unserem Haus ganz still.",
+        tr: "Geceleyin evimizin önündeki sokak tamamen sessiz oluyor."
+      }
+    },
+    {
+      id: "l8_35",
+      category: "noun",
+      lesson: "Ders 8",
+      tr: "Öğleden önce",
+      article: "der",
+      singular: "Vormittag",
+      plural: "Vormittage",
+      example: {
+        de: "Am Vormittag habe ich Deutschkurs von neun bis zwölf Uhr.",
+        tr: "Öğleden önce saat dokuzdan on ikiye kadar Almanca kursum var."
+      }
+    },
+
+    // Fiiller (Verben — Günlük Rutin ve Ayrılabilir Fiiller)
+    {
+      id: "l8_36",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Telefon etmek",
+      de: "anrufen",
+      note: "Ayrılabilir fiil (an|rufen) · Akkusativ (-i Hâli) alır (jemanden anrufen). Temel biçimler: ruft an · rief an · hat angerufen.",
+      example: {
+        de: "Ich möchte heute Abend meine Mutter anrufen.",
+        tr: "Bu akşam anneme telefon etmek istiyorum."
+      }
+    },
+    {
+      id: "l8_37",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Toplamak / Ortalığı toparlamak",
+      de: "aufräumen",
+      note: "Ayrılabilir fiil (auf|räumen) · Akkusativ (-i Hâli) alır (etwas aufräumen). Temel biçimler: räumt auf · räumte auf · hat aufgeräumt.",
+      example: {
+        de: "Am Samstag muss ich zuerst mein Zimmer aufräumen.",
+        tr: "Cumartesi günü önce odamı toplamak zorundayım."
+      }
+    },
+    {
+      id: "l8_38",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Kalkmak / Uyanmak",
+      de: "aufstehen",
+      note: "Ayrılabilir fiil (auf|stehen). Temel biçimler: steht auf · stand auf · ist aufgestanden.",
+      example: {
+        de: "Morgen muss ich leider schon um sechs Uhr aufstehen.",
+        tr: "Yarın ne yazık ki sabah altıda kalkmak zorundayım."
+      }
+    },
+    {
+      id: "l8_39",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Dışarı çıkmak",
+      de: "ausgehen",
+      note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen.",
+      example: {
+        de: "Am Wochenende möchten wir zusammen mit Freunden ausgehen.",
+        tr: "Hafta sonu arkadaşlarla birlikte dışarı çıkmak istiyoruz."
+      }
+    },
+    {
+      id: "l8_40",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Alışveriş yapmak",
+      de: "einkaufen",
+      note: "Ayrılabilir fiil (ein|kaufen) · Akkusativ (-i Hâli) alabilir (etwas einkaufen). Temel biçimler: kauft ein · kaufte ein · hat eingekauft.",
+      example: {
+        de: "Nach der Arbeit muss ich noch im Supermarkt einkaufen.",
+        tr: "İşten sonra hâlâ süpermarkette alışveriş yapmam gerekiyor."
+      }
+    },
+    {
+      id: "l8_41",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Televizyon seyretmek",
+      de: "fernsehen",
+      note: "Ayrılabilir fiil (fern|sehen), kökte e → ie değişimi olur. Temel biçimler: sieht fern · sah fern · hat ferngesehen.",
+      example: {
+        de: "Am Abend möchte ich nach dem Essen kurz fernsehen.",
+        tr: "Akşam yemekten sonra kısaca televizyon seyretmek istiyorum."
+      }
+    },
+    {
+      id: "l8_42",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Kahvaltı etmek",
+      de: "frühstücken",
+      note: "Temel biçimler: frühstückt · frühstückte · hat gefrühstückt.",
+      example: {
+        de: "Am Sonntag frühstücken wir gern zusammen auf dem Balkon.",
+        tr: "Pazar günü balkonda birlikte kahvaltı etmeyi seviyoruz."
+      }
+    },
+    {
+      id: "l8_43",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Bilmek",
+      de: "wissen",
+      note: "Düzensiz fiil (ich weiß, du weißt, er/sie/es weiß). Temel biçimler: weiß · wusste · hat gewusst.",
+      example: {
+        de: "Viele Studenten wissen die Antwort auf diese Frage.",
+        tr: "Birçok öğrenci bu sorunun cevabını biliyor."
+      }
+    },
+    {
+      id: "l8_44",
+      category: "verb",
+      lesson: "Ders 8",
+      tr: "Diş fırçalamak",
+      de: "Zähne putzen",
+      note: "Temel biçimler: putzt · putzte · hat geputzt (genellikle 'sich die Zähne putzen' şeklinde de kullanılır).",
+      example: {
+        de: "Vor dem Schlafen muss man immer gründlich Zähne putzen.",
+        tr: "Uyumadan önce her zaman iyice diş fırçalamak gerekir."
+      }
+    },
+
+    // İfadeler, Sıklık Zarfları ve Edatlar
+    {
+      id: "l8_45",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Sabahleyin",
+      de: "am Morgen",
+      note: "Günün bölümleriyle (der Morgen, der Vormittag, der Mittag, der Nachmittag, der Abend) 'am' kullanılır; yalnızca gece için 'in der Nacht' denir.",
+      example: {
+        de: "Am Morgen trinke ich zuerst eine große Tasse Kaffee.",
+        tr: "Sabahleyin önce büyük bir fincan kahve içiyorum."
+      }
+    },
+    {
+      id: "l8_46",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Hemen hemen her zaman",
+      de: "fast immer",
+      example: {
+        de: "Ich komme fast immer pünktlich zum Deutschkurs.",
+        tr: "Almanca kursuna hemen hemen her zaman vaktinde geliyorum."
+      }
+    },
+    {
+      id: "l8_47",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Her gün",
+      de: "jeden Tag",
+      note: "Zaman bildiren 'jeden Tag' ifadesi Akkusativ (-i Hâli) biçimindedir.",
+      example: {
+        de: "Ich lerne jeden Tag mindestens dreißig Minuten Deutsch.",
+        tr: "Her gün en az otuz dakika Almanca çalışıyorum."
+      }
+    },
+    {
+      id: "l8_48",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Bazen",
+      de: "manchmal",
+      example: {
+        de: "Manchmal gehe ich nach dem Unterricht noch ins Café.",
+        tr: "Bazen dersten sonra hâlâ kafeye gidiyorum."
+      }
+    },
+    {
+      id: "l8_49",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Sonra (zaman)",
+      de: "nach",
+      hint: "Zaman sırası veya saat geçe bildiren edat",
+      note: "Dativ (-e / -de / -den) alan zaman edatıdır (ör. nach dem Frühstück, nach der Arbeit). Saatlerde 'geçe' anlamında da kullanılır (zehn nach acht).",
+      example: {
+        de: "Nach dem Frühstück gehe ich direkt zur Schule.",
+        tr: "Kahvaltıdan sonra doğrudan okula gidiyorum."
+      }
+    },
+    {
+      id: "l8_50",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Asla",
+      de: "nie",
+      example: {
+        de: "Ich trinke am späten Abend nie Kaffee.",
+        tr: "Akşam geç saatte asla kahve içmem."
+      }
+    },
+    {
+      id: "l8_51",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Normal olarak / Genellikle",
+      de: "normalerweise",
+      example: {
+        de: "Normalerweise stehe ich unter der Woche um sieben Uhr auf.",
+        tr: "Normal olarak hafta içi saat yedide kalkarım."
+      }
+    },
+    {
+      id: "l8_52",
+      category: "phrase",
+      lesson: "Ders 8",
+      tr: "Nadiren",
+      de: "selten",
+      note: "Derecelendirme: selten · seltener · am seltensten.",
+      example: {
+        de: "Wir gehen unter der Woche nur selten ins Kino.",
+        tr: "Hafta içi nadiren sinemaya gidiyoruz."
       }
     }
   ]
