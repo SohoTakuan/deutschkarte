@@ -933,12 +933,16 @@ async function speakGerman(text, triggerBtn = null) {
   speakWithBrowserVoice(text);
 }
 
+function stripSeparablePipe(text) {
+  return String(text || "").replace(/\|/g, "");
+}
+
 function getSpokenGermanForWord(word, includeArticle = true) {
   if (!word) {
     return "";
   }
   if (word.category !== "noun") {
-    return word.de;
+    return stripSeparablePipe(word.de);
   }
   if (!includeArticle) {
     return word.onlyPlural ? toArray(word.plural)[0] : toArray(word.singular)[0];
@@ -1460,7 +1464,7 @@ function buildClozeForWord(word) {
     registerGroup(word.singular);
     registerGroup(word.plural);
   } else {
-    registerGroup([word.de, ...toArray(word.alt)]);
+    registerGroup([word.de, ...toArray(word.alt)].map(stripSeparablePipe));
   }
 
   const sortedEntries = [...candidateMap.values()].sort(
@@ -2684,7 +2688,9 @@ function classifyPhraseCaseTip(candidate, expected, word) {
 function evaluatePhrase(rawInput, word) {
   const expectedList = [word.de, ...toArray(word.alt)];
   const clean = (s) =>
-    normalizeApostrophes(collapseSpaces(s)).replace(/[.!?]+$/g, "").trim();
+    normalizeApostrophes(collapseSpaces(stripSeparablePipe(s)))
+      .replace(/[.!?]+$/g, "")
+      .trim();
   const stripCommasAndApos = (s) =>
     s.replace(/,\s*/g, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
 
@@ -2749,7 +2755,7 @@ function evaluatePhrase(rawInput, word) {
 }
 
 function evaluateClozeAnswer(rawInput, targetOrList, word, isSentenceStart = false) {
-  const candidate = stripSentencePunct(rawInput);
+  const candidate = stripSentencePunct(stripSeparablePipe(rawInput));
   const stripCommasAndApos = (s) =>
     s.replace(/,\s*/g, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
   const cleanTargets = [
@@ -4029,6 +4035,7 @@ function getFilteredDictionaryWords() {
     const haystack = [
       word.tr,
       word.de,
+      stripSeparablePipe(word.de),
       ...toArray(word.alt),
       ...toArray(word.singular),
       ...toArray(word.plural),

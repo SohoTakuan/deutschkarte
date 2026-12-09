@@ -467,7 +467,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Telefon etmek",
-      de: "anrufen",
+      de: "an|rufen",
       note: "Ayrılabilir fiil (an|rufen) · Akkusativ (-i Hâli) alır (jemanden anrufen). Temel biçimler: ruft an · rief an · hat angerufen.",
       example: {
         de: "Ich möchte heute Abend meine Mutter anrufen.",
@@ -479,7 +479,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Toplamak / Ortalığı toparlamak",
-      de: "aufräumen",
+      de: "auf|räumen",
       note: "Ayrılabilir fiil (auf|räumen) · Akkusativ (-i Hâli) alır (etwas aufräumen). Temel biçimler: räumt auf · räumte auf · hat aufgeräumt.",
       example: {
         de: "Am Samstag muss ich zuerst mein Zimmer aufräumen.",
@@ -491,7 +491,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Kalkmak / Uyanmak",
-      de: "aufstehen",
+      de: "auf|stehen",
       note: "Ayrılabilir fiil (auf|stehen). Temel biçimler: steht auf · stand auf · ist aufgestanden.",
       example: {
         de: "Morgen muss ich leider schon um sechs Uhr aufstehen.",
@@ -503,7 +503,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Dışarı çıkmak",
-      de: "ausgehen",
+      de: "aus|gehen",
       note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen.",
       example: {
         de: "Am Wochenende möchten wir zusammen mit Freunden ausgehen.",
@@ -515,7 +515,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Alışveriş yapmak",
-      de: "einkaufen",
+      de: "ein|kaufen",
       note: "Ayrılabilir fiil (ein|kaufen) · Akkusativ (-i Hâli) alabilir (etwas einkaufen). Temel biçimler: kauft ein · kaufte ein · hat eingekauft.",
       example: {
         de: "Nach der Arbeit muss ich noch im Supermarkt einkaufen.",
@@ -527,7 +527,7 @@ export const lesson08 = {
       category: "verb",
       lesson: "Ders 8",
       tr: "Televizyon seyretmek",
-      de: "fernsehen",
+      de: "fern|sehen",
       note: "Ayrılabilir fiil (fern|sehen), kökte e → ie değişimi olur. Temel biçimler: sieht fern · sah fern · hat ferngesehen.",
       example: {
         de: "Am Abend möchte ich nach dem Essen kurz fernsehen.",

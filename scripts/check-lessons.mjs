@@ -5,6 +5,8 @@ const VALID_ARTICLES = new Set(["der", "die", "das"]);
 
 const toArray = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 
+const stripSeparablePipe = (text) => String(text || "").replace(/\|/g, "");
+
 const stripSentencePunct = (text) =>
   String(text || "")
     .trim()
@@ -44,7 +46,7 @@ function buildClozeForWord(word) {
     registerGroup(word.singular);
     registerGroup(word.plural);
   } else {
-    registerGroup([word.de, ...toArray(word.alt)]);
+    registerGroup([word.de, ...toArray(word.alt)].map(stripSeparablePipe));
   }
 
   const sortedEntries = [...candidateMap.values()].sort(
@@ -254,7 +256,7 @@ function validateLessons() {
               ? toArray(item.plural)[0]
               : toArray(item.singular)[0]
             : item.de;
-        const cleanTarget = stripSentencePunct(targetText || "");
+        const cleanTarget = stripSentencePunct(stripSeparablePipe(targetText || ""));
         if (cleanTarget.length >= 4) {
           const leakRx = new RegExp(
             `(?<![\\p{L}\\p{N}_])${escapeRegex(cleanTarget)}(?![\\p{L}\\p{N}_])`,
