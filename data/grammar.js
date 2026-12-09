@@ -1461,10 +1461,15 @@ export const GRAMMAR_NOTES = [
         ["Günün bölümleri & günler", "[[am]] (an + dem)", "[[Am]] Abend · [[am]] Morgen · [[am]] Montag", "Akşam · sabahleyin · pazartesi günü"],
         ["Gece (tek istisna)", "[[in der]] Nacht", "[[In der]] Nacht ist es ruhig.", "Geceleyin ortalık sakin."],
         ["Zaman aralığı (başlangıç–bitiş)", "[[von]] … [[bis]] …", "Ich arbeite [[von]] acht [[bis]] fünf (Uhr).", "Saat sekizden beşe kadar çalışıyorum."],
-        ["Dil bilgisi terimi", "[[die Präposition]]", "um, am, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"]
+        ["Dil bilgisi terimi", "[[die Präposition]]", "um, am, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"],
+        { section: "an + dem = am ve Cümle İçi Konum" },
+        ["Kısa cevap (Wann?)", "[[an]] + [[dem]] = [[am]]", "Wann sieht Emma fern? – [[Am Freitag]].", "Emma ne zaman TV izliyor? – Cuma günü."],
+        ["1. sırada (vurgulu)", "[[am]] başta", "[[Am Freitag]] sieht Emma fern.", "Cuma günü Emma TV izler (fiil 2. sırada)."],
+        ["Özne + fiil sonrası", "[[am]] ortada", "Emma sieht [[am Freitag]] fern.", "Emma cuma günü TV izler."],
+        ["Zarf başta + am ortada", "[[am]] özneden sonra", "Manchmal sieht Emma [[am Freitag]] fern.", "Bazen Emma cuma günü TV izler."]
       ]
     },
-    tip: "um vs. am kısa ayrımı: 'um' yalnızca saatlerden önce gelir (um 20 Uhr, um halb acht). Günün bölümleri (am Morgen, am Mittag, am Abend) ve haftanın günleri (am Montag, am Wochenende) için daima 'am' kullanılır — tek istisna gecedir: 'in der Nacht' (Dativ (-e / -de / -den)). Aralık için 'von … bis …' kullanılır.",
+    tip: "um vs. am kısa ayrımı: 'um' yalnızca saatlerden önce gelir (um 20 Uhr, um halb acht). Günün bölümleri (am Morgen, am Mittag, am Abend) ve haftanın günleri (am Montag, am Wochenende) için daima 'am' kullanılır — tek istisna gecedir: 'in der Nacht' (Dativ (-e / -de / -den)). Aralık için 'von … bis …' kullanılır. 'am' (an + dem) ile kurulan zaman ifadeleri cümlede esnektir: sıklıkla 1. sırada (Am Freitag sieht Emma fern.) ya da özne ve çekimli fiilden sonra (Emma sieht am Freitag fern.) yer alır; fiil daima 2. sırada kalır.",
     example: {
       de: "Am Montag arbeite ich von acht bis fünf, und am Abend treffen wir uns um 20 Uhr.",
       tr: "Pazartesi sekizden beşe kadar çalışıyorum, akşam da saat 20'de buluşuyoruz."
