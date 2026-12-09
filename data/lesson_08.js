@@ -875,8 +875,9 @@ export const lesson08 = {
       id: "l8_68",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Bırakmak / Bitmek",
+      tr: "Bırakmak / Son vermek",
       de: "auf|hören",
+      hint: "Ayrılabilir fiil (bir işi durdurmak)",
       note: "Ayrılabilen (trennbar) düzenli fiil. Temel biçimler: hört auf · hörte auf · hat aufgehört.",
       example: {
         de: "Wann muss man heute mit der Arbeit aufhören?",
@@ -997,8 +998,9 @@ export const lesson08 = {
       id: "l8_78",
       category: "phrase",
       lesson: "Ders 8",
-      tr: "Bitirmiş olmak / Bitmiş",
+      tr: "Hazır / Tamamlanmış (bitirmiş)",
       de: "fertig",
+      hint: "Sıfat (hazır / bitmiş durumda)",
       example: {
         de: "Ich bin endlich mit meinen Hausaufgaben fertig.",
         tr: "Ödevlerimi nihayet bitirdim."
