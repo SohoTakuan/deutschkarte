@@ -1486,10 +1486,14 @@ export const GRAMMAR_NOTES = [
         ["12:00 – 14:00", "der [[Mittag]]", "[[am]] Mittag", "[[mittags]] (öğleleri)"],
         ["14:00 – 18:00", "der [[Nach]]mittag", "[[am]] Nachmittag", "[[nachmittags]] (öğleden sonraları)"],
         ["18:00 – 22:00", "der [[Abend]]", "[[am]] Abend", "[[abends]] (akşamları)"],
-        ["22:00 – 06:00", "die [[Nacht]]", "[[in der]] Nacht", "[[nachts]] (geceleri)"]
+        ["22:00 – 06:00", "die [[Nacht]]", "[[in der]] Nacht", "[[nachts]] (geceleri)"],
+        { section: "Haftanın Günü + Günün Zamanı (Birleşik Yazım)" },
+        ["Cumartesi öğleden önce", "der [[Samstagvormittag]]", "[[am]] Samstagvormittag", "samstagvormittags"],
+        ["Çarşamba sabahı", "der [[Mittwochmorgen]]", "[[am]] Mittwochmorgen", "mittwochmorgens"],
+        ["Perşembe öğleden sonra", "der [[Donnerstagnachmittag]]", "[[am]] Donnerstagnachmittag", "donnerstagnachmittags"]
       ]
     },
-    tip: "Ön ek ipucu: 'Vor-' = önce, 'Nach-' = sonra demektir. Bu yüzden der Mittag (öğle) → der Vormittag (öğleden önce, 10:00–12:00) ve der Nachmittag (öğleden sonra, 14:00–18:00) olur. İstisna: Günün tüm bölümleri 'am' alırken yalnızca gece 'in der Nacht' (Dativ (-e / -de / -den)) olur.",
+    tip: "Ön ek ipucu: 'Vor-' = önce, 'Nach-' = sonra demektir. Bu yüzden der Mittag (öğle) → der Vormittag (öğleden önce, 10:00–12:00) ve der Nachmittag (öğleden sonra, 14:00–18:00) olur. İstisna: Günün tüm bölümleri 'am' alırken yalnızca gece 'in der Nacht' (Dativ (-e / -de / -den)) olur. Haftanın günü ile günün bölümü bitişik yazılır (Samstag + Vormittag → Samstagvormittag, Mittwochmorgen, Donnerstagnachmittag) ve 'am' ile kullanılır.",
     example: {
       de: "Am Vormittag habe ich Unterricht, am Nachmittag lerne ich und in der Nacht schlafe ich.",
       tr: "Öğleden önce dersim var, öğleden sonra çalışıyorum ve geceleyin uyuyorum."
