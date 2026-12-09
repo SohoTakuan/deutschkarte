@@ -1450,23 +1450,24 @@ export const GRAMMAR_NOTES = [
     category: "general",
     level: "A1",
     badge: "Zaman Edatları",
-    title: "Zaman Edatları: wann, um ve von … bis (die Präposition)",
+    title: "Zaman Edatları: um, am ve von … bis (die Präposition)",
     summary:
-      "Zaman sorulurken çoğunlukla 'wann' (ne zaman) soru sözcüğü kullanılır. Cevapta belirli tek bir saat veriliyorsa 'um' edatı, belirli bir başlangıç–bitiş aralığı veriliyorsa 'von … bis …' edat kalıbı kullanılır. Edatlar (die Präposition), sözcükleri veya sözcük gruplarını birbirine bağlayarak aralarındaki zaman, yer veya yön ilişkisini tanımlar.",
+      "Zaman sorulurken 'wann' (ne zaman) kullanılır. Cevapta saatlerden önce yalnızca 'um' (um 20 Uhr), günün bölümleri ve haftanın günlerinden önce ise 'am' (an + dem: am Morgen, am Abend, am Montag) kullanılır; tek istisna gecedir ('in der Nacht'). Zaman aralığı için 'von … bis …' kullanılır. Edatlar (die Präposition), sözcükler arasındaki zaman, yer veya yön ilişkisini kurar.",
     table: {
       headers: ["Kullanım / Soru", "Edat / Sözcük", "Örnek Cümle", "Türkçe"],
       rows: [
         ["Zaman sorma", "[[wann]]", "[[Wann]] beginnt der Kurs?", "Kurs ne zaman başlıyor?"],
-        ["Zaman sorma", "[[wann]]", "[[Wann]] arbeitest du?", "Ne zaman çalışıyorsun?"],
-        ["Belirli tek saat", "[[um]]", "Der Kurs beginnt [[um]] neun (Uhr).", "Kurs saat dokuzda başlıyor."],
+        ["Saatler (yalnızca saat)", "[[um]]", "Der Film beginnt [[um]] 20 Uhr.", "Film saat 20'de başlıyor."],
+        ["Günün bölümleri & günler", "[[am]] (an + dem)", "[[Am]] Abend · [[am]] Morgen · [[am]] Montag", "Akşam · sabahleyin · pazartesi günü"],
+        ["Gece (tek istisna)", "[[in der]] Nacht", "[[In der]] Nacht ist es ruhig.", "Geceleyin ortalık sakin."],
         ["Zaman aralığı (başlangıç–bitiş)", "[[von]] … [[bis]] …", "Ich arbeite [[von]] acht [[bis]] fünf (Uhr).", "Saat sekizden beşe kadar çalışıyorum."],
-        ["Dil bilgisi terimi", "[[die Präposition]]", "um, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"]
+        ["Dil bilgisi terimi", "[[die Präposition]]", "um, am, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"]
       ]
     },
-    tip: "Kısa ayrım: Tek bir saat noktası için daima 'um' (um neun, um halb acht), başlangıç ve bitiş aralığı için 'von … bis …' (von acht bis fünf) kullanılır. Saat başlarında 'Uhr' sözcüğü günlük konuşmada isteğe bağlıdır; ancak 'von acht bis fünf Uhr' derken 'Uhr' yalnızca sona bir kez konur.",
+    tip: "um vs. am kısa ayrımı: 'um' yalnızca saatlerden önce gelir (um 20 Uhr, um halb acht). Günün bölümleri (am Morgen, am Mittag, am Abend) ve haftanın günleri (am Montag, am Wochenende) için daima 'am' kullanılır — tek istisna gecedir: 'in der Nacht' (Dativ (-e / -de / -den)). Aralık için 'von … bis …' kullanılır.",
     example: {
-      de: "Wann beginnt der Kurs? – Der Kurs beginnt um neun, und ich arbeite von acht bis fünf.",
-      tr: "Kurs ne zaman başlıyor? – Kurs saat dokuzda başlıyor, ben de sekizden beşe kadar çalışıyorum."
+      de: "Am Montag arbeite ich von acht bis fünf, und am Abend treffen wir uns um 20 Uhr.",
+      tr: "Pazartesi sekizden beşe kadar çalışıyorum, akşam da saat 20'de buluşuyoruz."
     }
   },
   {
