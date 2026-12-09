@@ -3716,6 +3716,28 @@ button {
   padding: 0;
 }
 
+.sep-prefix {
+  color: var(--grammar-change-text);
+}
+
+.sep-bar {
+  color: var(--grammar-change-text);
+  font-weight: 800;
+  margin: 0 1px;
+  opacity: 0.9;
+}
+
+.feedback-banner .sep-prefix {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feedback-banner .sep-bar {
+  color: inherit;
+  opacity: 0.85;
+}
+
 /* Floating AI Tutor */
 
 .ai-fab {

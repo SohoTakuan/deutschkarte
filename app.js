@@ -937,6 +937,35 @@ function stripSeparablePipe(text) {
   return String(text || "").replace(/\|/g, "");
 }
 
+function appendSeparableText(container, text) {
+  const str = String(text || "");
+  if (!str.includes("|")) {
+    container.appendChild(document.createTextNode(str));
+    return;
+  }
+  const rx = /([\p{L}]+)\|([\p{L}]+)/gu;
+  let lastIndex = 0;
+  let match;
+  while ((match = rx.exec(str)) !== null) {
+    if (match.index > lastIndex) {
+      container.appendChild(document.createTextNode(str.slice(lastIndex, match.index)));
+    }
+    const prefixSpan = document.createElement("span");
+    prefixSpan.className = "sep-prefix";
+    prefixSpan.textContent = match[1];
+    const barSpan = document.createElement("span");
+    barSpan.className = "sep-bar";
+    barSpan.textContent = "|";
+    container.appendChild(prefixSpan);
+    container.appendChild(barSpan);
+    container.appendChild(document.createTextNode(match[2]));
+    lastIndex = rx.lastIndex;
+  }
+  if (lastIndex < str.length) {
+    container.appendChild(document.createTextNode(str.slice(lastIndex)));
+  }
+}
+
 function getSpokenGermanForWord(word, includeArticle = true) {
   if (!word) {
     return "";
@@ -2300,7 +2329,7 @@ function renderChoiceView() {
     keySpan.textContent = String(index + 1);
 
     const textSpan = document.createElement("span");
-    textSpan.textContent = option.label;
+    appendSeparableText(textSpan, option.label);
 
     btn.appendChild(keySpan);
     btn.appendChild(textSpan);
@@ -3870,9 +3899,13 @@ function renderFeedback(word, isCorrect, details, mistakeStatusText) {
       details.altList && details.altList.length > 0
         ? ` (Diğer kabul edilenler: ${details.altList.join(" / ")})`
         : "";
-    els.feedbackBanner.textContent = isCorrect
-      ? `Doğru: ${word.de}${altText}`
-      : `Yanlış. Doğru cevap: ${word.de}${altText}`;
+    els.feedbackBanner.textContent = "";
+    appendSeparableText(
+      els.feedbackBanner,
+      isCorrect
+        ? `Doğru: ${word.de}${altText}`
+        : `Yanlış. Doğru cevap: ${word.de}${altText}`
+    );
   }
 
   if (details.parts && details.parts.length > 0) {
@@ -4305,8 +4338,10 @@ function renderDictionary() {
       deEl.textContent = formatNounSummary(word);
     } else {
       const altList = toArray(word.alt);
-      deEl.textContent =
-        altList.length > 0 ? `${word.de} / ${altList.join(" / ")}` : word.de;
+      appendSeparableText(
+        deEl,
+        altList.length > 0 ? `${word.de} / ${altList.join(" / ")}` : word.de
+      );
     }
 
     const trEl = document.createElement("div");
