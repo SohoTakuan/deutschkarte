@@ -3550,5 +3550,85 @@ export const EXAMPLE_CHUNKS = {
   l9_50: [
     ["Heute ist der erste Juni,", "Bugün ayın biri (1 Haziran),"],
     ["die Sommerferien sind bald da.", "yaz tatili yakında geliyor."]
+  ],
+  l9_51: [
+    ["Im Sommer", "Yazın"],
+    ["gehen wir am Wochenende oft", "hafta sonları sık sık gideriz"],
+    ["ins Schwimmbad.", "yüzme havuzuna."]
+  ],
+  l9_52: [
+    ["Eine Woche", "Bir hafta(da)"],
+    ["hat sieben Tage,", "yedi gün vardır,"],
+    ["von Montag bis Sonntag.", "pazartesiden pazara."]
+  ],
+  l9_53: [
+    ["Am Sonntag", "Pazar günü"],
+    ["besuchen die Kinder", "çocuklar ziyaret ediyor"],
+    ["mit ihren Eltern", "ebeveynleriyle"],
+    ["den Zoo.", "hayvanat bahçesini."]
+  ],
+  l9_54: [
+    ["Für die Reise nach Berlin", "Berlin yolculuğu için"],
+    ["brauchen wir", "ihtiyacımız var"],
+    ["noch zwei Zugtickets.", "hâlâ iki tren biletine."]
+  ],
+  l9_55: [
+    ["Man kann nach einem langen Arbeitstag", "Uzun bir iş gününden sonra insan"],
+    ["nicht immer Lust haben,", "her zaman isteği olamaz,"],
+    ["noch zu kochen.", "bir de yemek yapmaya."]
+  ],
+  l9_56: [
+    ["Am Samstag", "Cumartesi günü"],
+    ["möchte ich meine Freunde", "arkadaşlarımla ... istiyorum"],
+    ["im Park treffen.", "parkta buluşmak."]
+  ],
+  l9_57: [
+    ["Treffen wir uns morgen um vier Uhr?", "Yarın saat dörtte buluşalım mı?"],
+    ["– Ja, das geht.", "– Evet, olur."]
+  ],
+  l9_58: [
+    ["Heute regnet es", "Bugün yağmur yağıyor"],
+    ["leider", "ne yazık ki"],
+    ["den ganzen Tag.", "tüm gün."]
+  ],
+  l9_59: [
+    ["Dieser Film im Kino", "Sinemadaki bu film"],
+    ["ist wirklich sehr spannend.", "gerçekten çok heyecan verici."]
+  ],
+  l9_60: [
+    ["Wir lernen erst", "İlk önce öğreniyoruz"],
+    ["die neuen Wörter", "yeni kelimeleri"],
+    ["und machen dann die Übung.", "ve sonra alıştırmayı yapıyoruz."]
+  ],
+  l9_61: [
+    ["Gehen wir heute Nachmittag ins Café?", "Bugün öğleden sonra kafeye gidelim mi?"],
+    ["– Gute Idee.", "– İyi fikir."]
+  ],
+  l9_62: [
+    ["Wollen wir heute Abend ins Kino gehen?", "Bu akşam sinemaya gidelim mi?"],
+    ["– Ja, ich habe Lust.", "– Evet, isteğim var."]
+  ],
+  l9_63: [
+    ["Es regnet stark.", "Şiddetli yağmur yağıyor."],
+    ["Ich habe keine Lust,", "Hiç isteğim yok,"],
+    ["jetzt spazieren zu gehen.", "şimdi yürüyüşe çıkmaya."]
+  ],
+  l9_64: [
+    ["Nächste Woche", "Gelecek hafta"],
+    ["fahren wir mit dem Zug", "trenle gidiyoruz"],
+    ["nach Hamburg.", "Hamburg'a."]
+  ],
+  l9_65: [
+    ["Es ist schon spät,", "Saat geç oldu bile,"],
+    ["aber Lukas arbeitet noch", "ama Lukas hâlâ çalışıyor"],
+    ["im Büro.", "ofiste."]
+  ],
+  l9_66: [
+    ["Ich habe heute leider", "Bugün ne yazık ki benim var"],
+    ["nur zehn Minuten Zeit.", "sadece on dakika zamanım."]
+  ],
+  l9_67: [
+    ["Ich bin schon fertig", "Çoktan bitirdim / bitirdim bile"],
+    ["mit meinen Hausaufgaben.", "ödevlerimi."]
   ]
 };

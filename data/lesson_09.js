@@ -2,7 +2,7 @@ export const lesson09 = {
   id: "lesson_09",
   level: "A1",
   title: "Ders 9",
-  subtitle: "Saatler, aylar, tarihler, rezervasyon ve zaman zarfları",
+  subtitle: "Saatler, aylar, tarihler, rezervasyon ve buluşma planları",
   items: [
     // İsimler (Nomen)
     {
@@ -690,6 +690,233 @@ export const lesson09 = {
       example: {
         de: "Heute ist der erste Juni, die Sommerferien sind bald da.",
         tr: "Bugün ayın biri (1 Haziran), yaz tatili yakında geliyor."
+      }
+    },
+
+    // Buluşma, Boş Zaman ve Planlama İsimleri
+    {
+      id: "l9_51",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Yüzme havuzu",
+      article: "das",
+      singular: "Schwimmbad",
+      plural: "Schwimmbäder",
+      note: "Birleşik isim: schwimmen (yüzmek) + das Bad (banyo/havuz) → das. Çoğulda ünlü değişimi olur: die Schwimmbäder.",
+      example: {
+        de: "Im Sommer gehen wir am Wochenende oft ins Schwimmbad.",
+        tr: "Yazın hafta sonları sık sık yüzme havuzuna gideriz."
+      }
+    },
+    {
+      id: "l9_52",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Hafta",
+      article: "die",
+      singular: "Woche",
+      plural: "Wochen",
+      example: {
+        de: "Eine Woche hat sieben Tage, von Montag bis Sonntag.",
+        tr: "Bir haftada pazartesiden pazara yedi gün vardır."
+      }
+    },
+    {
+      id: "l9_53",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Hayvanat bahçesi",
+      article: "der",
+      singular: "Zoo",
+      plural: "Zoos",
+      note: "Kısaltma kökenli yabancı sözcük olduğu için çoğul eki '-s' alır: der Zoo → die Zoos.",
+      example: {
+        de: "Am Sonntag besuchen die Kinder mit ihren Eltern den Zoo.",
+        tr: "Pazar günü çocuklar ebeveynleriyle hayvanat bahçesini ziyaret ediyor."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l9_54",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "İhtiyacı olmak / Gerekmek",
+      de: "brauchen",
+      note: "Temel biçimler: braucht · brauchte · hat gebraucht. Akkusativ (-i Hâli) alır: etwas/jemanden brauchen (bir şeye/birine ihtiyacı olmak).",
+      example: {
+        de: "Für die Reise nach Berlin brauchen wir noch zwei Zugtickets.",
+        tr: "Berlin yolculuğu için hâlâ iki tren biletine ihtiyacımız var."
+      }
+    },
+    {
+      id: "l9_55",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "Bir şeylere isteği olmak / Canı istemek",
+      de: "Lust haben",
+      alt: ["Lust auf etwas haben", "Lust (auf etwas) haben"],
+      hint: "İki kelimelik fiil kalıbı (istekli olmak)",
+      note: "Temel biçimler: hat Lust · hatte Lust · hat Lust gehabt. Belirli bir nesneyle 'auf' + Akkusativ (-i Hâli) kullanılır: 'Lust auf Kaffee haben' (kahve canı çekmek).",
+      example: {
+        de: "Man kann nach einem langen Arbeitstag nicht immer Lust haben, noch zu kochen.",
+        tr: "Uzun bir iş gününden sonra insanın her zaman bir de yemek yapmaya isteği olamaz."
+      }
+    },
+    {
+      id: "l9_56",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "Buluşmak / Karşılaşmak",
+      de: "treffen",
+      note: "Ünlü değişimli (e → i) düzensiz fiil: trifft · traf · hat getroffen. Akkusativ (-i Hâli) alır: jemanden treffen (biriyle buluşmak). Dönüşlü biçimi 'sich treffen' (buluşmak) olarak da sık kullanılır.",
+      example: {
+        de: "Am Samstag möchte ich meine Freunde im Park treffen.",
+        tr: "Cumartesi günü arkadaşlarımla parkta buluşmak istiyorum."
+      }
+    },
+
+    // İfadeler, İşaret Sıfatları ve Zarflar
+    {
+      id: "l9_57",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Olur. / Uygun.",
+      de: "Das geht.",
+      alt: ["Das geht"],
+      note: "Bir öneriyi veya zamanı kabul ederken kullanılır. Olumsuzu: 'Das geht nicht.' (Bu olmaz.)",
+      example: {
+        de: "Treffen wir uns morgen um vier Uhr? – Ja, das geht.",
+        tr: "Yarın saat dörtte buluşalım mı? – Evet, olur."
+      }
+    },
+    {
+      id: "l9_58",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Tüm gün / Bütün gün",
+      de: "den ganzen Tag",
+      note: "Zaman süresi bildiren belirli ifadeler edatsız olarak Akkusativ (-i Hâli) kullanılır: der Tag → den ganzen Tag.",
+      example: {
+        de: "Heute regnet es leider den ganzen Tag.",
+        tr: "Bugün ne yazık ki tüm gün yağmur yağıyor."
+      }
+    },
+    {
+      id: "l9_59",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bu (işaret sıfatı: eril / dişil / nötr)",
+      de: "dieser, diese, dieses",
+      alt: ["dieser", "diese", "dieses"],
+      hint: "Üç cinsiyetli işaret sıfatı (eril, dişil, nötr)",
+      note: "İşaret sıfatı olarak ismin artikelini yansıtır (Nominativ (Yalın)): dieser Tag (der), diese Woche (die), dieses Buch (das).",
+      example: {
+        de: "Dieser Film im Kino ist wirklich sehr spannend.",
+        tr: "Sinemadaki bu film gerçekten çok heyecan verici."
+      }
+    },
+    {
+      id: "l9_60",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "İlk önce / Henüz / Ancak (zaman ve sıra)",
+      de: "erst",
+      hint: "Sıra veya beklenenden geç/az olma anlamı veren dört harfli zarf",
+      note: "İki temel anlamı vardır: 1) Sıralama ('ilk önce': Erst essen wir, dann gehen wir), 2) Beklenenden geç/az ('ancak / henüz': Es ist erst acht Uhr = Saat henüz sekiz).",
+      example: {
+        de: "Wir lernen erst die neuen Wörter und machen dann die Übung.",
+        tr: "İlk önce yeni kelimeleri öğreniyoruz, sonra alıştırmayı yapıyoruz."
+      }
+    },
+    {
+      id: "l9_61",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "İyi fikir.",
+      de: "Gute Idee.",
+      alt: ["Gute Idee", "Gute Idee!"],
+      note: "'die Idee' dişil olduğu için artikelsiz kullanıldığında sıfat '-e' eki alır: Gute Idee!",
+      example: {
+        de: "Gehen wir heute Nachmittag ins Café? – Gute Idee.",
+        tr: "Bugün öğleden sonra kafeye gidelim mi? – İyi fikir."
+      }
+    },
+    {
+      id: "l9_62",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "İsteğim var. / Canım istiyor.",
+      de: "Ich habe Lust.",
+      alt: ["Ich habe Lust", "Ich habe Lust!"],
+      note: "Bir şeye istekli olmayı belirtir. Belirli bir nesne eklenirse 'auf' + Akkusativ (-i Hâli) gelir: 'Ich habe Lust auf Eis.' Olumsuzu: 'Ich habe keine Lust.'",
+      example: {
+        de: "Wollen wir heute Abend ins Kino gehen? – Ja, ich habe Lust.",
+        tr: "Bu akşam sinemaya gidelim mi? – Evet, isteğim var."
+      }
+    },
+    {
+      id: "l9_63",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Hiç isteğim yok. / Canım istemiyor.",
+      de: "Ich habe keine Lust.",
+      alt: ["Ich habe keine Lust", "Ich habe keine Lust!"],
+      note: "'die Lust' isim olduğu için olumsuzluk 'nicht' ile değil 'keine' ile yapılır: 'Ich habe keine Lust.'",
+      example: {
+        de: "Es regnet stark. Ich habe keine Lust, jetzt spazieren zu gehen.",
+        tr: "Şiddetli yağmur yağıyor. Şimdi yürüyüşe çıkmaya hiç isteğim yok."
+      }
+    },
+    {
+      id: "l9_64",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Gelecek / Önümüzdeki (eril / dişil / nötr)",
+      de: "nächster, nächste, nächstes",
+      alt: ["nächster", "nächste", "nächstes"],
+      hint: "Üç cinsiyetli zaman sıfatı (eril, dişil, nötr)",
+      note: "Nominativ (Yalın) hâlde: nächster Monat (der), nächste Woche (die), nächstes Jahr (das). Zaman zarfı olarak Akkusativ (-i Hâli) kullanılır: nächsten Montag, nächste Woche, nächstes Wochenende.",
+      example: {
+        de: "Nächste Woche fahren wir mit dem Zug nach Hamburg.",
+        tr: "Gelecek hafta trenle Hamburg'a gidiyoruz."
+      }
+    },
+    {
+      id: "l9_65",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Hâlâ / Henüz / Daha",
+      de: "noch",
+      hint: "Süren bir durumu veya eklemeyi bildiren dört harfli zarf",
+      note: "Süren durumu ('Er schläft noch' = Hâlâ uyuyor), olumsuzda 'henüz' ('noch nicht' = henüz değil) veya eklemeyi ('noch ein Kaffee' = bir kahve daha) ifade eder.",
+      example: {
+        de: "Es ist schon spät, aber Lukas arbeitet noch im Büro.",
+        tr: "Saat geç oldu bile ama Lukas hâlâ ofiste çalışıyor."
+      }
+    },
+    {
+      id: "l9_66",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Sadece / Yalnızca",
+      de: "nur",
+      example: {
+        de: "Ich habe heute leider nur zehn Minuten Zeit.",
+        tr: "Bugün ne yazık ki sadece on dakika zamanım var."
+      }
+    },
+    {
+      id: "l9_67",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bile / Zaten / Çoktan",
+      de: "schon",
+      hint: "Beklenenden erken veya tamamlanmış durumu bildiren beş harfli zarf",
+      note: "Bir şeyin beklenenden önce gerçekleştiğini veya çoktan bittiğini vurgular: 'Es ist schon zwölf Uhr!' (Saat çoktan on iki olmuş!). Zıt anlamlısı: 'noch nicht' (henüz değil).",
+      example: {
+        de: "Ich bin schon fertig mit meinen Hausaufgaben.",
+        tr: "Ödevlerimi çoktan bitirdim / bitirdim bile."
       }
     }
   ]
