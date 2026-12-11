@@ -1544,6 +1544,42 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_time_informal_2",
+    category: "general",
+    level: "A1",
+    badge: "Saatler",
+    title: "Saat: Resmî Olmayan Biçim (2) — Dakikalar, Viertel, vor ve nach",
+    summary:
+      "Günlük konuşmada 12 saatlik dilim kullanılır ve önce dakika, sonra saat söylenir ('Es ist zwanzig (Minuten) vor sechs'). Tam saate 20 dakikaya kadar kala/geçe 'vor' ve 'nach', buçuğa 10 dakikadan az kala/geçe ise 'vor halb' ve 'nach halb' kullanılır. Çeyreklerde sayı yerine 'Viertel' (büyük harfle) söylenir; gerektiğinde günün vakti (morgens, vormittags, mittags, nachmittags, abends, nachts) eklenir.",
+    table: {
+      headers: ["Saat", "Resmî Olmayan Söyleyiş", "Yapı / Kural", "Türkçe"],
+      rows: [
+        { section: "12:00 – 13:00 Tam Saat Döngüsü" },
+        ["12:00", "Es ist zwölf (Uhr).", "Tam saat (Uhr isteğe bağlı)", "Saat on iki."],
+        ["12:05", "Es ist [[fünf]] (Minuten) [[nach]] zwölf.", "dakika + nach + saat", "On ikiyi beş geçiyor."],
+        ["12:10", "Es ist [[zehn]] (Minuten) [[nach]] zwölf.", "dakika + nach + saat", "On ikiyi on geçiyor."],
+        ["12:15", "Es ist [[Viertel nach]] zwölf.*", "15 dk yerine Viertel", "On ikiyi çeyrek geçiyor."],
+        ["12:20", "Es ist [[zwanzig]] (Minuten) [[nach]] zwölf.", "dakika + nach + saat", "On ikiyi yirmi geçiyor."],
+        ["12:25", "Es ist [[fünf]] (Minuten) [[vor halb eins]].", "buçuğa <10 dk kala", "On iki buçuğa beş var."],
+        ["12:30", "Es ist [[halb eins]].", "halb + sonraki saat", "Saat on iki buçuk."],
+        ["12:35", "Es ist [[fünf]] (Minuten) [[nach halb eins]].", "buçuğu <10 dk geçe", "On iki buçuğu beş geçiyor."],
+        ["12:40", "Es ist [[zwanzig]] (Minuten) [[vor]] eins.", "dakika + vor + sonraki saat", "Bire yirmi var."],
+        ["12:45", "Es ist [[Viertel vor]] eins.*", "15 dk yerine Viertel", "Bire çeyrek var."],
+        ["12:50", "Es ist [[zehn]] (Minuten) [[vor]] eins.", "dakika + vor + sonraki saat", "Bire on var."],
+        ["12:55", "Es ist [[fünf]] (Minuten) [[vor]] eins.", "dakika + vor + sonraki saat", "Bire beş var."],
+        ["13:00", "Es ist [[ein]] Uhr. / Es ist [[eins]].**", "Uhr varsa ein, yoksa eins", "Saat bir."],
+        { section: "Bölgesel Çeyrek Kullanımı (*)" },
+        ["12:15", "Es ist [[viertel eins]].", "Sonraki saatin 1/4'ü", "On ikiyi çeyrek geçiyor (bölgesel)."],
+        ["12:45", "Es ist [[dreiviertel eins]].", "Sonraki saatin 3/4'ü", "Bire çeyrek var (bölgesel)."]
+      ]
+    },
+    tip: "Önemli noktalar: 1) Sıra her zaman 'önce dakika, sonra saat'tir (05:40 = Es ist zwanzig vor sechs morgens / Es ist zwanzig Minuten vor sechs). 2) (*) Almanya'nın bazı bölgelerinde (özellikle doğu ve güney) 12:15 için 'viertel eins', 12:45 için 'dreiviertel eins' ('drei viertel eins') kullanılır. 3) (**) Saat 1'de 'Uhr' kullanılıyorsa 'ein Uhr', kullanılmıyorsa 'eins' denir (Es ist eins · halb eins · Viertel vor eins). 4) Yaklaşık 1–5 dakika için 'kurz vor' (az kala) ve 'kurz nach' (az geçe) kullanılır.",
+    example: {
+      de: "Es ist schon zwanzig vor sechs, in fünf Minuten kommt unser Zug.",
+      tr: "Saat şimdiden altıya yirmi var, beş dakika içinde trenimiz geliyor."
+    }
+  },
+  {
     id: "note_time_formal",
     category: "general",
     level: "A1",
