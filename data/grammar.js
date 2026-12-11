@@ -1668,6 +1668,46 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_ordinal_numbers_dates",
+    category: "general",
+    level: "A1",
+    badge: "Tarihler",
+    title: "Sıra Sayıları ve Tarih Söyleme (Ordinalzahlen & Datum)",
+    summary:
+      "Sıra sayıları bir unsurun sıradaki yerini ve takvim günlerini bildirir; rakamla yazıldığında sayının sonuna nokta konur (der 17. Januar). 1–19 arasında temel sayıya '-te', 20'den itibaren '-ste' eki eklenir (eins → erste, drei → dritte, sieben → siebte düzensizdir). Zaman edatlarıyla (am, vom, bis zum — Dativ (-e / -de / -den)) sondaki '-(s)te' eki '-(s)ten' biçimine dönüşür.",
+    table: {
+      headers: [
+        "Sayı / Kullanım",
+        "Nominativ (Yalın) (der …)",
+        "Edatla / Dativ (-e / -de / -den) (am / vom …)",
+        "Kural / Not"
+      ],
+      rows: [
+        { section: "1–19 Arası (-te Eki; 1, 3, 7 Düzensiz)" },
+        ["1. (eins)", "der [[ers]]te Januar", "am [[ers]]ten Januar", "Düzensiz (eins → erste)"],
+        ["2. (zwei)", "der zwei[[te]] Januar", "am zwei[[ten]] Januar", "Düzenli (+ -te / -ten)"],
+        ["3. (drei)", "der [[drit]]te Januar", "am [[drit]]ten Januar", "Düzensiz (drei → dritte)"],
+        ["4.–6. (vier–sechs)", "der vier[[te]], fünf[[te]], sechs[[te]]", "am vier[[ten]], fünf[[ten]], sechs[[ten]]", "Düzenli (+ -te / -ten)"],
+        ["7. (sieben)", "der [[sieb]]te Januar", "am [[sieb]]ten Januar", "Düzensiz (sieben → siebte)"],
+        ["8. (acht)", "der ach[[te]] Januar", "am ach[[ten]] Januar", "Tek 't' (acht + -e / -en)"],
+        ["9.–19. (neun–neunzehn)", "der neun[[te]] … siebzehn[[te]]", "am neun[[ten]] … siebzehn[[ten]]", "Düzenli (+ -te / -ten)"],
+        { section: "20 ve Sonrası (-ste Eki — Tamamen Düzenli)" },
+        ["20. (zwanzig)", "der zwanzig[[ste]] Januar", "am zwanzig[[sten]] Januar", "Düzenli (+ -ste / -sten)"],
+        ["21.–24.", "der einundzwanzig[[ste]] … vierundzwanzig[[ste]]", "am einundzwanzig[[sten]] …", "Düzenli (+ -ste / -sten)"],
+        ["30.–31.", "der dreißig[[ste]], einunddreißig[[ste]]", "am dreißig[[sten]], einunddreißig[[sten]]", "Düzenli (+ -ste / -sten)"],
+        { section: "Tarih Söyleme ve Edat Dönüşümleri" },
+        ["Bugünün tarihi", "Heute ist der [[siebzehnte]] Januar.", "Heute ist der [[siebzehnte Erste]].", "Ay adı veya büyük harfli sıra sayısı"],
+        ["Belirli tarih (am)", "—", "[[Am]] siebzehn[[ten]] Januar fahre ich nach Berlin.", "an + dem = am + -(s)ten"],
+        ["Tarih aralığı (vom … bis zum)", "—", "[[Vom]] siebzehn[[ten]] [[bis zum]] fünfundzwanzig[[sten]] Januar habe ich Urlaub.", "von + dem = vom · bis + zu + dem = bis zum"]
+      ]
+    },
+    tip: "Dört temel kural: 1) Rakamla tarih yazarken sayıdan sonra mutlaka nokta konur (der 17. Januar). 2) 1–19 arası '-te', 20+ '-ste' alır; yalnızca 1 (erste), 3 (dritte), 7 (siebte) düzensizdir ve 8 tek 't' ile yazılır (achte). 3) 'Heute ist der ...' kalıbı Nominativ (Yalın) olduğu için '-te / -ste' ile biter; ay yerine sıra sayısı söylenirse büyük harfle yazılır (der siebzehnte Erste). 4) Zaman edatlarıyla (am, vom, bis zum) Dativ (-e / -de / -den) oluşur ve son ek daima '-ten / -sten' olur (von → vom, bis → bis zum).",
+    example: {
+      de: "Heute ist der siebzehnte Januar. Vom siebzehnten bis zum fünfundzwanzigsten Januar habe ich Urlaub.",
+      tr: "Bugün 17 Ocak. 17 Ocaktan 25 Ocağa kadar tatilim var."
+    }
+  },
+  {
     id: "note_frequency_adverbs_1",
     category: "general",
     level: "A1",
