@@ -421,6 +421,30 @@ export const CONJUGATION_VERBS = [
     }
   },
   {
+    id: "v_koennen",
+    infinitive: "können",
+    tr: "yapabilmek / -ebilmek",
+    lesson: "Ders 9",
+    level: "A1",
+    group: "irregular",
+    stem: "könn- / kann-",
+    forms: {
+      ich: "kann",
+      du: "kannst",
+      er: "kann",
+      wir: "können",
+      ihr: "könnt",
+      sie: "können"
+    },
+    principalParts: "kann · konnte · hat gekonnt",
+    ruleTip:
+      "Modal fiildir: tekilde ünlü değişir (ö → a: ich kann, du kannst, er/sie/es kann) ve 1. ile 3. tekil şahıs eksiz olarak aynıdır; çoğulda ö korunur (wir können, ihr könnt, sie/Sie können).",
+    example: {
+      de: "Kannst du am Montag? – Nein, am Montag kann ich nicht.",
+      tr: "Pazartesi günü müsait misin? – Hayır, pazartesi yapamıyorum."
+    }
+  },
+  {
     id: "v_wissen",
     infinitive: "wissen",
     tr: "bilmek",
@@ -697,6 +721,34 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Ich mag Pizza und ich möchte bitte einen Kaffee.",
       tr: "Pizzayı severim ve lütfen bir kahve istiyorum."
+    }
+  },
+  {
+    id: "note_modal_koennen",
+    category: "irregular",
+    lesson: "Ders 9",
+    level: "A1",
+    badge: "Modal Fiil",
+    title: "Modal Fiil Çekimi: können (yapabilmek)",
+    summary:
+      "können, 'modal fiiller' (Modalverben) grubuna girer ve standart fiillerden farklı çekimlenir: tekil çekimlerde kök ünlüsü çoğula göre değişir (ö → a) ve 1. (ich) ile 3. tekil şahıs (er/sie/es) hiçbir ek almadan aynı biçimde kalır.",
+    table: {
+      headers: ["Zamir", "können (yapabilmek)", "Çekim Özelliği"],
+      rows: [
+        { section: "Tekil (Singular: ö → a)" },
+        ["ich", "[[kann]]", "Eksiz (3. tekil ile aynı)"],
+        ["du", "[[kann]]st", "Ünlü değişimi + -st"],
+        ["er / sie / es", "[[kann]]", "Eksiz (1. tekil ile aynı)"],
+        { section: "Çoğul ve Resmî (Plural / Höflich: ö korunur)" },
+        ["wir", "können", "Mastar ile aynı (-en)"],
+        ["ihr", "könnt", "Düzenli -t eki"],
+        ["sie / Sie", "können", "Mastar ile aynı (-en)"]
+      ]
+    },
+    tip: "Özet: Tekilde ich kann, du kannst, er/sie/es kann (1. ve 3. şahıs eksiz ve aynı); çoğulda kök ünlüsü ö olarak korunur (wir/sie/Sie können, ihr könnt).",
+    example: {
+      de: "Kannst du am Montag? – Nein, am Montag kann ich nicht.",
+      tr: "Pazartesi günü müsait misin? – Hayır, pazartesi yapamıyorum."
     }
   },
   {
