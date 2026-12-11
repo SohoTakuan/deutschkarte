@@ -2,7 +2,7 @@ export const lesson09 = {
   id: "lesson_09",
   level: "A1",
   title: "Ders 9",
-  subtitle: "Saatler, süreler, açılış saatleri ve öğle yemeği",
+  subtitle: "Saatler, aylar, tarihler, rezervasyon ve zaman zarfları",
   items: [
     // İsimler (Nomen)
     {
@@ -309,6 +309,387 @@ export const lesson09 = {
       example: {
         de: "Vor dem Frühstück trinke ich immer ein Glas Wasser.",
         tr: "Kahvaltıdan önce her zaman bir bardak su içerim."
+      }
+    },
+
+    // Aylar, Tarih ve Günlük Yaşam İsimleri
+    {
+      id: "l9_24",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Ocak",
+      article: "der",
+      singular: "Januar",
+      plural: "",
+      onlySingular: true,
+      note: "Bütün aylar erildir (der) ve zaman bildiriminde 'im' (in + dem) ile kullanılır: im Januar.",
+      example: {
+        de: "Im Januar ist es in Deutschland oft sehr kalt.",
+        tr: "Ocak ayında Almanya'da hava sık sık çok soğuk olur."
+      }
+    },
+    {
+      id: "l9_25",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Şubat",
+      article: "der",
+      singular: "Februar",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Februar.",
+      example: {
+        de: "Der Februar ist der kürzeste Monat im Jahr.",
+        tr: "Şubat yılın en kısa ayıdır."
+      }
+    },
+    {
+      id: "l9_26",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Mart",
+      article: "der",
+      singular: "März",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im März.",
+      example: {
+        de: "Im März beginnt langsam der Frühling.",
+        tr: "Mart ayında yavaş yavaş ilkbahar başlar."
+      }
+    },
+    {
+      id: "l9_27",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Nisan",
+      article: "der",
+      singular: "April",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im April.",
+      example: {
+        de: "Im April regnet es hier manchmal sehr viel.",
+        tr: "Nisan ayında burada bazen çok yağmur yağar."
+      }
+    },
+    {
+      id: "l9_28",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Mayıs",
+      article: "der",
+      singular: "Mai",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Mai.",
+      example: {
+        de: "Mein Sprachkurs beginnt am ersten Mai.",
+        tr: "Dil kursum bir Mayısta başlıyor."
+      }
+    },
+    {
+      id: "l9_29",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Haziran",
+      article: "der",
+      singular: "Juni",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Juni.",
+      example: {
+        de: "Im Juni habe ich eine wichtige Prüfung.",
+        tr: "Haziran ayında önemli bir sınavım var."
+      }
+    },
+    {
+      id: "l9_30",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Temmuz",
+      article: "der",
+      singular: "Juli",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Juli.",
+      example: {
+        de: "Im Juli fahren viele Familien ans Meer.",
+        tr: "Temmuz ayında birçok aile denize gider."
+      }
+    },
+    {
+      id: "l9_31",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Ağustos",
+      article: "der",
+      singular: "August",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im August.",
+      example: {
+        de: "Die große Sommerparty ist im August.",
+        tr: "Büyük yaz partisi ağustosta."
+      }
+    },
+    {
+      id: "l9_32",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Eylül",
+      article: "der",
+      singular: "September",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im September.",
+      example: {
+        de: "Im September fängt die Schule wieder an.",
+        tr: "Eylül ayında okul tekrar başlıyor."
+      }
+    },
+    {
+      id: "l9_33",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Ekim",
+      article: "der",
+      singular: "Oktober",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Oktober.",
+      example: {
+        de: "Mein Bruder hat im Oktober Geburtstag.",
+        tr: "Erkek kardeşimin doğum günü ekimde."
+      }
+    },
+    {
+      id: "l9_34",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Kasım",
+      article: "der",
+      singular: "November",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im November.",
+      example: {
+        de: "Im November werden die Tage schon sehr kurz.",
+        tr: "Kasım ayında günler şimdiden çok kısalıyor."
+      }
+    },
+    {
+      id: "l9_35",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Aralık",
+      article: "der",
+      singular: "Dezember",
+      plural: "",
+      onlySingular: true,
+      note: "Ay adları erildir (der) ve 'im' ile kullanılır: im Dezember.",
+      example: {
+        de: "Im Dezember schneit es in den Bergen oft.",
+        tr: "Aralık ayında dağlarda sık sık kar yağar."
+      }
+    },
+    {
+      id: "l9_36",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Tarih (gün/ay/yıl)",
+      article: "das",
+      singular: "Datum",
+      plural: "Daten",
+      note: "Çoğul biçimi 'die Daten' (tarihler / veriler) olur.",
+      example: {
+        de: "Welches Datum schreiben wir heute auf den Brief?",
+        tr: "Bugün mektuba hangi tarihi yazıyoruz?"
+      }
+    },
+    {
+      id: "l9_37",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Sabah mesaisi / Sabah nöbeti",
+      article: "der",
+      singular: "Frühdienst",
+      plural: "Frühdienste",
+      note: "Birleşik isim: früh (erken) + der Dienst (görev/nöbet) → der.",
+      example: {
+        de: "Meine Mutter hat diese Woche Frühdienst im Krankenhaus.",
+        tr: "Annemin bu hafta hastanede sabah mesaisi var."
+      }
+    },
+    {
+      id: "l9_38",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Takvim",
+      article: "der",
+      singular: "Kalender",
+      plural: "Kalender",
+      example: {
+        de: "Ich schreibe alle wichtigen Termine direkt in meinen Kalender.",
+        tr: "Tüm önemli randevuları doğrudan takvimime yazıyorum."
+      }
+    },
+    {
+      id: "l9_39",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Rezervasyon",
+      article: "die",
+      singular: "Reservierung",
+      plural: "Reservierungen",
+      note: "'-ung' ile biten tüm isimler dişildir (die).",
+      example: {
+        de: "Guten Abend, ich habe eine Reservierung auf den Namen Weber.",
+        tr: "İyi akşamlar, Weber adına bir rezervasyonum var."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l9_40",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "Rezervasyon yapmak / Ayırtmak",
+      de: "reservieren",
+      note: "'-ieren' ile biten fiillerde Partizip II'de 'ge-' ön eki gelmez: reserviert · reservierte · hat reserviert. Akkusativ (-i Hâli) alır (einen Tisch reservieren).",
+      example: {
+        de: "Ich möchte für heute Abend einen Tisch für zwei Personen reservieren.",
+        tr: "Bu akşam için iki kişilik bir masa ayırtmak istiyorum."
+      }
+    },
+
+    // Zaman Zarfları ve Tarih Kalıpları
+    {
+      id: "l9_41",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Sabahları",
+      de: "morgens",
+      hint: "Düzenli tekrar bildiren küçük harfli zaman zarfı",
+      note: "'der Morgen' adından türeyen zaman zarfıdır; her zaman küçük harfle yazılır ve düzenli alışkanlığı anlatır (jeden Morgen).",
+      example: {
+        de: "Morgens trinke ich immer zuerst eine Tasse Kaffee.",
+        tr: "Sabahları her zaman ilk önce bir fincan kahve içerim."
+      }
+    },
+    {
+      id: "l9_42",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Öğleden önceleri",
+      de: "vormittags",
+      hint: "Düzenli tekrar bildiren küçük harfli zaman zarfı",
+      note: "Küçük harfle yazılır; her öğleden önce tekrarlanan alışkanlıkları anlatır (jeden Vormittag).",
+      example: {
+        de: "Vormittags habe ich von neun bis zwölf Uhr Deutschkurs.",
+        tr: "Öğleden önceleri saat dokuzdan on ikiye kadar Almanca kursum var."
+      }
+    },
+    {
+      id: "l9_43",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Öğlenleri",
+      de: "mittags",
+      hint: "Düzenli tekrar bildiren küçük harfli zaman zarfı",
+      note: "Küçük harfle yazılır; her öğle tekrarlanan alışkanlıkları anlatır (jeden Mittag).",
+      example: {
+        de: "Mittags esse ich meistens eine warme Suppe in der Mensa.",
+        tr: "Öğlenleri çoğunlukla yemekhanede sıcak bir çorba yerim."
+      }
+    },
+    {
+      id: "l9_44",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Öğleden sonraları",
+      de: "nachmittags",
+      hint: "Düzenli tekrar bildiren küçük harfli zaman zarfı",
+      note: "Küçük harfle yazılır; her öğleden sonra tekrarlanan alışkanlıkları anlatır (jeden Nachmittag).",
+      example: {
+        de: "Nachmittags mache ich meine Hausaufgaben und lerne Vokabeln.",
+        tr: "Öğleden sonraları ödevlerimi yapıp kelime çalışıyorum."
+      }
+    },
+    {
+      id: "l9_45",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Akşamları",
+      de: "abends",
+      hint: "Düzenli tekrar bildiren küçük harfli zaman zarfı",
+      note: "Küçük harfle yazılır; her akşam tekrarlanan alışkanlıkları anlatır (jeden Abend).",
+      example: {
+        de: "Abends lese ich gern ein Buch oder sehe einen Film.",
+        tr: "Akşamları kitap okumayı veya bir film izlemeyi severim."
+      }
+    },
+    {
+      id: "l9_46",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Öbür gün / Yarından sonraki gün",
+      de: "übermorgen",
+      note: "Zaman sıralaması: vorgestern (evvelsi gün) ← gestern (dün) ← heute (bugün) → morgen (yarın) → übermorgen (öbür gün).",
+      example: {
+        de: "Morgen habe ich keine Zeit, aber übermorgen können wir uns treffen.",
+        tr: "Yarın zamanım yok ama öbür gün buluşabiliriz."
+      }
+    },
+    {
+      id: "l9_47",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Evvelsi gün / Dünden önceki gün",
+      de: "vorgestern",
+      note: "Zaman sıralaması: vorgestern (evvelsi gün) ← gestern (dün) ← heute (bugün) → morgen (yarın) → übermorgen (öbür gün).",
+      example: {
+        de: "Vorgestern war ich den ganzen Tag bei meinen Eltern.",
+        tr: "Evvelsi gün bütün gün ailemin yanındaydım."
+      }
+    },
+    {
+      id: "l9_48",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bu tam uyuyor. / Bu iyi uyar.",
+      de: "Das passt gut.",
+      alt: ["Das passt gut"],
+      note: "Randevu veya zaman önerisini kabul ederken kullanılır ('passen' = uymak).",
+      example: {
+        de: "Um fünf Uhr habe ich Zeit. Das passt gut.",
+        tr: "Saat beşte zamanım var. Bu tam uyuyor."
+      }
+    },
+    {
+      id: "l9_49",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bugün ayın kaçı?",
+      de: "Der Wievielte ist heute?",
+      alt: ["Der Wievielte ist heute"],
+      note: "Tarih sorarken kullanılır; eş anlamlısı: 'Welches Datum ist heute?'. Cevap: 'Heute ist der ...'",
+      example: {
+        de: "Der Wievielte ist heute? – Heute ist der zehnte Mai.",
+        tr: "Bugün ayın kaçı? – Bugün 10 Mayıs."
+      }
+    },
+    {
+      id: "l9_50",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bugün ayın ... (tarih söyleme)",
+      de: "Heute ist der ...",
+      alt: ["Heute ist der …", "Heute ist der"],
+      note: "Nominativ (Yalın) hâlde sıra sayısı + '-e' ekiyle devam eder: 'Heute ist der erste Mai' (1–19: -te, 20+: -ste).",
+      example: {
+        de: "Heute ist der erste Juni, die Sommerferien sind bald da.",
+        tr: "Bugün ayın biri (1 Haziran), yaz tatili yakında geliyor."
       }
     }
   ]

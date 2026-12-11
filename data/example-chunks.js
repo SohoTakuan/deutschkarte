@@ -3419,5 +3419,136 @@ export const EXAMPLE_CHUNKS = {
     ["Vor dem Frühstück", "Kahvaltıdan önce"],
     ["trinke ich immer", "her zaman içerim"],
     ["ein Glas Wasser.", "bir bardak su."]
+  ],
+  l9_24: [
+    ["Im Januar", "Ocak ayında"],
+    ["ist es in Deutschland", "Almanya'da hava olur"],
+    ["oft sehr kalt.", "sık sık çok soğuk."]
+  ],
+  l9_25: [
+    ["Der Februar", "Şubat"],
+    ["ist der kürzeste Monat", "en kısa ayıdır"],
+    ["im Jahr.", "yılın."]
+  ],
+  l9_26: [
+    ["Im März", "Mart ayında"],
+    ["beginnt langsam", "yavaş yavaş başlar"],
+    ["der Frühling.", "ilkbahar."]
+  ],
+  l9_27: [
+    ["Im April", "Nisan ayında"],
+    ["regnet es hier", "burada yağmur yağar"],
+    ["manchmal sehr viel.", "bazen çok."]
+  ],
+  l9_28: [
+    ["Mein Sprachkurs", "Dil kursum"],
+    ["beginnt", "başlıyor"],
+    ["am ersten Mai.", "bir Mayısta."]
+  ],
+  l9_29: [
+    ["Im Juni", "Haziran ayında"],
+    ["habe ich", "var"],
+    ["eine wichtige Prüfung.", "önemli bir sınavım."]
+  ],
+  l9_30: [
+    ["Im Juli", "Temmuz ayında"],
+    ["fahren viele Familien", "birçok aile gider"],
+    ["ans Meer.", "denize."]
+  ],
+  l9_31: [
+    ["Die große Sommerparty", "Büyük yaz partisi"],
+    ["ist im August.", "ağustosta."]
+  ],
+  l9_32: [
+    ["Im September", "Eylül ayında"],
+    ["fängt die Schule", "okul başlıyor"],
+    ["wieder an.", "tekrar."]
+  ],
+  l9_33: [
+    ["Mein Bruder", "Erkek kardeşim"],
+    ["hat im Oktober", "ekimde kutlar (sahiptir)"],
+    ["Geburtstag.", "doğum gününü."]
+  ],
+  l9_34: [
+    ["Im November", "Kasım ayında"],
+    ["werden die Tage", "günler oluyor"],
+    ["schon sehr kurz.", "şimdiden çok kısa."]
+  ],
+  l9_35: [
+    ["Im Dezember", "Aralık ayında"],
+    ["schneit es", "kar yağar"],
+    ["in den Bergen oft.", "dağlarda sık sık."]
+  ],
+  l9_36: [
+    ["Welches Datum", "Hangi tarihi"],
+    ["schreiben wir heute", "yazıyoruz bugün"],
+    ["auf den Brief?", "mektuba?"]
+  ],
+  l9_37: [
+    ["Meine Mutter hat diese Woche", "Annemin bu hafta var"],
+    ["Frühdienst", "sabah mesaisi"],
+    ["im Krankenhaus.", "hastanede."]
+  ],
+  l9_38: [
+    ["Ich schreibe", "Yazıyorum"],
+    ["alle wichtigen Termine", "tüm önemli randevuları"],
+    ["direkt in meinen Kalender.", "doğrudan takvimime."]
+  ],
+  l9_39: [
+    ["Guten Abend,", "İyi akşamlar,"],
+    ["ich habe eine Reservierung", "bir rezervasyonum var"],
+    ["auf den Namen Weber.", "Weber adına."]
+  ],
+  l9_40: [
+    ["Ich möchte für heute Abend", "Bu akşam için istiyorum"],
+    ["einen Tisch für zwei Personen", "iki kişilik bir masa"],
+    ["reservieren.", "ayırtmak."]
+  ],
+  l9_41: [
+    ["Morgens trinke ich", "Sabahları içerim"],
+    ["immer zuerst", "her zaman ilk önce"],
+    ["eine Tasse Kaffee.", "bir fincan kahve."]
+  ],
+  l9_42: [
+    ["Vormittags habe ich", "Öğleden önceleri var"],
+    ["von neun bis zwölf Uhr", "saat dokuzdan on ikiye kadar"],
+    ["Deutschkurs.", "Almanca kursum."]
+  ],
+  l9_43: [
+    ["Mittags esse ich meistens", "Öğlenleri çoğunlukla yerim"],
+    ["eine warme Suppe", "sıcak bir çorba"],
+    ["in der Mensa.", "yemekhanede."]
+  ],
+  l9_44: [
+    ["Nachmittags mache ich", "Öğleden sonraları yapıyorum"],
+    ["meine Hausaufgaben", "ödevlerimi"],
+    ["und lerne Vokabeln.", "ve kelime çalışıyorum."]
+  ],
+  l9_45: [
+    ["Abends lese ich gern", "Akşamları severek okurum"],
+    ["ein Buch", "bir kitap"],
+    ["oder sehe einen Film.", "veya bir film izlerim."]
+  ],
+  l9_46: [
+    ["Morgen habe ich keine Zeit,", "Yarın zamanım yok,"],
+    ["aber übermorgen", "ama öbür gün"],
+    ["können wir uns treffen.", "buluşabiliriz."]
+  ],
+  l9_47: [
+    ["Vorgestern war ich", "Evvelsi gün idim"],
+    ["den ganzen Tag", "bütün gün"],
+    ["bei meinen Eltern.", "ailemin yanında."]
+  ],
+  l9_48: [
+    ["Um fünf Uhr habe ich Zeit.", "Saat beşte zamanım var."],
+    ["Das passt gut.", "Bu tam uyuyor."]
+  ],
+  l9_49: [
+    ["Der Wievielte ist heute?", "Bugün ayın kaçı?"],
+    ["– Heute ist der zehnte Mai.", "– Bugün 10 Mayıs."]
+  ],
+  l9_50: [
+    ["Heute ist der erste Juni,", "Bugün ayın biri (1 Haziran),"],
+    ["die Sommerferien sind bald da.", "yaz tatili yakında geliyor."]
   ]
 };
