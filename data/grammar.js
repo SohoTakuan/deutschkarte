@@ -1760,6 +1760,30 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_time_dies_naechst",
+    category: "general",
+    lesson: "Ders 9",
+    level: "A1",
+    badge: "Zaman İfadeleri",
+    title: "Zaman Bildirimleri: dies- ve nächst- (Akkusativ (-i Hâli))",
+    summary:
+      "Zaman bildirmek için dies- (bu) ve nächst- (gelecek / önümüzdeki) sözcüklerini der Monat, die Woche, das Jahr, der Montag gibi zaman isimleriyle edatsız birleştirebilirsin. Bu tür edatsız zaman bildirimleri Akkusativ (-i Hâli) olur; özellikle eril (der) isimlerde son ek -en olarak değişir.",
+    table: {
+      headers: ["Cinsiyet (Artikel)", "dies- (bu)", "nächst- (gelecek)"],
+      rows: [
+        { section: "Akkusativ (-i Hâli) — Edatsız Zaman Bildirimi" },
+        ["Eril (der → den)", "dies[[en]] Monat", "nächst[[en]] Monat"],
+        ["Dişil (die → die)", "dies[[e]] Woche", "nächst[[e]] Woche"],
+        ["Nötr (das → das)", "dies[[es]] Jahr", "nächst[[es]] Jahr"]
+      ]
+    },
+    tip: "Dikkat: Edatsız zaman bildirimlerinde yalnızca eril (der) isimlerde ek değişir: Nominativ (Yalın) 'dieser Monat / nächster Monat' iken zaman bildiriminde Akkusativ (-i Hâli) ile 'diesen Monat / nächsten Monat / nächsten Montag' olur. Dişil (-e) ve nötr (-es) biçimler değişmez.",
+    example: {
+      de: "Kannst du diese Woche? – Nein, aber nächste Woche habe ich Zeit.",
+      tr: "Bu hafta müsait misin? – Hayır, ama gelecek hafta zamanım var."
+    }
+  },
+  {
     id: "note_frequency_adverbs_1",
     category: "general",
     level: "A1",
