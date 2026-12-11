@@ -3312,5 +3312,112 @@ export const EXAMPLE_CHUNKS = {
   l8_106: [
     ["Zuerst trinke ich einen Kaffee", "İlk önce bir kahve içiyorum"],
     ["und dann lese ich die Nachrichten.", "ve sonra haberleri okuyorum."]
+  ],
+  l8_107: [
+    ["Das Restaurant ist", "Restoran ...dır"],
+    ["ab zwölf Uhr", "saat on ikiden itibaren"],
+    ["geöffnet.", "açık."]
+  ],
+  l8_108: [
+    ["Ab wann", "Ne zamandan itibaren"],
+    ["hast du morgen wieder Zeit?", "yarın tekrar zamanın var?"]
+  ],
+  l8_109: [
+    ["Ich wohne allein", "Yalnız oturuyorum"],
+    ["in einer kleinen Wohnung", "küçük bir dairede"],
+    ["in Köln.", "Köln'de."]
+  ],
+  l8_110: [
+    ["Am Freitag", "Cuma günü"],
+    ["habe ich keinen Unterricht.", "dersim yok."]
+  ],
+  l8_111: [
+    ["Die Fahrt mit dem Zug", "Trenle yolculuk"],
+    ["dauert", "sürüyor"],
+    ["eine Dreiviertelstunde.", "kırk beş dakika."]
+  ],
+  l8_112: [
+    ["Zum Mittagessen", "Öğle yemeğinde"],
+    ["gibt es heute", "bugün var"],
+    ["frischen Fisch mit Gemüse.", "sebzeli taze balık."]
+  ],
+  l8_113: [
+    ["Die Bäckerei", "Fırın"],
+    ["sollte heute bis achtzehn Uhr", "bugün saat on sekize kadar"],
+    ["geöffnet haben.", "açık olmalı."]
+  ],
+  l8_114: [
+    ["Am Feiertag", "Resmî tatilde"],
+    ["kann der Supermarkt", "süpermarket ... olabilir"],
+    ["den ganzen Tag geschlossen haben.", "tüm gün kapalı."]
+  ],
+  l8_115: [
+    ["Die Mittagspause", "Öğle molası"],
+    ["dauert", "sürüyor"],
+    ["eine halbe Stunde.", "yarım saat."]
+  ],
+  l8_116: [
+    ["Es ist schon kurz nach neun,", "Saat şimdiden dokuzu biraz geçiyor,"],
+    ["der Unterricht beginnt gleich.", "ders birazdan başlıyor."]
+  ],
+  l8_117: [
+    ["Es ist kurz vor acht,", "Saat sekize az kaldı,"],
+    ["ich muss jetzt losgehen.", "şimdi çıkmam gerekiyor."]
+  ],
+  l8_118: [
+    ["Ich habe heute leider", "Bugün ne yazık ki"],
+    ["keine Zeit für Kino.", "sinema için zamanım yok."]
+  ],
+  l8_119: [
+    ["Der Zug kommt", "Tren geliyor"],
+    ["in zehn Minuten", "on dakika içinde"],
+    ["an.", "(geliyor / varıyor)."]
+  ],
+  l8_120: [
+    ["Im Restaurant gibt es", "Restoranda var"],
+    ["ab zwölf Uhr", "saat on ikiden itibaren"],
+    ["ein günstiges Mittagsangebot.", "uygun fiyatlı bir öğle menüsü."]
+  ],
+  l8_121: [
+    ["Die Öffnungszeiten der Bibliothek", "Kütüphanenin açılış saatleri"],
+    ["stehen direkt an der Tür.", "doğrudan kapıda yazıyor."]
+  ],
+  l8_122: [
+    ["Am Sonntag", "Pazar günü"],
+    ["kocht meine Oma", "anneannem pişiriyor"],
+    ["eine leckere Roulade mit Kartoffeln.", "patatesli lezzetli bir et sarması."]
+  ],
+  l8_123: [
+    ["Ich lerne jeden Tag", "Her gün çalışıyorum"],
+    ["mindestens eine Stunde", "en az bir saat"],
+    ["Deutsch.", "Almanca."]
+  ],
+  l8_124: [
+    ["Im Winter", "Kışın"],
+    ["esse ich am Abend gern", "akşamları severek yerim"],
+    ["eine warme Suppe.", "sıcak bir çorba."]
+  ],
+  l8_125: [
+    ["Wir warten schon", "Şimdiden bekliyoruz"],
+    ["eine Viertelstunde", "on beş dakikadır (bir çeyrek saat)"],
+    ["auf den Bus.", "otobüsü."]
+  ],
+  l8_126: [
+    ["Der Film im Kino", "Sinemadaki film"],
+    ["beginnt", "başlıyor"],
+    ["um Viertel nach acht.", "saat sekizi çeyrek geçe."]
+  ],
+  l8_127: [
+    ["Es ist Viertel vor sieben,", "Saat yediye çeyrek var,"],
+    ["wir müssen jetzt frühstücken.", "şimdi kahvaltı etmemiz gerekiyor."]
+  ],
+  l8_128: [
+    ["Vor dem Frühstück", "Kahvaltıdan önce"],
+    ["trinke ich immer", "her zaman içerim"],
+    ["ein Glas Wasser.", "bir bardak su."]
+  ],
+  l8_129: [
+    ["Unser Zug nach Berlin", "Berlin'e giden trenimiz"],
+    ["fährt um halb neun ab.", "saat sekiz buçukta kalkıyor."]
   ]
 };
