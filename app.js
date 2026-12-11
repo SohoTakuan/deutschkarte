@@ -4959,7 +4959,12 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
 
     if (result.localChanged) {
       const prevPoolEmpty = runtime.currentWord === null;
-      appState = result.mergedState;
+      appState = {
+        ...result.mergedState,
+        dailyDue: normalizeDailyDueState(
+          result.mergedState.dailyDue ?? appState.dailyDue
+        )
+      };
       saveState({ sync: false, preserveTimestamp: true });
       populateLessonSelects();
       updateTopControls();
@@ -5137,6 +5142,7 @@ async function importBackupJson(file) {
       },
       progress: { totalAnswered, totalCorrect, bestStreak },
       daily: importedDaily,
+      dailyDue: normalizeDailyDueState(parsed.dailyDue),
       dailyHistory: importedHistory,
       cards: cleanCards,
       mistakes: cleanMistakes,

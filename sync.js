@@ -67,6 +67,30 @@ function mergeDailyHistory(localHist, remoteHist) {
   return merged;
 }
 
+function sanitizeDailyDue(raw, activeDate = "") {
+  const date =
+    typeof raw?.date === "string" && DATE_KEY_PATTERN.test(raw.date)
+      ? raw.date
+      : "";
+  if (activeDate && date !== activeDate) {
+    return { date: activeDate, answered: 0, correct: 0, mastered: 0 };
+  }
+  const effectiveDate = activeDate || date;
+  const answered = toNonNegativeInt(raw?.answered);
+  const correct = Math.min(answered, toNonNegativeInt(raw?.correct));
+  const mastered = Math.min(correct, toNonNegativeInt(raw?.mastered));
+  return { date: effectiveDate, answered, correct, mastered };
+}
+
+function mergeDailyDue(localRaw, remoteRaw, activeDate) {
+  const localDue = sanitizeDailyDue(localRaw, activeDate);
+  const remoteDue = sanitizeDailyDue(remoteRaw, activeDate);
+  const answered = Math.max(localDue.answered, remoteDue.answered);
+  const correct = Math.min(answered, Math.max(localDue.correct, remoteDue.correct));
+  const mastered = Math.min(correct, Math.max(localDue.mastered, remoteDue.mastered));
+  return { date: activeDate, answered, correct, mastered };
+}
+
 export function isValidTokenFormat(token) {
   return typeof token === "string" && TOKEN_PATTERN.test(token.trim());
 }
@@ -208,6 +232,7 @@ function pickSharedSnapshot(state) {
       streakDays: Number(state.daily?.streakDays) || 0,
       lastCompletedDate: state.daily?.lastCompletedDate || null
     },
+    dailyDue: sanitizeDailyDue(state.dailyDue, state.daily?.date || ""),
     dailyHistory: sanitizeDailyHistory(state.dailyHistory),
     cards: state.cards || {},
     mistakes: state.mistakes || {},
@@ -348,6 +373,7 @@ export function mergeStates(
       validNoteIds
     );
     const adoptedTotalAnswered = toNonNegativeInt(remoteState.progress?.totalAnswered);
+    const adoptedDaily = normalizeDaily(remoteState.daily);
     const adopted = {
       settings: {
         ...localState.settings,
@@ -372,7 +398,8 @@ export function mergeStates(
         ),
         bestStreak: toNonNegativeInt(remoteState.progress?.bestStreak)
       },
-      daily: normalizeDaily(remoteState.daily),
+      daily: adoptedDaily,
+      dailyDue: sanitizeDailyDue(remoteState.dailyDue, adoptedDaily.date),
       dailyHistory: sanitizeDailyHistory(remoteState.dailyHistory),
       cards: {},
       mistakes: {},
@@ -549,6 +576,11 @@ export function mergeStates(
     validNoteIds
   );
 
+  const mergedDailyDue = mergeDailyDue(
+    localState.dailyDue,
+    remoteState.dailyDue,
+    mergedDaily.date
+  );
   const mergedDailyHistory = mergeDailyHistory(
     localState.dailyHistory,
     remoteState.dailyHistory
@@ -568,6 +600,7 @@ export function mergeStates(
       bestStreak: mergedBestStreak
     },
     daily: mergedDaily,
+    dailyDue: mergedDailyDue,
     dailyHistory: mergedDailyHistory,
     cards: mergedCards,
     mistakes: mergedMistakes,
@@ -585,7 +618,8 @@ export function mergeStates(
   const remoteSnap = stableStringify(
     pickSharedSnapshot({
       ...remoteState,
-      daily: remoteDaily
+      daily: remoteDaily,
+      dailyDue: sanitizeDailyDue(remoteState.dailyDue, remoteDaily.date)
     })
   );
 
@@ -744,6 +778,7 @@ function buildRemotePayload(state) {
     },
     progress: state.progress,
     daily: state.daily,
+    dailyDue: sanitizeDailyDue(state.dailyDue, state.daily?.date || ""),
     dailyHistory: sanitizeDailyHistory(state.dailyHistory),
     cards: state.cards,
     mistakes: state.mistakes,
