@@ -1609,18 +1609,22 @@ export const GRAMMAR_NOTES = [
     category: "general",
     level: "A1",
     badge: "Zaman Edatları",
-    title: "Zaman Edatları: um, am ve von … bis (die Präposition)",
+    title: "Zaman Edatları: um, am, im, in, von … bis ve ab (die Präposition)",
     summary:
-      "Zaman sorulurken 'wann' (ne zaman) kullanılır. Cevapta saatlerden önce yalnızca 'um' (um 20 Uhr), günün bölümleri ve haftanın günlerinden önce ise 'am' (an + dem: am Morgen, am Abend, am Montag) kullanılır; tek istisna gecedir ('in der Nacht'). Zaman aralığı için 'von … bis …' kullanılır. Edatlar (die Präposition), sözcükler arasındaki zaman, yer veya yön ilişkisini kurar.",
+      "Zaman sorulurken 'Wann …?' kullanılır; cevapta saatler için 'um', günler ve günün bölümleri için 'am' (an + dem; istisna: 'in der Nacht'), aylar ve mevsimler için 'im' (in + dem), gelecekteki bir başlangıç süresi için 'in' (in 20 Minuten) kullanılır. Başlangıç–bitiş aralığı 'Von wann … bis wann …?' → 'von … bis …', yalnızca başlangıç zamanı ise 'Ab wann …?' → 'ab …' ile sorulup yanıtlanır.",
     table: {
       headers: ["Kullanım / Soru", "Edat / Sözcük", "Örnek Cümle", "Türkçe"],
       rows: [
-        ["Zaman sorma", "[[wann]]", "[[Wann]] beginnt der Kurs?", "Kurs ne zaman başlıyor?"],
-        ["Saatler (yalnızca saat)", "[[um]]", "Der Film beginnt [[um]] 20 Uhr.", "Film saat 20'de başlıyor."],
-        ["Günün bölümleri & günler", "[[am]] (an + dem)", "[[Am]] Abend · [[am]] Morgen · [[am]] Montag", "Akşam · sabahleyin · pazartesi günü"],
+        { section: "Wann …? — Temel Zaman Edatları" },
+        ["Saatler", "[[um]]", "Ich stehe [[um]] sieben Uhr auf.", "Saat yedide kalkıyorum."],
+        ["Haftanın günleri & günün bölümleri", "[[am]] (an + dem)", "Ich gehe [[am]] Freitag ins Kino. · [[am]] Morgen", "Cuma günü sinemaya gidiyorum. · sabahleyin"],
         ["Gece (tek istisna)", "[[in der]] Nacht", "[[In der]] Nacht ist es ruhig.", "Geceleyin ortalık sakin."],
-        ["Zaman aralığı (başlangıç–bitiş)", "[[von]] … [[bis]] …", "Ich arbeite [[von]] acht [[bis]] fünf (Uhr).", "Saat sekizden beşe kadar çalışıyorum."],
-        ["Dil bilgisi terimi", "[[die Präposition]]", "um, am, von, bis, in, nach, aus", "Edat (sözcükler arası ilişki kurar)"],
+        ["Aylar ve mevsimler", "[[im]] (in + dem)", "Die Party ist [[im]] August. · Ich habe [[im]] Sommer Geburtstag.", "Parti ağustosta. · Doğum günüm yazın."],
+        ["Sonraki başlangıç (süre)", "[[in]] + süre", "Der Kurs beginnt [[in]] 20 Minuten. (Tagen, Wochen, Monaten, Jahren)", "Kurs 20 dakika içinde başlıyor."],
+        { section: "Zaman Aralığı ve Başlangıç (Von wann … bis wann? / Ab wann?)" },
+        ["Başlangıç–bitiş aralığı", "[[von]] … [[bis]] …", "Ich arbeite [[von]] Montag [[bis]] Freitag [[von]] acht [[bis]] fünf Uhr.", "Pazartesiden cumaya, 8'den 5'e kadar çalışıyorum."],
+        ["Yalnızca başlangıç zamanı", "[[Ab wann]]? → [[ab]]", "[[Ab wann]] hat das Restaurant geöffnet? – [[Ab]] neun Uhr.", "Restoran ne zamandan itibaren açık? – Saat dokuzdan itibaren."],
+        ["Dil bilgisi terimi", "[[die Präposition]]", "um, am, im, in, von, bis, ab, nach, vor", "Edat (sözcükler arası ilişki kurar)"],
         { section: "an + dem = am ve Cümle İçi Konum" },
         ["Kısa cevap (Wann?)", "[[an]] + [[dem]] = [[am]]", "Wann sieht Emma fern? – [[Am Freitag]].", "Emma ne zaman TV izliyor? – Cuma günü."],
         ["1. sırada (vurgulu)", "[[am]] başta", "[[Am Freitag]] sieht Emma fern.", "Cuma günü Emma TV izler (fiil 2. sırada)."],
@@ -1628,10 +1632,10 @@ export const GRAMMAR_NOTES = [
         ["Zarf başta + am ortada", "[[am]] özneden sonra", "Manchmal sieht Emma [[am Freitag]] fern.", "Bazen Emma cuma günü TV izler."]
       ]
     },
-    tip: "um vs. am kısa ayrımı: 'um' yalnızca saatlerden önce gelir (um 20 Uhr, um halb acht). Günün bölümleri (am Morgen, am Mittag, am Abend) ve haftanın günleri (am Montag, am Wochenende) için daima 'am' kullanılır — tek istisna gecedir: 'in der Nacht' (Dativ (-e / -de / -den)). Aralık için 'von … bis …' kullanılır. 'am' (an + dem) ile kurulan zaman ifadeleri cümlede esnektir: sıklıkla 1. sırada (Am Freitag sieht Emma fern.) ya da özne ve çekimli fiilden sonra (Emma sieht am Freitag fern.) yer alır; fiil daima 2. sırada kalır.",
+    tip: "Kısa özet: 'um' = saat (um 7 Uhr); 'am' (an + dem) = gün ve günün bölümleri (am Freitag, am Abend; istisna: in der Nacht); 'im' (in + dem) = ay ve mevsim (im August, im Sommer); 'in' + Dativ (-e / -de / -den) = '... süre sonra/içinde' (in 20 Minuten, in zwei Tagen). Başlangıç ve bitiş birlikteyse 'Von wann bis wann? → von … bis …', yalnızca başlangıç belirtiliyorsa 'Ab wann? → ab …' kullanılır. 'am' ile kurulan zaman ifadeleri 1. sırada (Am Freitag sieht Emma fern.) veya özne + fiilden sonra (Emma sieht am Freitag fern.) durabilir; fiil daima 2. sıradadır.",
     example: {
-      de: "Am Montag arbeite ich von acht bis fünf, und am Abend treffen wir uns um 20 Uhr.",
-      tr: "Pazartesi sekizden beşe kadar çalışıyorum, akşam da saat 20'de buluşuyoruz."
+      de: "Von Montag bis Freitag arbeite ich von acht bis fünf Uhr, aber am Samstag hat das Café ab neun Uhr geöffnet.",
+      tr: "Pazartesiden cumaya sekizden beşe kadar çalışıyorum, cumartesi günü ise kafe saat dokuzdan itibaren açık."
     }
   },
   {
