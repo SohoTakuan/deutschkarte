@@ -1544,6 +1544,31 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_time_formal",
+    category: "general",
+    level: "A1",
+    badge: "Saatler",
+    title: "Saatler: Resmî Kullanım (24 Saatlik Biçim)",
+    summary:
+      "Medya dilinde, anonslarda, çalışma saatlerinde ve resmî görüşmelerde saatler 24 saatlik dilimle söylenir. Sıra her zaman şöyledir: önce saat, ardından 'Uhr', sonra dakika ('Stunde + Uhr + Minute'). Resmî kullanımda 'halb', 'Viertel', 'vor' veya 'nach' kullanılmaz.",
+    table: {
+      headers: ["Saat", "Resmî Söyleyiş", "Uzun / Alternatif Biçim", "Türkçe"],
+      rows: [
+        ["17:40", "Es ist [[siebzehn Uhr vierzig]].", "Es ist siebzehn Uhr [[und]] vierzig [[Minuten]].", "Saat on yedi kırk."],
+        ["00:00", "Es ist [[null Uhr]].", "Es ist [[vierundzwanzig Uhr]].", "Saat gece yarısı (00:00 / 24:00)."],
+        ["00:15", "Es ist [[null Uhr fünfzehn]].", "— (24:15 denmez)", "Saat sıfır on beş."],
+        ["01:05", "Es ist [[ein Uhr fünf]].", "Es ist ein Uhr [[und]] fünf [[Minuten]].", "Saat bir sıfır beş."],
+        ["09:00", "Es ist [[neun Uhr]].", "—", "Saat dokuz."],
+        ["13:30", "Es ist [[dreizehn Uhr dreißig]].", "Es ist dreizehn Uhr [[und]] dreißig [[Minuten]].", "Saat on üç otuz."]
+      ]
+    },
+    tip: "Temel kurallar: 1) Resmî formatta önce saat, sonra 'Uhr', ardından dakika söylenir; 'Uhr' her zaman kullanılır. 2) İstenirse '... Uhr und ... Minuten' biçimi de kullanılabilir (Es ist siebzehn Uhr und vierzig Minuten). 3) Gece yarısı için hem 'Es ist null Uhr' hem de 'Es ist vierundzwanzig Uhr' geçerlidir; ancak gece yarısından sonraki dakikalarda yalnızca 'null Uhr' kullanılır (00:15 = null Uhr fünfzehn). 4) Saat 01:xx için 'Uhr' geldiğinden 'ein Uhr' denir ('eins Uhr' değil).",
+    example: {
+      de: "Der Zug nach Berlin fährt um siebzehn Uhr vierzig ab.",
+      tr: "Berlin'e giden tren saat on yedi kırkta kalkıyor."
+    }
+  },
+  {
     id: "note_time_prepositions",
     category: "general",
     level: "A1",
