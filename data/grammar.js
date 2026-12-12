@@ -914,6 +914,32 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_praeteritum_haben",
+    category: "tenses",
+    lesson: "Ders 9",
+    level: "A1",
+    badge: "Präteritum",
+    title: "Geçmiş Zaman (Präteritum): haben",
+    summary:
+      "das Präsens (şimdiki zaman) mevcut durumları, das Präteritum (geçmiş zaman) ise geçmişte gerçekleşmiş olay ve durumları ifade eder. sein gibi haben fiilinin Präteritum biçimi (hatte) de günlük konuşma dilinde çok sık kullanılır (ör. geç kalma nedeni bildirirken).",
+    table: {
+      headers: ["Zamir", "Präsens (Şimdiki)", "Präteritum (Geçmiş)"],
+      rows: [
+        ["ich", "habe", "[[hatte]]"],
+        ["du", "hast", "[[hatt]]est"],
+        ["er / sie / es", "hat", "[[hatte]]"],
+        ["wir", "haben", "[[hatt]]en"],
+        ["ihr", "habt", "[[hatt]]et"],
+        ["sie / Sie", "haben", "[[hatt]]en"]
+      ]
+    },
+    tip: "İpucu: Präteritum'da 1. (ich hatte) ve 3. tekil şahıs (er/sie/es hatte) aynıdır; kök hatt- olur ve ekler -e, -est, -e, -en, -et, -en şeklinde gelir. Karşılaştırma: 'Mein Auto hat (jetzt) eine Panne.' (Präsens) → 'Mein Auto hatte (gestern) eine Panne.' (Präteritum).",
+    example: {
+      de: "Tut mir leid, mein Auto hatte gestern eine Panne und der Bus hatte Verspätung.",
+      tr: "Üzgünüm, arabam dün arızalandı ve otobüs gecikti."
+    }
+  },
+  {
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",
