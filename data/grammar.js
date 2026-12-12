@@ -1186,6 +1186,38 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_possessive_articles_akkusativ",
+    category: "general",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "İyelik Sıfatı",
+    title: "İyelik Sıfatları (2): Akkusativ (-i Hâli)",
+    summary:
+      "mögen (ich mag), lieben, brauchen, lesen, an|rufen, auf|räumen ve haben gibi Akkusativ (-i Hâli) alan fiillerden sonra iyelik sıfatı da Akkusativ (-i Hâli) biçimine girer. Tekilde son ekler belirsiz artikel (einen / eine / ein) ile aynıdır; yalnızca eril (der) isimlerde -en gelir, dişil ve çoğulda -e, nötrde eksiz kalır.",
+    table: {
+      headers: ["Şahıs / Örnek", "Eril (der → den)", "Dişil & Çoğul (die)", "Nötr (das)"],
+      rows: [
+        { section: "Belirsiz Artikel ile Karşılaştırma (Akkusativ (-i Hâli))" },
+        ["der Job · die Arbeit · das Büro", "einen Job → mein[[en]] Job", "eine Arbeit → mein[[e]] Arbeit", "ein Büro → mein Büro"],
+        ["Çoğul (die Kollegen)", "—", "Kollegen → mein[[e]] Kollegen", "—"],
+        { section: "Şahıslara Göre Akkusativ (-i Hâli) İyelik Sıfatları" },
+        ["ich (ben)", "mein[[en]]", "mein[[e]]", "mein"],
+        ["du (sen)", "dein[[en]]", "dein[[e]]", "dein"],
+        ["er / es (o — eril / nötr)", "sein[[en]]", "sein[[e]]", "sein"],
+        ["sie (o — dişil)", "ihr[[en]]", "ihr[[e]]", "ihr"],
+        ["wir (biz)", "unser[[en]]", "unser[[e]]", "unser"],
+        ["ihr (siz — samimi)", "[[euren]]", "[[eure]]", "euer"],
+        ["sie (onlar)", "ihr[[en]]", "ihr[[e]]", "ihr"],
+        ["Sie (siz — resmî)", "Ihr[[en]]", "Ihr[[e]]", "Ihr"]
+      ]
+    },
+    tip: "Özet kural: Nominativ (Yalın) ile Akkusativ (-i Hâli) arasında yalnızca eril tekil (der) değişir (mein → meinen, euer → euren). Dişil tekil ve tüm çoğul isimler -e alır (meine Arbeit, meine Kollegen), nötr tekil eksiz kalır (mein Büro). 'euer' biçimi ek alınca ortadaki 'e' düşer (euren / eure).",
+    example: {
+      de: "Ich mag meinen Job, meine Arbeit, mein Büro und meine Kollegen.",
+      tr: "İşimi, çalışmamı, ofisimi ve iş arkadaşlarımı seviyorum."
+    }
+  },
+  {
     id: "note_noun_plural",
     category: "general",
     level: "A1",
