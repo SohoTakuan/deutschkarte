@@ -1267,6 +1267,38 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_word_formation_professions",
+    category: "general",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Sözcük Oluşumu",
+    title: "Sözcük Oluşumu: Meslek Adları (Eril / Dişil ve Çoğul)",
+    summary:
+      "Almancada kadınlar ve erkekler için meslek adları ayrıdır. Dişil biçim çoğunlukla eril biçime -in eki getirilerek yapılır ve eril çoğulların aksine -in ile biten tüm dişil meslek adlarının çoğulu her zaman düzenlidir (-innen). Bazı mesleklerde ünlü değişimi (Umlaut) görülür veya tamamen farklı bir çift kullanılır.",
+    table: {
+      headers: ["Kural / Grup", "Eril (Tekil / Çoğul)", "Dişil (Tekil / Çoğul)", "Not"],
+      rows: [
+        { section: "Standart -in Eki (-in → -innen)" },
+        ["Düzenli + -in", "der Lehrer · die Lehrer", "die Lehrer[[in]] · die Lehrer[[innen]]", "Dişil çoğul daima -innen"],
+        ["Düzenli + -in", "der Ingenieur · die Ingenieure", "die Ingenieur[[in]] · die Ingenieur[[innen]]", "Eril -e, dişil -innen"],
+        ["Düzenli + -in", "der Pilot · die Piloten", "die Pilot[[in]] · die Pilot[[innen]]", "Eril -en, dişil -innen"],
+        ["-e ile biten (-e → -in)", "der Computerexpert[[e]] · die Computerexperten", "die Computerexpert[[in]] · die Computerexpert[[innen]]", "Sondaki -e düşer, -in gelir"],
+        { section: "Umlaut (a → ä / o → ö) + -in Alanlar" },
+        ["a → ä + -in", "der Arzt · die [[Ä]]rzte", "die [[Ä]]rzt[[in]] · die [[Ä]]rzt[[innen]]", "Ünlü inceltmesi (Umlaut)"],
+        ["o → ö + -in", "der Koch · die K[[ö]]che", "die K[[ö]]ch[[in]] · die K[[ö]]ch[[innen]]", "Ünlü inceltmesi (Umlaut)"],
+        ["a → ä + -in", "der Anwalt · die Anw[[ä]]lte", "die Anw[[ä]]lt[[in]] · die Anw[[ä]]lt[[innen]]", "Ünlü inceltmesi (Umlaut)"],
+        { section: "Farklı Kurulan Çiftler ve Nötr Çoğul" },
+        ["-mann ↔ -frau", "der Bankkauf[[mann]] · die Bankkauf[[männer]]", "die Bankkauf[[frau]] · die Bankkauf[[frauen]]", "Nötr çoğul: Bankkauf[[leute]]"],
+        ["Farklı çift", "der Kranken[[pfleger]] · die Krankenpfleger", "die Kranken[[schwester]] · die Krankenschwestern", "Farklı sözcüklerle kurulur"]
+      ]
+    },
+    tip: "Karma gruplar (kadın + erkek): Geleneksel olarak eril çoğul kullanılsa da günümüzde kapsayıcılık için iki biçim birlikte ('Viele Ärzte und Ärztinnen arbeiten auch nachts.') veya cinsiyetten bağımsız nötr çoğul ('Bankkaufleute arbeiten in einer Bank.') giderek daha yaygın kullanılır.",
+    example: {
+      de: "Viele Ärzte und Ärztinnen arbeiten auch nachts. Bankkaufleute arbeiten in einer Bank.",
+      tr: "Birçok erkek ve kadın doktor geceleri de çalışır. Banka çalışanları bir bankada çalışır."
+    }
+  },
+  {
     id: "note_adjectives_sein",
     category: "general",
     level: "A1",
