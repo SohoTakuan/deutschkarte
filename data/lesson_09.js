@@ -1106,10 +1106,11 @@ export const lesson09 = {
       id: "l9_81",
       category: "phrase",
       lesson: "Ders 9",
-      tr: "Bir şey olmaz. / Önemli değil.",
+      tr: "Bir şey olmaz. / Önemli değil. (nötr / her ortam)",
       de: "Das macht nichts.",
       alt: ["Das macht nichts"],
-      note: "Özür dileyen birini rahatlatmak için kullanılır (eş anlamlısı: Kein Problem / Ist schon gut).",
+      hint: "Nötr ve her ortamda kullanılan özür kabul ifadesi",
+      note: "Hem samimi (du) hem resmî (Sie) ortamlarda güvenle kullanılır; doğrudan olayın sorun yaratmadığını belirtir (kısa hâli: 'Macht nichts.'). Samimi konuşma dili karşılığı: 'Ist schon gut.'",
       example: {
         de: "Entschuldigung für die Verspätung! – Das macht nichts.",
         tr: "Gecikme için özür dilerim! – Bir şey olmaz."
@@ -1131,10 +1132,11 @@ export const lesson09 = {
       id: "l9_83",
       category: "phrase",
       lesson: "Ders 9",
-      tr: "Sorun yok. / Tamam, önemli değil.",
+      tr: "Sorun yok. / Tamam, önemli değil. (samimi)",
       de: "Ist schon gut.",
       alt: ["Ist schon gut"],
-      note: "Günlük konuşmada özür kabul ederken kullanılan samimi bir ifadedir ('Es ist schon gut' kısaltması).",
+      hint: "Günlük konuşmada yatıştırma tonlu kısa özür kabul ifadesi",
+      note: "'Es ist schon gut.' cümlesinin konuşma dilindeki kısaltmasıdır; samimi ortamlarda karşındakini yatıştırmak veya konuyu kapatmak için kullanılır. Resmî ve nötr karşılığı: 'Das macht nichts.'",
       example: {
         de: "Sorry, ich bin zehn Minuten zu spät! – Ist schon gut.",
         tr: "Üzgünüm, on dakika geç kaldım! – Sorun yok."
