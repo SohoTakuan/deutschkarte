@@ -3630,5 +3630,117 @@ export const EXAMPLE_CHUNKS = {
   l9_67: [
     ["Ich bin schon fertig", "Çoktan bitirdim / bitirdim bile"],
     ["mit meinen Hausaufgaben.", "ödevlerimi."]
+  ],
+  l9_68: [
+    ["Der Deutsche neben mir", "Yanımdaki Alman (erkek)"],
+    ["im Zug", "trendeki"],
+    ["kommt aus Hamburg.", "Hamburg'dan geliyor."]
+  ],
+  l9_69: [
+    ["Die Deutsche in unserem Sprachkurs", "Dil kursumuzdaki Alman (kadın)"],
+    ["spricht sehr deutlich.", "çok anlaşılır konuşuyor."]
+  ],
+  l9_70: [
+    ["Viele Europäer", "Birçok Avrupalı"],
+    ["reisen im Sommer gern", "yazın severek seyahat eder"],
+    ["ans Mittelmeer.", "Akdeniz'e."]
+  ],
+  l9_71: [
+    ["Sie lebt in Berlin", "Berlin'de yaşıyor"],
+    ["und fühlt sich als Europäerin.", "ve kendini Avrupalı (kadın) hissediyor."]
+  ],
+  l9_72: [
+    ["Am regnerischen Sonntag", "Yağmurlu pazar günü"],
+    ["lese ich gegen die Langeweile", "can sıkıntısına karşı okuyorum"],
+    ["ein Buch.", "bir kitap."]
+  ],
+  l9_73: [
+    ["Wir kommen leider zu spät,", "Ne yazık ki geç kalıyoruz,"],
+    ["weil unser Auto eine Panne hat.", "çünkü aracımız arızalandı."]
+  ],
+  l9_74: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["ist hier neben Ihnen", "burada yanınızda"],
+    ["noch Platz?", "hâlâ yer var mı?"]
+  ],
+  l9_75: [
+    ["Auf der Autobahn", "Otoyolda"],
+    ["gibt es heute Morgen", "bu sabah var"],
+    ["einen langen Stau.", "uzun bir trafik sıkışıklığı."]
+  ],
+  l9_76: [
+    ["Unser Treffen im Café", "Kafedeki buluşmamız"],
+    ["beginnt morgen um fünf Uhr.", "yarın saat beşte başlıyor."]
+  ],
+  l9_77: [
+    ["Der Zug nach München", "Münih'e giden trenin"],
+    ["hat heute leider", "bugün ne yazık ki var"],
+    ["zwanzig Minuten Verspätung.", "yirmi dakika gecikmesi."]
+  ],
+  l9_78: [
+    ["Ich bin krank", "Hastayım"],
+    ["und muss leider", "ve ne yazık ki zorundayım"],
+    ["unser Treffen absagen.", "buluşmamızı iptal etmek."]
+  ],
+  l9_79: [
+    ["Kannst du mir bitte", "Bana lütfen ... verebilir misin"],
+    ["deine neue Telefonnummer geben?", "yeni telefon numaranı?"]
+  ],
+  l9_80: [
+    ["Im Schwimmbad", "Yüzme havuzunda"],
+    ["können wir am Wochenende", "hafta sonu"],
+    ["richtig Spaß haben.", "gerçekten çok eğlenebiliriz."]
+  ],
+  l9_81: [
+    ["Entschuldigung für die Verspätung!", "Gecikme için özür dilerim!"],
+    ["– Das macht nichts.", "– Bir şey olmaz."]
+  ],
+  l9_82: [
+    ["Nächsten Monat", "Gelecek ay"],
+    ["fahre ich für ein paar Tage", "birkaç günlüğüne gidiyorum"],
+    ["nach Berlin.", "Berlin'e."]
+  ],
+  l9_83: [
+    ["Sorry, ich bin zehn Minuten zu spät!", "Üzgünüm, on dakika geç kaldım!"],
+    ["– Ist schon gut.", "– Sorun yok."]
+  ],
+  l9_84: [
+    ["Im Stau", "Trafik sıkışıklığında"],
+    ["fahren alle Autos", "bütün arabalar gidiyor"],
+    ["sehr langsam.", "çok yavaş."]
+  ],
+  l9_85: [
+    ["Die neue Bibliothek", "Yeni kütüphane"],
+    ["in der Stadtmitte", "şehir merkezindeki"],
+    ["ist sehr modern.", "çok modern."]
+  ],
+  l9_86: [
+    ["Der Bus kommt morgens", "Otobüs sabahları geliyor"],
+    ["fast immer pünktlich.", "hemen hemen her zaman dakik."]
+  ],
+  l9_87: [
+    ["Sorry!", "Üzgünüm!"],
+    ["Ich habe deinen Namen kurz vergessen.", "Adını bir anlığına unuttum."]
+  ],
+  l9_88: [
+    ["Ich habe jetzt keine Zeit,", "Şimdi zamanım yok,"],
+    ["wir telefonieren später.", "daha sonra telefonda konuşuruz."]
+  ],
+  l9_89: [
+    ["Mein Kollege kommt leider oft", "İş arkadaşım ne yazık ki sık sık geliyor"],
+    ["unpünktlich zum Treffen.", "buluşmaya geç (dakik olmadan)."]
+  ],
+  l9_90: [
+    ["Bis nächste Woche!", "Gelecek hafta görüşürüz!"],
+    ["Viele Grüße, Anna.", "Selamlar, Anna."]
+  ],
+  l9_91: [
+    ["Am Montagmorgen", "Pazartesi sabahı"],
+    ["ist die U-Bahn", "metro"],
+    ["immer sehr voll.", "her zaman çok dolu oluyor."]
+  ],
+  l9_92: [
+    ["Er ist heute", "O bugün"],
+    ["genauso pünktlich wie immer.", "her zamanki gibi tam vaktinde."]
   ]
 };

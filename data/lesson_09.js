@@ -918,6 +918,338 @@ export const lesson09 = {
         de: "Ich bin schon fertig mit meinen Hausaufgaben.",
         tr: "Ödevlerimi çoktan bitirdim / bitirdim bile."
       }
+    },
+
+    // Dakiklik, Ulaşım ve Günlük İsimler
+    {
+      id: "l9_68",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Alman (erkek)",
+      article: "der",
+      singular: "Deutsche",
+      plural: "Deutschen",
+      note: "Sıfattan türemiş isim (substantiviertes Adjektiv) olduğu için artikellere göre çekimlenir: belirli artikelle 'der Deutsche', belirsiz artikelle 'ein Deutscher', çoğulda 'die Deutschen' / artikelsiz 'Deutsche'.",
+      example: {
+        de: "Der Deutsche neben mir im Zug kommt aus Hamburg.",
+        tr: "Trende yanımdaki Alman (erkek) Hamburg'dan geliyor."
+      }
+    },
+    {
+      id: "l9_69",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Alman (kadın)",
+      article: "die",
+      singular: "Deutsche",
+      plural: "Deutschen",
+      note: "Sıfattan türemiş isimdir: belirli artikelle 'die Deutsche', belirsiz artikelle 'eine Deutsche', çoğulda 'die Deutschen' / artikelsiz 'Deutsche'.",
+      example: {
+        de: "Die Deutsche in unserem Sprachkurs spricht sehr deutlich.",
+        tr: "Dil kursumuzdaki Alman (kadın) çok anlaşılır konuşuyor."
+      }
+    },
+    {
+      id: "l9_70",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Avrupalı (erkek)",
+      article: "der",
+      singular: "Europäer",
+      plural: "Europäer",
+      example: {
+        de: "Viele Europäer reisen im Sommer gern ans Mittelmeer.",
+        tr: "Birçok Avrupalı yazın severek Akdeniz'e seyahat eder."
+      }
+    },
+    {
+      id: "l9_71",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Avrupalı (kadın)",
+      article: "die",
+      singular: "Europäerin",
+      plural: "Europäerinnen",
+      note: "'-in' ekiyle kurulan dişil isimler çoğulda '-innen' alır: die Europäerin → die Europäerinnen.",
+      example: {
+        de: "Sie lebt in Berlin und fühlt sich als Europäerin.",
+        tr: "Berlin'de yaşıyor ve kendini Avrupalı (kadın) hissediyor."
+      }
+    },
+    {
+      id: "l9_72",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Can sıkıntısı / Sıkılma",
+      article: "die",
+      singular: "Langeweile",
+      plural: "",
+      onlySingular: true,
+      note: "Yalnızca tekil kullanılır (nur Singular). 'aus Langeweile' = can sıkıntısından.",
+      example: {
+        de: "Am regnerischen Sonntag lese ich gegen die Langeweile ein Buch.",
+        tr: "Yağmurlu pazar günü can sıkıntısına karşı bir kitap okuyorum."
+      }
+    },
+    {
+      id: "l9_73",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Araba arızası / Aksilik",
+      article: "die",
+      singular: "Panne",
+      plural: "Pannen",
+      note: "Özellikle araç arızası ('eine Panne haben' = yolda kalmak / aracı arızalanmak) ve beklenmedik aksilikler için kullanılır.",
+      example: {
+        de: "Wir kommen leider zu spät, weil unser Auto eine Panne hat.",
+        tr: "Aracımız arızalandığı için ne yazık ki geç kalıyoruz."
+      }
+    },
+    {
+      id: "l9_74",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Yer / Alan (boş yer)",
+      article: "der",
+      singular: "Platz",
+      plural: "",
+      onlySingular: true,
+      note: "'Boş yer / alan' anlamında yalnızca tekil kullanılır (nur Singular): 'Hier ist noch Platz.' ('Meydan' veya 'oturma yeri' anlamında çoğulu 'die Plätze' olur.)",
+      example: {
+        de: "Entschuldigung, ist hier neben Ihnen noch Platz?",
+        tr: "Affedersiniz, burada yanınızda hâlâ yer var mı?"
+      }
+    },
+    {
+      id: "l9_75",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Trafik sıkışıklığı",
+      article: "der",
+      singular: "Stau",
+      plural: "Staus",
+      note: "Yaygın çoğulu 'die Staus', alternatif çoğulu 'die Staue' biçimindedir. 'im Stau stehen' = trafikte kalmak.",
+      example: {
+        de: "Auf der Autobahn gibt es heute Morgen einen langen Stau.",
+        tr: "Otoyolda bu sabah uzun bir trafik sıkışıklığı var."
+      }
+    },
+    {
+      id: "l9_76",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Buluşma / Toplantı",
+      article: "das",
+      singular: "Treffen",
+      plural: "Treffen",
+      note: "'treffen' fiilinden türeyen isimdir; mastardan türeyen tüm isimler nötrdür (das).",
+      example: {
+        de: "Unser Treffen im Café beginnt morgen um fünf Uhr.",
+        tr: "Kafedeki buluşmamız yarın saat beşte başlıyor."
+      }
+    },
+    {
+      id: "l9_77",
+      category: "noun",
+      lesson: "Ders 9",
+      tr: "Gecikme / Rötar",
+      article: "die",
+      singular: "Verspätung",
+      plural: "Verspätungen",
+      note: "'-ung' ile biten tüm isimler dişildir (die). 'Verspätung haben' = gecikmek / rötar yapmak.",
+      example: {
+        de: "Der Zug nach München hat heute leider zwanzig Minuten Verspätung.",
+        tr: "Münih'e giden trenin bugün ne yazık ki yirmi dakika gecikmesi var."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l9_78",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "İptal etmek",
+      de: "ab|sagen",
+      note: "Ayrılabilen (trennbar) fiil: sagt ab · sagte ab · hat abgesagt. Akkusativ (-i Hâli) alır: einen Termin absagen (bir randevuyu iptal etmek).",
+      example: {
+        de: "Ich bin krank und muss leider unser Treffen absagen.",
+        tr: "Hastayım ve buluşmamızı ne yazık ki iptal etmek zorundayım."
+      }
+    },
+    {
+      id: "l9_79",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "Vermek",
+      de: "geben",
+      note: "Ünlü değişimli (e → i) düzensiz fiil: gibt · gab · hat gegeben. Dativ (-e / -de / -den) + Akkusativ (-i Hâli) alır: jemandem etwas geben (birine bir şey vermek).",
+      example: {
+        de: "Kannst du mir bitte deine neue Telefonnummer geben?",
+        tr: "Bana lütfen yeni telefon numaranı verebilir misin?"
+      }
+    },
+    {
+      id: "l9_80",
+      category: "verb",
+      lesson: "Ders 9",
+      tr: "Eğlenmek / Keyif almak",
+      de: "Spaß haben",
+      note: "Temel biçimler: hat Spaß · hatte Spaß · hat Spaß gehabt. 'Viel Spaß!' = İyi eğlenceler!",
+      example: {
+        de: "Im Schwimmbad können wir am Wochenende richtig Spaß haben.",
+        tr: "Hafta sonu yüzme havuzunda gerçekten çok eğlenebiliriz."
+      }
+    },
+
+    // İfadeler, Sıfatlar ve Zarflar
+    {
+      id: "l9_81",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Bir şey olmaz. / Önemli değil.",
+      de: "Das macht nichts.",
+      alt: ["Das macht nichts"],
+      note: "Özür dileyen birini rahatlatmak için kullanılır (eş anlamlısı: Kein Problem / Ist schon gut).",
+      example: {
+        de: "Entschuldigung für die Verspätung! – Das macht nichts.",
+        tr: "Gecikme için özür dilerim! – Bir şey olmaz."
+      }
+    },
+    {
+      id: "l9_82",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Birkaç gün",
+      de: "ein paar Tage",
+      note: "'ein paar' (küçük harfle) = 'birkaç' demektir; 'ein Paar' (büyük harfle) = 'bir çift' (ör. ein Paar Schuhe) anlamındadır.",
+      example: {
+        de: "Nächsten Monat fahre ich für ein paar Tage nach Berlin.",
+        tr: "Gelecek ay birkaç günlüğüne Berlin'e gidiyorum."
+      }
+    },
+    {
+      id: "l9_83",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Sorun yok. / Tamam, önemli değil.",
+      de: "Ist schon gut.",
+      alt: ["Ist schon gut"],
+      note: "Günlük konuşmada özür kabul ederken kullanılan samimi bir ifadedir ('Es ist schon gut' kısaltması).",
+      example: {
+        de: "Sorry, ich bin zehn Minuten zu spät! – Ist schon gut.",
+        tr: "Üzgünüm, on dakika geç kaldım! – Sorun yok."
+      }
+    },
+    {
+      id: "l9_84",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Yavaş",
+      de: "langsam",
+      note: "Derecelendirme: langsam · langsamer · am langsamsten. Zıt anlamlısı: schnell (hızlı).",
+      example: {
+        de: "Im Stau fahren alle Autos sehr langsam.",
+        tr: "Trafik sıkışıklığında bütün arabalar çok yavaş gidiyor."
+      }
+    },
+    {
+      id: "l9_85",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Modern / Çağdaş",
+      de: "modern",
+      note: "Derecelendirme: modern · moderner · am modernsten. Zıt anlamlısı: altmodisch (eski moda).",
+      example: {
+        de: "Die neue Bibliothek in der Stadtmitte ist sehr modern.",
+        tr: "Şehir merkezindeki yeni kütüphane çok modern."
+      }
+    },
+    {
+      id: "l9_86",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Dakik / Tam zamanında",
+      de: "pünktlich",
+      note: "Derecelendirme: pünktlich · pünktlicher · am pünktlichsten. Zıt anlamlısı: unpünktlich (dakik olmayan).",
+      example: {
+        de: "Der Bus kommt morgens fast immer pünktlich.",
+        tr: "Otobüs sabahları hemen hemen her zaman dakik geliyor."
+      }
+    },
+    {
+      id: "l9_87",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Üzgünüm! / Pardon! (samimi)",
+      de: "Sorry!",
+      alt: ["Sorry"],
+      hint: "İngilizceden geçen günlük samimi özür ifadesi",
+      note: "İngilizceden Almancaya geçen çok yaygın günlük özür ifadesidir; resmî ortamlarda 'Entschuldigung' veya 'Tut mir leid' tercih edilir.",
+      example: {
+        de: "Sorry! Ich habe deinen Namen kurz vergessen.",
+        tr: "Üzgünüm! Adını bir anlığına unuttum."
+      }
+    },
+    {
+      id: "l9_88",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Daha sonra",
+      de: "später",
+      note: "'spät' (geç) sıfatının karşılaştırma biçimidir. 'Bis später!' = Daha sonra görüşürüz!",
+      example: {
+        de: "Ich habe jetzt keine Zeit, wir telefonieren später.",
+        tr: "Şimdi zamanım yok, daha sonra telefonda konuşuruz."
+      }
+    },
+    {
+      id: "l9_89",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Dakik olmayan / Geç kalan",
+      de: "unpünktlich",
+      note: "'un-' olumsuzluk ön ekiyle kurulur. Derecelendirme: unpünktlich · unpünktlicher · am unpünktlichsten. Zıt anlamlısı: pünktlich.",
+      example: {
+        de: "Mein Kollege kommt leider oft unpünktlich zum Treffen.",
+        tr: "İş arkadaşım buluşmaya ne yazık ki sık sık geç kalıyor."
+      }
+    },
+    {
+      id: "l9_90",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Selamlar / Çok selamlar",
+      de: "Viele Grüße",
+      note: "Mektup, e-posta ve mesajların sonunda samimi kapanış ifadesi olarak kullanılır ('Liebe Grüße' daha yakın, 'Mit freundlichen Grüßen' resmîdir).",
+      example: {
+        de: "Bis nächste Woche! Viele Grüße, Anna.",
+        tr: "Gelecek hafta görüşürüz! Selamlar, Anna."
+      }
+    },
+    {
+      id: "l9_91",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Dolu",
+      de: "voll",
+      note: "Zıt anlamlısı: leer (boş). 'Der Bus ist voll.' = Otobüs dolu.",
+      example: {
+        de: "Am Montagmorgen ist die U-Bahn immer sehr voll.",
+        tr: "Pazartesi sabahı metro her zaman çok dolu oluyor."
+      }
+    },
+    {
+      id: "l9_92",
+      category: "phrase",
+      lesson: "Ders 9",
+      tr: "Gibi (karşılaştırma)",
+      de: "wie",
+      hint: "Eşitlik ve benzetme bildiren üç harfli karşılaştırma sözcüğü",
+      note: "Eşitlik/benzetme karşılaştırmasında kullanılır: 'so pünktlich wie du' (senin kadar dakik), 'wie immer' (her zamanki gibi). Soru sözcüğü olarak 'Nasıl?' anlamı da vardır.",
+      example: {
+        de: "Er ist heute genauso pünktlich wie immer.",
+        tr: "O bugün her zamanki gibi tam vaktinde."
+      }
     }
   ]
 };
