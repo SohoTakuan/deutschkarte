@@ -3742,5 +3742,181 @@ export const EXAMPLE_CHUNKS = {
   l9_92: [
     ["Er ist heute", "O bugün"],
     ["genauso pünktlich wie immer.", "her zamanki gibi tam vaktinde."]
+  ],
+
+  // Ders 10 (l10_01 - l10_40)
+  l10_01: [
+    ["Der Anwalt", "Avukat (erkek)"],
+    ["hilft seinen Kunden", "müşterilerine yardım ediyor"],
+    ["bei rechtlichen Fragen.", "hukuki sorularda."]
+  ],
+  l10_02: [
+    ["Meine Tante arbeitet", "Teyzem/halam çalışıyor"],
+    ["als Anwältin", "avukat (kadın) olarak"],
+    ["in einer großen Kanzlei.", "büyük bir hukuk bürosunda."]
+  ],
+  l10_03: [
+    ["Meine Arbeitszeit beginnt", "Çalışma saatim başlıyor"],
+    ["morgens um acht Uhr", "sabah saat sekizde"],
+    ["und endet um sechzehn Uhr.", "ve on altıda bitiyor."]
+  ],
+  l10_04: [
+    ["Die Bankkauffrau berät heute", "Banka memuru (kadın) bugün danışmanlık veriyor"],
+    ["viele neue Kunden", "birçok yeni müşteriye"],
+    ["in der Bank.", "bankada."]
+  ],
+  l10_05: [
+    ["Mein Bruder arbeitet", "Erkek kardeşim çalışıyor"],
+    ["als Bankkaufmann", "banka memuru (erkek) olarak"],
+    ["in Frankfurt.", "Frankfurt'ta."]
+  ],
+  l10_06: [
+    ["Welchen Beruf", "Hangi mesleği"],
+    ["möchtest du", "istiyorsun"],
+    ["später einmal lernen?", "ileride öğrenmek?"]
+  ],
+  l10_07: [
+    ["Am Donnerstag habe ich", "Perşembe günü benim var"],
+    ["ein wichtiges Bewerbungsgespräch.", "önemli bir iş görüşmem."]
+  ],
+  l10_08: [
+    ["Unser Chef", "Şefimiz (erkek)"],
+    ["ist sehr freundlich", "çok nazik"],
+    ["und hilft dem ganzen Team.", "ve tüm ekibe yardım ediyor."]
+  ],
+  l10_09: [
+    ["Die Chefin leitet", "Müdür (kadın) yönetiyor"],
+    ["unsere Abteilung", "bölümümüzü"],
+    ["seit fünf Jahren.", "beş yıldır."]
+  ],
+  l10_10: [
+    ["Der Elektriker repariert heute", "Elektrikçi (erkek) bugün tamir ediyor"],
+    ["die Lampe in der Küche.", "mutfaktaki lambayı."]
+  ],
+  l10_11: [
+    ["Die Elektrikerin prüft", "Elektrikçi (kadın) kontrol ediyor"],
+    ["alle Kabel im neuen Haus.", "yeni evdeki tüm kabloları."]
+  ],
+  l10_12: [
+    ["In dieser großen Fabrik", "Bu büyük fabrikada"],
+    ["arbeiten über fünfhundert Menschen.", "beş yüzden fazla insan çalışıyor."]
+  ],
+  l10_13: [
+    ["Morgen Nachmittag habe ich", "Yarın öğleden sonra benim var"],
+    ["einen Termin beim Friseur.", "berberde/kuaförde (erkek) randevum."]
+  ],
+  l10_14: [
+    ["Die Friseurin schneidet Haare", "Kuaför (kadın) saçları kesiyor"],
+    ["sehr schnell und sauber.", "çok hızlı ve düzgün."]
+  ],
+  l10_15: [
+    ["Der neue Friseursalon", "Yeni kuaför salonu"],
+    ["gleich um die Ecke", "hemen köşenin arkasındaki"],
+    ["ist sehr modern.", "çok modern."]
+  ],
+  l10_16: [
+    ["Das Geschäft in der Stadtmitte", "Şehir merkezindeki mağaza"],
+    ["ist bis zwanzig Uhr geöffnet.", "saat yirmiye kadar açık."]
+  ],
+  l10_17: [
+    ["Als Informatiker", "Bilişim uzmanı (erkek) olarak"],
+    ["programmiert er den ganzen Tag", "tüm gün programlama yapıyor"],
+    ["am Computer.", "bilgisayarda."]
+  ],
+  l10_18: [
+    ["Die Informatikerin entwickelt", "Bilişim uzmanı (kadın) geliştiriyor"],
+    ["eine neue App für das Handy.", "cep telefonu için yeni bir uygulama."]
+  ],
+  l10_19: [
+    ["Mein Vater arbeitet", "Babam çalışıyor"],
+    ["als Ingenieur", "mühendis (erkek) olarak"],
+    ["in einer Autofabrik.", "bir otomobil fabrikasında."]
+  ],
+  l10_20: [
+    ["Die Ingenieurin plant", "Mühendis (kadın) planlıyor"],
+    ["eine neue Brücke für die Stadt.", "şehir için yeni bir köprü."]
+  ],
+  l10_21: [
+    ["Der Kfz-Mechatroniker repariert", "Oto mekatronik teknisyeni (erkek) tamir ediyor"],
+    ["mein Auto in der Werkstatt.", "tamirhanede arabamı."]
+  ],
+  l10_22: [
+    ["Die Kfz-Mechatronikerin kontrolliert", "Oto mekatronik teknisyeni (kadın) kontrol ediyor"],
+    ["den Motor sehr genau.", "motoru çok dikkatli."]
+  ],
+  l10_23: [
+    ["Der Koch in diesem Restaurant", "Bu restorandaki aşçı (erkek)"],
+    ["macht die beste Suppe.", "en iyi çorbayı yapıyor."]
+  ],
+  l10_24: [
+    ["Die Köchin bereitet ... zu", "Aşçı (kadın) hazırlıyor"],
+    ["jeden Mittag", "her öğle"],
+    ["frisches Gemüse.", "taze sebze."]
+  ],
+  l10_25: [
+    ["Mein Kollege im Büro", "Ofisteki iş arkadaşım (erkek)"],
+    ["kommt immer pünktlich zur Arbeit.", "işe her zaman dakik gelir."]
+  ],
+  l10_26: [
+    ["In der Mittagspause", "Öğle molasında"],
+    ["trinke ich gern Kaffee", "severek kahve içerim"],
+    ["mit meiner Kollegin.", "iş arkadaşımla (kadın)."]
+  ],
+  l10_27: [
+    ["Meine Mutter arbeitet", "Annem çalışıyor"],
+    ["als Ärztin im Krankenhaus.", "hastanede doktor olarak."]
+  ],
+  l10_28: [
+    ["Der Kunde bezahlt die Rechnung", "Müşteri (erkek) hesabı ödüyor"],
+    ["direkt an der Kasse.", "doğrudan kasada."]
+  ],
+  l10_29: [
+    ["Die Kundin sucht", "Müşteri (kadın) arıyor"],
+    ["eine warme Jacke für den Winter.", "kış için sıcak bir ceket."]
+  ],
+  l10_30: [
+    ["Meine Schwester studiert Medizin", "Kız kardeşim tıp okuyor"],
+    ["und wohnt in Köln.", "ve Köln'de yaşıyor."]
+  ],
+  l10_31: [
+    ["Der Verkäufer im Supermarkt", "Süpermarketteki satıcı (erkek)"],
+    ["ist heute sehr hilfsbereit.", "bugün çok yardımsever."]
+  ],
+  l10_32: [
+    ["Die Verkäuferin zeigt mir", "Satıcı (kadın) bana gösteriyor"],
+    ["ein schönes Hemd in Blau.", "mavi renkte güzel bir gömlek."]
+  ],
+  l10_33: [
+    ["Nach der Panne", "Arızadan sonra"],
+    ["steht unser Auto jetzt", "arabamız şimdi duruyor"],
+    ["in der Werkstatt.", "tamirhanede."]
+  ],
+  l10_34: [
+    ["Am Freitag möchte ich gern freihaben", "Cuma günü izinli olmak istiyorum"],
+    ["und meine Eltern besuchen.", "ve ailemi ziyaret etmek."]
+  ],
+  l10_35: [
+    ["Er möchte später einmal", "İleride bir gün istiyor"],
+    ["ein eigenes Geschäft leiten.", "kendi mağazasını yönetmek."]
+  ],
+  l10_36: [
+    ["Was machst du eigentlich", "Aslında ne iş yapıyorsun"],
+    ["beruflich?", "mesleki olarak?"]
+  ],
+  l10_37: [
+    ["Der Termin für das Bewerbungsgespräch", "İş görüşmesinin randevusu"],
+    ["steht schon fest.", "şimdiden kesin (sabit)."]
+  ],
+  l10_38: [
+    ["Morgen ist doch Feiertag!", "Yarın resmî tatil değil mi!"],
+    ["– Ja, stimmt.", "– Evet, doğru."]
+  ],
+  l10_39: [
+    ["Du hast morgen dein Bewerbungsgespräch?", "Yarın iş görüşmen mi var?"],
+    ["Viel Erfolg!", "Başarılar!"]
+  ],
+  l10_40: [
+    ["Was ist dein Vater", "Baban ne yapıyor"],
+    ["von Beruf?", "meslek olarak?"]
   ]
 };
