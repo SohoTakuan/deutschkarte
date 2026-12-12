@@ -175,7 +175,7 @@ function sanitizeMistakeEntry(entry) {
     return null;
   }
   return {
-    streak: Math.min(1, toNonNegativeInt(entry.streak)),
+    streak: Math.min(10, toNonNegativeInt(entry.streak)),
     misses: Math.max(1, toNonNegativeInt(entry.misses)),
     updatedAt: toNonNegativeInt(entry.updatedAt)
   };

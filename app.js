@@ -301,12 +301,21 @@ function sanitizeMistakes(rawMistakes) {
     if (!WORD_BY_ID.has(id) || !entry || typeof entry !== "object") {
       continue;
     }
-    const streak = Math.min(1, toNonNegativeInt(entry.streak));
+    const streak = Math.min(10, toNonNegativeInt(entry.streak));
     const misses = Math.max(1, toNonNegativeInt(entry.misses));
     const updatedAt = toNonNegativeInt(entry.updatedAt) || Date.now();
     clean[id] = { streak, misses, updatedAt };
   }
   return clean;
+}
+
+function getMistakeClearTargetBox(card) {
+  const box = card?.box || 1;
+  const rawMax = Number(card?.maxBox);
+  const maxBox = Number.isFinite(rawMax)
+    ? Math.max(box, Math.min(5, Math.floor(rawMax)))
+    : box;
+  return Math.max(3, maxBox);
 }
 
 function sanitizeMasteryStreak(val, box) {
@@ -3472,6 +3481,11 @@ function finalizeTurn(word, isCorrect, details) {
 
   let mistakeStatusText = "";
   const existingMistake = appState.mistakes[word.id];
+  const cardAfter = appState.cards[word.id];
+  const currentBox = cardAfter?.box || 1;
+  const currentDebt = sanitizeDebt(cardAfter?.debt);
+  const targetBox = getMistakeClearTargetBox(cardAfter);
+  const reachedTargetBox = currentDebt === 0 && currentBox >= targetBox;
 
   if (!isCorrect) {
     appState.mistakes[word.id] = {
@@ -3479,23 +3493,38 @@ function finalizeTurn(word, isCorrect, details) {
       misses: (existingMistake?.misses || 0) + 1,
       updatedAt: Date.now()
     };
-    mistakeStatusText =
-      "Zorlandıklarım listesine eklendi (art arda 2 doğru cevapta listeden çıkar).";
+    if (reachedTargetBox) {
+      mistakeStatusText =
+        "Zorlandıklarım listesine eklendi (art arda 2 doğru cevapta listeden çıkar).";
+    } else {
+      const stepsNeeded = Math.max(
+        2,
+        Math.abs(currentDebt) + Math.max(0, targetBox - currentBox)
+      );
+      mistakeStatusText = `Zorlandıklarım listesine eklendi (Kutu ${targetBox} hedefine ulaşana dek listede kalır · ${stepsNeeded} doğru gerekir).`;
+    }
   } else if (existingMistake) {
     const newStreak = existingMistake.streak + 1;
-    if (newStreak >= 2) {
+    if (newStreak >= 2 && reachedTargetBox) {
       delete appState.mistakes[word.id];
       appState.mistakeClearedAt[word.id] = Date.now();
       mistakeStatusText =
-        "Art arda 2 kez doğru bildiniz. Zorlandıklarım listesinden çıkarıldı.";
+        newStreak > 2
+          ? `Kutu ${targetBox} hedefine ulaşıldı. Zorlandıklarım listesinden çıkarıldı.`
+          : `Art arda 2 kez doğru bildiniz (Kutu ${targetBox}). Zorlandıklarım listesinden çıkarıldı.`;
     } else {
       appState.mistakes[word.id] = {
         ...existingMistake,
         streak: newStreak,
         updatedAt: Date.now()
       };
-      mistakeStatusText =
-        "Zorlandıklarım ilerlemesi: 1 / 2 doğru (1 doğru daha gerekir).";
+      const remainingSteps = Math.max(
+        Math.abs(currentDebt) + Math.max(0, targetBox - currentBox),
+        Math.max(0, 2 - newStreak)
+      );
+      mistakeStatusText = reachedTargetBox
+        ? "Zorlandıklarım ilerlemesi: 1 / 2 doğru (1 doğru daha gerekir)."
+        : `Zorlandıklarım: Kutu ${targetBox} hedefine ${remainingSteps} doğru kaldı (şu an Kutu ${currentBox}).`;
     }
   }
 
