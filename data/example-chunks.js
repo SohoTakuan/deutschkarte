@@ -4207,5 +4207,58 @@ export const EXAMPLE_CHUNKS = {
   l10_108: [
     ["Der Schrank steht", "Dolap duruyor"],
     ["zwischen der Tür und dem Fenster.", "kapı ile pencerenin arasında."]
+  ],
+  l10_109: [
+    ["Der Architekt plant", "Mimar (erkek) planlıyor"],
+    ["ein neues, modernes Gebäude", "yeni ve modern bir bina"],
+    ["für unsere Firma.", "şirketimiz için."]
+  ],
+  l10_110: [
+    ["Die Architektin arbeitet sehr gern", "Mimar (kadın) severek çalışıyor"],
+    ["an großen Projekten.", "büyük projeler üzerinde."]
+  ],
+  l10_111: [
+    ["Der Designer entwirft", "Tasarımcı (erkek) tasarlıyor"],
+    ["moderne Möbel für das Büro.", "ofis için modern mobilyalar."]
+  ],
+  l10_112: [
+    ["Die Designerin zeigt", "Tasarımcı (kadın) gösteriyor"],
+    ["ihren neuen Entwurf im Meeting.", "yeni tasarımını toplantıda."]
+  ],
+  l10_113: [
+    ["Der Fotograf macht schöne Fotos", "Fotoğrafçı (erkek) güzel fotoğraflar çekiyor"],
+    ["für unsere neue Webseite.", "yeni web sitemiz için."]
+  ],
+  l10_114: [
+    ["Die Fotografin reist beruflich", "Fotoğrafçı (kadın) mesleki olarak seyahat ediyor"],
+    ["in viele verschiedene Länder.", "birçok farklı ülkeye."]
+  ],
+  l10_115: [
+    ["Unsere Reise nach Österreich", "Avusturya yolculuğumuz"],
+    ["beginnt nächsten Montag.", "gelecek pazartesi başlıyor."]
+  ],
+  l10_116: [
+    ["Viele Mitarbeiter hassen", "Birçok çalışan nefret ediyor"],
+    ["den langen Stau am Montagmorgen.", "pazartesi sabahındaki uzun trafik sıkışıklığından."]
+  ],
+  l10_117: [
+    ["Nach dem Studium", "Üniversite eğitiminden sonra"],
+    ["möchte meine Schwester Ärztin werden.", "kız kardeşim doktor olmak istiyor."]
+  ],
+  l10_118: [
+    ["Wir wollen im Sommer", "Yazın istiyoruz"],
+    ["zusammen nach Berlin reisen.", "birlikte Berlin'e seyahat etmek."]
+  ],
+  l10_119: [
+    ["Im Lesesaal", "Okuma salonunda"],
+    ["ist es heute Morgen ganz still.", "bu sabah tamamen sessiz."]
+  ],
+  l10_120: [
+    ["Mein Kollege ist heute leider weg", "İş arkadaşım bugün ne yazık ki burada değil"],
+    ["und kommt erst morgen wieder.", "ve ancak yarın geri geliyor."]
+  ],
+  l10_121: [
+    ["Am Sonntag bleibe ich", "Pazar günü kalıyorum"],
+    ["den ganzen Tag zu Hause.", "tüm gün evde."]
   ]
 };

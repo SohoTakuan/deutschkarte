@@ -1434,6 +1434,178 @@ export const lesson10 = {
         de: "Der Schrank steht zwischen der Tür und dem Fenster.",
         tr: "Dolap kapı ile pencerenin arasında duruyor."
       }
+    },
+
+    // Yaratıcı Meslekler, Planlama Fiilleri ve Konum Zarfları
+    {
+      id: "l10_109",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Mimar (erkek)",
+      article: "der",
+      singular: "Architekt",
+      plural: "Architekten",
+      note: "Zayıf çekimli eril isimdir (n-Deklination): Akkusativ (-i Hâli) ve Dativ (-e / -de / -den) hâllerde '-en' alır (den/dem Architekten).",
+      example: {
+        de: "Der Architekt plant ein neues, modernes Gebäude für unsere Firma.",
+        tr: "Mimar (erkek) şirketimiz için yeni ve modern bir bina planlıyor."
+      }
+    },
+    {
+      id: "l10_110",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Mimar (kadın)",
+      article: "die",
+      singular: "Architektin",
+      plural: "Architektinnen",
+      example: {
+        de: "Die Architektin arbeitet sehr gern an großen Projekten.",
+        tr: "Mimar (kadın) büyük projeler üzerinde severek çalışıyor."
+      }
+    },
+    {
+      id: "l10_111",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Tasarımcı (erkek)",
+      article: "der",
+      singular: "Designer",
+      plural: "Designer",
+      example: {
+        de: "Der Designer entwirft moderne Möbel für das Büro.",
+        tr: "Tasarımcı (erkek) ofis için modern mobilyalar tasarlıyor."
+      }
+    },
+    {
+      id: "l10_112",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Tasarımcı (kadın)",
+      article: "die",
+      singular: "Designerin",
+      plural: "Designerinnen",
+      example: {
+        de: "Die Designerin zeigt ihren neuen Entwurf im Meeting.",
+        tr: "Tasarımcı (kadın) yeni tasarımını toplantıda gösteriyor."
+      }
+    },
+    {
+      id: "l10_113",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Fotoğrafçı (erkek)",
+      article: "der",
+      singular: "Fotograf",
+      plural: "Fotografen",
+      note: "Zayıf çekimli eril isimdir (n-Deklination): Akkusativ (-i Hâli) ve Dativ (-e / -de / -den) hâllerde '-en' alır (den/dem Fotografen).",
+      example: {
+        de: "Der Fotograf macht schöne Fotos für unsere neue Webseite.",
+        tr: "Fotoğrafçı (erkek) yeni web sitemiz için güzel fotoğraflar çekiyor."
+      }
+    },
+    {
+      id: "l10_114",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Fotoğrafçı (kadın)",
+      article: "die",
+      singular: "Fotografin",
+      plural: "Fotografinnen",
+      example: {
+        de: "Die Fotografin reist beruflich in viele verschiedene Länder.",
+        tr: "Fotoğrafçı (kadın) mesleki olarak birçok farklı ülkeye seyahat ediyor."
+      }
+    },
+    {
+      id: "l10_115",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Seyahat / Yolculuk",
+      article: "die",
+      singular: "Reise",
+      plural: "Reisen",
+      example: {
+        de: "Unsere Reise nach Österreich beginnt nächsten Montag.",
+        tr: "Avusturya yolculuğumuz gelecek pazartesi başlıyor."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l10_116",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Nefret etmek",
+      de: "hassen",
+      note: "Temel biçimler: hasst · hasste · hat gehasst. Akkusativ (-i Hâli) alır: jemanden/etwas hassen.",
+      example: {
+        de: "Viele Mitarbeiter hassen den langen Stau am Montagmorgen.",
+        tr: "Birçok çalışan pazartesi sabahındaki uzun trafik sıkışıklığından nefret ediyor."
+      }
+    },
+    {
+      id: "l10_117",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Olmak (dönüşmek / meslek edinmek)",
+      de: "werden",
+      note: "Düzensiz fiil: wird · wurde · ist geworden. Tekilde ünlü değişimi (e → i) ve du/er biçimlerine dikkat: ich werde, du wirst, er/sie/es wird, wir/sie/Sie werden, ihr werdet.",
+      example: {
+        de: "Nach dem Studium möchte meine Schwester Ärztin werden.",
+        tr: "Üniversite eğitiminden sonra kız kardeşim doktor olmak istiyor."
+      }
+    },
+    {
+      id: "l10_118",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "İstemek (kesin niyet / modal fiil)",
+      de: "wollen",
+      note: "Modal fiil: will · wollte · hat gewollt. Tekilde ünlü değişir (o → i): ich will, du willst, er/sie/es will; wir/sie/Sie wollen, ihr wollt.",
+      example: {
+        de: "Wir wollen im Sommer zusammen nach Berlin reisen.",
+        tr: "Yazın birlikte Berlin'e seyahat etmek istiyoruz."
+      }
+    },
+
+    // Sıfatlar, Zarflar ve Kalıplar
+    {
+      id: "l10_119",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Sessiz / Sakin (ses çıkarmadan)",
+      de: "still",
+      note: "Derecelendirme: still · stiller · am stillsten. Zıt anlamlısı: laut (gürültülü / sesli).",
+      example: {
+        de: "Im Lesesaal ist es heute Morgen ganz still.",
+        tr: "Okuma salonu bu sabah tamamen sessiz."
+      }
+    },
+    {
+      id: "l10_120",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Uzakta / Başka yerde / Gitmiş",
+      de: "weg",
+      note: "Zarf olarak 'uzakta / yok / gitmiş' anlamına gelir ('Der Chef ist heute weg.' = Şef bugün burada değil/gitmiş). Fiil ön eki olarak da ayrılabilir (weg|gehen).",
+      example: {
+        de: "Mein Kollege ist heute leider weg und kommt erst morgen wieder.",
+        tr: "İş arkadaşım bugün ne yazık ki burada değil (başka yerde) ve ancak yarın geri geliyor."
+      }
+    },
+    {
+      id: "l10_121",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Evde",
+      de: "zu Hause",
+      alt: ["zuhause"],
+      note: "'Wo?' (Nerede?) sorusuna 'zu Hause' (evde) ile cevap verilir; 'Wohin?' (Nereye?) sorusunda ise 'nach Hause' (eve) kullanılır.",
+      example: {
+        de: "Am Sonntag bleibe ich den ganzen Tag zu Hause.",
+        tr: "Pazar günü tüm gün evde kalıyorum."
+      }
     }
   ]
 };
