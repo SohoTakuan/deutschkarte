@@ -1577,6 +1577,37 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_sentence_bracket_multi_verb",
+    category: "general",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Cümle Çerçevesi",
+    title: "Cümle Yapısı: Çok Sözcüklü Yüklemler (Satzklammer)",
+    summary:
+      "Bir bildirim cümlesinde birden çok fiil veya ayrılan bir fiil parçası (modal fiil + mastar ya da ayrılabilen fiil) varsa: 1) Çekimli fiil daima 2. sırada durur, 2) Diğer fiil (mastar) veya ayrılan ön ek cümlenin en sonuna gider ve özneye göre hiç değişmeden hep aynı kalır.",
+    table: {
+      headers: ["1. Sıra", "2. Sıra (Çekimli Fiil)", "Orta Alan", "Cümle Sonu (Değişmez)"],
+      rows: [
+        { section: "Normal Dizilim (Özne 1. Sırada)" },
+        ["Ich", "[[muss]]", "morgen", "[[arbeiten]]."],
+        ["Du", "[[musst]]", "morgen", "[[arbeiten]]."],
+        ["Ich", "[[stehe]]", "jetzt", "[[auf]]."],
+        ["Er", "[[steht]]", "jetzt", "[[auf]]."],
+        ["Ich", "[[muss]]", "jetzt", "[[aufstehen]]."],
+        ["Ihr", "[[müsst]]", "jetzt", "[[aufstehen]]."],
+        { section: "Devrik Dizilim (Zaman 1. Sırada — Çerçeve Değişmez)" },
+        ["Morgen", "[[muss]]", "ich", "[[arbeiten]]."],
+        ["Jetzt", "[[stehe]]", "ich", "[[auf]]."],
+        ["Jetzt", "[[muss]]", "ich", "[[aufstehen]]."]
+      ]
+    },
+    tip: "Altın kural (Satzklammer): Cümle ögeleri yer değiştirse de 2. sıradaki çekimli fiil ile cümle sonundaki ikinci parça yerinden oynamaz. Dikkat: Ayrılabilen fiil tek başınayken ön ek sona gider ('Ich stehe jetzt auf.'), ancak modal fiille birlikte kullanıldığında mastar hâlinde bitişik olarak sona gider ('Ich muss jetzt aufstehen.').",
+    example: {
+      de: "Morgen muss ich arbeiten. Jetzt stehe ich auf. Jetzt muss ich aufstehen.",
+      tr: "Yarın çalışmak zorundayım. Şimdi kalkıyorum. Şimdi kalkmak zorundayım."
+    }
+  },
+  {
     id: "note_sentence_terms",
     category: "general",
     level: "A1",
