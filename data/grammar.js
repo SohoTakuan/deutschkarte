@@ -445,6 +445,30 @@ export const CONJUGATION_VERBS = [
     }
   },
   {
+    id: "v_muessen",
+    infinitive: "müssen",
+    tr: "zorunda olmak / -meli, -malı",
+    lesson: "Ders 10",
+    level: "A1",
+    group: "irregular",
+    stem: "müss- / muss-",
+    forms: {
+      ich: "muss",
+      du: "musst",
+      er: "muss",
+      wir: "müssen",
+      ihr: "müsst",
+      sie: "müssen"
+    },
+    principalParts: "muss · musste · hat gemusst",
+    ruleTip:
+      "Modal fiildir: tekilde ünlü değişir (ü → u: ich muss, du musst, er/sie/es muss) ve 1. ile 3. tekil şahıs eksiz aynıdır; kök -ss ile bittiği için du çekiminde ek -s gelmez. Çoğulda ü korunur (wir/sie/Sie müssen, ihr müsst).",
+    example: {
+      de: "Ich muss morgen arbeiten. Morgen muss ich früh aufstehen.",
+      tr: "Yarın çalışmak zorundayım. Yarın erken kalkmam gerekiyor."
+    }
+  },
+  {
     id: "v_wissen",
     infinitive: "wissen",
     tr: "bilmek",
@@ -749,6 +773,38 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Kannst du am Montag? – Nein, am Montag kann ich nicht.",
       tr: "Pazartesi günü müsait misin? – Hayır, pazartesi yapamıyorum."
+    }
+  },
+  {
+    id: "note_modal_muessen_sentence",
+    category: "irregular",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Modal Fiiller",
+    title: "Modal Fiiller (das Modalverb): müssen, können ve Cümle Dizilimi",
+    summary:
+      "können (olanak / yetenek) ve müssen (zorunluluk) modal fiilleri (das Modalverb) cümlede çoğunlukla ikinci bir fiille birlikte kullanılır. Şimdiki zamanda modal fiil çekimli olarak 2. sırada yer alır; ikinci fiil ise çekimlenmeden mastar (der Infinitiv) hâlinde cümlenin en sonuna gider.",
+    table: {
+      headers: ["Zamir / Yapı", "müssen (2. Sıra)", "Orta Alan", "2. Fiil (der Infinitiv — Sonda)"],
+      rows: [
+        { section: "müssen Çekimi (Tekil: ü → u) ve Cümle Dizilimi" },
+        ["ich", "[[muss]]", "morgen", "[[arbeiten]]."],
+        ["du", "[[musst]]", "morgen", "[[arbeiten]]."],
+        ["er / sie / es", "[[muss]]", "morgen", "[[arbeiten]]."],
+        ["wir", "müssen", "morgen", "[[arbeiten]]."],
+        ["ihr", "müsst", "morgen", "[[arbeiten]]."],
+        ["sie / Sie", "müssen", "morgen", "[[arbeiten]]."],
+        { section: "Devrik Sıralama (Vurgu Başta) ve Anlam Farkı" },
+        ["Zaman başta", "Morgen [[muss]] ich", "—", "[[arbeiten]]. (modal 2. sırada, mastar sonda)"],
+        ["Yalın eylem", "Ich stehe", "—", "auf. (modal fiil yok)"],
+        ["können (olanak / yetenek)", "Ich [[kann]]", "—", "[[aufstehen]]. (kalkabilecek durumdayım)"],
+        ["müssen (zorunluluk)", "Ich [[muss]]", "—", "[[aufstehen]]. (kalkmak mecburiyetindeyim)"]
+      ]
+    },
+    tip: "Dil bilgisi terimleri ve kural: 1) das Modalverb = ikinci bir fiile olanak (können) veya zorunluluk (müssen) anlamı katan, 2. sırada çekimlenen fiil; tekilde 1. (ich muss) ve 3. şahıs (er/sie/es muss) eksiz ve aynıdır. 2) der Infinitiv = fiilin sözlükteki çekimlenmemiş temel biçimi (genellikle -(e)n ile biter) ve daima cümle sonunda durur. 3) Öge sırası değişse bile ('Morgen muss ich arbeiten.') modal fiil 2. sıradan, mastar sondan ayrılmaz; ayrılabilen fiiller mastar hâlinde bitişik kalır (aufstehen).",
+    example: {
+      de: "Ich kann aufstehen, aber morgen muss ich früh arbeiten.",
+      tr: "Kalkabilecek durumdayım, ama yarın erken çalışmak zorundayım."
     }
   },
   {
