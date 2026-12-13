@@ -1086,6 +1086,40 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_wechselpraepositionen_dativ",
+    category: "cases",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Çift Hâlli Edat",
+    title: "Çift Hâlli Edatlar (1): Wo? + Dativ (-e / -de / -den)",
+    summary:
+      "Almancada hem Dativ (-e / -de / -den) hem de Akkusativ (-i Hâli) alabilen 9 çift hâlli edat (Wechselpräpositionen) vardır: in, an, unter, über, auf, vor, hinter, neben ve zwischen. Bir kişinin veya nesnenin nerede bulunduğunu ('Wo …?') söylerken bu edatlar daima Dativ (-e / -de / -den) ile kullanılır.",
+    table: {
+      headers: ["Edat", "Konum Anlamı", "Örnek Cümle (Wo? + Dativ (-e / -de / -den))", "Not / Kısaltma"],
+      rows: [
+        { section: "9 Çift Hâlli Edat (Wechselpräpositionen) — Wo? + Dativ" },
+        ["[[in]]", "içinde", "Nico und Max warten [[im]] Flur.", "in + dem = [[im]] (eril/nötr)"],
+        ["[[an]]", "bitişiğinde (dikey)", "Das Schild ist [[an der]] Tür.", "an + dem = [[am]] (eril/nötr)"],
+        ["[[unter]]", "altında", "Das Schild ist [[unter dem]] Fenster.", "das Fenster → dem Fenster"],
+        ["[[über]]", "üzerinde (temassız)", "Das Schild ist [[über der]] Tür.", "die Tür → der Tür"],
+        ["[[auf]]", "üzerinde (yatay temas)", "Emma sitzt [[auf dem]] Stuhl.", "der Stuhl → dem Stuhl"],
+        ["[[vor]]", "önünde", "Emma sitzt [[vor dem]] Stuhl.", "der Stuhl → dem Stuhl"],
+        ["[[hinter]]", "arkasında", "Emma steht [[hinter dem]] Stuhl.", "der Stuhl → dem Stuhl"],
+        ["[[neben]]", "yanında", "Emma steht [[neben dem]] Stuhl.", "der Stuhl → dem Stuhl"],
+        ["[[zwischen]]", "arasında", "Emma steht [[zwischen den]] Stühle[[n]].", "Çoğul: den + isme [[-n]]"],
+        { section: "in + Dativ (-e / -de / -den) ile Hızlı Örnekler (Wo?)" },
+        ["Eril / Nötr", "in + dem = [[im]]", "[[Im]] Flur. · [[Im]] Büro.", "der Flur · das Büro"],
+        ["Dişil", "in + der", "[[In der]] Cafeteria.", "die Cafeteria"],
+        ["Çoğul", "in + den + -n", "[[In den]] Konferenzräume[[n]].", "die Konferenzräume"]
+      ]
+    },
+    tip: "Kısaltmalar ve der Dativ terimi: 1) in + dem = im, an + dem = am (yalnızca eril ve nötr tekil isimlerde). 2) der Dativ: Almancadaki dört hâlden (Fälle / Kasus) biridir; belirli edatlardan sonra veya Dativ (-e / -de / -den) gerektiren fiillerde kullanılır (artikeller: dem/einem, der/einer, dem/einem, den/- ve çoğul isme -n).",
+    example: {
+      de: "Wo warten Nico und Max? – Im Flur. Und wo ist die Cafeteria? – In der dritten Etage.",
+      tr: "Nico ve Max nerede bekliyor? – Koridorda. Peki kafeterya nerede? – Üçüncü katta."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
