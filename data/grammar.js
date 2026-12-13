@@ -1062,6 +1062,30 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_dativ_focus",
+    category: "cases",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Dativ (-e / -de / -den)",
+    title: "Dativ (-e / -de / -den): Artikeller ve Çoğul -n Kuralı",
+    summary:
+      "Nominativ (Yalın) ve Akkusativ (-i Hâli) dışında üçüncü temel hâl Dativ (-e / -de / -den) hâlidir. Özellikle 'Wo?' (Nerede?) sorusuna yer edatlarıyla (in, an, auf, neben, vor, hinter, über, unter, zwischen) cevap verirken kullanılır ve tüm artikeller önemli ölçüde değişir.",
+    table: {
+      headers: ["Cinsiyet (Nominativ (Yalın))", "Belirli Artikel (Dativ)", "Belirsiz / Artikelsiz (Dativ)"],
+      rows: [
+        ["Eril (der Flur)", "[[dem]] Flur", "[[einem]] Flur"],
+        ["Dişil (die Cafeteria)", "[[der]] Cafeteria", "[[einer]] Cafeteria"],
+        ["Nötr (das Büro)", "[[dem]] Büro", "[[einem]] Büro"],
+        ["Çoğul (die Konferenzräume)", "[[den]] Konferenzräume[[n]]", "Konferenzräume[[n]]"]
+      ]
+    },
+    tip: "Çoğul -n kuralı ve istisnası: Dativ (-e / -de / -den) çoğulda yalnızca artikel 'den' olmaz, çoğu ismin sonuna da '-n' eklenir (die Konferenzräume → in den Konferenzräumen). İstisna: Çoğul hâli zaten '-n' veya '-s' ile biten isimler (die Etagen, die Cafeterias, die Autos) ikinci bir '-n' almaz. Birleşim ipucu: in + dem = im (im Erdgeschoss).",
+    example: {
+      de: "Entschuldigung, wo kann ich einen Kaffee trinken? – In der Cafeteria, in der dritten Etage.",
+      tr: "Affedersiniz, nerede bir kahve içebilirim? – Kafeteryada, üçüncü katta."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
