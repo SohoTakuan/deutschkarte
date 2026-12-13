@@ -3918,5 +3918,142 @@ export const EXAMPLE_CHUNKS = {
   l10_40: [
     ["Was ist dein Vater", "Baban ne yapıyor"],
     ["von Beruf?", "meslek olarak?"]
+  ],
+  l10_41: [
+    ["Unser nächstes Arbeitstreffen", "Bir sonraki iş toplantımız"],
+    ["findet am Montag um zehn Uhr statt.", "pazartesi saat onda gerçekleşiyor."]
+  ],
+  l10_42: [
+    ["Am Vormittag", "Öğleden önce"],
+    ["erledige ich zuerst", "ilk olarak hallediyorum"],
+    ["die Büroarbeit am Computer.", "bilgisayardaki ofis işini."]
+  ],
+  l10_43: [
+    ["Der Erzieher spielt am Morgen", "Anaokulu öğretmeni (erkek) sabah oynuyor"],
+    ["mit den Kindern im Garten.", "çocuklarla bahçede."]
+  ],
+  l10_44: [
+    ["Die Erzieherin liest ... vor", "Anaokulu öğretmeni (kadın) okuyor"],
+    ["der Gruppe", "gruba"],
+    ["eine schöne Geschichte.", "güzel bir hikâye."]
+  ],
+  l10_45: [
+    ["Nach der Arbeit", "İşten sonra"],
+    ["gehe ich dreimal pro Woche", "haftada üç kez gidiyorum"],
+    ["ins Fitnessstudio.", "spor salonuna."]
+  ],
+  l10_46: [
+    ["Für diese lange Reise", "Bu uzun yolculuk için"],
+    ["brauche ich noch genug Geld.", "hâlâ yeterli paraya ihtiyacım var."]
+  ],
+  l10_47: [
+    ["In der Werkstatt", "Tamirhanede"],
+    ["steht ein neues Gerät", "yeni bir cihaz (alet) duruyor"],
+    ["für die Reparatur.", "onarım için."]
+  ],
+  l10_48: [
+    ["Unsere kleine Tochter", "Küçük kızımız"],
+    ["geht ab September", "eylül ayından itibaren gidiyor"],
+    ["in den Kindergarten.", "anaokuluna."]
+  ],
+  l10_49: [
+    ["Das Meeting mit dem neuen Kunden", "Yeni müşteriyle olan toplantı"],
+    ["dauert heute eine Stunde.", "bugün bir saat sürüyor."]
+  ],
+  l10_50: [
+    ["Der neue Mitarbeiter", "Yeni çalışan (erkek)"],
+    ["arbeitet ab heute", "bugünden itibaren çalışıyor"],
+    ["in unserer Abteilung.", "bölümümüzde."]
+  ],
+  l10_51: [
+    ["Die Mitarbeiterin am Empfang", "Danışmadaki çalışan (kadın)"],
+    ["ist immer sehr freundlich.", "her zaman çok güler yüzlü."]
+  ],
+  l10_52: [
+    ["Der Sekretär organisiert", "Sekreter (erkek) organize ediyor"],
+    ["alle Termine für den Chef.", "şef için tüm randevuları."]
+  ],
+  l10_53: [
+    ["Die Sekretärin schreibt heute", "Sekreter (kadın) bugün yazıyor"],
+    ["viele wichtige E-Mails.", "birçok önemli e-posta."]
+  ],
+  l10_54: [
+    ["Der Teller mit der warmen Suppe", "İçinde sıcak çorba olan tabak"],
+    ["steht schon auf dem Tisch.", "şimdiden masanın üzerinde duruyor."]
+  ],
+  l10_55: [
+    ["Pilot zu werden", "Pilot olmak"],
+    ["war schon als Kind", "daha çocukken bile ... idi"],
+    ["mein Traumberuf.", "hayalimdeki meslek."]
+  ],
+  l10_56: [
+    ["Ich muss morgen", "Yarın ... zorundayım"],
+    ["den neuen Arbeitsvertrag", "yeni iş sözleşmesini"],
+    ["genau lesen und unterschreiben.", "dikkatlice okumak ve imzalamak."]
+  ],
+  l10_57: [
+    ["Ich lerne jeden Abend", "Her akşam öğreniyorum"],
+    ["zehn neue Vokabeln", "on yeni sözcük"],
+    ["für den Deutschkurs.", "Almanca kursu için."]
+  ],
+  l10_58: [
+    ["Die Bankkauffrau kann", "Banka memuru (kadın) ...-ebilir"],
+    ["den Kunden heute ausführlich beraten.", "müşteriye bugün ayrıntılı danışmanlık yapmak."]
+  ],
+  l10_59: [
+    ["Kannst du mir bitte", "Bana lütfen ...-ebilir misin"],
+    ["ein Glas Wasser bringen?", "bir bardak su getirmek?"]
+  ],
+  l10_60: [
+    ["Wir müssen für unsere Reise", "Yolculuğumuz için ... zorundayız"],
+    ["noch das Hotelzimmer buchen.", "hâlâ otel odası rezervasyonu yapmak."]
+  ],
+  l10_61: [
+    ["Die Chefin muss am Monatsende", "Müdür (kadın) ay sonunda ... zorunda"],
+    ["alle Finanzen überprüfen.", "tüm finansal durumu kontrol etmek."]
+  ],
+  l10_62: [
+    ["Der Techniker muss vor der Abfahrt", "Teknisyen yola çıkmadan önce ... zorunda"],
+    ["die Bremsen kontrollieren.", "frenleri kontrol etmek."]
+  ],
+  l10_63: [
+    ["Morgen habe ich eine Prüfung,", "Yarın sınavım var,"],
+    ["deshalb muss ich heute viel lernen.", "bu yüzden bugün çok çalışmak zorundayım."]
+  ],
+  l10_64: [
+    ["Wir möchten für unsere Kollegin", "İş arkadaşımız (kadın) için istiyoruz"],
+    ["eine kleine Feier organisieren.", "küçük bir kutlama organize etmek."]
+  ],
+  l10_65: [
+    ["Wir wollen unseren Sommerurlaub", "Yaz tatilimizi istiyoruz"],
+    ["schon im Januar planen.", "şimdiden ocak ayında planlamak."]
+  ],
+  l10_66: [
+    ["Der Elektriker kann", "Elektrikçi ...-ebilir"],
+    ["die kaputte Lampe schnell reparieren.", "bozuk lambayı hızlıca tamir etmek."]
+  ],
+  l10_67: [
+    ["Bitte lesen Sie den Vertrag zuerst", "Lütfen sözleşmeyi önce okuyun"],
+    ["und unterschreiben Sie hier.", "ve burayı imzalayın."]
+  ],
+  l10_68: [
+    ["Die Kinder lernen in der Schule", "Çocuklar okulda öğreniyor"],
+    ["bis hundert zu zählen.", "yüze kadar saymayı."]
+  ],
+  l10_69: [
+    ["Alle Mitarbeiter in diesem Geschäft", "Bu mağazadaki tüm çalışanlar"],
+    ["sind sehr freundlich.", "çok güler yüzlü (kibar)."]
+  ],
+  l10_70: [
+    ["Jede Mitarbeiterin in unserer Firma", "Şirketimizdeki her çalışan (kadın)"],
+    ["bekommt einen eigenen Laptop.", "kendine ait bir dizüstü bilgisayar alıyor."]
+  ],
+  l10_71: [
+    ["Das Mittagessen in der Kantine", "Kafeteriyadaki öğle yemeği"],
+    ["schmeckt heute wirklich sehr lecker.", "bugün gerçekten çok lezzetli."]
+  ],
+  l10_72: [
+    ["Kannst du mir bei der Aufgabe helfen?", "Ödevde bana yardım edebilir misin?"],
+    ["– Ja, natürlich!", "– Evet, tabii ki!"]
   ]
 };

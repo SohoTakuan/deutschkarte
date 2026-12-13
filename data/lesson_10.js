@@ -535,6 +535,422 @@ export const lesson10 = {
         de: "Was ist dein Vater von Beruf?",
         tr: "Babanın mesleği ne (meslek olarak ne yapıyor)?"
       }
+    },
+
+    // Ofis, İş Hayatı ve Günlük İsimler
+    {
+      id: "l10_41",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "İş toplantısı",
+      article: "das",
+      singular: "Arbeitstreffen",
+      plural: "Arbeitstreffen",
+      note: "Birleşik isim: die Arbeit (iş) + das Treffen (toplantı/buluşma) → das.",
+      example: {
+        de: "Unser nächstes Arbeitstreffen findet am Montag um zehn Uhr statt.",
+        tr: "Bir sonraki iş toplantımız pazartesi saat onda gerçekleşiyor."
+      }
+    },
+    {
+      id: "l10_42",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Ofis işi / Büro işi",
+      article: "die",
+      singular: "Büroarbeit",
+      plural: "Büroarbeiten",
+      note: "Birleşik isim: das Büro (ofis) + die Arbeit (iş) → die. Genellikle tekil veya çoğulda 'ofis işleri' anlamında kullanılır.",
+      example: {
+        de: "Am Vormittag erledige ich zuerst die Büroarbeit am Computer.",
+        tr: "Öğleden önce ilk olarak bilgisayardaki ofis işini hallediyorum."
+      }
+    },
+    {
+      id: "l10_43",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Anaokulu öğretmeni (erkek)",
+      article: "der",
+      singular: "Erzieher",
+      plural: "Erzieher",
+      example: {
+        de: "Der Erzieher spielt am Morgen mit den Kindern im Garten.",
+        tr: "Anaokulu öğretmeni (erkek) sabah çocuklarla bahçede oynuyor."
+      }
+    },
+    {
+      id: "l10_44",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Anaokulu öğretmeni (kadın)",
+      article: "die",
+      singular: "Erzieherin",
+      plural: "Erzieherinnen",
+      example: {
+        de: "Die Erzieherin liest der Gruppe eine schöne Geschichte vor.",
+        tr: "Anaokulu öğretmeni (kadın) gruba güzel bir hikâye okuyor."
+      }
+    },
+    {
+      id: "l10_45",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Spor salonu",
+      article: "das",
+      singular: "Fitnessstudio",
+      plural: "Fitnessstudios",
+      note: "Birleşik isim: die Fitness + das Studio → das; çoğulda '-s' alır.",
+      example: {
+        de: "Nach der Arbeit gehe ich dreimal pro Woche ins Fitnessstudio.",
+        tr: "İşten sonra haftada üç kez spor salonuna gidiyorum."
+      }
+    },
+    {
+      id: "l10_46",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Para",
+      article: "das",
+      singular: "Geld",
+      plural: "Gelder",
+      note: "Günlük dilde neredeyse her zaman tekil kullanılır ('viel Geld', 'kein Geld'). Çoğulu 'die Gelder' yalnızca resmî fonlar / ödenekler anlamında görülür.",
+      example: {
+        de: "Für diese lange Reise brauche ich noch genug Geld.",
+        tr: "Bu uzun yolculuk için hâlâ yeterli paraya ihtiyacım var."
+      }
+    },
+    {
+      id: "l10_47",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Alet / Cihaz",
+      article: "das",
+      singular: "Gerät",
+      plural: "Geräte",
+      example: {
+        de: "In der Werkstatt steht ein neues Gerät für die Reparatur.",
+        tr: "Tamirhanede onarım için yeni bir cihaz (alet) duruyor."
+      }
+    },
+    {
+      id: "l10_48",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Anaokulu",
+      article: "der",
+      singular: "Kindergarten",
+      plural: "Kindergärten",
+      note: "Birleşik isim: das Kind + der Garten → der. Çoğulda ünlü değişimi olur: die Kindergärten.",
+      example: {
+        de: "Unsere kleine Tochter geht ab September in den Kindergarten.",
+        tr: "Küçük kızımız eylül ayından itibaren anaokuluna gidiyor."
+      }
+    },
+    {
+      id: "l10_49",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Toplantı (İngilizce kökenli)",
+      article: "das",
+      singular: "Meeting",
+      plural: "Meetings",
+      note: "İngilizceden geçen nötr isimdir; çoğulda '-s' alır: die Meetings.",
+      example: {
+        de: "Das Meeting mit dem neuen Kunden dauert heute eine Stunde.",
+        tr: "Yeni müşteriyle olan toplantı bugün bir saat sürüyor."
+      }
+    },
+    {
+      id: "l10_50",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Çalışan / Personel (erkek)",
+      article: "der",
+      singular: "Mitarbeiter",
+      plural: "Mitarbeiter",
+      example: {
+        de: "Der neue Mitarbeiter arbeitet ab heute in unserer Abteilung.",
+        tr: "Yeni çalışan (erkek) bugünden itibaren bölümümüzde çalışıyor."
+      }
+    },
+    {
+      id: "l10_51",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Çalışan / Personel (kadın)",
+      article: "die",
+      singular: "Mitarbeiterin",
+      plural: "Mitarbeiterinnen",
+      example: {
+        de: "Die Mitarbeiterin am Empfang ist immer sehr freundlich.",
+        tr: "Danışmadaki çalışan (kadın) her zaman çok güler yüzlü."
+      }
+    },
+    {
+      id: "l10_52",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Sekreter (erkek)",
+      article: "der",
+      singular: "Sekretär",
+      plural: "Sekretäre",
+      example: {
+        de: "Der Sekretär organisiert alle Termine für den Chef.",
+        tr: "Sekreter (erkek) şef için tüm randevuları organize ediyor."
+      }
+    },
+    {
+      id: "l10_53",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Sekreter (kadın)",
+      article: "die",
+      singular: "Sekretärin",
+      plural: "Sekretärinnen",
+      example: {
+        de: "Die Sekretärin schreibt heute viele wichtige E-Mails.",
+        tr: "Sekreter (kadın) bugün birçok önemli e-posta yazıyor."
+      }
+    },
+    {
+      id: "l10_54",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Tabak",
+      article: "der",
+      singular: "Teller",
+      plural: "Teller",
+      example: {
+        de: "Der Teller mit der warmen Suppe steht schon auf dem Tisch.",
+        tr: "İçinde sıcak çorba olan tabak şimdiden masanın üzerinde duruyor."
+      }
+    },
+    {
+      id: "l10_55",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Hayaldeki meslek",
+      article: "der",
+      singular: "Traumberuf",
+      plural: "Traumberufe",
+      note: "Birleşik isim: der Traum (hayal/rüya) + der Beruf (meslek) → der.",
+      example: {
+        de: "Pilot zu werden war schon als Kind mein Traumberuf.",
+        tr: "Pilot olmak daha çocukken bile hayalimdeki meslekti."
+      }
+    },
+    {
+      id: "l10_56",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Sözleşme",
+      article: "der",
+      singular: "Vertrag",
+      plural: "Verträge",
+      note: "Çoğulda ünlü değişimi olur: der Vertrag → die Verträge.",
+      example: {
+        de: "Ich muss morgen den neuen Arbeitsvertrag genau lesen und unterschreiben.",
+        tr: "Yarın yeni iş sözleşmesini dikkatlice okumalı ve imzalamalıyım."
+      }
+    },
+    {
+      id: "l10_57",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Sözcük / Yabancı kelime",
+      article: "die",
+      singular: "Vokabel",
+      plural: "Vokabeln",
+      example: {
+        de: "Ich lerne jeden Abend zehn neue Vokabeln für den Deutschkurs.",
+        tr: "Almanca kursu için her akşam on yeni sözcük öğreniyorum."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l10_58",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Danışmanlık yapmak / Tavsiye vermek",
+      de: "beraten",
+      note: "Ayrılamayan (untrennbar) ve ünlü değişimli (a → ä) fiil: berät · beriet · hat beraten. Akkusativ (-i Hâli) alır: jemanden beraten (birine danışmanlık yapmak).",
+      example: {
+        de: "Die Bankkauffrau kann den Kunden heute ausführlich beraten.",
+        tr: "Banka memuru (kadın) müşteriye bugün ayrıntılı danışmanlık yapabilir."
+      }
+    },
+    {
+      id: "l10_59",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Getirmek / Götürmek",
+      de: "bringen",
+      note: "Düzensiz fiil: bringt · brachte · hat gebracht. Dativ (-e / -de / -den) + Akkusativ (-i Hâli) alır: jemandem etwas bringen (birine bir şey getirmek/götürmek).",
+      example: {
+        de: "Kannst du mir bitte ein Glas Wasser bringen?",
+        tr: "Bana lütfen bir bardak su getirebilir misin?"
+      }
+    },
+    {
+      id: "l10_60",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Rezervasyon yapmak (otel, bilet, uçuş)",
+      de: "buchen",
+      note: "Temel biçimler: bucht · buchte · hat gebucht. Akkusativ (-i Hâli) alır: ein Hotelzimmer / einen Flug buchen.",
+      example: {
+        de: "Wir müssen für unsere Reise noch das Hotelzimmer buchen.",
+        tr: "Yolculuğumuz için hâlâ otel odası rezervasyonu yapmamız gerekiyor."
+      }
+    },
+    {
+      id: "l10_61",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Finansal durumu kontrol etmek",
+      de: "Finanzen überprüfen",
+      note: "'überprüfen' ayrılamayan (untrennbar) fiildir: überprüft · überprüfte · hat überprüft.",
+      example: {
+        de: "Die Chefin muss am Monatsende alle Finanzen überprüfen.",
+        tr: "Müdür (kadın) ay sonunda tüm finansal durumu kontrol etmek zorunda."
+      }
+    },
+    {
+      id: "l10_62",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Kontrol etmek / Denetlemek",
+      de: "kontrollieren",
+      note: "'-ieren' ile biten fiillerde Partizip II'de 'ge-' ön eki gelmez: kontrolliert · kontrollierte · hat kontrolliert. Akkusativ (-i Hâli) alır.",
+      example: {
+        de: "Der Techniker muss vor der Abfahrt die Bremsen kontrollieren.",
+        tr: "Teknisyen yola çıkmadan önce frenleri kontrol etmek zorunda."
+      }
+    },
+    {
+      id: "l10_63",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Zorunda olmak / -meli, -malı",
+      de: "müssen",
+      note: "Modal fiil: muss · musste · hat gemusst. Tekilde kök ünlüsü değişir (ü → u): ich muss, du musst, er/sie/es muss; wir/sie/Sie müssen, ihr müsst.",
+      example: {
+        de: "Morgen habe ich eine Prüfung, deshalb muss ich heute viel lernen.",
+        tr: "Yarın sınavım var, bu yüzden bugün çok çalışmak zorundayım."
+      }
+    },
+    {
+      id: "l10_64",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Organize etmek / Düzenlemek",
+      de: "organisieren",
+      note: "'-ieren' ile biten fiillerde Partizip II'de 'ge-' ön eki gelmez: organisiert · organisierte · hat organisiert. Akkusativ (-i Hâli) alır.",
+      example: {
+        de: "Wir möchten für unsere Kollegin eine kleine Feier organisieren.",
+        tr: "İş arkadaşımız (kadın) için küçük bir kutlama organize etmek istiyoruz."
+      }
+    },
+    {
+      id: "l10_65",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Planlamak",
+      de: "planen",
+      note: "Temel biçimler: plant · plante · hat geplant. Akkusativ (-i Hâli) alır: ein Projekt / eine Reise planen.",
+      example: {
+        de: "Wir wollen unseren Sommerurlaub schon im Januar planen.",
+        tr: "Yaz tatilimizi şimdiden ocak ayında planlamak istiyoruz."
+      }
+    },
+    {
+      id: "l10_66",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Tamir etmek / Onarmak",
+      de: "reparieren",
+      note: "'-ieren' ile biten fiillerde Partizip II'de 'ge-' ön eki gelmez: repariert · reparierte · hat repariert. Akkusativ (-i Hâli) alır.",
+      example: {
+        de: "Der Elektriker kann die kaputte Lampe schnell reparieren.",
+        tr: "Elektrikçi bozuk lambayı hızlıca tamir edebilir."
+      }
+    },
+    {
+      id: "l10_67",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "İmzalamak",
+      de: "unterschreiben",
+      note: "Ayrılamayan (untrennbar) düzensiz fiil: unterschreibt · unterschrieb · hat unterschrieben. Akkusativ (-i Hâli) alır: einen Vertrag unterschreiben.",
+      example: {
+        de: "Bitte lesen Sie den Vertrag zuerst und unterschreiben Sie hier.",
+        tr: "Lütfen sözleşmeyi önce okuyun ve burayı imzalayın."
+      }
+    },
+    {
+      id: "l10_68",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Saymak",
+      de: "zählen",
+      note: "Temel biçimler: zählt · zählte · hat gezählt. Akkusativ (-i Hâli) alır (ör. das Geld zählen = parayı saymak).",
+      example: {
+        de: "Die Kinder lernen in der Schule bis hundert zu zählen.",
+        tr: "Çocuklar okulda yüze kadar saymayı öğreniyor."
+      }
+    },
+
+    // Sıfatlar ve Zarflar
+    {
+      id: "l10_69",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Dost canlısı / Kibar / Güler yüzlü",
+      de: "freundlich",
+      note: "Derecelendirme: freundlich · freundlicher · am freundlichsten. Zıt anlamlısı: unfreundlich (kaba / soğuk).",
+      example: {
+        de: "Alle Mitarbeiter in diesem Geschäft sind sehr freundlich.",
+        tr: "Bu mağazadaki tüm çalışanlar çok güler yüzlü (kibar)."
+      }
+    },
+    {
+      id: "l10_70",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Her / Her biri (eril / dişil / nötr)",
+      de: "jeder, jede, jedes",
+      alt: ["jeder", "jede", "jedes"],
+      hint: "Üç cinsiyetli belgisiz sıfat (eril, dişil, nötr)",
+      note: "Nominativ (Yalın) hâlde ismin artikelini yansıtır: jeder Tag (der), jede Woche (die), jedes Jahr (das). Tekil isimle kullanılır.",
+      example: {
+        de: "Jede Mitarbeiterin in unserer Firma bekommt einen eigenen Laptop.",
+        tr: "Şirketimizdeki her çalışan (kadın) kendine ait bir dizüstü bilgisayar alıyor."
+      }
+    },
+    {
+      id: "l10_71",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Lezzetli",
+      de: "lecker",
+      note: "Derecelendirme: lecker · leckerer · am leckersten.",
+      example: {
+        de: "Das Mittagessen in der Kantine schmeckt heute wirklich sehr lecker.",
+        tr: "Kafeteriyadaki öğle yemeği bugün gerçekten çok lezzetli."
+      }
+    },
+    {
+      id: "l10_72",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Doğal olarak / Tabii ki",
+      de: "natürlich",
+      example: {
+        de: "Kannst du mir bei der Aufgabe helfen? – Ja, natürlich!",
+        tr: "Ödevde bana yardım edebilir misin? – Evet, tabii ki!"
+      }
     }
   ]
 };
