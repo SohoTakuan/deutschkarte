@@ -469,6 +469,30 @@ export const CONJUGATION_VERBS = [
     }
   },
   {
+    id: "v_wollen",
+    infinitive: "wollen",
+    tr: "istemek (kesin niyet)",
+    lesson: "Ders 10",
+    level: "A1",
+    group: "irregular",
+    stem: "woll- / will-",
+    forms: {
+      ich: "will",
+      du: "willst",
+      er: "will",
+      wir: "wollen",
+      ihr: "wollt",
+      sie: "wollen"
+    },
+    principalParts: "will · wollte · hat gewollt",
+    ruleTip:
+      "Modal fiildir: tekilde ünlü değişir (o → i: ich will, du willst, er/sie/es/man will) ve 1. ile 3. tekil şahıs eksiz olarak aynıdır; çoğulda o korunur (wir/sie/Sie wollen, ihr wollt).",
+    example: {
+      de: "Willst du studieren? – Nein, ich will nicht studieren!",
+      tr: "Üniversite okumak istiyor musun? – Hayır, üniversite okumak istemiyorum!"
+    }
+  },
+  {
     id: "v_wissen",
     infinitive: "wissen",
     tr: "bilmek",
@@ -805,6 +829,34 @@ export const GRAMMAR_NOTES = [
     example: {
       de: "Ich kann aufstehen, aber morgen muss ich früh arbeiten.",
       tr: "Kalkabilecek durumdayım, ama yarın erken çalışmak zorundayım."
+    }
+  },
+  {
+    id: "note_modal_wollen",
+    category: "irregular",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Modal Fiil",
+    title: "Modal Fiil Çekimi: wollen (istemek / niyet)",
+    summary:
+      "wollen, bir isteği veya kesin niyeti ifade eden modal fiildir (das Modalverb). Diğer modal fiillerin çoğunda olduğu gibi tekil çekimlerde kök ünlüsü değişir (o → i) ve 1. (ich) ile 3. tekil şahıs (er/sie/es/man) eksiz olarak aynıdır.",
+    table: {
+      headers: ["Zamir", "wollen (istemek)", "Çekim Özelliği"],
+      rows: [
+        { section: "Tekil (Singular: o → i)" },
+        ["ich", "[[will]]", "Eksiz (3. tekil ile aynı)"],
+        ["du", "[[will]]st", "Ünlü değişimi + -st"],
+        ["er / sie / es / man", "[[will]]", "Eksiz (1. tekil ile aynı)"],
+        { section: "Çoğul ve Resmî (Plural / Höflich: o korunur)" },
+        ["wir", "wollen", "Mastar ile aynı (-en)"],
+        ["ihr", "wollt", "Düzenli -t eki"],
+        ["sie / Sie", "wollen", "Mastar ile aynı (-en)"]
+      ]
+    },
+    tip: "Kullanım farkı: wollen kesin istek veya niyet bildirir ('Ich will Architekt werden.'); sipariş ve kibar ricalarda ise möchten tercih edilir ('Ich möchte einen Kaffee.'). Cümlede wollen 2. sırada çekimlenir, ikinci fiil mastar (der Infinitiv) hâlinde sona gider.",
+    example: {
+      de: "Willst du studieren? – Nein, ich will nicht studieren!",
+      tr: "Üniversite okumak istiyor musun? – Hayır, üniversite okumak istemiyorum!"
     }
   },
   {
