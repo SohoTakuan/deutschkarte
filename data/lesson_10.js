@@ -951,6 +951,489 @@ export const lesson10 = {
         de: "Kannst du mir bei der Aufgabe helfen? – Ja, natürlich!",
         tr: "Ödevde bana yardım edebilir misin? – Evet, tabii ki!"
       }
+    },
+
+    // Bina, Mekânlar ve Kat İsimleri
+    {
+      id: "l10_73",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Çıkış",
+      article: "der",
+      singular: "Ausgang",
+      plural: "Ausgänge",
+      note: "Çoğulda ünlü değişimi olur: der Ausgang → die Ausgänge. Zıt anlamlısı: der Eingang (giriş).",
+      example: {
+        de: "Der Ausgang zur Straße ist direkt neben dem Empfang.",
+        tr: "Sokağa açılan çıkış doğrudan danışmanın yanında."
+      }
+    },
+    {
+      id: "l10_74",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Görüşme / Toplantı salonu",
+      article: "der",
+      singular: "Besprechungsraum",
+      plural: "Besprechungsräume",
+      note: "Birleşik isim: die Besprechung + der Raum → der. Çoğulda ünlü değişimi olur: die Besprechungsräume.",
+      example: {
+        de: "Das Bewerbungsgespräch findet heute im Besprechungsraum statt.",
+        tr: "İş görüşmesi bugün görüşme salonunda gerçekleşiyor."
+      }
+    },
+    {
+      id: "l10_75",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Kütüphane",
+      article: "die",
+      singular: "Bibliothek",
+      plural: "Bibliotheken",
+      example: {
+        de: "In der Bibliothek darf man nicht laut sprechen.",
+        tr: "Kütüphanede yüksek sesle konuşulmaz."
+      }
+    },
+    {
+      id: "l10_76",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Ofis alanı / Büro odası",
+      article: "der",
+      singular: "Büroraum",
+      plural: "Büroräume",
+      note: "Birleşik isim: das Büro + der Raum → der.",
+      example: {
+        de: "Unser neuer Büroraum im zweiten Stock hat drei große Fenster.",
+        tr: "İkinci kattaki yeni ofis alanımızın üç büyük penceresi var."
+      }
+    },
+    {
+      id: "l10_77",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Kafeterya",
+      article: "die",
+      singular: "Cafeteria",
+      plural: "Cafeterias",
+      note: "Yaygın çoğulu 'die Cafeterias', alternatif çoğulu 'die Cafeterien' biçimindedir.",
+      example: {
+        de: "In der Pause treffen wir uns auf einen Kaffee in der Cafeteria.",
+        tr: "Molada bir kahve içmek için kafeteryada buluşuyoruz."
+      }
+    },
+    {
+      id: "l10_78",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Danışma / Resepsiyon",
+      article: "der",
+      singular: "Empfang",
+      plural: "",
+      onlySingular: true,
+      note: "'Danışma / resepsiyon masası' anlamında burada yalnızca tekil kullanılır (nur Singular).",
+      example: {
+        de: "Bitte melden Sie sich direkt am Empfang im Erdgeschoss.",
+        tr: "Lütfen doğrudan zemin kattaki danışmaya başvurun."
+      }
+    },
+    {
+      id: "l10_79",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Zemin kat",
+      article: "das",
+      singular: "Erdgeschoss",
+      plural: "Erdgeschosse",
+      note: "Kısaltması 'EG'dir. Birleşik isim: die Erde + das Geschoss → das.",
+      example: {
+        de: "Die Kantine liegt im Erdgeschoss links neben der Treppe.",
+        tr: "Kantin zemin katta merdivenin sol yanında bulunuyor."
+      }
+    },
+    {
+      id: "l10_80",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Kat",
+      article: "die",
+      singular: "Etage",
+      plural: "Etagen",
+      note: "Fransızcadan geçmiş sözcüktür ('-g-' yumuşak 'j' gibi okunur). Eş anlamlısı: der Stock / das Stockwerk.",
+      example: {
+        de: "Das Sekretariat befindet sich in der dritten Etage.",
+        tr: "Sekreterlik üçüncü katta bulunuyor."
+      }
+    },
+    {
+      id: "l10_81",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Gardırop / Vestiyer",
+      article: "die",
+      singular: "Garderobe",
+      plural: "Garderoben",
+      example: {
+        de: "Die Gäste hängen ihre Mäntel an die Garderobe neben der Tür.",
+        tr: "Misafirler paltolarını kapının yanındaki vestiyere (gardıroba) asıyorlar."
+      }
+    },
+    {
+      id: "l10_82",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Bina",
+      article: "das",
+      singular: "Gebäude",
+      plural: "Gebäude",
+      example: {
+        de: "Dieses moderne Gebäude hat insgesamt fünf Etagen.",
+        tr: "Bu modern binanın toplam beş katı var."
+      }
+    },
+    {
+      id: "l10_83",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Kantin / Yemekhane",
+      article: "die",
+      singular: "Kantine",
+      plural: "Kantinen",
+      example: {
+        de: "Mittags essen fast alle Kollegen zusammen in der Kantine.",
+        tr: "Öğlenleri neredeyse tüm iş arkadaşları birlikte kantinde yer."
+      }
+    },
+    {
+      id: "l10_84",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Konferans salonu",
+      article: "der",
+      singular: "Konferenzraum",
+      plural: "Konferenzräume",
+      note: "Birleşik isim: die Konferenz + der Raum → der.",
+      example: {
+        de: "Der große Konferenzraum bietet Platz für vierzig Personen.",
+        tr: "Büyük konferans salonu kırk kişilik yer sunuyor."
+      }
+    },
+    {
+      id: "l10_85",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Okuma salonu",
+      article: "der",
+      singular: "Lesesaal",
+      plural: "Lesesäle",
+      note: "Çoğulda çift 'aa' ünlüsü tek 'ä' olur: der Lesesaal → die Lesesäle.",
+      example: {
+        de: "Im Lesesaal arbeiten viele Studenten ruhig an ihren Laptops.",
+        tr: "Okuma salonunda birçok öğrenci sessizce dizüstü bilgisayarlarında çalışıyor."
+      }
+    },
+    {
+      id: "l10_86",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Acil çıkış",
+      article: "der",
+      singular: "Notausgang",
+      plural: "Notausgänge",
+      note: "Birleşik isim: die Not (acil durum) + der Ausgang (çıkış) → der.",
+      example: {
+        de: "Über der grünen Tür hängt ein Schild für den Notausgang.",
+        tr: "Yeşil kapının üzerinde acil çıkış için bir tabela asılı."
+      }
+    },
+    {
+      id: "l10_87",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Oda / Mekân",
+      article: "der",
+      singular: "Raum",
+      plural: "Räume",
+      note: "Çoğulda ünlü değişimi olur: der Raum → die Räume. Daha çok çalışma/toplantı odaları ve genel mekânlar için kullanılır.",
+      example: {
+        de: "Dieser Raum ist sehr hell und ruhig.",
+        tr: "Bu oda çok aydınlık ve sessiz."
+      }
+    },
+    {
+      id: "l10_88",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Tabela / Levha",
+      article: "das",
+      singular: "Schild",
+      plural: "Schilder",
+      note: "Artikel farkına dikkat: 'das Schild, die Schilder' (tabela/levha), 'der Schild, die Schilde' (kalkan).",
+      example: {
+        de: "Das Schild an der Tür zeigt die Öffnungszeiten.",
+        tr: "Kapıdaki tabela açılış saatlerini gösteriyor."
+      }
+    },
+    {
+      id: "l10_89",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Sekreterlik",
+      article: "das",
+      singular: "Sekretariat",
+      plural: "Sekretariate",
+      example: {
+        de: "Im Sekretariat können Sie alle wichtigen Formulare abgeben.",
+        tr: "Sekreterliğe tüm önemli formları teslim edebilirsiniz."
+      }
+    },
+    {
+      id: "l10_90",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Merdiven",
+      article: "die",
+      singular: "Treppe",
+      plural: "Treppen",
+      example: {
+        de: "Ich nehme morgens immer die Treppe statt des Aufzugs.",
+        tr: "Sabahları asansör yerine her zaman merdiveni kullanırım."
+      }
+    },
+    {
+      id: "l10_91",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Kapı",
+      article: "die",
+      singular: "Tür",
+      plural: "Türen",
+      example: {
+        de: "Bitte schließen Sie nach dem Meeting die Tür.",
+        tr: "Lütfen toplantıdan sonra kapıyı kapatın."
+      }
+    },
+    {
+      id: "l10_92",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Bodrum katı",
+      article: "das",
+      singular: "Untergeschoss",
+      plural: "Untergeschosse",
+      note: "Kısaltması 'UG'dir. Birleşik isim: unter (alt) + das Geschoss (kat) → das.",
+      example: {
+        de: "Die Toiletten und die Garderobe sind im Untergeschoss.",
+        tr: "Tuvaletler ve vestiyer bodrum katında."
+      }
+    },
+    {
+      id: "l10_93",
+      category: "noun",
+      lesson: "Ders 10",
+      tr: "Duvar",
+      article: "die",
+      singular: "Wand",
+      plural: "Wände",
+      note: "Çoğulda ünlü değişimi olur: die Wand → die Wände.",
+      example: {
+        de: "An der Wand im Büro hängt ein großer Kalender.",
+        tr: "Ofisteki duvarda büyük bir takvim asılı."
+      }
+    },
+
+    // Fiiller (Verben)
+    {
+      id: "l10_94",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Asılı olmak / Asmak",
+      de: "hängen",
+      note: "Durağan konum ('asılı olmak', Dativ (-e / -de / -den) ile): hängt · hing · hat gehangen. Eylem ('bir yere asmak', Akkusativ (-i Hâli) ile): hängt · hängte · hat gehängt.",
+      example: {
+        de: "Wo soll dieses neue Bild im Wohnzimmer hängen?",
+        tr: "Bu yeni tablo oturma odasında nerede asılı dursun?"
+      }
+    },
+    {
+      id: "l10_95",
+      category: "verb",
+      lesson: "Ders 10",
+      tr: "Gerçekleşmek / Yapılmak (etkinlik)",
+      de: "statt|finden",
+      hint: "Ayrılabilen iki parçalı fiil (bir toplantı veya etkinliğin yapılması)",
+      note: "Ayrılabilen (trennbar) düzensiz fiil: findet statt · fand statt · hat stattgefunden. Çekimli kullanımda 'statt' cümle sonuna gider: 'Das Treffen findet heute statt.'",
+      example: {
+        de: "Wann genau soll unser Meeting am Freitag stattfinden?",
+        tr: "Cuma günkü toplantımız tam olarak ne zaman gerçekleşecek?"
+      }
+    },
+
+    // Yer Edatları, Sıra Sayıları ve Yön Tarifleri
+    {
+      id: "l10_96",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Yanında / Bitişiğinde (dikey temas, yer edatı)",
+      de: "an",
+      hint: "Dikey yüzeye bitişik temas bildiren iki harfli yer edatı",
+      note: "İki yönlü (Wechselpräposition) edattır: 'Nerede?' (Wo?) sorusunda Dativ (-e / -de / -den) alır ('an der Wand' = duvarda, 'am Fenster' = pencere kenarında); 'Nereye?' (Wohin?) sorusunda Akkusativ (-i Hâli) alır ('an die Wand').",
+      example: {
+        de: "Die Uhr hängt an der Wand über dem Schreibtisch.",
+        tr: "Saat çalışma masasının üzerindeki duvarda asılı."
+      }
+    },
+    {
+      id: "l10_97",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Üzerinde / Üstünde (yatay temas, yer edatı)",
+      de: "auf",
+      hint: "Yatay yüzeye temas bildiren üç harfli yer edatı",
+      note: "Yatay temas bildirir: 'Wo?' sorusunda Dativ (-e / -de / -den) alır ('auf dem Tisch' = masanın üstünde); 'Wohin?' sorusunda Akkusativ (-i Hâli) alır ('auf den Tisch').",
+      example: {
+        de: "Mein Laptop liegt auf dem Tisch neben den Büchern.",
+        tr: "Dizüstü bilgisayarım kitapların yanında masanın üzerinde duruyor."
+      }
+    },
+    {
+      id: "l10_98",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Üçüncü (eril / dişil / nötr)",
+      de: "dritter, dritte, drittes",
+      alt: ["dritter", "dritte", "drittes"],
+      hint: "Üç cinsiyetli düzensiz sıra sayısı",
+      note: "'drei' sayısının düzensiz sıra sayısıdır (drei → dritter/dritte/drittes). Dativ (-e / -de / -den) hâlde '-en' alır: 'in der dritten Etage' / 'im dritten Stock'.",
+      example: {
+        de: "Die dritte Tür auf der linken Seite ist unser Büro.",
+        tr: "Sol taraftaki üçüncü kapı bizim ofisimiz."
+      }
+    },
+    {
+      id: "l10_99",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Arkasında (yer edatı)",
+      de: "hinter",
+      note: "Konum bildirirken ('Wo?') Dativ (-e / -de / -den) alır: hinter dem Haus (evin arkasında). Zıt anlamlısı: vor (önünde).",
+      example: {
+        de: "Der Parkplatz ist direkt hinter dem Gebäude.",
+        tr: "Otopark doğrudan binanın arkasında."
+      }
+    },
+    {
+      id: "l10_100",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Solda / Sola",
+      de: "links",
+      note: "Zıt anlamlısı: rechts (sağda / sağa). 'links neben...' = ...'nın sol yanında.",
+      example: {
+        de: "Gehen Sie die Treppe hoch und dann gleich links.",
+        tr: "Merdivenden yukarı çıkın ve sonra hemen sola gidin."
+      }
+    },
+    {
+      id: "l10_101",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Yanında (yer edatı)",
+      de: "neben",
+      note: "Konum bildirirken ('Wo?') Dativ (-e / -de / -den) alır: neben dem Empfang (danışmanın yanında).",
+      example: {
+        de: "Die Cafeteria befindet sich direkt neben der Bibliothek.",
+        tr: "Kafeterya doğrudan kütüphanenin yanında bulunuyor."
+      }
+    },
+    {
+      id: "l10_102",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Sağda / Sağa",
+      de: "rechts",
+      note: "Zıt anlamlısı: links (solda / sola). 'auf der rechten Seite' = sağ tarafta.",
+      example: {
+        de: "Der Besprechungsraum ist hier den Flur entlang rechts.",
+        tr: "Görüşme salonu buradan koridor boyunca sağda."
+      }
+    },
+    {
+      id: "l10_103",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Üzerinde / Yukarısında (temassız, yer edatı)",
+      de: "über",
+      hint: "Temas olmadan yukarıda bulunmayı bildiren dört harfli yer edatı",
+      note: "Temas olmadan yukarıda olmayı bildirir ('Wo?' → Dativ (-e / -de / -den): 'über dem Sofa' = koltuğun üzerinde). Yatay temas varsa 'auf' kullanılır. Zıt anlamlısı: unter.",
+      example: {
+        de: "Die helle Lampe hängt direkt über dem Esstisch.",
+        tr: "Parlak lamba doğrudan yemek masasının üzerinde asılı."
+      }
+    },
+    {
+      id: "l10_104",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Altında (yer edatı)",
+      de: "unter",
+      note: "Konum bildirirken ('Wo?') Dativ (-e / -de / -den) alır: unter dem Stuhl (sandalyenin altında). Zıt anlamlısı: über / auf.",
+      example: {
+        de: "Meine Tasche steht unter dem Schreibtisch.",
+        tr: "Çantam çalışma masasının altında duruyor."
+      }
+    },
+    {
+      id: "l10_105",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Önünde (yer edatı)",
+      de: "vor",
+      hint: "Bir yerin veya nesnenin ön tarafını bildiren üç harfli yer edatı",
+      note: "Yer anlamında ('Wo?') Dativ (-e / -de / -den) alır: vor der Tür (kapının önünde). Zıt anlamlısı: hinter (arkasında).",
+      example: {
+        de: "Viele Kollegen warten schon vor der Tür.",
+        tr: "Birçok iş arkadaşı şimdiden kapının önünde bekliyor."
+      }
+    },
+    {
+      id: "l10_106",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Birinci katta oturuyoruz.",
+      de: "Wir wohnen in der ersten Etage.",
+      alt: ["Wir wohnen in der ersten Etage"],
+      note: "'die Etage' dişil olduğu için 'in' + Dativ (-e / -de / -den) ile 'in der ersten Etage' biçimini alır.",
+      example: {
+        de: "Unser Apartment ist ganz ruhig: Wir wohnen in der ersten Etage.",
+        tr: "Dairemiz oldukça sakin: Birinci katta oturuyoruz."
+      }
+    },
+    {
+      id: "l10_107",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "... nerede bulabilirim?",
+      de: "Wo finde ich ...?",
+      alt: ["Wo finde ich …?", "Wo finde ich ...", "Wo finde ich"],
+      note: "Bir binada oda, danışma veya çıkış sorarken kullanılan temel kibar kalıptır: 'Entschuldigung, wo finde ich den Ausgang?'",
+      example: {
+        de: "Entschuldigung, wo finde ich hier bitte die Garderobe?",
+        tr: "Affedersiniz, burada vestiyeri nerede bulabilirim lütfen?"
+      }
+    },
+    {
+      id: "l10_108",
+      category: "phrase",
+      lesson: "Ders 10",
+      tr: "Arasında (yer edatı)",
+      de: "zwischen",
+      note: "İki nokta/nesne arasında konum bildirirken ('Wo?') Dativ (-e / -de / -den) alır: zwischen dem Tisch und dem Stuhl.",
+      example: {
+        de: "Der Schrank steht zwischen der Tür und dem Fenster.",
+        tr: "Dolap kapı ile pencerenin arasında duruyor."
+      }
     }
   ]
 };

@@ -4055,5 +4055,157 @@ export const EXAMPLE_CHUNKS = {
   l10_72: [
     ["Kannst du mir bei der Aufgabe helfen?", "Ödevde bana yardım edebilir misin?"],
     ["– Ja, natürlich!", "– Evet, tabii ki!"]
+  ],
+  l10_73: [
+    ["Der Ausgang zur Straße", "Sokağa açılan çıkış"],
+    ["ist direkt neben dem Empfang.", "doğrudan danışmanın yanında."]
+  ],
+  l10_74: [
+    ["Das Bewerbungsgespräch", "İş görüşmesi"],
+    ["findet heute im Besprechungsraum statt.", "bugün görüşme salonunda gerçekleşiyor."]
+  ],
+  l10_75: [
+    ["In der Bibliothek", "Kütüphanede"],
+    ["darf man nicht laut sprechen.", "yüksek sesle konuşulmaz."]
+  ],
+  l10_76: [
+    ["Unser neuer Büroraum", "Yeni ofis alanımız"],
+    ["im zweiten Stock", "ikinci kattaki"],
+    ["hat drei große Fenster.", "üç büyük penceresi var."]
+  ],
+  l10_77: [
+    ["In der Pause", "Molada"],
+    ["treffen wir uns auf einen Kaffee", "bir kahve içmek için buluşuyoruz"],
+    ["in der Cafeteria.", "kafeteryada."]
+  ],
+  l10_78: [
+    ["Bitte melden Sie sich", "Lütfen başvurun"],
+    ["direkt am Empfang", "doğrudan danışmaya"],
+    ["im Erdgeschoss.", "zemin kattaki."]
+  ],
+  l10_79: [
+    ["Die Kantine liegt", "Kantin bulunuyor"],
+    ["im Erdgeschoss", "zemin katta"],
+    ["links neben der Treppe.", "merdivenin sol yanında."]
+  ],
+  l10_80: [
+    ["Das Sekretariat befindet sich", "Sekreterlik bulunuyor"],
+    ["in der dritten Etage.", "üçüncü katta."]
+  ],
+  l10_81: [
+    ["Die Gäste hängen ihre Mäntel", "Misafirler paltolarını asıyorlar"],
+    ["an die Garderobe neben der Tür.", "kapının yanındaki vestiyere (gardıroba)."]
+  ],
+  l10_82: [
+    ["Dieses moderne Gebäude", "Bu modern bina(nın)"],
+    ["hat insgesamt fünf Etagen.", "toplam beş katı var."]
+  ],
+  l10_83: [
+    ["Mittags essen fast alle Kollegen", "Öğlenleri neredeyse tüm iş arkadaşları yer"],
+    ["zusammen in der Kantine.", "birlikte kantinde."]
+  ],
+  l10_84: [
+    ["Der große Konferenzraum", "Büyük konferans salonu"],
+    ["bietet Platz für vierzig Personen.", "kırk kişilik yer sunuyor."]
+  ],
+  l10_85: [
+    ["Im Lesesaal", "Okuma salonunda"],
+    ["arbeiten viele Studenten ruhig", "birçok öğrenci sessizce çalışıyor"],
+    ["an ihren Laptops.", "dizüstü bilgisayarlarında."]
+  ],
+  l10_86: [
+    ["Über der grünen Tür", "Yeşil kapının üzerinde"],
+    ["hängt ein Schild", "bir tabela asılı"],
+    ["für den Notausgang.", "acil çıkış için."]
+  ],
+  l10_87: [
+    ["Dieser Raum", "Bu oda"],
+    ["ist sehr hell und ruhig.", "çok aydınlık ve sessiz."]
+  ],
+  l10_88: [
+    ["Das Schild an der Tür", "Kapıdaki tabela"],
+    ["zeigt die Öffnungszeiten.", "açılış saatlerini gösteriyor."]
+  ],
+  l10_89: [
+    ["Im Sekretariat können Sie", "Sekreterliğe ...-ebilirsiniz"],
+    ["alle wichtigen Formulare abgeben.", "tüm önemli formları teslim etmek."]
+  ],
+  l10_90: [
+    ["Ich nehme morgens immer", "Sabahları her zaman kullanırım"],
+    ["die Treppe statt des Aufzugs.", "asansör yerine merdiveni."]
+  ],
+  l10_91: [
+    ["Bitte schließen Sie", "Lütfen kapatın"],
+    ["nach dem Meeting die Tür.", "toplantıdan sonra kapıyı."]
+  ],
+  l10_92: [
+    ["Die Toiletten und die Garderobe", "Tuvaletler ve vestiyer"],
+    ["sind im Untergeschoss.", "bodrum katında."]
+  ],
+  l10_93: [
+    ["An der Wand im Büro", "Ofisteki duvarda"],
+    ["hängt ein großer Kalender.", "büyük bir takvim asılı."]
+  ],
+  l10_94: [
+    ["Wo soll dieses neue Bild", "Bu yeni tablo nerede ..."],
+    ["im Wohnzimmer hängen?", "oturma odasında asılı dursun?"]
+  ],
+  l10_95: [
+    ["Wann genau soll", "Tam olarak ne zaman ..."],
+    ["unser Meeting am Freitag stattfinden?", "Cuma günkü toplantımız gerçekleşecek?"]
+  ],
+  l10_96: [
+    ["Die Uhr hängt an der Wand", "Saat duvarda asılı"],
+    ["über dem Schreibtisch.", "çalışma masasının üzerindeki."]
+  ],
+  l10_97: [
+    ["Mein Laptop liegt auf dem Tisch", "Dizüstü bilgisayarım masanın üzerinde duruyor"],
+    ["neben den Büchern.", "kitapların yanında."]
+  ],
+  l10_98: [
+    ["Die dritte Tür", "Üçüncü kapı"],
+    ["auf der linken Seite", "sol taraftaki"],
+    ["ist unser Büro.", "bizim ofisimiz."]
+  ],
+  l10_99: [
+    ["Der Parkplatz ist", "Otopark"],
+    ["direkt hinter dem Gebäude.", "doğrudan binanın arkasında."]
+  ],
+  l10_100: [
+    ["Gehen Sie die Treppe hoch", "Merdivenden yukarı çıkın"],
+    ["und dann gleich links.", "ve sonra hemen sola gidin."]
+  ],
+  l10_101: [
+    ["Die Cafeteria befindet sich", "Kafeterya bulunuyor"],
+    ["direkt neben der Bibliothek.", "doğrudan kütüphanenin yanında."]
+  ],
+  l10_102: [
+    ["Der Besprechungsraum ist", "Görüşme salonu"],
+    ["hier den Flur entlang rechts.", "buradan koridor boyunca sağda."]
+  ],
+  l10_103: [
+    ["Die helle Lampe hängt", "Parlak lamba asılı"],
+    ["direkt über dem Esstisch.", "doğrudan yemek masasının üzerinde."]
+  ],
+  l10_104: [
+    ["Meine Tasche steht", "Çantam duruyor"],
+    ["unter dem Schreibtisch.", "çalışma masasının altında."]
+  ],
+  l10_105: [
+    ["Viele Kollegen warten schon", "Birçok iş arkadaşı şimdiden bekliyor"],
+    ["vor der Tür.", "kapının önünde."]
+  ],
+  l10_106: [
+    ["Unser Apartment ist ganz ruhig:", "Dairemiz oldukça sakin:"],
+    ["Wir wohnen in der ersten Etage.", "Birinci katta oturuyoruz."]
+  ],
+  l10_107: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["wo finde ich hier bitte", "burada nerede bulabilirim lütfen"],
+    ["die Garderobe?", "vestiyeri?"]
+  ],
+  l10_108: [
+    ["Der Schrank steht", "Dolap duruyor"],
+    ["zwischen der Tür und dem Fenster.", "kapı ile pencerenin arasında."]
   ]
 };
