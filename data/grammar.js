@@ -860,6 +860,30 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_modal_meanings",
+    category: "irregular",
+    lesson: "Ders 10",
+    level: "A1",
+    badge: "Modal Anlam",
+    title: "Modal Fiiller: Anlam Karşılaştırması (können, müssen, wollen, möchten)",
+    summary:
+      "Aynı temel eylem (ör. studieren) farklı modal fiillerle bambaşka bir anlam kazanır: können yetenek/olanak, müssen zorunluluk, wollen güçlü istek/niyet, möchten (mögen fiilinin özel biçimi) ise daha kibar bir dilek ifade eder.",
+    table: {
+      headers: ["Modal Fiil", "Anlam / Vurgu", "Tekil Özelliği (1. = 3. Şahıs)", "Örnek (Nico … studieren.)"],
+      rows: [
+        ["können", "Yetenek / olanak", "ö → a (ich/er [[kann]])", "Nico [[kann]] studieren. (olanağı ve yeteneği var)"],
+        ["müssen", "Gereklilik / mecburiyet", "ü → u (ich/er [[muss]])", "Nico [[muss]] studieren. (zorunluluk / baskı var)"],
+        ["wollen", "Güçlü istek / somut niyet", "o → i (ich/er [[will]])", "Nico [[will]] studieren. (kesin planı/isteği var)"],
+        ["möchten (mögen)", "Kibar dilek / temenni", "Özel biçim (ich/er [[möchte]])", "Nico [[möchte]] studieren. (kibar dilek)"]
+      ]
+    },
+    tip: "wollen vs. möchten farkı: İkisi de istenen bir şeyi anlatır, ancak 'Ich möchte …' kibar bir dilektir; 'Ich will …' daha güçlü, kararlı ve somuttur. möchten, mögen fiilinin özel biçimi olduğu için farklı çekimlenir (ich möchte, du möchtest, er/sie/es möchte, wir/sie/Sie möchten, ihr möchtet), fakat burada da 1. ve 3. tekil şahıs aynıdır.",
+    example: {
+      de: "Nico kann studieren, aber er will nicht — er möchte lieber arbeiten.",
+      tr: "Nico üniversite okuyabilir ama istemiyor — daha çok çalışmayı arzu ediyor."
+    }
+  },
+  {
     id: "note_wissen_tun",
     category: "irregular",
     lesson: "Ders 4",
