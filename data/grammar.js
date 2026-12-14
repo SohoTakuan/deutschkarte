@@ -2027,6 +2027,70 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_imperativ_sie",
+    category: "general",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Emir Kipi",
+    title: "Emir Kipi (der Imperativ): Resmî Kullanım (Sie)",
+    summary:
+      "Emir kipi (der Imperativ) rica, talep, yön tarifi veya emir ifade eder. Birine 'Sie' ile hitap ediliyorsa resmî emir kipi kullanılır: Çekimli fiil cümlenin en başına (1. pozisyon), 'Sie' zamiri ise hemen fiilin arkasına gelir.",
+    table: {
+      headers: [
+        "Cümle Türü",
+        "1. Pozisyon",
+        "2. Pozisyon",
+        "Devamı / Not"
+      ],
+      rows: [
+        { section: "Bildirme Cümlesi → Resmî Emir Cümlesi (Sie)" },
+        [
+          "Bildirme cümlesi",
+          "Sie",
+          "gehen",
+          "geradeaus."
+        ],
+        [
+          "Emir cümlesi (Imperativ)",
+          "[[Gehen]]",
+          "[[Sie]]",
+          "geradeaus."
+        ],
+        [
+          "Bildirme cümlesi",
+          "Sie",
+          "überqueren",
+          "den Schillerplatz."
+        ],
+        [
+          "Emir cümlesi (Imperativ)",
+          "[[Überqueren]]",
+          "[[Sie]]",
+          "den Schillerplatz."
+        ],
+        { section: "Düzensiz İstisna: sein Fiili" },
+        [
+          "Bildirme cümlesi",
+          "Sie",
+          "sind",
+          "pünktlich."
+        ],
+        [
+          "Emir cümlesi (Imperativ)",
+          "[[Seien]]",
+          "[[Sie]]",
+          "pünktlich! (sein → [[Seien Sie]])"
+        ]
+      ]
+    },
+    tip:
+      "Dil bilgisi terimi — der Imperativ: Emir kipi, fiilin özel bir kullanım biçimidir; rica, talep, yol tarifi veya emir ifade eder. Resmî emir kipinde 'Sie' zamiri her zaman söylenir ve yazılır; 'bitte' eklenerek ifade daha nazik hâle getirilir ('Gehen Sie bitte geradeaus.').",
+    example: {
+      de: "Gehen Sie geradeaus, überqueren Sie den Schillerplatz und seien Sie bitte pünktlich!",
+      tr: "Dümdüz gidin, Schillerplatz'ı karşıya geçin ve lütfen dakik olun!"
+    }
+  },
+  {
     id: "note_pronoun_man",
     category: "general",
     level: "A1",
