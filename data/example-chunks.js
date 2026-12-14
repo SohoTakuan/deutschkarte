@@ -4260,5 +4260,81 @@ export const EXAMPLE_CHUNKS = {
   l10_121: [
     ["Am Sonntag bleibe ich", "Pazar günü kalıyorum"],
     ["den ganzen Tag zu Hause.", "tüm gün evde."]
+  ],
+
+  // Ders 11 (l11_01 - l11_17)
+  l11_01: [
+    ["Die breite Allee", "Geniş bulvar"],
+    ["führt direkt", "doğrudan uzanıyor"],
+    ["bis zum Stadtpark.", "şehir parkına kadar."]
+  ],
+  l11_02: [
+    ["Der Zug nach München", "Münih treni"],
+    ["fährt pünktlich", "tam vaktinde kalkıyor"],
+    ["am Bahnhof ab.", "gardan."]
+  ],
+  l11_03: [
+    ["In dieser alten Gasse", "Bu eski küçük sokakta"],
+    ["gibt es viele kleine Cafés.", "birçok küçük kafe var."]
+  ],
+  l11_04: [
+    ["Diese blaue Hose", "Bu mavi pantolon"],
+    ["passt mir wirklich sehr gut.", "bana gerçekten çok iyi uyuyor."]
+  ],
+  l11_05: [
+    ["Es ist heute kalt,", "Bugün hava soğuk,"],
+    ["also ziehe ich", "bu yüzden giyiyorum"],
+    ["meine warme Jacke an.", "sıcak tutan ceketimi."]
+  ],
+  l11_06: [
+    ["Mein schwerer Koffer", "Ağır valizim"],
+    ["steht schon neben der Tür.", "şimdiden kapının yanında duruyor."]
+  ],
+  l11_07: [
+    ["Wir treffen uns heute Nachmittag", "Bugün öğleden sonra buluşuyoruz"],
+    ["auf dem großen Platz", "büyük meydanda"],
+    ["vor dem Rathaus.", "belediye binasının önündeki."]
+  ],
+  l11_08: [
+    ["Ich muss heute noch", "Bugün hâlâ zorundayım"],
+    ["ein Paket zur Post bringen.", "postaneye bir paket götürmek."]
+  ],
+  l11_09: [
+    ["Mit einem Stadtplan", "Bir şehir haritasıyla"],
+    ["findest du das Museum sehr schnell.", "müzeyi çok hızlı bulursun."]
+  ],
+  l11_10: [
+    ["An der nächsten Tankstelle", "Bir sonraki benzinlikte"],
+    ["müssen wir kurz anhalten.", "kısaca durmamız gerekiyor."]
+  ],
+  l11_11: [
+    ["Können Sie mir bitte", "Bana lütfen ...bilir misiniz"],
+    ["den Weg zum Bahnhof zeigen?", "gara giden yolu göstermek?"]
+  ],
+  l11_12: [
+    ["Du kannst den Stadtplan gern behalten,", "Şehir haritasını memnuniyetle elinde tutabilirsin,"],
+    ["ich habe noch einen.", "bende bir tane daha var."]
+  ],
+  l11_13: [
+    ["Ich möchte mir", "Kendime istiyorum"],
+    ["für den Winter", "kış için"],
+    ["eine neue Jacke kaufen.", "yeni bir ceket satın almak."]
+  ],
+  l11_14: [
+    ["Was möchtest du", "Ne ... istiyorsun"],
+    ["deiner Schwester zum Geburtstag schenken?", "kız kardeşine doğum günü için hediye etmek?"]
+  ],
+  l11_15: [
+    ["Ich muss dir morgen", "Yarın sana zorundayım"],
+    ["endlich dein Buch zurückgeben.", "sonunda kitabını geri vermek."]
+  ],
+  l11_16: [
+    ["Heute Abend essen wir", "Bu akşam yemek yiyoruz"],
+    ["alle zusammen bei meinen Eltern.", "hep birlikte anne babamın yanında (evinde)."]
+  ],
+  l11_17: [
+    ["Hast du noch", "Sende hâlâ var mı"],
+    ["etwas zu trinken", "içecek bir şeyler"],
+    ["für die lange Fahrt?", "uzun yolculuk için?"]
   ]
 };

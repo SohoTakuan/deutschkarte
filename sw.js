@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v176";
+const CACHE_VERSION = "deutschkarte-v177";
 
 const PRECACHE_URLS = [
   "./",
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   "./data/lesson_08.js",
   "./data/lesson_09.js",
   "./data/lesson_10.js",
+  "./data/lesson_11.js",
   "./data/grammar.js",
   "./data/example-chunks.js",
   "./icons/icon.svg",
