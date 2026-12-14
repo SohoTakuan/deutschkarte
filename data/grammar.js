@@ -1318,6 +1318,126 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_location_prepositions_wo_wohin",
+    category: "cases",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Yer & Yön Edatı",
+    title: "Yer ve Yön Edatları: Wo? · Wohin? (Çift Hâlli ve Sabit Hâlli Edatlar)",
+    summary:
+      "Yer edatı kullanırken iki soruya dikkat edilir: (1) Cümle 'Wo …?' (yer) mi yoksa 'Wohin …?' (yön) sorusunu mu yanıtlıyor? (2) Edat çift hâlli mi yoksa sabit hâlli mi? Çift hâlli edatlar (in, an, unter, über, auf, vor, hinter, neben, zwischen) yer için Dativ (-e / -de / -den), yön için Akkusativ (-i Hâli) alır. Sabit hâlli edatlar ise yön ('Wohin …?') bildirseler bile her zaman kendi sabit hâllerini korur.",
+    table: {
+      headers: [
+        "Grup / Edat",
+        "Hâl / Kısaltma",
+        "Örnek Cümle",
+        "İsim / Not"
+      ],
+      rows: [
+        { section: "Çift Hâlli Edatlar: Wo? (Yer → Dativ) vs. Wohin? (Yön → Akkusativ)" },
+        [
+          "Wo? + Dativ (-e / -de / -den)",
+          "in + dem = [[im]]",
+          "Der Bahnhof ist [[im]] Zentrum.",
+          "das Zentrum (nötr)"
+        ],
+        [
+          "Wo? + Dativ (-e / -de / -den)",
+          "neben + [[der]]",
+          "Die Oper ist [[neben der]] Universität.",
+          "die Universität (dişil)"
+        ],
+        [
+          "Wohin? + Akkusativ (-i Hâli)",
+          "in + [[die]]",
+          "Ihr geht [[in die]] Goethestraße.",
+          "die Goethestraße (dişil)"
+        ],
+        [
+          "Wohin? + Akkusativ (-i Hâli)",
+          "über + [[den]]",
+          "Ihr geht [[über den]] Marktplatz.",
+          "der Marktplatz (eril)"
+        ],
+        { section: "Sabit Hâlli (1): zu / bis zu + Dativ (-e / -de / -den)" },
+        [
+          "Eril / Nötr (der / das)",
+          "zu + dem = [[zum]]",
+          "Ihr geht [[zum]] Bahnhof. · Ihr geht [[zum]] Schloss.",
+          "der Bahnhof · das Schloss"
+        ],
+        [
+          "Dişil (die)",
+          "zu + der = [[zur]]",
+          "Ihr geht [[zur]] Touristeninformation.",
+          "die Touristeninformation"
+        ],
+        [
+          "Çoğul (die)",
+          "[[zu den]] + -n",
+          "Ihr geht [[zu den]] Parkplätze[[n]].",
+          "die Parkplätze (Dativ çoğul -n)"
+        ],
+        [
+          "Bitiş vurgusu: [[bis zu]]",
+          "[[bis zum]] / [[bis zur]]",
+          "Ihr geht geradeaus [[bis zum]] Bahnhof. Dann geht ihr links [[in die]] Hauptstraße.",
+          "Mesafenin bitiş noktasını vurgular"
+        ],
+        { section: "Sabit Hâlli (2): an + Dativ (-e / -de / -den) + vorbei" },
+        [
+          "Eril / Nötr (der / das)",
+          "an + dem = [[am]] … [[vorbei]]",
+          "Ihr geht [[am]] Supermarkt [[vorbei]]. · Ihr geht [[am]] Theater [[vorbei]].",
+          "der Supermarkt · das Theater"
+        ],
+        [
+          "Dişil (die)",
+          "[[an der]] … [[vorbei]]",
+          "Ihr geht [[an der]] Sprachschule [[vorbei]].",
+          "die Sprachschule"
+        ],
+        [
+          "Çoğul (die)",
+          "[[an den]] … -n [[vorbei]]",
+          "Ihr geht [[an den]] Hochhäuser[[n]] [[vorbei]].",
+          "die Hochhäuser (Dativ çoğul -n)"
+        ],
+        { section: "Sabit Hâlli (3): durch + Akkusativ (-i Hâli)" },
+        [
+          "Eril (der)",
+          "[[durch den]]",
+          "Ihr geht [[durch den]] Park.",
+          "der Park → [[den]] Park"
+        ],
+        [
+          "Dişil (die)",
+          "[[durch die]]",
+          "Ihr geht [[durch die]] Fußgängerzone.",
+          "die Fußgängerzone"
+        ],
+        [
+          "Nötr (das)",
+          "[[durch das]]",
+          "Ihr geht [[durch das]] Tor.",
+          "das Tor (kısaltma: durchs)"
+        ],
+        [
+          "Çoğul (die)",
+          "[[durch die]]",
+          "Ihr geht [[durch die]] Straßen.",
+          "die Straßen"
+        ]
+      ]
+    },
+    tip:
+      "Hızlı artikel özeti — Akkusativ (-i Hâli): den/einen, die/eine, das/ein, die/-. Dativ (-e / -de / -den): dem/einem, der/einer, dem/einem, den/- (+ çoğul isme -n). Sabit hâlli 'zu' ve 'an … vorbei' yön (Wohin?) bildirseler bile daima Dativ (-e / -de / -den) alır; 'durch' ise daima Akkusativ (-i Hâli) alır.",
+    example: {
+      de: "Ihr geht durch den Park, am Supermarkt vorbei und dann geradeaus bis zum Bahnhof.",
+      tr: "Parkın içinden, süpermarketin yanından geçip ardından gara kadar dümdüz gidiyorsunuz."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
