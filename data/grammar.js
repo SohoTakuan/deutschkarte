@@ -1260,6 +1260,64 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_location_in_an_streets",
+    category: "cases",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Yer Edatı",
+    title: "Yer Edatları (in, an): Cadde ve Meydanda Bulunma (Dativ (-e / -de / -den))",
+    summary:
+      "Bir kişinin veya yerin hangi sokak, cadde ya da yolda bulunduğunu söylerken çift hâlli edatlardan 'in' + Dativ (-e / -de / -den) kullanılır ve cadde adının son bileşeninin artikeline dikkat edilir. Meydan adlarında ise 'in' yerine 'am' (= an + dem) kullanılır.",
+    table: {
+      headers: [
+        "Son Bileşen",
+        "Edat + Dativ (-e / -de / -den)",
+        "Örnek Cümle",
+        "Kısaltma / Not"
+      ],
+      rows: [
+        { section: "Cadde, Bulvar, Sokak ve Yol → in + Dativ (-e / -de / -den)" },
+        [
+          "die Straße",
+          "[[in der]]",
+          "Frau Kohlhaas wohnt [[in der]] Kälberstraße 4.",
+          "die Straße → [[in der]]"
+        ],
+        [
+          "die Allee",
+          "[[in der]]",
+          "Jürgen Brunner wohnt [[in der]] Lindenallee 19.",
+          "die Allee → [[in der]]"
+        ],
+        [
+          "die Gasse",
+          "[[in der]]",
+          "Die WG ist [[in der]] Wagnergasse 136.",
+          "die Gasse → [[in der]]"
+        ],
+        [
+          "der Weg",
+          "in + dem = [[im]]",
+          "Selma wohnt [[im]] Wiesenweg 8.",
+          "der Weg → [[im]] (= in + dem)"
+        ],
+        { section: "Meydan → am (= an + dem)" },
+        [
+          "der Platz",
+          "an + dem = [[am]]",
+          "Das Restaurant von Max und Tarek ist [[am]] Friedensplatz 22.",
+          "der Platz → [[am]] (= an + dem)"
+        ]
+      ]
+    },
+    tip:
+      "Birleşik adres adlarında artikel her zaman son sözcükten gelir: Kälberstraße (die), Lindenallee (die), Wagnergasse (die) → 'in der'; Wiesenweg (der) → 'im'; Friedensplatz (der) → 'am'. Ev numarası adresin sonuna eklenir ve 'am' / 'in der' / 'im' yapısını değiştirmez.",
+    example: {
+      de: "Selma wohnt im Wiesenweg 8, und das Restaurant ist am Friedensplatz 22.",
+      tr: "Selma, Wiesenweg 8'de oturuyor ve restoran Friedensplatz 22'de."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
