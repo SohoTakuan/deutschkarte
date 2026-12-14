@@ -1196,6 +1196,70 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_dativ_prepositions_bei_von",
+    category: "cases",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Dativ Edatı",
+    title: "Dativ (-e / -de / -den) Edatları: bei ve in der Nähe von",
+    summary:
+      "Almancada 'bei' ve 'von' edatları daima Dativ (-e / -de / -den) ile kullanılır. Çalışılan şirket veya kurumu söylerken 'bei', bir yerin başka bir yerin yakınında olduğunu anlatırken 'in der Nähe von' kalıbı kullanılır. İsim artikelli ise Dativ (-e / -de / -den) biçiminde çekimlenir (bei + dem = beim, von + dem = vom).",
+    table: {
+      headers: [
+        "Kalıp / Durum",
+        "Kural",
+        "Örnek Cümle",
+        "Not / Kısaltma"
+      ],
+      rows: [
+        { section: "Wo arbeiten Sie? – Ich arbeite bei … (Şirket / Kurum)" },
+        [
+          "Artikelsiz şirket / marka",
+          "[[bei]] + kurum adı",
+          "Ich arbeite [[bei]] Siemens / [[bei]] Aldi / [[bei]] Auto Müller.",
+          "Özel şirket adlarında artikel kullanılmaz"
+        ],
+        [
+          "Eril / Nötr kurum (der / das)",
+          "bei + dem = [[beim]]",
+          "Ich arbeite [[beim]] Bundesamt für Migration und Flüchtlinge.",
+          "das Bundesamt → [[beim]] (= bei + dem)"
+        ],
+        [
+          "Dişil kurum (die)",
+          "[[bei der]]",
+          "Ich arbeite [[bei der]] Post.",
+          "die Post → [[bei der]] Post"
+        ],
+        { section: "Wo ist …? – … ist in der Nähe von … (Yakınında)" },
+        [
+          "Artikelsiz şehir / yer",
+          "[[in der Nähe von]] + yer",
+          "Potsdam ist [[in der Nähe von]] Berlin.",
+          "Şehir adları artikelsiz kullanılır"
+        ],
+        [
+          "Eril / Nötr yer (der / das)",
+          "von + dem = [[vom]]",
+          "Das Kino ist [[in der Nähe vom]] Bahnhof.",
+          "der Bahnhof → [[vom]] (= von + dem)"
+        ],
+        [
+          "Dişil yer (die)",
+          "[[in der Nähe von der]]",
+          "Das Museum ist [[in der Nähe von der]] Touristeninformation.",
+          "die Touristeninformation → [[von der]]"
+        ]
+      ]
+    },
+    tip:
+      "Kısaltmalar yalnızca eril (der) ve nötr (das) tekil isimlerde yapılır: bei + dem = beim, von + dem = vom. Dişil isimlerde (die → der) kısaltma yapılmaz: bei der Post, in der Nähe von der Touristeninformation.",
+    example: {
+      de: "Wo arbeiten Sie? – Ich arbeite bei der Post, ganz in der Nähe vom Bahnhof.",
+      tr: "Nerede çalışıyorsunuz? – Postanede, garın hemen yakınında çalışıyorum."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
