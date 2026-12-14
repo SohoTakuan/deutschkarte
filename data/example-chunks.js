@@ -4336,5 +4336,126 @@ export const EXAMPLE_CHUNKS = {
     ["Hast du noch", "Sende hâlâ var mı"],
     ["etwas zu trinken", "içecek bir şeyler"],
     ["für die lange Fahrt?", "uzun yolculuk için?"]
+  ],
+  l11_18: [
+    ["An der nächsten Ampel", "Bir sonraki trafik lambasında"],
+    ["musst du nach rechts abbiegen.", "sağa dönmen gerekiyor."]
+  ],
+  l11_19: [
+    ["Auf der Autobahn", "Otobanda"],
+    ["fahren die Autos sehr schnell.", "arabalar çok hızlı gidiyor."]
+  ],
+  l11_20: [
+    ["Wir gehen zu Fuß", "Yürüyerek gidiyoruz"],
+    ["über die alte Brücke.", "eski köprünün üzerinden."]
+  ],
+  l11_21: [
+    ["Die kleine Bäckerei", "Küçük fırın"],
+    ["liegt direkt an der Ecke.", "tam köşede yer alıyor."]
+  ],
+  l11_22: [
+    ["Am Ende der Straße", "Sokağın sonunda"],
+    ["sehen Sie sofort den Bahnhof.", "hemen garı göreceksiniz."]
+  ],
+  l11_23: [
+    ["Durch unsere Stadt", "Şehrimizin içinden"],
+    ["fließt ein breiter Fluss.", "geniş bir nehir akıyor."]
+  ],
+  l11_24: [
+    ["In der Fußgängerzone", "Trafiğe kapalı alanda"],
+    ["dürfen keine Autos fahren.", "araba kullanılamaz."]
+  ],
+  l11_25: [
+    ["Der Bus hält", "Otobüs duruyor"],
+    ["direkt vor der Haltestelle", "tam durağın önünde"],
+    ["am Marktplatz.", "pazar meydanındaki."]
+  ],
+  l11_26: [
+    ["Die alte Kirche im Zentrum", "Merkezdeki eski kilise"],
+    ["ist über fünfhundert Jahre alt.", "beş yüz yıldan daha yaşlı."]
+  ],
+  l11_27: [
+    ["Gehen Sie an der großen Kreuzung", "Büyük kavşakta gidin"],
+    ["einfach geradeaus weiter.", "doğrudan dümdüz devam."]
+  ],
+  l11_28: [
+    ["Dieser kleine Laden verkauft", "Bu küçük dükkân satıyor"],
+    ["frisches Obst und Gemüse.", "taze meyve ve sebze."]
+  ],
+  l11_29: [
+    ["Am Sonntag spazieren", "Pazar günü yürüyüş yapıyor"],
+    ["viele Familien durch den Park.", "birçok aile parkın içinden."]
+  ],
+  l11_30: [
+    ["Im Zentrum stellen wir", "Merkezde bırakıyoruz"],
+    ["unser Auto meistens im Parkhaus ab.", "arabamızı çoğunlukla kapalı otoparka."]
+  ],
+  l11_31: [
+    ["Vor dem Supermarkt gibt es", "Süpermarketin önünde var"],
+    ["zum Glück noch einen freien Parkplatz.", "neyse ki hâlâ boş bir park yeri."]
+  ],
+  l11_32: [
+    ["Das historische Rathaus steht", "Tarihî belediye binası bulunuyor"],
+    ["direkt am großen Marktplatz.", "tam büyük pazar meydanında."]
+  ],
+  l11_33: [
+    ["Du musst einfach", "Sadece zorundasın"],
+    ["diese lange Straße entlanggehen.", "bu uzun cadde boyunca yürümek."]
+  ],
+  l11_34: [
+    ["Darf man hier", "Burada ... olabilir mi"],
+    ["direkt vor der Kirche parken?", "tam kilisenin önünde park etmek?"]
+  ],
+  l11_35: [
+    ["An der Ampel müssen Sie", "Trafik lambasında zorundasınız"],
+    ["links in die kleine Straße biegen.", "sola, küçük sokağa dönmek."]
+  ],
+  l11_36: [
+    ["Bitte warten Sie bei Rot,", "Lütfen kırmızı ışıkta bekleyin,"],
+    ["bevor Sie die Straße überqueren.", "karşıya geçmeden önce."]
+  ],
+  l11_37: [
+    ["Sie müssen zuerst", "Önce zorundasınız"],
+    ["an der Apotheke vorbeigehen.", "eczanenin yanından geçmek."]
+  ],
+  l11_38: [
+    ["Der Bahnhof ist ganz nah,", "Gar çok yakın,"],
+    ["also können wir einfach zu Fuß gehen.", "bu yüzden rahatça yürüyerek gidebiliriz."]
+  ],
+  l11_39: [
+    ["Das Rathaus liegt gleich dort", "Belediye binası hemen orada yer alıyor"],
+    ["auf der linken Seite.", "sol tarafta."]
+  ],
+  l11_40: [
+    ["Nach der Brücke sehen Sie", "Köprüden sonra görüyorsunuz"],
+    ["das Museum auf der rechten Seite.", "müzeyi sağ tarafta."]
+  ],
+  l11_41: [
+    ["Gehen Sie geradeaus", "Dümdüz gidin"],
+    ["bis zu der großen Kreuzung dort vorn.", "ilerideki büyük kavşağa kadar."]
+  ],
+  l11_42: [
+    ["Der Weg zum Park ist einfach,", "Parka giden yol kolay,"],
+    ["ich gehe gern dorthin.", "oraya severek gidiyorum."]
+  ],
+  l11_43: [
+    ["Wir spazieren jeden Morgen", "Her sabah yürüyüş yapıyoruz"],
+    ["durch den kleinen Stadtpark.", "küçük şehir parkının içinden."]
+  ],
+  l11_44: [
+    ["Gehen Sie hier immer geradeaus", "Buradan hep dümdüz gidin"],
+    ["bis zur Ampel.", "trafik lambasına kadar."]
+  ],
+  l11_45: [
+    ["Die Bushaltestelle ist zum Glück", "Otobüs durağı neyse ki"],
+    ["sehr nah bei unserer Wohnung.", "dairemize çok yakın."]
+  ],
+  l11_46: [
+    ["Vom Hotel bis zum Flughafen", "Otelden havalimanına kadar"],
+    ["ist es leider ziemlich weit.", "ne yazık ki oldukça uzak."]
+  ],
+  l11_47: [
+    ["Ich fahre am Nachmittag", "Öğleden sonra gidiyorum"],
+    ["mit dem Bus zu meiner Tante.", "otobüsle teyzeme/halama."]
   ]
 };

@@ -235,6 +235,401 @@ export const lesson11 = {
         de: "Hast du noch etwas zu trinken für die lange Fahrt?",
         tr: "Uzun yolculuk için içecek bir şeylerin hâlâ var mı?"
       }
+    },
+
+    // İsimler (Nomen) — Şehir ve Yol Tarifi
+    {
+      id: "l11_18",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Trafik lambası",
+      article: "die",
+      singular: "Ampel",
+      plural: "Ampeln",
+      example: {
+        de: "An der nächsten Ampel musst du nach rechts abbiegen.",
+        tr: "Bir sonraki trafik lambasında sağa dönmen gerekiyor."
+      }
+    },
+    {
+      id: "l11_19",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Otoban / Otoyol",
+      article: "die",
+      singular: "Autobahn",
+      plural: "Autobahnen",
+      note: "Birleşik isim: das Auto (araba) + die Bahn (yol/hat) → artikel son sözcükten (die) gelir.",
+      example: {
+        de: "Auf der Autobahn fahren die Autos sehr schnell.",
+        tr: "Otobanda arabalar çok hızlı gidiyor."
+      }
+    },
+    {
+      id: "l11_20",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Köprü",
+      article: "die",
+      singular: "Brücke",
+      plural: "Brücken",
+      example: {
+        de: "Wir gehen zu Fuß über die alte Brücke.",
+        tr: "Eski köprünün üzerinden yürüyerek geçiyoruz."
+      }
+    },
+    {
+      id: "l11_21",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Köşe",
+      article: "die",
+      singular: "Ecke",
+      plural: "Ecken",
+      note: "Sık kalıp: 'an der Ecke' (köşede), 'um die Ecke' (köşeyi dönünce / hemen köşede).",
+      example: {
+        de: "Die kleine Bäckerei liegt direkt an der Ecke.",
+        tr: "Küçük fırın tam köşede yer alıyor."
+      }
+    },
+    {
+      id: "l11_22",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Son / Bitiş",
+      article: "das",
+      singular: "Ende",
+      plural: "Enden",
+      note: "Sık kalıp: 'am Ende der Straße' (sokağın sonunda).",
+      example: {
+        de: "Am Ende der Straße sehen Sie sofort den Bahnhof.",
+        tr: "Sokağın sonunda hemen garı göreceksiniz."
+      }
+    },
+    {
+      id: "l11_23",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Nehir / Irmak",
+      article: "der",
+      singular: "Fluss",
+      plural: "Flüsse",
+      note: "Çoğulda ünlü değişimi olur: der Fluss → die Flüsse.",
+      example: {
+        de: "Durch unsere Stadt fließt ein breiter Fluss.",
+        tr: "Şehrimizin içinden geniş bir nehir akıyor."
+      }
+    },
+    {
+      id: "l11_24",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Trafiğe kapalı alan / Yaya bölgesi",
+      article: "die",
+      singular: "Fußgängerzone",
+      plural: "Fußgängerzonen",
+      note: "Birleşik isim: der Fußgänger (yaya) + die Zone (bölge) → artikel son sözcükten (die) gelir.",
+      example: {
+        de: "In der Fußgängerzone dürfen keine Autos fahren.",
+        tr: "Trafiğe kapalı alanda araba kullanılamaz."
+      }
+    },
+    {
+      id: "l11_25",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Durak (otobüs / tramvay)",
+      article: "die",
+      singular: "Haltestelle",
+      plural: "Haltestellen",
+      example: {
+        de: "Der Bus hält direkt vor der Haltestelle am Marktplatz.",
+        tr: "Otobüs tam pazar meydanındaki durağın önünde duruyor."
+      }
+    },
+    {
+      id: "l11_26",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Kilise",
+      article: "die",
+      singular: "Kirche",
+      plural: "Kirchen",
+      example: {
+        de: "Die alte Kirche im Zentrum ist über fünfhundert Jahre alt.",
+        tr: "Merkezdeki eski kilise beş yüz yıldan daha yaşlı."
+      }
+    },
+    {
+      id: "l11_27",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Kavşak / Dörtyol ağzı",
+      article: "die",
+      singular: "Kreuzung",
+      plural: "Kreuzungen",
+      note: "'-ung' ile biten tüm isimlerin artikeli 'die'dir ve çoğulu '-ungen' olur.",
+      example: {
+        de: "Gehen Sie an der großen Kreuzung einfach geradeaus weiter.",
+        tr: "Büyük kavşakta doğrudan dümdüz devam edin."
+      }
+    },
+    {
+      id: "l11_28",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Dükkân / Mağaza",
+      article: "der",
+      singular: "Laden",
+      plural: "Läden",
+      note: "Çoğulda ünlü değişimi olur: der Laden → die Läden.",
+      example: {
+        de: "Dieser kleine Laden verkauft frisches Obst und Gemüse.",
+        tr: "Bu küçük dükkân taze meyve ve sebze satıyor."
+      }
+    },
+    {
+      id: "l11_29",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Park",
+      article: "der",
+      singular: "Park",
+      plural: "Parks",
+      note: "Çoğulda '-s' eki alır: der Park → die Parks.",
+      example: {
+        de: "Am Sonntag spazieren viele Familien durch den Park.",
+        tr: "Pazar günü birçok aile parkın içinden yürüyüş yapıyor."
+      }
+    },
+    {
+      id: "l11_30",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Katlı otopark / Kapalı otopark",
+      article: "das",
+      singular: "Parkhaus",
+      plural: "Parkhäuser",
+      note: "Birleşik isim: parken (park etmek) + das Haus (ev/bina) → çoğulda ünlü değişimi olur: das Parkhaus → die Parkhäuser.",
+      example: {
+        de: "Im Zentrum stellen wir unser Auto meistens im Parkhaus ab.",
+        tr: "Merkezde arabamızı çoğunlukla kapalı otoparka bırakıyoruz."
+      }
+    },
+    {
+      id: "l11_31",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Park yeri / Otopark alanı",
+      article: "der",
+      singular: "Parkplatz",
+      plural: "Parkplätze",
+      note: "Birleşik isim: parken + der Platz → çoğulda ünlü değişimi olur: der Parkplatz → die Parkplätze.",
+      example: {
+        de: "Vor dem Supermarkt gibt es zum Glück noch einen freien Parkplatz.",
+        tr: "Süpermarketin önünde neyse ki hâlâ boş bir park yeri var."
+      }
+    },
+    {
+      id: "l11_32",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Belediye binası",
+      article: "das",
+      singular: "Rathaus",
+      plural: "Rathäuser",
+      note: "Birleşik isim: der Rat (meclis/danışma) + das Haus (bina) → das Rathaus → die Rathäuser.",
+      example: {
+        de: "Das historische Rathaus steht direkt am großen Marktplatz.",
+        tr: "Tarihî belediye binası tam büyük pazar meydanında bulunuyor."
+      }
+    },
+
+    // Fiiller (Verben) — Yön ve Hareket
+    {
+      id: "l11_33",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Boyunca yürümek / Boyunca gitmek",
+      de: "entlang|gehen",
+      note: "Ayrılabilen (trennbar) fiil: geht entlang · ging entlang · ist entlanggegangen (hareket fiili olduğu için Perfekt 'sein' ile yapılır). Cadde/nehir adı genellikle önce gelir ve Akkusativ (-i Hâli) alır: 'die Straße entlanggehen'.",
+      example: {
+        de: "Du musst einfach diese lange Straße entlanggehen.",
+        tr: "Sadece bu uzun cadde boyunca yürümen gerekiyor."
+      }
+    },
+    {
+      id: "l11_34",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Park etmek",
+      de: "parken",
+      note: "Düzenli fiil: parkt · parkte · hat geparkt.",
+      example: {
+        de: "Darf man hier direkt vor der Kirche parken?",
+        tr: "Burada tam kilisenin önünde park edilebilir mi?"
+      }
+    },
+    {
+      id: "l11_35",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Dönmek / Sapmak (sağa/sola bir sokağa)",
+      de: "biegen",
+      alt: ["in eine Straße biegen", "rechts/links in eine Straße biegen"],
+      note: "Düzensiz fiil: biegt · bog · hat/ist gebogen (yön değiştirme anlamında Perfekt genellikle 'sein' ile de kullanılır). Kalıp: 'rechts/links in eine Straße biegen' (sağa/sola bir sokağa dönmek; 'in' yön bildirdiği için Akkusativ (-i Hâli) alır).",
+      example: {
+        de: "An der Ampel müssen Sie links in die kleine Straße biegen.",
+        tr: "Trafik lambasında sola, küçük sokağa dönmeniz gerekiyor."
+      }
+    },
+    {
+      id: "l11_36",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Karşıya geçmek / Karşıdan karşıya geçmek",
+      de: "überqueren",
+      note: "Ayrılamayan (untrennbar) fiil: überquert · überquerte · hat überquert (Partizip II'de 'ge-' gelmez). Akkusativ (-i Hâli) alır: eine Straße / einen Platz überqueren.",
+      example: {
+        de: "Bitte warten Sie bei Rot, bevor Sie die Straße überqueren.",
+        tr: "Lütfen karşıya geçmeden önce kırmızı ışıkta bekleyin."
+      }
+    },
+    {
+      id: "l11_37",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Yanından geçmek / Önünden geçmek",
+      de: "vorbei|gehen",
+      note: "Ayrılabilen (trennbar) fiil: geht vorbei · ging vorbei · ist vorbeigegangen. Genellikle 'an + Dativ (-e / -de / -den)' ile kullanılır: 'an der Post vorbeigehen' (postanenin yanından geçmek).",
+      example: {
+        de: "Sie müssen zuerst an der Apotheke vorbeigehen.",
+        tr: "Önce eczanenin yanından geçmeniz gerekiyor."
+      }
+    },
+    {
+      id: "l11_38",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Yürüyerek gitmek / Yayan gitmek",
+      de: "zu Fuß gehen",
+      note: "'gehen' düzensiz hareket fiilidir: geht · ging · ist gegangen. Sabit kalıp: 'zu Fuß' (yayan / yürüyerek).",
+      example: {
+        de: "Der Bahnhof ist ganz nah, also können wir einfach zu Fuß gehen.",
+        tr: "Gar çok yakın, bu yüzden rahatça yürüyerek gidebiliriz."
+      }
+    },
+
+    // İfadeler, Zarflar, Sıfatlar ve Edatlar
+    {
+      id: "l11_39",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Sol tarafta",
+      de: "auf der linken Seite",
+      note: "'auf' konum bildirdiği için Dativ (-e / -de / -den) alır: die linke Seite → auf der linken Seite.",
+      example: {
+        de: "Das Rathaus liegt gleich dort auf der linken Seite.",
+        tr: "Belediye binası hemen orada sol tarafta yer alıyor."
+      }
+    },
+    {
+      id: "l11_40",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Sağ tarafta",
+      de: "auf der rechten Seite",
+      note: "'auf' konum bildirdiği için Dativ (-e / -de / -den) alır: die rechte Seite → auf der rechten Seite.",
+      example: {
+        de: "Nach der Brücke sehen Sie das Museum auf der rechten Seite.",
+        tr: "Köprüden sonra müzeyi sağ tarafta göreceksiniz."
+      }
+    },
+    {
+      id: "l11_41",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "... -e / -a kadar (mesafe / hedef)",
+      de: "bis zu",
+      alt: ["bis zum", "bis zur"],
+      note: "Daima Dativ (-e / -de / -den) ile kullanılır: bis zu + dem = 'bis zum' (bis zum Bahnhof), bis zu + der = 'bis zur' (bis zur Kreuzung).",
+      example: {
+        de: "Gehen Sie geradeaus bis zu der großen Kreuzung dort vorn.",
+        tr: "İlerideki büyük kavşağa kadar dümdüz gidin."
+      }
+    },
+    {
+      id: "l11_42",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Oraya",
+      de: "dorthin",
+      note: "'dort' (orada — konum) ile 'dorthin' (oraya — yön) farkına dikkat edin.",
+      example: {
+        de: "Der Weg zum Park ist einfach, ich gehe gern dorthin.",
+        tr: "Parka giden yol kolay, oraya severek gidiyorum."
+      }
+    },
+    {
+      id: "l11_43",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "İçinden / Boyunca (edat)",
+      de: "durch",
+      note: "Her zaman Akkusativ (-i Hâli) ile kullanılan edattır: durch den Park (parkın içinden), durch die Stadt (şehrin içinden). 'durch + das = durchs'.",
+      example: {
+        de: "Wir spazieren jeden Morgen durch den kleinen Stadtpark.",
+        tr: "Her sabah küçük şehir parkının içinden yürüyüş yapıyoruz."
+      }
+    },
+    {
+      id: "l11_44",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Dümdüz / Dosdoğru / Direkt",
+      de: "geradeaus",
+      example: {
+        de: "Gehen Sie hier immer geradeaus bis zur Ampel.",
+        tr: "Buradan trafik lambasına kadar hep dümdüz gidin."
+      }
+    },
+    {
+      id: "l11_45",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Yakın",
+      de: "nah",
+      alt: ["nahe"],
+      note: "Düzensiz karşılaştırma biçimleri: nah · näher · am nächsten. Zıt anlamlısı: weit (uzak).",
+      example: {
+        de: "Die Bushaltestelle ist zum Glück sehr nah bei unserer Wohnung.",
+        tr: "Otobüs durağı neyse ki dairemize çok yakın."
+      }
+    },
+    {
+      id: "l11_46",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Uzak",
+      de: "weit",
+      note: "Karşılaştırma biçimleri: weit · weiter · am weitesten. Sık soru: 'Ist es weit bis zum Bahnhof?' (Gara kadar uzak mı?).",
+      example: {
+        de: "Vom Hotel bis zum Flughafen ist es leider ziemlich weit.",
+        tr: "Otelden havalimanına kadar ne yazık ki oldukça uzak."
+      }
+    },
+    {
+      id: "l11_47",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "-e / -a (yönelme edatı)",
+      de: "zu",
+      hint: "Kişilere, kurumlara ve yerlere yönelme edatı",
+      note: "Her zaman Dativ (-e / -de / -den) ile kullanılan yönelme edatıdır: zu + dem = 'zum' (zum Bahnhof, zum Arzt), zu + der = 'zur' (zur Post, zur Arbeit). Sıfat önündeki 'zu' (aşırı/fazla) zarfı ile karıştırmayın.",
+      example: {
+        de: "Ich fahre am Nachmittag mit dem Bus zu meiner Tante.",
+        tr: "Öğleden sonra otobüsle teyzeme/halama gidiyorum."
+      }
     }
   ]
 };
