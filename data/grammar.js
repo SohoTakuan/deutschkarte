@@ -1438,6 +1438,57 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_dativ_preposition_mit",
+    category: "cases",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Dativ Edatı",
+    title: "Dativ (-e / -de / -den) Edatı: mit (Ulaşım Araçları ve Vasıta)",
+    summary:
+      "'mit' edatı vasıta veya tarz bildirir ve ulaşım araçlarıyla birlikte sıkça kullanılır ('Wie kommst du zur Arbeit? – Ich fahre mit dem Fahrrad.'). 'mit' her zaman Dativ (-e / -de / -den) ile kullanılır.",
+    table: {
+      headers: [
+        "Cinsiyet / Sayı",
+        "Dativ (-e / -de / -den)",
+        "Örnek İsimler",
+        "Örnek Cümleler"
+      ],
+      rows: [
+        { section: "mit + Dativ (-e / -de / -den) — Ulaşım Araçları" },
+        [
+          "Eril (der)",
+          "[[mit dem]]",
+          "der Bus · der Zug",
+          "Ich fahre [[mit dem]] Bus. · Ich fahre [[mit dem]] Zug."
+        ],
+        [
+          "Dişil (die)",
+          "[[mit der]]",
+          "die U-Bahn · die Buslinie",
+          "Ich fahre [[mit der]] U-Bahn. · Ich fahre [[mit der]] Buslinie 11."
+        ],
+        [
+          "Nötr (das)",
+          "[[mit dem]]",
+          "das Auto · das Fahrrad",
+          "Ich fahre [[mit dem]] Auto. · Ich fahre [[mit dem]] Fahrrad."
+        ],
+        [
+          "Çoğul (die)",
+          "[[mit den]] (+ -n)",
+          "die Buslinien",
+          "Ich fahre [[mit den]] Buslinien 9 und 16."
+        ]
+      ]
+    },
+    tip:
+      "'mit' edatının artikel kısaltması yoktur ('mit dem' bitişmez). Çoğulda Dativ (-e / -de / -den) isme '-n' eklenir; 'die Buslinien' zaten '-n' ile bittiği için ek almaz. Yürüyerek gitmek için 'mit' değil sabit 'zu Fuß gehen' kalıbı kullanılır.",
+    example: {
+      de: "Wie kommst du zur Arbeit? – Meistens fahre ich mit der U-Bahn oder mit dem Fahrrad.",
+      tr: "İşe nasıl gidiyorsun? – Çoğunlukla metroyla veya bisikletle gidiyorum."
+    }
+  },
+  {
     id: "note_negative_article_kein",
     category: "cases",
     level: "A1",
