@@ -225,7 +225,6 @@ export const lesson01 = {
       singular: null,
       plural: "Spaghetti",
       onlyPlural: true,
-      note: "Almancada genellikle sadece çoğul (nur Plural) olarak kullanılır: die Spaghetti.",
       example: {
         de: "Die Spaghetti schmecken sehr gut.",
         tr: "Spagetti çok lezzetli."
@@ -253,7 +252,6 @@ export const lesson01 = {
       singular: "Sport",
       plural: null,
       onlySingular: true,
-      note: "Sadece tekil olarak kullanılır (nur Singular).",
       example: {
         de: "Ich mache zweimal pro Woche Sport.",
         tr: "Haftada iki kez spor yapıyorum."
@@ -372,7 +370,6 @@ export const lesson01 = {
       singular: "Musik",
       plural: null,
       onlySingular: true,
-      note: "Sadece tekil olarak kullanılır (nur Singular).",
       example: {
         de: "Ich höre beim Lernen ruhige Musik.",
         tr: "Ders çalışırken sakin müzik dinliyorum."

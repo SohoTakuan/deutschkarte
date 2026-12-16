@@ -137,7 +137,6 @@ export const lesson09 = {
       article: "der",
       singular: "Zug",
       plural: "Züge",
-      note: "Çoğulda ünlü değişimi olur: der Zug → die Züge.",
       example: {
         de: "Unser Zug nach Berlin fährt um halb neun ab.",
         tr: "Berlin'e giden trenimiz saat sekiz buçukta kalkıyor."
@@ -501,7 +500,6 @@ export const lesson09 = {
       article: "das",
       singular: "Datum",
       plural: "Daten",
-      note: "Çoğul biçimi 'die Daten' (tarihler / veriler) olur.",
       example: {
         de: "Welches Datum schreiben wir heute auf den Brief?",
         tr: "Bugün mektuba hangi tarihi yazıyoruz?"
@@ -702,7 +700,7 @@ export const lesson09 = {
       article: "das",
       singular: "Schwimmbad",
       plural: "Schwimmbäder",
-      note: "Birleşik isim: schwimmen (yüzmek) + das Bad (banyo/havuz) → das. Çoğulda ünlü değişimi olur: die Schwimmbäder.",
+      note: "Birleşik isim: schwimmen (yüzmek) + das Bad (banyo/havuz) → das.",
       example: {
         de: "Im Sommer gehen wir am Wochenende oft ins Schwimmbad.",
         tr: "Yazın hafta sonları sık sık yüzme havuzuna gideriz."
@@ -729,7 +727,6 @@ export const lesson09 = {
       article: "der",
       singular: "Zoo",
       plural: "Zoos",
-      note: "Kısaltma kökenli yabancı sözcük olduğu için çoğul eki '-s' alır: der Zoo → die Zoos.",
       example: {
         de: "Am Sonntag besuchen die Kinder mit ihren Eltern den Zoo.",
         tr: "Pazar günü çocuklar ebeveynleriyle hayvanat bahçesini ziyaret ediyor."
@@ -970,7 +967,6 @@ export const lesson09 = {
       article: "die",
       singular: "Europäerin",
       plural: "Europäerinnen",
-      note: "'-in' ekiyle kurulan dişil isimler çoğulda '-innen' alır: die Europäerin → die Europäerinnen.",
       example: {
         de: "Sie lebt in Berlin und fühlt sich als Europäerin.",
         tr: "Berlin'de yaşıyor ve kendini Avrupalı (kadın) hissediyor."

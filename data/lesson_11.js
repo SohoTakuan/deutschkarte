@@ -26,7 +26,7 @@ export const lesson11 = {
       article: "der",
       singular: "Bahnhof",
       plural: "Bahnhöfe",
-      note: "Birleşik isim: die Bahn (demiryolu/tren) + der Hof (avlu) → çoğulda ünlü değişimi olur: der Bahnhof → die Bahnhöfe.",
+      note: "Birleşik isim: die Bahn (demiryolu/tren) + der Hof (avlu) → der.",
       example: {
         de: "Der Zug nach München fährt pünktlich am Bahnhof ab.",
         tr: "Münih treni tam vaktinde gardan kalkıyor."
@@ -79,7 +79,6 @@ export const lesson11 = {
       article: "der",
       singular: "Koffer",
       plural: "Koffer",
-      note: "Tekil ve çoğul biçimi aynıdır: der Koffer → die Koffer.",
       example: {
         de: "Mein schwerer Koffer steht schon neben der Tür.",
         tr: "Ağır valizim şimdiden kapının yanında duruyor."
@@ -93,7 +92,7 @@ export const lesson11 = {
       article: "der",
       singular: "Platz",
       plural: "Plätze",
-      note: "Çoğulda ünlü değişimi olur: der Platz → die Plätze. ('Boş yer / alan' anlamında yalnızca tekil kullanılır.)",
+      note: "'Boş yer / alan' anlamında yalnızca tekil kullanılır (nur Singular).",
       example: {
         de: "Wir treffen uns heute Nachmittag auf dem großen Platz vor dem Rathaus.",
         tr: "Bugün öğleden sonra belediye binasının önündeki büyük meydanda buluşuyoruz."
@@ -122,7 +121,7 @@ export const lesson11 = {
       article: "der",
       singular: "Stadtplan",
       plural: "Stadtpläne",
-      note: "Birleşik isim: die Stadt (şehir) + der Plan (plan/harita) → artikel ve çoğul son sözcükten gelir: der Stadtplan → die Stadtpläne.",
+      note: "Birleşik isim: die Stadt (şehir) + der Plan (plan/harita) → der.",
       example: {
         de: "Mit einem Stadtplan findest du das Museum sehr schnell.",
         tr: "Bir şehir haritasıyla müzeyi çok hızlı bulursun."
@@ -314,7 +313,6 @@ export const lesson11 = {
       article: "der",
       singular: "Fluss",
       plural: "Flüsse",
-      note: "Çoğulda ünlü değişimi olur: der Fluss → die Flüsse.",
       example: {
         de: "Durch unsere Stadt fließt ein breiter Fluss.",
         tr: "Şehrimizin içinden geniş bir nehir akıyor."
@@ -382,7 +380,6 @@ export const lesson11 = {
       article: "der",
       singular: "Laden",
       plural: "Läden",
-      note: "Çoğulda ünlü değişimi olur: der Laden → die Läden.",
       example: {
         de: "Dieser kleine Laden verkauft frisches Obst und Gemüse.",
         tr: "Bu küçük dükkân taze meyve ve sebze satıyor."
@@ -396,7 +393,6 @@ export const lesson11 = {
       article: "der",
       singular: "Park",
       plural: "Parks",
-      note: "Çoğulda '-s' eki alır: der Park → die Parks.",
       example: {
         de: "Am Sonntag spazieren viele Familien durch den Park.",
         tr: "Pazar günü birçok aile parkın içinden yürüyüş yapıyor."
@@ -410,7 +406,7 @@ export const lesson11 = {
       article: "das",
       singular: "Parkhaus",
       plural: "Parkhäuser",
-      note: "Birleşik isim: parken (park etmek) + das Haus (ev/bina) → çoğulda ünlü değişimi olur: das Parkhaus → die Parkhäuser.",
+      note: "Birleşik isim: parken (park etmek) + das Haus (ev/bina) → das.",
       example: {
         de: "Im Zentrum stellen wir unser Auto meistens im Parkhaus ab.",
         tr: "Merkezde arabamızı çoğunlukla kapalı otoparka bırakıyoruz."
@@ -424,7 +420,7 @@ export const lesson11 = {
       article: "der",
       singular: "Parkplatz",
       plural: "Parkplätze",
-      note: "Birleşik isim: parken + der Platz → çoğulda ünlü değişimi olur: der Parkplatz → die Parkplätze.",
+      note: "Birleşik isim: parken + der Platz → der.",
       example: {
         de: "Vor dem Supermarkt gibt es zum Glück noch einen freien Parkplatz.",
         tr: "Süpermarketin önünde neyse ki hâlâ boş bir park yeri var."
@@ -438,7 +434,7 @@ export const lesson11 = {
       article: "das",
       singular: "Rathaus",
       plural: "Rathäuser",
-      note: "Birleşik isim: der Rat (meclis/danışma) + das Haus (bina) → das Rathaus → die Rathäuser.",
+      note: "Birleşik isim: der Rat (meclis/danışma) + das Haus (bina) → das.",
       example: {
         de: "Das historische Rathaus steht direkt am großen Marktplatz.",
         tr: "Tarihî belediye binası tam büyük pazar meydanında bulunuyor."
@@ -668,7 +664,6 @@ export const lesson11 = {
       article: "der",
       singular: "Fahrer",
       plural: "Fahrer",
-      note: "Tekil ve çoğul biçimi aynıdır: der Fahrer → die Fahrer.",
       example: {
         de: "Der Fahrer öffnet an der Haltestelle beide Türen.",
         tr: "Şoför (erkek) durakta her iki kapıyı açıyor."
@@ -682,7 +677,6 @@ export const lesson11 = {
       article: "die",
       singular: "Fahrerin",
       plural: "Fahrerinnen",
-      note: "'-in → -innen' çoğul eki alır: die Fahrerin → die Fahrerinnen.",
       example: {
         de: "Die Fahrerin erklärt dem Touristen freundlich den Weg.",
         tr: "Şoför (kadın) turiste nazikçe yolu tarif ediyor."
@@ -710,7 +704,7 @@ export const lesson11 = {
       article: "der",
       singular: "Fahrplan",
       plural: "Fahrpläne",
-      note: "Birleşik isim: fahren + der Plan → çoğulda ünlü değişimi olur: der Fahrplan → die Fahrpläne.",
+      note: "Birleşik isim: fahren + der Plan → der.",
       example: {
         de: "Laut dem Fahrplan kommt der nächste Bus in fünf Minuten.",
         tr: "Sefer tarifesine göre bir sonraki otobüs beş dakika içinde geliyor."
@@ -750,7 +744,7 @@ export const lesson11 = {
       article: "das",
       singular: "Motorrad",
       plural: "Motorräder",
-      note: "Birleşik isim: der Motor + das Rad (tekerlek) → artikel ve çoğul son sözcükten gelir: das Motorrad → die Motorräder.",
+      note: "Birleşik isim: der Motor + das Rad (tekerlek) → das.",
       example: {
         de: "Im Sommer fährt mein Onkel sehr gern mit seinem Motorrad.",
         tr: "Yazın amcam/dayım motosikletiyle gezmeyi çok seviyor."
@@ -924,7 +918,6 @@ export const lesson11 = {
       article: "der",
       singular: "Drucker",
       plural: "Drucker",
-      note: "Tekil ve çoğul biçimi aynıdır: der Drucker → die Drucker.",
       example: {
         de: "Unser Drucker im Büro hat leider kein Papier mehr.",
         tr: "Ofisteki yazıcımızın ne yazık ki artık kâğıdı kalmadı."
@@ -938,7 +931,6 @@ export const lesson11 = {
       article: "der",
       singular: "Hefter",
       plural: "Hefter",
-      note: "Tekil ve çoğul biçimi aynıdır: der Hefter → die Hefter.",
       example: {
         de: "Alle wichtigen Unterlagen liegen ordentlich in diesem blauen Hefter.",
         tr: "Tüm önemli belgeler düzenli bir şekilde bu mavi dosyanın içinde duruyor."
@@ -952,7 +944,6 @@ export const lesson11 = {
       article: "das",
       singular: "Loch",
       plural: "Löcher",
-      note: "Çoğulda ünlü değişimi ve '-er' eki alır: das Loch → die Löcher.",
       example: {
         de: "Mein alter Pullover hat leider ein kleines Loch am Ärmel.",
         tr: "Eski kazağımın ne yazık ki kolunda küçük bir delik var."
@@ -966,7 +957,6 @@ export const lesson11 = {
       article: "der",
       singular: "Locher",
       plural: "Locher",
-      note: "Tekil ve çoğul biçimi aynıdır: der Locher → die Locher.",
       example: {
         de: "Kannst du mir bitte kurz den Locher geben?",
         tr: "Bana lütfen kısaca delgeci verebilir misin?"
@@ -980,7 +970,6 @@ export const lesson11 = {
       article: "die",
       singular: "Maus",
       plural: "Mäuse",
-      note: "Çoğulda ünlü değişimi olur: die Maus → die Mäuse.",
       example: {
         de: "Die Maus von meinem Computer funktioniert heute nicht richtig.",
         tr: "Bilgisayarımın faresi bugün düzgün çalışmıyor."
@@ -994,7 +983,6 @@ export const lesson11 = {
       article: "das",
       singular: "Post-it",
       plural: "Post-its",
-      note: "Yabancı kökenli marka adı olduğu için çoğulda '-s' alır: das Post-it → die Post-its.",
       example: {
         de: "Ich schreibe deine Telefonnummer schnell auf ein gelbes Post-it.",
         tr: "Telefon numaranı hızlıca sarı bir yapışkanlı not kâğıdına yazıyorum."
@@ -1008,7 +996,6 @@ export const lesson11 = {
       article: "der",
       singular: "Stempel",
       plural: "Stempel",
-      note: "Tekil ve çoğul biçimi aynıdır: der Stempel → die Stempel.",
       example: {
         de: "Für dieses Formular brauchen wir noch einen offiziellen Stempel.",
         tr: "Bu form için hâlâ resmî bir kaşeye ihtiyacımız var."
@@ -1022,7 +1009,6 @@ export const lesson11 = {
       article: "der",
       singular: "Tacker",
       plural: "Tacker",
-      note: "Tekil ve çoğul biçimi aynıdır: der Tacker → die Tacker.",
       example: {
         de: "Der Tacker liegt rechts neben dem Bildschirm.",
         tr: "Zımba ekranın hemen sağ yanında duruyor."
@@ -1064,7 +1050,6 @@ export const lesson11 = {
       singular: "Verkehr",
       plural: "",
       onlySingular: true,
-      note: "Yalnızca tekil kullanılır (nur Singular): der Verkehr.",
       example: {
         de: "Am Montagmorgen ist der Verkehr im Stadtzentrum sehr stark.",
         tr: "Pazartesi sabahı şehir merkezinde trafik çok yoğun oluyor."

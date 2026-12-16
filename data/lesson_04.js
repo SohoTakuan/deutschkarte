@@ -321,7 +321,6 @@ export const lesson04 = {
       singular: "Milch",
       plural: "",
       onlySingular: true,
-      note: "Duden'a göre yalnızca tekil kullanılır (nur Singular).",
       example: {
         de: "Trinkst du deinen Kaffee mit Milch?",
         tr: "Kahveni sütlü mü içiyorsun?"
@@ -391,7 +390,6 @@ export const lesson04 = {
       singular: "Wasser",
       plural: "",
       onlySingular: true,
-      note: "Duden'a göre yalnızca tekil kullanılır (nur Singular).",
       example: {
         de: "Ich hätte gern ein Glas Wasser ohne Eis.",
         tr: "Buzsuz bir bardak su rica ediyorum."
@@ -420,7 +418,6 @@ export const lesson04 = {
       singular: "Zucker",
       plural: "",
       onlySingular: true,
-      note: "Duden'a göre yalnızca tekil kullanılır (nur Singular).",
       example: {
         de: "Ich trinke meinen Kaffee immer ohne Zucker.",
         tr: "Kahvemi her zaman şekersiz (şeker olmadan) içerim."

@@ -173,7 +173,6 @@ export const lesson07 = {
       singular: "Natur",
       plural: "",
       onlySingular: true,
-      note: "Genellikle yalnızca tekil (nur Singular) kullanılır.",
       example: {
         de: "Am Wochenende gehe ich gern in der Natur spazieren.",
         tr: "Hafta sonları doğada yürüyüş yapmayı severim."

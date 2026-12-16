@@ -53,7 +53,6 @@ export const lesson05 = {
       singular: null,
       plural: "Eltern",
       onlyPlural: true,
-      note: "Duden'a göre yalnızca çoğul kullanılır (nur Plural): die Eltern.",
       example: {
         de: "Meine Eltern wohnen in einer kleinen Stadt.",
         tr: "Anne babam küçük bir şehirde oturuyor."

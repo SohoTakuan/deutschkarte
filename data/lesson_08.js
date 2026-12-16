@@ -375,7 +375,6 @@ export const lesson08 = {
       singular: "Gemüse",
       plural: "",
       onlySingular: true,
-      note: "Yalnızca tekil (nur Singular) kullanılır.",
       example: {
         de: "Auf dem Markt kaufen wir immer frisches Gemüse für das Abendessen.",
         tr: "Pazardan akşam yemeği için her zaman taze sebze alıyoruz."
@@ -837,7 +836,6 @@ export const lesson08 = {
       singular: "Unterricht",
       plural: "",
       onlySingular: true,
-      note: "Yalnızca tekil (nur Singular) kullanılır.",
       example: {
         de: "Unser Unterricht in der Sprachschule dauert drei Stunden.",
         tr: "Dil okulundaki dersimiz üç saat sürüyor."
@@ -1068,7 +1066,6 @@ export const lesson08 = {
       singular: "Tennis",
       plural: "",
       onlySingular: true,
-      note: "Yalnızca tekil (nur Singular) kullanılır.",
       example: {
         de: "Im Sommer spielen wir am Wochenende oft zusammen Tennis.",
         tr: "Yazın hafta sonları sık sık birlikte tenis oynuyoruz."

@@ -13,7 +13,6 @@ export const lesson10 = {
       article: "der",
       singular: "Anwalt",
       plural: "Anwälte",
-      note: "Çoğulda ünlü değişimi olur: der Anwalt → die Anwälte.",
       example: {
         de: "Der Anwalt hilft seinen Kunden bei rechtlichen Fragen.",
         tr: "Avukat (erkek) müşterilerine hukuki sorularda yardım ediyor."
@@ -27,7 +26,6 @@ export const lesson10 = {
       article: "die",
       singular: "Anwältin",
       plural: "Anwältinnen",
-      note: "Ünlü değişimi (a → ä) ve '-in → -innen' çoğul eki alır: die Anwältin → die Anwältinnen.",
       example: {
         de: "Meine Tante arbeitet als Anwältin in einer großen Kanzlei.",
         tr: "Teyzem/halam büyük bir hukuk bürosunda avukat (kadın) olarak çalışıyor."
@@ -109,7 +107,6 @@ export const lesson10 = {
       article: "der",
       singular: "Chef",
       plural: "Chefs",
-      note: "Yabancı kökenli sözcük olduğu için çoğulda '-s' eki alır: der Chef → die Chefs.",
       example: {
         de: "Unser Chef ist sehr freundlich und hilft dem ganzen Team.",
         tr: "Şefimiz (erkek) çok nazik ve tüm ekibe yardım ediyor."
@@ -308,7 +305,6 @@ export const lesson10 = {
       article: "der",
       singular: "Koch",
       plural: "Köche",
-      note: "Çoğulda ünlü değişimi olur: der Koch → die Köche.",
       example: {
         de: "Der Koch in diesem Restaurant macht die beste Suppe.",
         tr: "Bu restorandaki aşçı (erkek) en iyi çorbayı yapıyor."
@@ -322,7 +318,6 @@ export const lesson10 = {
       article: "die",
       singular: "Köchin",
       plural: "Köchinnen",
-      note: "Ünlü değişimi (o → ö) ve '-in → -innen' çoğul eki alır: die Köchin → die Köchinnen.",
       example: {
         de: "Die Köchin bereitet jeden Mittag frisches Gemüse zu.",
         tr: "Aşçı (kadın) her öğle taze sebze hazırlıyor."
@@ -363,7 +358,7 @@ export const lesson10 = {
       article: "das",
       singular: "Krankenhaus",
       plural: "Krankenhäuser",
-      note: "Birleşik isim: krank (hasta) + das Haus (ev) → das. Çoğulda ünlü değişimi olur: die Krankenhäuser.",
+      note: "Birleşik isim: krank (hasta) + das Haus (ev) → das.",
       example: {
         de: "Meine Mutter arbeitet als Ärztin im Krankenhaus.",
         tr: "Annem hastanede doktor olarak çalışıyor."
@@ -443,7 +438,6 @@ export const lesson10 = {
       article: "die",
       singular: "Werkstatt",
       plural: "Werkstätten",
-      note: "Çoğulda ünlü değişimi olur: die Werkstatt → die Werkstätten.",
       example: {
         de: "Nach der Panne steht unser Auto jetzt in der Werkstatt.",
         tr: "Arızadan sonra arabamız şimdi tamirhanede duruyor."
@@ -600,7 +594,7 @@ export const lesson10 = {
       article: "das",
       singular: "Fitnessstudio",
       plural: "Fitnessstudios",
-      note: "Birleşik isim: die Fitness + das Studio → das; çoğulda '-s' alır.",
+      note: "Birleşik isim: die Fitness + das Studio → das.",
       example: {
         de: "Nach der Arbeit gehe ich dreimal pro Woche ins Fitnessstudio.",
         tr: "İşten sonra haftada üç kez spor salonuna gidiyorum."
@@ -641,7 +635,7 @@ export const lesson10 = {
       article: "der",
       singular: "Kindergarten",
       plural: "Kindergärten",
-      note: "Birleşik isim: das Kind + der Garten → der. Çoğulda ünlü değişimi olur: die Kindergärten.",
+      note: "Birleşik isim: das Kind + der Garten → der.",
       example: {
         de: "Unsere kleine Tochter geht ab September in den Kindergarten.",
         tr: "Küçük kızımız eylül ayından itibaren anaokuluna gidiyor."
@@ -655,7 +649,6 @@ export const lesson10 = {
       article: "das",
       singular: "Meeting",
       plural: "Meetings",
-      note: "İngilizceden geçen nötr isimdir; çoğulda '-s' alır: die Meetings.",
       example: {
         de: "Das Meeting mit dem neuen Kunden dauert heute eine Stunde.",
         tr: "Yeni müşteriyle olan toplantı bugün bir saat sürüyor."
@@ -748,7 +741,6 @@ export const lesson10 = {
       article: "der",
       singular: "Vertrag",
       plural: "Verträge",
-      note: "Çoğulda ünlü değişimi olur: der Vertrag → die Verträge.",
       example: {
         de: "Ich muss morgen den neuen Arbeitsvertrag genau lesen und unterschreiben.",
         tr: "Yarın yeni iş sözleşmesini dikkatlice okumalı ve imzalamalıyım."
@@ -962,7 +954,7 @@ export const lesson10 = {
       article: "der",
       singular: "Ausgang",
       plural: "Ausgänge",
-      note: "Çoğulda ünlü değişimi olur: der Ausgang → die Ausgänge. Zıt anlamlısı: der Eingang (giriş).",
+      note: "Zıt anlamlısı: der Eingang (giriş).",
       example: {
         de: "Der Ausgang zur Straße ist direkt neben dem Empfang.",
         tr: "Sokağa açılan çıkış doğrudan danışmanın yanında."
@@ -976,7 +968,7 @@ export const lesson10 = {
       article: "der",
       singular: "Besprechungsraum",
       plural: "Besprechungsräume",
-      note: "Birleşik isim: die Besprechung + der Raum → der. Çoğulda ünlü değişimi olur: die Besprechungsräume.",
+      note: "Birleşik isim: die Besprechung + der Raum → der.",
       example: {
         de: "Das Bewerbungsgespräch findet heute im Besprechungsraum statt.",
         tr: "İş görüşmesi bugün görüşme salonunda gerçekleşiyor."
@@ -1127,7 +1119,6 @@ export const lesson10 = {
       article: "der",
       singular: "Lesesaal",
       plural: "Lesesäle",
-      note: "Çoğulda çift 'aa' ünlüsü tek 'ä' olur: der Lesesaal → die Lesesäle.",
       example: {
         de: "Im Lesesaal arbeiten viele Studenten ruhig an ihren Laptops.",
         tr: "Okuma salonunda birçok öğrenci sessizce dizüstü bilgisayarlarında çalışıyor."
@@ -1155,7 +1146,7 @@ export const lesson10 = {
       article: "der",
       singular: "Raum",
       plural: "Räume",
-      note: "Çoğulda ünlü değişimi olur: der Raum → die Räume. Daha çok çalışma/toplantı odaları ve genel mekânlar için kullanılır.",
+      note: "Daha çok çalışma/toplantı odaları ve genel mekânlar için kullanılır.",
       example: {
         de: "Dieser Raum ist sehr hell und ruhig.",
         tr: "Bu oda çok aydınlık ve sessiz."
@@ -1236,7 +1227,6 @@ export const lesson10 = {
       article: "die",
       singular: "Wand",
       plural: "Wände",
-      note: "Çoğulda ünlü değişimi olur: die Wand → die Wände.",
       example: {
         de: "An der Wand im Büro hängt ein großer Kalender.",
         tr: "Ofisteki duvarda büyük bir takvim asılı."
