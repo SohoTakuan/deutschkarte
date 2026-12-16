@@ -4457,5 +4457,84 @@ export const EXAMPLE_CHUNKS = {
   l11_47: [
     ["Ich fahre am Nachmittag", "Öğleden sonra gidiyorum"],
     ["mit dem Bus zu meiner Tante.", "otobüsle teyzeme/halama."]
+  ],
+  l11_48: [
+    ["Ich fahre jeden Morgen", "Her sabah gidiyorum"],
+    ["mit der Bahn zur Arbeit.", "işe trenle."]
+  ],
+  l11_49: [
+    ["Welche Buslinie fährt", "Hangi otobüs hattı gidiyor"],
+    ["direkt bis zum Hauptbahnhof?", "doğrudan ana gara kadar?"]
+  ],
+  l11_50: [
+    ["Der Fahrer öffnet", "Şoför (erkek) açıyor"],
+    ["an der Haltestelle beide Türen.", "durakta her iki kapıyı."]
+  ],
+  l11_51: [
+    ["Die Fahrerin erklärt", "Şoför (kadın) tarif ediyor"],
+    ["dem Touristen freundlich den Weg.", "turiste nazikçe yolu."]
+  ],
+  l11_52: [
+    ["Du musst vor der Fahrt", "Yolculuktan önce zorundasın"],
+    ["am Automaten eine Fahrkarte kaufen.", "otomattan bir bilet satın almak."]
+  ],
+  l11_53: [
+    ["Laut dem Fahrplan", "Sefer tarifesine göre"],
+    ["kommt der nächste Bus in fünf Minuten.", "bir sonraki otobüs beş dakika içinde geliyor."]
+  ],
+  l11_54: [
+    ["Die Fahrt von Köln nach Frankfurt", "Köln'den Frankfurt'a yolculuk"],
+    ["dauert nur eine Stunde.", "yalnızca bir saat sürüyor."]
+  ],
+  l11_55: [
+    ["Nehmen Sie am besten", "En iyisi kullanın"],
+    ["die Linie 4 bis zum Rathaus.", "belediye binasına kadar 4 numaralı hattı."]
+  ],
+  l11_56: [
+    ["Im Sommer fährt mein Onkel", "Yazın amcam/dayım geziyor"],
+    ["sehr gern mit seinem Motorrad.", "motosikletiyle çok severek."]
+  ],
+  l11_57: [
+    ["Den Rest des Weges", "Yolun geriye kalan kısmını"],
+    ["können wir bequem zu Fuß gehen.", "rahatça yürüyerek gidebiliriz."]
+  ],
+  l11_58: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["fährt diese Straßenbahn", "bu tramvay gidiyor mu"],
+    ["in Richtung Hauptbahnhof?", "ana gar yönüne?"]
+  ],
+  l11_59: [
+    ["Die Straßenbahn hält", "Tramvay duruyor"],
+    ["direkt vor unserer Sprachschule.", "tam dil okulumuzun önünde."]
+  ],
+  l11_60: [
+    ["In der Großstadt ist man", "Büyük şehirde gidilir"],
+    ["mit der U-Bahn oft am schnellsten.", "metroyla çoğu zaman en hızlı şekilde."]
+  ],
+  l11_61: [
+    ["Der Zug aus Hamburg", "Hamburg'dan gelen trenin"],
+    ["soll pünktlich um zehn Uhr ankommen.", "tam saat onda varması gerekiyor."]
+  ],
+  l11_62: [
+    ["Die Busfahrt zum Flughafen", "Havalimanına otobüs yolculuğu"],
+    ["kann im Stau eine Stunde dauern.", "trafik sıkışıklığında bir saat sürebilir."]
+  ],
+  l11_63: [
+    ["Am Alexanderplatz", "Alexanderplatz'da"],
+    ["müssen wir in die U-Bahn umsteigen.", "metroya aktarma yapmamız gerekiyor."]
+  ],
+  l11_64: [
+    ["Ich möchte bitte", "Lütfen istiyorum"],
+    ["eine Fahrkarte nach Bonn,", "Bonn'a bir bileti,"],
+    ["hin und zurück.", "gidiş-dönüş."]
+  ],
+  l11_65: [
+    ["Hoffentlich hat unser Zug", "Umarım trenimizin ... olur / olmaz"],
+    ["heute keine Verspätung.", "bugün gecikmesi olmaz."]
+  ],
+  l11_66: [
+    ["Entschuldigung,", "Affedersiniz,"],
+    ["wie lange dauert die Fahrt", "yolculuk ne kadar sürüyor"],
+    ["mit der Straßenbahn?", "tramvayla?"]
   ]
 };

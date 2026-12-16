@@ -630,6 +630,262 @@ export const lesson11 = {
         de: "Ich fahre am Nachmittag mit dem Bus zu meiner Tante.",
         tr: "Öğleden sonra otobüsle teyzeme/halama gidiyorum."
       }
+    },
+
+    // İsimler (Nomen) — Toplu Taşıma ve Yolculuk
+    {
+      id: "l11_48",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Tren / Demiryolu / Raylı sistem",
+      article: "die",
+      singular: "Bahn",
+      plural: "Bahnen",
+      example: {
+        de: "Ich fahre jeden Morgen mit der Bahn zur Arbeit.",
+        tr: "Her sabah işe trenle gidiyorum."
+      }
+    },
+    {
+      id: "l11_49",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Otobüs hattı",
+      article: "die",
+      singular: "Buslinie",
+      plural: "Buslinien",
+      note: "Birleşik isim: der Bus (otobüs) + die Linie (hat) → artikel son sözcükten (die) gelir.",
+      example: {
+        de: "Welche Buslinie fährt direkt bis zum Hauptbahnhof?",
+        tr: "Hangi otobüs hattı doğrudan ana gara kadar gidiyor?"
+      }
+    },
+    {
+      id: "l11_50",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Şoför / Sürücü (erkek)",
+      article: "der",
+      singular: "Fahrer",
+      plural: "Fahrer",
+      note: "Tekil ve çoğul biçimi aynıdır: der Fahrer → die Fahrer.",
+      example: {
+        de: "Der Fahrer öffnet an der Haltestelle beide Türen.",
+        tr: "Şoför (erkek) durakta her iki kapıyı açıyor."
+      }
+    },
+    {
+      id: "l11_51",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Şoför / Sürücü (kadın)",
+      article: "die",
+      singular: "Fahrerin",
+      plural: "Fahrerinnen",
+      note: "'-in → -innen' çoğul eki alır: die Fahrerin → die Fahrerinnen.",
+      example: {
+        de: "Die Fahrerin erklärt dem Touristen freundlich den Weg.",
+        tr: "Şoför (kadın) turiste nazikçe yolu tarif ediyor."
+      }
+    },
+    {
+      id: "l11_52",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Bilet (ulaşım bileti)",
+      article: "die",
+      singular: "Fahrkarte",
+      plural: "Fahrkarten",
+      note: "Birleşik isim: fahren (gitmek/sürmek) + die Karte (kart/bilet) → artikel son sözcükten (die) gelir.",
+      example: {
+        de: "Du musst vor der Fahrt am Automaten eine Fahrkarte kaufen.",
+        tr: "Yolculuktan önce otomattan bir bilet satın alman gerekiyor."
+      }
+    },
+    {
+      id: "l11_53",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Sefer tarifesi / Hareket saatleri",
+      article: "der",
+      singular: "Fahrplan",
+      plural: "Fahrpläne",
+      note: "Birleşik isim: fahren + der Plan → çoğulda ünlü değişimi olur: der Fahrplan → die Fahrpläne.",
+      example: {
+        de: "Laut dem Fahrplan kommt der nächste Bus in fünf Minuten.",
+        tr: "Sefer tarifesine göre bir sonraki otobüs beş dakika içinde geliyor."
+      }
+    },
+    {
+      id: "l11_54",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Yolculuk / Sürüş (araçla)",
+      article: "die",
+      singular: "Fahrt",
+      plural: "Fahrten",
+      example: {
+        de: "Die Fahrt von Köln nach Frankfurt dauert nur eine Stunde.",
+        tr: "Köln'den Frankfurt'a yolculuk yalnızca bir saat sürüyor."
+      }
+    },
+    {
+      id: "l11_55",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Hat (otobüs / metro / tramvay) / Çizgi",
+      article: "die",
+      singular: "Linie",
+      plural: "Linien",
+      example: {
+        de: "Nehmen Sie am besten die Linie 4 bis zum Rathaus.",
+        tr: "En iyisi belediye binasına kadar 4 numaralı hattı kullanın."
+      }
+    },
+    {
+      id: "l11_56",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Motosiklet",
+      article: "das",
+      singular: "Motorrad",
+      plural: "Motorräder",
+      note: "Birleşik isim: der Motor + das Rad (tekerlek) → artikel ve çoğul son sözcükten gelir: das Motorrad → die Motorräder.",
+      example: {
+        de: "Im Sommer fährt mein Onkel sehr gern mit seinem Motorrad.",
+        tr: "Yazın amcam/dayım motosikletiyle gezmeyi çok seviyor."
+      }
+    },
+    {
+      id: "l11_57",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Geriye kalan / Kalan kısım",
+      article: "der",
+      singular: "Rest",
+      plural: "Reste",
+      example: {
+        de: "Den Rest des Weges können wir bequem zu Fuß gehen.",
+        tr: "Yolun geriye kalan kısmını rahatça yürüyerek gidebiliriz."
+      }
+    },
+    {
+      id: "l11_58",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Yön / İstikamet",
+      article: "die",
+      singular: "Richtung",
+      plural: "Richtungen",
+      note: "'-ung' ile biten tüm isimlerin artikeli 'die'dir ve çoğulu '-ungen' olur.",
+      example: {
+        de: "Entschuldigung, fährt diese Straßenbahn in Richtung Hauptbahnhof?",
+        tr: "Affedersiniz, bu tramvay ana gar yönüne mi gidiyor?"
+      }
+    },
+    {
+      id: "l11_59",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Tramvay",
+      article: "die",
+      singular: "Straßenbahn",
+      plural: "Straßenbahnen",
+      note: "Birleşik isim: die Straße + die Bahn → artikel son sözcükten (die) gelir.",
+      example: {
+        de: "Die Straßenbahn hält direkt vor unserer Sprachschule.",
+        tr: "Tramvay tam dil okulumuzun önünde duruyor."
+      }
+    },
+    {
+      id: "l11_60",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Metro",
+      article: "die",
+      singular: "U-Bahn",
+      plural: "U-Bahnen",
+      note: "'Untergrundbahn' sözcüğünün kısaltmasıdır; 'U-' büyük harfle ve kısa çizgiyle yazılır.",
+      example: {
+        de: "In der Großstadt ist man mit der U-Bahn oft am schnellsten.",
+        tr: "Büyük şehirde metroyla çoğu zaman en hızlı şekilde gidilir."
+      }
+    },
+
+    // Fiiller (Verben) — Toplu Taşıma ve Yolculuk
+    {
+      id: "l11_61",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Varmak / Ulaşmak / Gelmek (hedefe)",
+      de: "an|kommen",
+      note: "Ayrılabilen (trennbar) fiil: kommt an · kam an · ist angekommen (Perfekt 'sein' ile yapılır). Yer belirtirken 'in + Dativ (-e / -de / -den)' veya 'am Bahnhof' kullanılır.",
+      example: {
+        de: "Der Zug aus Hamburg soll pünktlich um zehn Uhr ankommen.",
+        tr: "Hamburg'dan gelen trenin tam saat onda varması gerekiyor."
+      }
+    },
+    {
+      id: "l11_62",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Sürmek (zaman almak)",
+      de: "dauern",
+      note: "Düzenli fiil: dauert · dauerte · hat gedauert. Genellikle 3. tekil şahısta kullanılır: 'Wie lange dauert die Fahrt?'",
+      example: {
+        de: "Die Busfahrt zum Flughafen kann im Stau eine Stunde dauern.",
+        tr: "Havalimanına otobüs yolculuğu trafik sıkışıklığında bir saat sürebilir."
+      }
+    },
+    {
+      id: "l11_63",
+      category: "verb",
+      lesson: "Ders 11",
+      tr: "Aktarma yapmak (araç değiştirmek)",
+      de: "um|steigen",
+      note: "Ayrılabilen (trennbar) fiil: steigt um · stieg um · ist umgestiegen (Perfekt 'sein' ile yapılır). Örnek: 'Am Hauptbahnhof müssen Sie umsteigen.'",
+      example: {
+        de: "Am Alexanderplatz müssen wir in die U-Bahn umsteigen.",
+        tr: "Alexanderplatz'da metroya aktarma yapmamız gerekiyor."
+      }
+    },
+
+    // İfadeler, Zarflar ve Soru Kalıpları — Ulaşım
+    {
+      id: "l11_64",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Gidiş-geliş / Gidiş dönüş",
+      de: "hin und zurück",
+      note: "Bilet alırken sık kullanılan sabit kalıp: 'Einmal Berlin, hin und zurück, bitte.' (Lütfen bir Berlin gidiş-dönüş.)",
+      example: {
+        de: "Ich möchte bitte eine Fahrkarte nach Bonn, hin und zurück.",
+        tr: "Lütfen Bonn'a bir gidiş-dönüş bileti istiyorum."
+      }
+    },
+    {
+      id: "l11_65",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Umarım / İnşallah",
+      de: "hoffentlich",
+      note: "Zarf olduğu için cümle başına gelirse fiil hemen arkasından (2. pozisyonda) gelir: 'Hoffentlich kommt der Bus pünktlich.'",
+      example: {
+        de: "Hoffentlich hat unser Zug heute keine Verspätung.",
+        tr: "Umarım bugün trenimizin gecikmesi olmaz."
+      }
+    },
+    {
+      id: "l11_66",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Ne kadar süre / Ne zamandır",
+      de: "wie lange",
+      note: "Süre sormak için kullanılır: 'Wie lange dauert die Fahrt?' (Yolculuk ne kadar sürüyor?) · 'Wie lange wohnen Sie schon hier?' (Ne zamandır burada oturuyorsunuz?).",
+      example: {
+        de: "Entschuldigung, wie lange dauert die Fahrt mit der Straßenbahn?",
+        tr: "Affedersiniz, tramvayla yolculuk ne kadar sürüyor?"
+      }
     }
   ]
 };
