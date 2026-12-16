@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v184";
+const CACHE_VERSION = "deutschkarte-v185";
 
 const PRECACHE_URLS = [
   "./",

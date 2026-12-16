@@ -886,6 +886,251 @@ export const lesson11 = {
         de: "Entschuldigung, wie lange dauert die Fahrt mit der Straßenbahn?",
         tr: "Affedersiniz, tramvayla yolculuk ne kadar sürüyor?"
       }
+    },
+
+    // İsimler (Nomen) — Ofis, Yazışma ve Trafik
+    {
+      id: "l11_67",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Ekran / Monitör",
+      article: "der",
+      singular: "Bildschirm",
+      plural: "Bildschirme",
+      note: "Birleşik isim: das Bild (görüntü) + der Schirm (siper/ekran) → artikel son sözcükten (der) gelir.",
+      example: {
+        de: "Der große Bildschirm steht direkt auf meinem Schreibtisch.",
+        tr: "Büyük ekran tam çalışma masamın üzerinde duruyor."
+      }
+    },
+    {
+      id: "l11_68",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Mektup",
+      article: "der",
+      singular: "Brief",
+      plural: "Briefe",
+      example: {
+        de: "Ich muss heute noch einen wichtigen Brief zur Post bringen.",
+        tr: "Bugün hâlâ postaneye önemli bir mektup götürmem gerekiyor."
+      }
+    },
+    {
+      id: "l11_69",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Yazıcı",
+      article: "der",
+      singular: "Drucker",
+      plural: "Drucker",
+      note: "Tekil ve çoğul biçimi aynıdır: der Drucker → die Drucker.",
+      example: {
+        de: "Unser Drucker im Büro hat leider kein Papier mehr.",
+        tr: "Ofisteki yazıcımızın ne yazık ki artık kâğıdı kalmadı."
+      }
+    },
+    {
+      id: "l11_70",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Dosya / Telli dosya",
+      article: "der",
+      singular: "Hefter",
+      plural: "Hefter",
+      note: "Tekil ve çoğul biçimi aynıdır: der Hefter → die Hefter.",
+      example: {
+        de: "Alle wichtigen Unterlagen liegen ordentlich in diesem blauen Hefter.",
+        tr: "Tüm önemli belgeler düzenli bir şekilde bu mavi dosyanın içinde duruyor."
+      }
+    },
+    {
+      id: "l11_71",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Delik",
+      article: "das",
+      singular: "Loch",
+      plural: "Löcher",
+      note: "Çoğulda ünlü değişimi ve '-er' eki alır: das Loch → die Löcher.",
+      example: {
+        de: "Mein alter Pullover hat leider ein kleines Loch am Ärmel.",
+        tr: "Eski kazağımın ne yazık ki kolunda küçük bir delik var."
+      }
+    },
+    {
+      id: "l11_72",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Delgeç",
+      article: "der",
+      singular: "Locher",
+      plural: "Locher",
+      note: "Tekil ve çoğul biçimi aynıdır: der Locher → die Locher.",
+      example: {
+        de: "Kannst du mir bitte kurz den Locher geben?",
+        tr: "Bana lütfen kısaca delgeci verebilir misin?"
+      }
+    },
+    {
+      id: "l11_73",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Fare (bilgisayar faresi / hayvan)",
+      article: "die",
+      singular: "Maus",
+      plural: "Mäuse",
+      note: "Çoğulda ünlü değişimi olur: die Maus → die Mäuse.",
+      example: {
+        de: "Die Maus von meinem Computer funktioniert heute nicht richtig.",
+        tr: "Bilgisayarımın faresi bugün düzgün çalışmıyor."
+      }
+    },
+    {
+      id: "l11_74",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Yapışkanlı not kâğıdı",
+      article: "das",
+      singular: "Post-it",
+      plural: "Post-its",
+      note: "Yabancı kökenli marka adı olduğu için çoğulda '-s' alır: das Post-it → die Post-its.",
+      example: {
+        de: "Ich schreibe deine Telefonnummer schnell auf ein gelbes Post-it.",
+        tr: "Telefon numaranı hızlıca sarı bir yapışkanlı not kâğıdına yazıyorum."
+      }
+    },
+    {
+      id: "l11_75",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Kaşe / Damga / Mühür",
+      article: "der",
+      singular: "Stempel",
+      plural: "Stempel",
+      note: "Tekil ve çoğul biçimi aynıdır: der Stempel → die Stempel.",
+      example: {
+        de: "Für dieses Formular brauchen wir noch einen offiziellen Stempel.",
+        tr: "Bu form için hâlâ resmî bir kaşeye ihtiyacımız var."
+      }
+    },
+    {
+      id: "l11_76",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Zımba / Zımba makinesi",
+      article: "der",
+      singular: "Tacker",
+      plural: "Tacker",
+      note: "Tekil ve çoğul biçimi aynıdır: der Tacker → die Tacker.",
+      example: {
+        de: "Der Tacker liegt rechts neben dem Bildschirm.",
+        tr: "Zımba ekranın hemen sağ yanında duruyor."
+      }
+    },
+    {
+      id: "l11_77",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Klavye",
+      article: "die",
+      singular: "Tastatur",
+      plural: "Tastaturen",
+      example: {
+        de: "Mit einer neuen Tastatur kann ich viel schneller schreiben.",
+        tr: "Yeni bir klavyeyle çok daha hızlı yazabiliyorum."
+      }
+    },
+    {
+      id: "l11_78",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Turizm danışma bürosu",
+      article: "die",
+      singular: "Touristeninformation",
+      plural: "Touristeninformationen",
+      note: "'-ion' ile biten tüm isimlerin artikeli 'die'dir ve çoğulu '-ionen' olur.",
+      example: {
+        de: "In der Touristeninformation bekommen Sie einen kostenlosen Stadtplan.",
+        tr: "Turizm danışma bürosunda ücretsiz bir şehir haritası alabilirsiniz."
+      }
+    },
+    {
+      id: "l11_79",
+      category: "noun",
+      lesson: "Ders 11",
+      tr: "Trafik",
+      article: "der",
+      singular: "Verkehr",
+      plural: "",
+      onlySingular: true,
+      note: "Yalnızca tekil kullanılır (nur Singular): der Verkehr.",
+      example: {
+        de: "Am Montagmorgen ist der Verkehr im Stadtzentrum sehr stark.",
+        tr: "Pazartesi sabahı şehir merkezinde trafik çok yoğun oluyor."
+      }
+    },
+
+    // İfadeler, Zarflar ve Sıfatlar
+    {
+      id: "l11_80",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Bu olamaz.",
+      de: "Das kann nicht sein.",
+      example: {
+        de: "Mein Koffer ist weg? Das kann nicht sein!",
+        tr: "Valizim kayıp mı? Bu olamaz!"
+      }
+    },
+    {
+      id: "l11_81",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Sonunda / Nihayet",
+      de: "endlich",
+      example: {
+        de: "Nach einer langen Fahrt sind wir endlich in München angekommen.",
+        tr: "Uzun bir yolculuktan sonra sonunda Münih'e vardık."
+      }
+    },
+    {
+      id: "l11_82",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Gitmem lazım. / Kalkmam gerek.",
+      de: "Ich muss los.",
+      note: "Günlük konuşmada 'Ich muss jetzt losgehen / losfahren' anlamında sık kullanılan kısa kalıptır.",
+      example: {
+        de: "Es ist schon halb acht, ich muss los!",
+        tr: "Saat yedi buçuk oldu bile, gitmem lazım!"
+      }
+    },
+    {
+      id: "l11_83",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Sevgili ... (mektup / e-posta hitabı)",
+      de: "Lieber / Liebe ...",
+      alt: ["Lieber ...", "Liebe ...", "Lieber/Liebe ..."],
+      hint: "Mektup ve e-postalarda samimi hitap",
+      note: "Erkekler için 'Lieber Paul,', kadınlar için 'Liebe Anna,', birden fazla kişi için 'Liebe Freunde,' kullanılır. Virgülden sonraki cümle küçük harfle başlar.",
+      example: {
+        de: "Lieber Max, vielen Dank für deinen netten Brief!",
+        tr: "Sevgili Max, hoş mektubun için çok teşekkürler!"
+      }
+    },
+    {
+      id: "l11_84",
+      category: "phrase",
+      lesson: "Ders 11",
+      tr: "Korkunç / Berbat",
+      de: "schrecklich",
+      note: "Karşılaştırma biçimleri: schrecklich · schrecklicher · am schrecklichsten.",
+      example: {
+        de: "Der Stau auf der Autobahn war heute Morgen wirklich schrecklich.",
+        tr: "Otobandaki trafik sıkışıklığı bu sabah gerçekten korkunçtu."
+      }
     }
   ]
 };

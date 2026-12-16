@@ -4536,5 +4536,77 @@ export const EXAMPLE_CHUNKS = {
     ["Entschuldigung,", "Affedersiniz,"],
     ["wie lange dauert die Fahrt", "yolculuk ne kadar sürüyor"],
     ["mit der Straßenbahn?", "tramvayla?"]
+  ],
+  l11_67: [
+    ["Der große Bildschirm steht", "Büyük ekran duruyor"],
+    ["direkt auf meinem Schreibtisch.", "tam çalışma masamın üzerinde."]
+  ],
+  l11_68: [
+    ["Ich muss heute noch", "Bugün hâlâ zorundayım"],
+    ["einen wichtigen Brief zur Post bringen.", "postaneye önemli bir mektup götürmek."]
+  ],
+  l11_69: [
+    ["Unser Drucker im Büro", "Ofisteki yazıcımızın"],
+    ["hat leider kein Papier mehr.", "ne yazık ki artık kâğıdı kalmadı."]
+  ],
+  l11_70: [
+    ["Alle wichtigen Unterlagen liegen", "Tüm önemli belgeler duruyor"],
+    ["ordentlich in diesem blauen Hefter.", "düzenli bir şekilde bu mavi dosyanın içinde."]
+  ],
+  l11_71: [
+    ["Mein alter Pullover hat", "Eski kazağımın var"],
+    ["leider ein kleines Loch am Ärmel.", "ne yazık ki kolunda küçük bir delik."]
+  ],
+  l11_72: [
+    ["Kannst du mir bitte", "Bana lütfen ...bilir misin"],
+    ["kurz den Locher geben?", "kısaca delgeci vermek?"]
+  ],
+  l11_73: [
+    ["Die Maus von meinem Computer", "Bilgisayarımın faresi"],
+    ["funktioniert heute nicht richtig.", "bugün düzgün çalışmıyor."]
+  ],
+  l11_74: [
+    ["Ich schreibe deine Telefonnummer", "Telefon numaranı yazıyorum"],
+    ["schnell auf ein gelbes Post-it.", "hızlıca sarı bir yapışkanlı not kâğıdına."]
+  ],
+  l11_75: [
+    ["Für dieses Formular brauchen wir", "Bu form için ihtiyacımız var"],
+    ["noch einen offiziellen Stempel.", "hâlâ resmî bir kaşeye."]
+  ],
+  l11_76: [
+    ["Der Tacker liegt", "Zımba duruyor"],
+    ["rechts neben dem Bildschirm.", "ekranın hemen sağ yanında."]
+  ],
+  l11_77: [
+    ["Mit einer neuen Tastatur", "Yeni bir klavyeyle"],
+    ["kann ich viel schneller schreiben.", "çok daha hızlı yazabiliyorum."]
+  ],
+  l11_78: [
+    ["In der Touristeninformation bekommen Sie", "Turizm danışma bürosunda alabilirsiniz"],
+    ["einen kostenlosen Stadtplan.", "ücretsiz bir şehir haritası."]
+  ],
+  l11_79: [
+    ["Am Montagmorgen ist der Verkehr", "Pazartesi sabahı trafik oluyor"],
+    ["im Stadtzentrum sehr stark.", "şehir merkezinde çok yoğun."]
+  ],
+  l11_80: [
+    ["Mein Koffer ist weg?", "Valizim kayıp mı?"],
+    ["Das kann nicht sein!", "Bu olamaz!"]
+  ],
+  l11_81: [
+    ["Nach einer langen Fahrt", "Uzun bir yolculuktan sonra"],
+    ["sind wir endlich in München angekommen.", "sonunda Münih'e vardık."]
+  ],
+  l11_82: [
+    ["Es ist schon halb acht,", "Saat yedi buçuk oldu bile,"],
+    ["ich muss los!", "gitmem lazım!"]
+  ],
+  l11_83: [
+    ["Lieber Max,", "Sevgili Max,"],
+    ["vielen Dank für deinen netten Brief!", "hoş mektubun için çok teşekkürler!"]
+  ],
+  l11_84: [
+    ["Der Stau auf der Autobahn", "Otobandaki trafik sıkışıklığı"],
+    ["war heute Morgen wirklich schrecklich.", "bu sabah gerçekten korkunçtu."]
   ]
 };
