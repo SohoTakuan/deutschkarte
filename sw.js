@@ -1,4 +1,5 @@
-const CACHE_VERSION = "deutschkarte-v188";
+const CACHE_VERSION = "deutschkarte-v189";
+const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 
 const PRECACHE_URLS = [
@@ -69,7 +70,7 @@ async function trimCacheLimit(cache, maxEntries) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) =>
-      Promise.allSettled(
+      Promise.all(
         PRECACHE_URLS.map((url) =>
           cache.add(new Request(url, { cache: "reload" }))
         )
@@ -86,15 +87,17 @@ self.addEventListener("message", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_VERSION)
-          .map((key) => caches.delete(key))
-      )
-    )
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_VERSION && key !== FONT_CACHE_VERSION)
+            .map((key) => caches.delete(key))
+        )
+      ),
+      self.clients.claim()
+    ])
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -108,19 +111,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Runtime cache for Google Fonts (stale-while-revalidate with entry cap)
+  // Runtime cache for Google Fonts (isolated from app precache)
   if (
     url.origin === "https://fonts.googleapis.com" ||
     url.origin === "https://fonts.gstatic.com"
   ) {
     event.respondWith(
-      caches.open(CACHE_VERSION).then(async (cache) => {
+      caches.open(FONT_CACHE_VERSION).then(async (cache) => {
         const cached = await cache.match(request);
         const networkPromise = fetch(request)
           .then(async (response) => {
             if (response && response.ok && !response.redirected) {
               await cache.put(request, response.clone());
-              await trimCacheLimit(cache, FONT_CACHE_LIMIT + PRECACHE_URLS.length);
+              await trimCacheLimit(cache, FONT_CACHE_LIMIT);
             }
             return response;
           })

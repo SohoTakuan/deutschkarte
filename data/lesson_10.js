@@ -1380,7 +1380,7 @@ export const lesson10 = {
       lesson: "Ders 10",
       tr: "Önünde (yer edatı)",
       de: "vor",
-      hint: "Bir yerin veya nesnenin ön tarafını bildiren üç harfli yer edatı",
+      hint: "Bir yerin veya nesnenin ön tarafını bildiren yer edatı",
       note: "Yer anlamında ('Wo?') Dativ (-e / -de / -den) alır: vor der Tür (kapının önünde). Zıt anlamlısı: hinter (arkasında).",
       example: {
         de: "Viele Kollegen warten schon vor der Tür.",

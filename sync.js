@@ -184,10 +184,12 @@ function pickSharedSnapshot(state) {
       ? state.settings.speechEngine
       : "browser",
     autoSpeak: Boolean(state.settings?.autoSpeak),
+    keepAiOpen: Boolean(state.settings?.keepAiOpen),
     progress: state.progress,
     daily: {
       date: state.daily?.date || "",
       count: toNonNegativeInt(state.daily?.count),
+      newCount: toNonNegativeInt(state.daily?.newCount),
       streakDays: toNonNegativeInt(state.daily?.streakDays),
       lastCompletedDate: state.daily?.lastCompletedDate || null
     },
@@ -455,6 +457,10 @@ export function mergeStates(
   const mergedDaily = {
     date: localDaily.date,
     count: Math.max(localDaily.count, remoteDaily.count),
+    newCount: Math.max(
+      toNonNegativeInt(localDaily.newCount),
+      toNonNegativeInt(remoteDaily.newCount)
+    ),
     streakDays: Math.max(localDaily.streakDays, remoteDaily.streakDays),
     lastCompletedDate: latestCompleted || null
   };
@@ -720,7 +726,8 @@ function buildRemotePayload(state) {
       speechEngine: VALID_SPEECH_ENGINES.includes(state.settings?.speechEngine)
         ? state.settings.speechEngine
         : "browser",
-      autoSpeak: Boolean(state.settings.autoSpeak)
+      autoSpeak: Boolean(state.settings.autoSpeak),
+      keepAiOpen: Boolean(state.settings.keepAiOpen)
     },
     progress: state.progress,
     daily: state.daily,

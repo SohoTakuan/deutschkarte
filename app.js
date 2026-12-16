@@ -1515,10 +1515,17 @@ function pickNextWord(pool) {
         ? fallbackPool
         : roundPool;
   const isDueMode = appState.settings.mode === "due";
+  const seenInPool = weightedList.some((w) => appState.cards[w.id]?.seen > 0);
   const dailyNewReached =
     appState.settings.lesson === "all" &&
     normalizeDailyState(appState.daily).newCount >= DAILY_NEW_SOFT_CAP &&
-    weightedList.some((w) => appState.cards[w.id]?.seen > 0);
+    seenInPool;
+  const unseenInPoolCount = dailyNewReached
+    ? weightedList.filter((w) => !appState.cards[w.id]?.seen).length
+    : 0;
+  const cappedUnseenWeight = dailyNewReached
+    ? Math.min(0.2, 2 / Math.max(1, unseenInPoolCount))
+    : 5.5;
 
   const weights = weightedList.map((word) => {
     const card = appState.cards[word.id];
@@ -1535,7 +1542,7 @@ function pickNextWord(pool) {
       return Math.min(10, (5 + Math.min(2, mistake.misses * 0.5)) * debtBoost);
     }
     if (!card || !card.seen) {
-      return dailyNewReached ? 0.2 : 5.5;
+      return cappedUnseenWeight;
     }
     if (isCardDue(card, now)) {
       return Math.min(9, 4.5 * debtBoost);
@@ -4187,9 +4194,13 @@ async function openDictExamplePopover(triggerEl, word) {
 
   pop.appendChild(headEl);
 
-  const chunksMap = await loadExampleChunks();
-  if (activeDictPopoverTrigger !== triggerEl) return;
-  appendChunkTiles(pop, chunksMap[word.id]);
+  try {
+    const chunksMap = await loadExampleChunks();
+    if (activeDictPopoverTrigger !== triggerEl) return;
+    appendChunkTiles(pop, chunksMap[word.id]);
+  } catch {
+    if (activeDictPopoverTrigger !== triggerEl) return;
+  }
 
   pop.hidden = false;
   positionDictExamplePopover(triggerEl);
@@ -4219,8 +4230,14 @@ function openClozeMeaningPopover(triggerEl, word) {
 }
 
 async function openFeedbackChunksPopover(triggerEl, word) {
-  const chunksMap = await loadExampleChunks();
-  const chunks = chunksMap[word?.id];
+  let chunksMap;
+  try {
+    chunksMap = await loadExampleChunks();
+  } catch {
+    closeDictExamplePopover();
+    return;
+  }
+  const chunks = chunksMap?.[word?.id];
   if (!Array.isArray(chunks) || chunks.length === 0) return;
   const pop = preparePopoverTrigger(triggerEl);
   if (!pop) return;
@@ -4519,13 +4536,15 @@ function renderActivityHeatmap() {
 
   const fragment = document.createDocumentFragment();
   entries.forEach((entry, idx) => {
-    const cell = document.createElement("span");
     if (entry.isFuture) {
+      const cell = document.createElement("span");
       cell.className = "heatmap-cell is-future";
       cell.setAttribute("aria-hidden", "true");
       fragment.appendChild(cell);
       return;
     }
+    const cell = document.createElement("button");
+    cell.type = "button";
 
     let level = "0";
     if (entry.count >= level3Min) {
@@ -4546,7 +4565,6 @@ function renderActivityHeatmap() {
     cell.dataset.tooltip = tooltipText;
     cell.dataset.col = colIdx <= 1 ? "left" : colIdx >= 5 ? "right" : "mid";
     cell.setAttribute("aria-label", tooltipText);
-    cell.setAttribute("tabindex", "0");
     cell.addEventListener("click", () => {
       if (els.heatmapStatus) {
         els.heatmapStatus.textContent = tooltipText;
@@ -4793,6 +4811,10 @@ function refreshBackupModal() {
             els.backupDialog?.close();
             runtime.dictLesson = lessonItem.title;
             dictLessonSelectCtrl?.setValue(lessonItem.title);
+            if (runtime.dictSearchTimer) {
+              window.clearTimeout(runtime.dictSearchTimer);
+              runtime.dictSearchTimer = null;
+            }
             runtime.dictFilter = "unlearned";
             runtime.dictQuery = "";
             runtime.dictVisibleLimit = DICT_PAGE_SIZE;
@@ -5020,6 +5042,7 @@ function exportBackupJson() {
     },
     progress: appState.progress,
     daily: appState.daily,
+    dailyDue: appState.dailyDue,
     dailyHistory: sanitizeDailyHistory(appState.dailyHistory),
     cards: appState.cards,
     mistakes: appState.mistakes,
@@ -6362,6 +6385,10 @@ function bindEvents() {
   }
 
   els.dictClearFilters?.addEventListener("click", () => {
+    if (runtime.dictSearchTimer) {
+      window.clearTimeout(runtime.dictSearchTimer);
+      runtime.dictSearchTimer = null;
+    }
     runtime.dictFilter = "all";
     runtime.dictLesson = "all";
     runtime.dictQuery = "";
@@ -6869,7 +6896,7 @@ function bindArrowTabNavigation(containerSelector, buttonSelector) {
 }
 
 function registerServiceWorker() {
-  bindArrowTabNavigation(".primary-nav", ".nav-btn");
+  bindArrowTabNavigation(".primary-nav", ".nav-tab");
   bindArrowTabNavigation(".grammar-subnav", ".grammar-sub-btn");
   bindArrowTabNavigation(".modal-tabs", ".modal-tab-btn");
 
