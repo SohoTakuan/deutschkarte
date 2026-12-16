@@ -89,9 +89,9 @@ export function loadSyncConfig() {
         return localCfg;
       }
     }
-    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: false };
+    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: true };
   } catch {
-    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: false };
+    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: true };
   }
 }
 
@@ -685,6 +685,7 @@ export async function fetchSyncGistContent(token, gistId) {
         credentials: "omit",
         cache: "no-store",
         referrerPolicy: "no-referrer",
+        redirect: "error",
         signal: rawController.signal
       });
     } catch {

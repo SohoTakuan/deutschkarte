@@ -1115,6 +1115,18 @@ export const GRAMMAR_NOTES = [
           "arbeiten → [[gearbeitet]]"
         ],
         [
+          "Güçlü / düzensiz fiil (ge- … -en)",
+          "haben / sein",
+          "Er [[hat]] einen Brief [[geschrieben]].",
+          "sehen → [[gesehen]], sprechen → [[gesprochen]]"
+        ],
+        [
+          "Karma (Mischverb: ge- … -t + kök)",
+          "haben",
+          "Sie [[hat]] Blumen [[gebracht]].",
+          "bringen → [[gebracht]], wissen → [[gewusst]]"
+        ],
+        [
           "-ieren ile bitenler (ge- yok)",
           "haben",
           "Er [[hat]] Informatik [[studiert]].",

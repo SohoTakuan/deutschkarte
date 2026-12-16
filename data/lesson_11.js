@@ -92,7 +92,7 @@ export const lesson11 = {
       article: "der",
       singular: "Platz",
       plural: "Plätze",
-      note: "'Boş yer / alan' anlamında yalnızca tekil kullanılır (nur Singular).",
+      note: "'Boş yer / alan' anlamında kullanılırken yalnızca tekil biçimi geçerlidir.",
       example: {
         de: "Wir treffen uns heute Nachmittag auf dem großen Platz vor dem Rathaus.",
         tr: "Bugün öğleden sonra belediye binasının önündeki büyük meydanda buluşuyoruz."

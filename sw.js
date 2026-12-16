@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v189";
+const CACHE_VERSION = "deutschkarte-v190";
 const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   "./boot-guard.js",
   "./custom-select.js",
   "./tts-cache.js",
+  "./tts-engine.js",
   "./state-utils.js",
   "./app.js",
   "./ai-tutor.js",
@@ -71,9 +72,14 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) =>
       Promise.all(
-        PRECACHE_URLS.map((url) =>
-          cache.add(new Request(url, { cache: "reload" }))
-        )
+        PRECACHE_URLS.map(async (url) => {
+          const req = new Request(url, { cache: "reload" });
+          const resp = await fetch(req);
+          if (!isValidAssetResponse(req, new URL(req.url), resp)) {
+            throw new Error(`Invalid precache asset: ${url}`);
+          }
+          await cache.put(req, resp);
+        })
       )
     )
   );

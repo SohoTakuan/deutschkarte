@@ -21,8 +21,10 @@ import {
 import {
   clampTimestamp,
   DATE_KEY_PATTERN,
+  getLocalDateKeyOffset,
   sanitizeCards,
   sanitizeConjMistakes,
+  sanitizeDailyDue,
   sanitizeDailyHistory,
   sanitizeDebt,
   sanitizeMasteryStreak,
@@ -42,6 +44,7 @@ import {
   initAiTutor,
   synthesizeGermanSpeech
 } from "./ai-tutor.js";
+import { createTtsEngine, isSpeechSupported } from "./tts-engine.js";
 import { createCustomSelect } from "./custom-select.js";
 
 const STORAGE_KEY = "deutschkarte_state_v1";
@@ -98,9 +101,42 @@ const WORD_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]));
 const WORD_ID_SET = new Set(WORD_BY_ID.keys());
 const NOTE_ID_SET = new Set(GRAMMAR_NOTES.map((note) => note.id));
 const CONJ_PAIR_KEY_SET = new Set(
-  CONJUGATION_VERBS.flatMap((v) => PRONOUN_SLOTS.map((s) => `${v.id}:${s.key}`))
+  CONJUGATION_VERBS.flatMap((v) =>
+    PRONOUN_SLOTS.flatMap((s) => [`${v.id}:${s.key}`, `${v.id}:perfekt:${s.key}`])
+  )
 );
-const VOCAB_SINGLE_WORDS = new Set();
+const EXTRA_A1_CONJUGATED_FORMS = [
+  "bin", "bist", "ist", "sind", "seid",
+  "war", "warst", "waren", "wart",
+  "habe", "hast", "hat", "haben", "habt",
+  "hatte", "hattest", "hatten", "hattet",
+  "kann", "kannst", "können", "könnt",
+  "muss", "musst", "müssen", "müsst",
+  "will", "willst", "wollen", "wollt",
+  "darf", "darfst", "dürfen", "dürft",
+  "soll", "sollst", "sollen", "sollt",
+  "mag", "magst", "mögen", "mögt",
+  "weiß", "weißt", "wissen", "wisst",
+  "isst", "esst", "liest", "lest",
+  "fährt", "fahrt", "nimmst", "nimmt",
+  "gibst", "gibt", "siehst", "sieht",
+  "spricht", "hilfst", "hilft",
+  "schläft", "wäscht"
+];
+const VOCAB_SINGLE_WORDS = new Set(EXTRA_A1_CONJUGATED_FORMS);
+for (const v of CONJUGATION_VERBS) {
+  for (const f of Object.values(v.forms || {})) {
+    const clean = String(f || "").trim().toLowerCase();
+    if (clean && !clean.includes(" ")) {
+      VOCAB_SINGLE_WORDS.add(clean);
+    }
+  }
+  const perfThird = String(v.principalParts || "").split("·")[2] || "";
+  const perfMatch = /^(?:hat|ist)\s+([^\s]+)$/i.exec(perfThird.trim());
+  if (perfMatch?.[1]) {
+    VOCAB_SINGLE_WORDS.add(perfMatch[1].toLowerCase());
+  }
+}
 for (const w of ALL_WORDS) {
   const forms =
     w.category === "noun"
@@ -143,9 +179,7 @@ function getLocalDateKey(date = new Date()) {
 }
 
 function getOffsetDateKey(daysAgo = 0) {
-  const now = new Date();
-  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
-  return getLocalDateKey(target);
+  return getLocalDateKeyOffset(daysAgo);
 }
 
 function getStartOfLocalDay(timestamp = Date.now()) {
@@ -214,14 +248,7 @@ function normalizeDailyState(rawDaily) {
 }
 
 function normalizeDailyDueState(raw) {
-  const today = getLocalDateKey();
-  if (!raw || typeof raw !== "object" || raw.date !== today) {
-    return { date: today, answered: 0, correct: 0, mastered: 0 };
-  }
-  const answered = toNonNegativeInt(raw.answered);
-  const correct = Math.min(answered, toNonNegativeInt(raw.correct));
-  const mastered = Math.min(correct, toNonNegativeInt(raw.mastered));
-  return { date: today, answered, correct, mastered };
+  return sanitizeDailyDue(raw, getLocalDateKey());
 }
 
 function createDefaultState() {
@@ -439,6 +466,7 @@ const runtime = {
   grammarInitialized: false,
   grammarNotesRendered: false,
   conjGroup: "all",
+  conjTense: "praesens",
   conjMode: "choice",
   conjCurrent: null,
   conjLastPairKey: "",
@@ -463,6 +491,7 @@ const els = {
   grammarGroupChips: Array.from(
     document.querySelectorAll("#grammar-group-filters .filter-chip[data-group]")
   ),
+  conjTenseBtns: Array.from(document.querySelectorAll(".conj-tense-btn")),
   conjModeBtns: Array.from(document.querySelectorAll(".conj-mode-btn")),
   conjCard: document.getElementById("conj-card"),
   conjGroupLabel: document.getElementById("conj-group-label"),
@@ -668,205 +697,24 @@ const els = {
 
 /* Speech Synthesis (Smart Browser Voice + Cached Gemini Natural TTS) */
 
-let cachedGermanVoice = null;
-let sharedAudioCtx = null;
-let activeAudioSource = null;
-let speechRequestId = 0;
-let lastTtsNoticeAt = 0;
-
-function isSpeechSupported() {
-  return (
-    "speechSynthesis" in window &&
-    typeof window.SpeechSynthesisUtterance === "function"
-  );
-}
+const ttsEngine = createTtsEngine({
+  getSpeechEngine: () => appState?.settings?.speechEngine,
+  hasGeminiKey: hasConfiguredGeminiKey,
+  synthesizeGermanSpeech,
+  onNotice: announce,
+  onStatusChange: updateTtsEngineNote
+});
 
 function isAnySpeechAvailable() {
-  return (
-    isSpeechSupported() ||
-    (appState?.settings?.speechEngine === "gemini" && hasConfiguredGeminiKey())
-  );
-}
-
-function scoreGermanVoice(voice) {
-  const lang = String(voice.lang || "").toLowerCase();
-  if (!lang.startsWith("de")) {
-    return -1;
-  }
-  const name = String(voice.name || "");
-  let score = lang === "de-de" ? 50 : 20;
-  if (/(natural|neural)/i.test(name)) {
-    score += 40;
-  }
-  if (/(online|enhanced|premium)/i.test(name)) {
-    score += 25;
-  }
-  if (/google deutsch/i.test(name)) {
-    score += 20;
-  }
-  if (/(hedda|stefan)/i.test(name) && !/(natural|online)/i.test(name)) {
-    score -= 10;
-  }
-  return score;
-}
-
-function resolveGermanVoice() {
-  if (!isSpeechSupported()) {
-    return null;
-  }
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices || voices.length === 0) {
-    return null;
-  }
-  let best = null;
-  let bestScore = -1;
-  for (const voice of voices) {
-    const score = scoreGermanVoice(voice);
-    if (score > bestScore) {
-      bestScore = score;
-      best = voice;
-    }
-  }
-  cachedGermanVoice = best;
-  return cachedGermanVoice;
-}
-
-function getAudioContext() {
-  if (sharedAudioCtx) {
-    return sharedAudioCtx;
-  }
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (typeof AudioCtx !== "function") {
-    return null;
-  }
-  sharedAudioCtx = new AudioCtx();
-  return sharedAudioCtx;
+  return ttsEngine.isAnySpeechAvailable();
 }
 
 function stopCurrentAudio() {
-  if (activeAudioSource) {
-    try {
-      activeAudioSource.stop();
-    } catch {
-      // Ignore already-stopped source
-    }
-    activeAudioSource = null;
-  }
-  if (isSpeechSupported()) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // Ignore cancel errors
-    }
-  }
+  ttsEngine.stopCurrentAudio();
 }
 
-async function playSynthesizedAudio({ bytes, sampleRate, mimeType }) {
-  const ctx = getAudioContext();
-  if (!ctx || !bytes || bytes.length === 0) {
-    throw new Error("AudioContext unavailable");
-  }
-  if (ctx.state === "suspended") {
-    await ctx.resume();
-  }
-
-  let audioBuffer;
-  if (/audio\/(l16|pcm)/i.test(mimeType)) {
-    const sampleCount = Math.floor(bytes.byteLength / 2);
-    audioBuffer = ctx.createBuffer(1, sampleCount, sampleRate || 24000);
-    const channelData = audioBuffer.getChannelData(0);
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    for (let i = 0; i < sampleCount; i += 1) {
-      channelData[i] = view.getInt16(i * 2, true) / 32768;
-    }
-  } else {
-    const copy = bytes.buffer.slice(
-      bytes.byteOffset,
-      bytes.byteOffset + bytes.byteLength
-    );
-    audioBuffer = await ctx.decodeAudioData(copy);
-  }
-
-  const source = ctx.createBufferSource();
-  source.buffer = audioBuffer;
-  source.connect(ctx.destination);
-  activeAudioSource = source;
-  source.onended = () => {
-    if (activeAudioSource === source) {
-      activeAudioSource = null;
-    }
-  };
-  source.start(0);
-}
-
-function speakWithBrowserVoice(text) {
-  if (!isSpeechSupported() || !text) {
-    return;
-  }
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new window.SpeechSynthesisUtterance(text);
-    utterance.lang = "de-DE";
-    utterance.rate = 0.94;
-    const voice = cachedGermanVoice || resolveGermanVoice();
-    if (voice) {
-      utterance.voice = voice;
-    }
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    // Ignore speech synthesis errors on restricted browsers
-  }
-}
-
-async function speakGerman(text, triggerBtn = null) {
-  if (!text) {
-    return;
-  }
-  speechRequestId += 1;
-  const myReqId = speechRequestId;
-  stopCurrentAudio();
-
-  if (appState?.settings?.speechEngine === "gemini") {
-    if (triggerBtn) {
-      triggerBtn.classList.add("is-loading");
-    }
-    try {
-      const audio = await synthesizeGermanSpeech(text);
-      if (myReqId !== speechRequestId) {
-        return;
-      }
-      if (audio) {
-        await playSynthesizedAudio(audio);
-        updateTtsEngineNote();
-        return;
-      }
-    } catch (err) {
-      if (myReqId !== speechRequestId) {
-        return;
-      }
-      console.warn(
-        "[DeutschKarte TTS] Gemini TTS yerine tarayıcı sesi kullanılıyor:",
-        err?.code || err?.status || err?.message || "unknown"
-      );
-      const now = Date.now();
-      if (now - lastTtsNoticeAt > 60_000) {
-        lastTtsNoticeAt = now;
-        const isQuota = err?.status === 429 || err?.code === "TTS_COOLDOWN";
-        announce(
-          isQuota
-            ? "Gemini ses kotası geçici olarak doldu, tarayıcı sesi kullanılıyor."
-            : "Gemini sesine şu an ulaşılamıyor, tarayıcı sesi kullanılıyor."
-        );
-      }
-      updateTtsEngineNote();
-    } finally {
-      if (triggerBtn) {
-        triggerBtn.classList.remove("is-loading");
-      }
-    }
-  }
-
-  speakWithBrowserVoice(text);
+function speakGerman(text, triggerBtn = null) {
+  return ttsEngine.speakGerman(text, triggerBtn);
 }
 
 function stripSeparablePipe(text) {
@@ -3196,6 +3044,8 @@ function recordCardReview(
   let nextDebt = 0;
   let nextMasteryStreak = 0;
   let heldAtBox3 = false;
+  let heldAtBox4 = false;
+  let heldAtBox5 = false;
   let heldByCooldown = false;
   let graduatedToBox5 = false;
   let box5Escalated = false;
@@ -3214,17 +3064,30 @@ function recordCardReview(
       nextBox = 3;
       heldAtBox3 = true;
       nextReviewAt = prev.nextReviewAt || now;
+    } else if (prev.box === 4 && !isProduction) {
+      nextBox = 4;
+      heldAtBox4 = true;
+      nextMasteryStreak = prevMasteryStreak;
+      nextReviewAt = prev.nextReviewAt || now;
     } else if (prev.box >= 5) {
       nextBox = 5;
       if (prevIsDue && !runtime.missedThisSession.has(wordId)) {
-        nextMasteryStreak = Math.min(
-          BOX5_INTERVAL_DAYS.length - 1,
-          prevMasteryStreak + 1
-        );
-        const intervalDays = BOX5_INTERVAL_DAYS[nextMasteryStreak];
-        nextReviewAt = getNextReviewTimestamp(intervalDays, now);
-        box5Escalated = nextMasteryStreak > prevMasteryStreak;
-        nextBox5IntervalDays = intervalDays;
+        if (!isProduction) {
+          heldAtBox5 = true;
+          nextMasteryStreak = prevMasteryStreak;
+          nextReviewAt =
+            prev.nextReviewAt ||
+            getNextReviewTimestamp(BOX5_INTERVAL_DAYS[prevMasteryStreak], now);
+        } else {
+          nextMasteryStreak = Math.min(
+            BOX5_INTERVAL_DAYS.length - 1,
+            prevMasteryStreak + 1
+          );
+          const intervalDays = BOX5_INTERVAL_DAYS[nextMasteryStreak];
+          nextReviewAt = getNextReviewTimestamp(intervalDays, now);
+          box5Escalated = nextMasteryStreak > prevMasteryStreak;
+          nextBox5IntervalDays = intervalDays;
+        }
       } else {
         nextMasteryStreak = prevMasteryStreak;
         nextReviewAt =
@@ -3305,6 +3168,8 @@ function recordCardReview(
     prevBox: prev.box,
     nextBox,
     heldAtBox3,
+    heldAtBox4,
+    heldAtBox5,
     heldByCooldown,
     graduatedToLearned: isCorrect && prev.box < 4 && nextBox >= 4,
     graduatedToBox5,
@@ -3395,6 +3260,18 @@ function finalizeTurn(word, isCorrect, details) {
     finalDetails.tip = finalDetails.tip
       ? `${finalDetails.tip} ${gateTip}`
       : gateTip;
+  } else if (reviewResult.heldAtBox4) {
+    const gateTip4 =
+      "Kalıcı hafızaya (Kutu 5) geçmek için Yazmalı veya Boşluk modunda doğru yazın.";
+    finalDetails.tip = finalDetails.tip
+      ? `${finalDetails.tip} ${gateTip4}`
+      : gateTip4;
+  } else if (reviewResult.heldAtBox5) {
+    const gateTip5 =
+      "Kutu 5 tekrar aralığını uzatmak için Yazmalı veya Boşluk modunda doğru yazın.";
+    finalDetails.tip = finalDetails.tip
+      ? `${finalDetails.tip} ${gateTip5}`
+      : gateTip5;
   } else if (reviewResult.heldByCooldown && reviewResult.prevBox === 3) {
     const cooldownTip =
       "Bu kelime yarın \"Günün Kartları\" modunda doğru yazıldığında \"Öğrenildi\" seviyesine yükselecek.";
@@ -5281,13 +5158,101 @@ function getVerbGroupLabel(group) {
   return "Düzenli";
 }
 
-function getConjugationSpokenText(verb, slot) {
-  const pronoun = slot.label.split("/")[0].trim();
-  return `${pronoun} ${verb.forms[slot.key]}`;
+const AUX_FORMS = {
+  haben: {
+    ich: "habe",
+    du: "hast",
+    er: "hat",
+    wir: "haben",
+    ihr: "habt",
+    sie: "haben"
+  },
+  sein: {
+    ich: "bin",
+    du: "bist",
+    er: "ist",
+    wir: "sind",
+    ihr: "seid",
+    sie: "sind"
+  }
+};
+
+function parsePerfektInfo(verb) {
+  const thirdPart = String(verb?.principalParts || "").split("·")[2] || "";
+  const match = /^(hat|ist)\s+(.+)$/i.exec(thirdPart.trim());
+  if (!match) {
+    return null;
+  }
+  return {
+    aux: match[1].toLowerCase() === "ist" ? "sein" : "haben",
+    partizip: match[2].trim()
+  };
 }
 
-function getConjugationChoiceOptions(verb, slot) {
-  const expected = verb.forms[slot.key];
+function getConjugationForm(verb, slotKey, tense = "praesens") {
+  if (tense === "perfekt") {
+    const info = parsePerfektInfo(verb);
+    if (info) {
+      return `${AUX_FORMS[info.aux][slotKey]} ${info.partizip}`;
+    }
+  }
+  return verb.forms[slotKey];
+}
+
+function getConjugationSpokenText(verb, slot, tense = runtime.conjTense) {
+  const pronoun = slot.label.split("/")[0].trim();
+  return `${pronoun} ${getConjugationForm(verb, slot.key, tense)}`;
+}
+
+function getConjugationChoiceOptions(verb, slot, tense = runtime.conjTense) {
+  const expected = getConjugationForm(verb, slot.key, tense);
+
+  if (tense === "perfekt") {
+    const info = parsePerfektInfo(verb);
+    if (info) {
+      const otherAux = info.aux === "haben" ? "sein" : "haben";
+      const wrongAuxForm = AUX_FORMS[otherAux][slot.key];
+      const rightAuxForm = AUX_FORMS[info.aux][slot.key];
+      const rawStem = verb.infinitive.replace(/en$/i, "");
+
+      const partizipTraps = [];
+      if (/^ge/i.test(info.partizip)) {
+        partizipTraps.push(info.partizip.slice(2));
+      } else {
+        partizipTraps.push(`ge${info.partizip}`);
+      }
+      if (info.partizip.endsWith("en")) {
+        partizipTraps.push(info.partizip.replace(/en$/, "t"));
+      } else if (info.partizip.endsWith("t")) {
+        partizipTraps.push(info.partizip.replace(/t$/, "en"));
+      }
+      partizipTraps.push(`ge${rawStem}t`, `ge${rawStem}en`);
+
+      const wrongPersonForms = shuffleArray(
+        PRONOUN_SLOTS.filter((s) => s.key !== slot.key).map(
+          (s) => `${AUX_FORMS[info.aux][s.key]} ${info.partizip}`
+        )
+      );
+
+      const candidates = [
+        `${wrongAuxForm} ${info.partizip}`,
+        wrongPersonForms[0],
+        ...shuffleArray(partizipTraps).map((p) => `${rightAuxForm} ${p}`),
+        ...wrongPersonForms.slice(1)
+      ];
+
+      const distractors = [];
+      const seen = new Set([expected]);
+      for (const candidate of candidates) {
+        if (!candidate || seen.has(candidate)) continue;
+        seen.add(candidate);
+        distractors.push({ label: candidate, isCorrect: false });
+        if (distractors.length >= 3) break;
+      }
+      return shuffleArray([{ label: expected, isCorrect: true }, ...distractors]);
+    }
+  }
+
   const rawStem = verb.infinitive.replace(/en$/i, "");
   const trapPool = [];
 
@@ -5359,11 +5324,14 @@ function showNextConjugation() {
       ? CONJUGATION_VERBS
       : CONJUGATION_VERBS.filter((verb) => verb.group === runtime.conjGroup);
   const verbs = pool.length > 0 ? pool : CONJUGATION_VERBS;
+  const tense = runtime.conjTense === "perfekt" ? "perfekt" : "praesens";
 
   const pairs = [];
   for (const verb of verbs) {
     for (const slot of PRONOUN_SLOTS) {
-      pairs.push({ verb, slot, pairKey: `${verb.id}:${slot.key}` });
+      const pairKey =
+        tense === "perfekt" ? `${verb.id}:perfekt:${slot.key}` : `${verb.id}:${slot.key}`;
+      pairs.push({ verb, slot, pairKey });
     }
   }
   const filteredPairs =
@@ -5387,14 +5355,14 @@ function showNextConjugation() {
   }
 
   const { verb, slot, pairKey } = picked;
-  const expected = verb.forms[slot.key];
+  const expected = getConjugationForm(verb, slot.key, tense);
   const options =
     runtime.conjMode === "choice"
-      ? getConjugationChoiceOptions(verb, slot)
+      ? getConjugationChoiceOptions(verb, slot, tense)
       : [];
 
   runtime.conjLastPairKey = pairKey;
-  runtime.conjCurrent = { verb, slot, expected, options };
+  runtime.conjCurrent = { verb, slot, tense, pairKey, expected, options };
   runtime.conjAnswered = false;
 
   if (els.conjCard) {
@@ -5406,7 +5374,8 @@ function showNextConjugation() {
   }
 
   if (els.conjGroupLabel) {
-    els.conjGroupLabel.textContent = verb.lesson;
+    const tenseLabel = tense === "perfekt" ? "Perfekt" : "Präsens";
+    els.conjGroupLabel.textContent = `${verb.lesson} · ${tenseLabel}`;
   }
   if (els.conjPronoun) {
     els.conjPronoun.textContent = slot.label;
@@ -5458,6 +5427,8 @@ function showNextConjugation() {
     if (els.conjTypingActions) els.conjTypingActions.hidden = false;
     if (els.conjInput) {
       els.conjInput.value = "";
+      els.conjInput.placeholder =
+        tense === "perfekt" ? "Örn. habe gemacht" : "Örn. arbeitest";
       els.conjInput.disabled = false;
       if (
         !els.backupDialog?.open &&
@@ -5507,8 +5478,8 @@ function handleConjugationChoiceSelect(index) {
   finalizeConjugation(chosen.isCorrect, null);
 }
 
-function evaluateConjugationInput(rawInput, verb, slot) {
-  const expected = verb.forms[slot.key];
+function evaluateConjugationInput(rawInput, verb, slot, tense = runtime.conjTense) {
+  const expected = getConjugationForm(verb, slot.key, tense);
   let candidate = collapseSpaces(rawInput);
 
   const allowedPrefixes = slot.label
@@ -5568,8 +5539,8 @@ function handleConjugationTypingSubmit() {
     els.conjTypingActions.hidden = true;
   }
 
-  const { verb, slot } = runtime.conjCurrent;
-  const res = evaluateConjugationInput(raw, verb, slot);
+  const { verb, slot, tense } = runtime.conjCurrent;
+  const res = evaluateConjugationInput(raw, verb, slot, tense);
   finalizeConjugation(res.ok, res.tip);
 }
 
@@ -5577,9 +5548,8 @@ function finalizeConjugation(isCorrect, customTip) {
   if (!runtime.conjCurrent) {
     return;
   }
-  const { verb, slot } = runtime.conjCurrent;
-  const pairKey = `${verb.id}:${slot.key}`;
-  const spokenTarget = getConjugationSpokenText(verb, slot);
+  const { verb, slot, tense, pairKey } = runtime.conjCurrent;
+  const spokenTarget = getConjugationSpokenText(verb, slot, tense);
 
   runtime.conjAnswered = true;
   if (isCorrect) {
@@ -5596,7 +5566,8 @@ function finalizeConjugation(isCorrect, customTip) {
   }
 
   if (els.conjGroupLabel) {
-    els.conjGroupLabel.textContent = `${verb.lesson} · ${getVerbGroupLabel(verb.group)}`;
+    const tenseLabel = tense === "perfekt" ? "Perfekt" : "Präsens";
+    els.conjGroupLabel.textContent = `${verb.lesson} · ${tenseLabel} · ${getVerbGroupLabel(verb.group)}`;
   }
 
   if (els.conjCard) {
@@ -5647,7 +5618,7 @@ function finalizeConjugation(isCorrect, customTip) {
 
       const fSpan = document.createElement("span");
       fSpan.className = "conj-mini-form";
-      fSpan.textContent = verb.forms[rowSlot.key];
+      fSpan.textContent = getConjugationForm(verb, rowSlot.key, tense);
 
       row.appendChild(pSpan);
       row.appendChild(fSpan);
@@ -6104,6 +6075,18 @@ function bindEvents() {
     });
   }
 
+  for (const btn of els.conjTenseBtns) {
+    btn.addEventListener("click", () => {
+      runtime.conjTense = btn.dataset.conjTense === "perfekt" ? "perfekt" : "praesens";
+      for (const item of els.conjTenseBtns) {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      }
+      showNextConjugation();
+    });
+  }
+
   for (const btn of els.conjModeBtns) {
     btn.addEventListener("click", () => {
       runtime.conjMode = btn.dataset.conjMode === "typing" ? "typing" : "choice";
@@ -6144,7 +6127,8 @@ function bindEvents() {
       speakGerman(
         getConjugationSpokenText(
           runtime.conjCurrent.verb,
-          runtime.conjCurrent.slot
+          runtime.conjCurrent.slot,
+          runtime.conjCurrent.tense
         ),
         els.conjSpeak
       );
@@ -6987,10 +6971,11 @@ function buildAiScreenContext() {
       };
     }
 
-    const { verb, slot, expected } = cur;
+    const { verb, slot, tense, expected } = cur;
     const modeLabel = runtime.conjMode === "typing" ? "Yazmalı" : "Şıklı";
+    const tenseLabel = tense === "perfekt" ? "Perfekt" : "Präsens";
     const lines = [
-      `Sekme: Çekim ve Notlar -> Çekim Pratiği (${modeLabel})`,
+      `Sekme: Çekim ve Notlar -> Çekim Pratiği (${tenseLabel} · ${modeLabel})`,
       `Fiil: ${verb.infinitive} (${verb.tr}) · Grup: ${getVerbGroupLabel(verb.group)}`,
       `İstenen zamir: ${slot.label} (${slot.tr})`,
       `Cevaplandı: ${runtime.conjAnswered ? "Evet" : "Hayır"}`
@@ -7148,12 +7133,7 @@ function init() {
   try {
     applyTheme(getInitialTheme(), false);
     watchSystemTheme();
-    if (isSpeechSupported()) {
-      resolveGermanVoice();
-      if (typeof window.speechSynthesis.addEventListener === "function") {
-        window.speechSynthesis.addEventListener("voiceschanged", resolveGermanVoice);
-      }
-    }
+    ttsEngine.initVoiceListeners();
     populateLessonSelects();
     bindEvents();
     aiTutor = initAiTutor({

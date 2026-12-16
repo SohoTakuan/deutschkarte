@@ -25,3 +25,7 @@ ALMANYA_YOL_HARITASI*.html
 almanya-yedek-*.json
 *.bak
 wechselpraepositionen/
+*apikey*
+*credential*
+*.p12
+*.pfx
