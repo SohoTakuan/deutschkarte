@@ -1196,6 +1196,83 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_wechselpraepositionen_wo_wohin",
+    category: "cases",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Çift Hâlli Edat",
+    title: "Çift Hâlli Edatlar (2): Wo? (Dativ) vs. Wohin? (Akkusativ)",
+    summary:
+      "9 çift hâlli edat (in, an, unter, über, auf, vor, hinter, neben, zwischen) cümlede sorulan soruya göre iki farklı hâl alır: Sabit bir konum bildirirken ('Wo …?') Dativ (-e / -de / -den), bir yere doğru yönelme veya yerleştirme bildirirken ('Wohin …?') Akkusativ (-i Hâli) kullanılır.",
+    table: {
+      headers: [
+        "İsim / Cinsiyet",
+        "Hâl / Biçim",
+        "Örnek / Karşılık",
+        "Not / Dönüşüm"
+      ],
+      rows: [
+        { section: "a) Yer Bilgisi (Wo …?) → Dativ (-e / -de / -den)" },
+        [
+          "der Schrank (eril)",
+          "in + dem = [[im]]",
+          "Das Papier ist [[im]] Schrank.",
+          "der → [[dem]] (in + dem = im)"
+        ],
+        [
+          "die Tastatur (dişil)",
+          "neben + [[der]]",
+          "Die Stifte sind [[neben der]] Tastatur.",
+          "die → [[der]]"
+        ],
+        { section: "b) Yön Bilgisi (Wohin …?) → Akkusativ (-i Hâli)" },
+        [
+          "der Tisch (eril)",
+          "auf + [[den]]",
+          "Ich lege den Zettel [[auf den]] Tisch.",
+          "der → [[den]]"
+        ],
+        [
+          "das Regal (nötr)",
+          "in + das = [[ins]]",
+          "Ich lege das Buch [[ins]] Regal.",
+          "das → [[das]] (in + das = ins)"
+        ],
+        { section: "Artikel Özeti: Akkusativ (-i Hâli) · Dativ (-e / -de / -den)" },
+        [
+          "Eril (der)",
+          "Akk.: [[den]] / [[einen]]",
+          "Dat.: [[dem]] / [[einem]]",
+          "İki hâlde de değişir"
+        ],
+        [
+          "Dişil (die)",
+          "Akk.: die / eine",
+          "Dat.: [[der]] / [[einer]]",
+          "Yalnızca Dativ'de değişir"
+        ],
+        [
+          "Nötr (das)",
+          "Akk.: das / ein",
+          "Dat.: [[dem]] / [[einem]]",
+          "Yalnızca Dativ'de değişir"
+        ],
+        [
+          "Çoğul (die)",
+          "Akk.: die / —",
+          "Dat.: [[den]] / — (+ -n)",
+          "Dativ çoğulda isme -n gelir"
+        ]
+      ]
+    },
+    tip:
+      "Kısaltma farkına dikkat: Yer bildirirken 'in + dem = im' (im Schrank — Dativ (-e / -de / -den)), yön bildirirken nötr isimlerde 'in + das = ins' (ins Regal — Akkusativ (-i Hâli)) kullanılır. Konum fiilleri (sein, liegen, stehen) 'Wo?' sorusunu, yerleştirme fiilleri (legen, stellen) 'Wohin?' sorusunu yanıtlar.",
+    example: {
+      de: "Ich lege das Buch ins Regal, und das Papier ist schon im Schrank.",
+      tr: "Kitabı rafa koyuyorum, kâğıt ise şimdiden dolapta."
+    }
+  },
+  {
     id: "note_dativ_prepositions_bei_von",
     category: "cases",
     lesson: "Ders 11",
