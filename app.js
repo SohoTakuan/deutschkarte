@@ -11,15 +11,27 @@ import {
   GRAMMAR_NOTES,
   PRONOUN_SLOTS
 } from "./data/grammar.js";
-import { EXAMPLE_CHUNKS } from "./data/example-chunks.js";
 import {
   clearSyncConfig,
   loadSyncConfig,
-  sanitizeDailyHistory,
   saveSyncConfig,
   SyncHttpError,
   syncWithGitHubGist
 } from "./sync.js";
+import {
+  clampTimestamp,
+  DATE_KEY_PATTERN,
+  sanitizeCards,
+  sanitizeConjMistakes,
+  sanitizeDailyHistory,
+  sanitizeDebt,
+  sanitizeMasteryStreak,
+  sanitizeMistakes,
+  sanitizeTimestampMap,
+  toNonNegativeInt,
+  VALID_ROUND_SIZES,
+  VALID_SPEECH_ENGINES
+} from "./state-utils.js";
 import {
   clearTtsAudioCache,
   evaluateUserSentence,
@@ -63,13 +75,11 @@ const CONJ_GROUP_LABELS = {
   irregular: "Düzensiz"
 };
 const VALID_THEMES = ["light", "dark"];
-const VALID_DAILY_GOALS = [10, 20, 30, 50];
-const VALID_ROUND_SIZES = ["off", "10", "20"];
-const VALID_SPEECH_ENGINES = ["browser", "gemini"];
-const SRS_INTERVAL_DAYS = { 1: 0, 2: 1, 3: 1, 4: 7, 5: 21 };
+const SRS_INTERVAL_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7, 5: 21 };
 const BOX5_INTERVAL_DAYS = [21, 60, 120];
 const DAY_MS = 24 * 60 * 60 * 1000;
-const HEATMAP_DAYS = 28;
+const DICT_PAGE_SIZE = 80;
+const DAILY_NEW_SOFT_CAP = 20;
 const TR_SHORT_MONTHS = [
   "Oca",
   "Şub",
@@ -85,22 +95,38 @@ const TR_SHORT_MONTHS = [
   "Ara"
 ];
 const WORD_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]));
+const WORD_ID_SET = new Set(WORD_BY_ID.keys());
 const NOTE_ID_SET = new Set(GRAMMAR_NOTES.map((note) => note.id));
-const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const CONJ_PAIR_KEY_SET = new Set(
+  CONJUGATION_VERBS.flatMap((v) => PRONOUN_SLOTS.map((s) => `${v.id}:${s.key}`))
+);
+const VOCAB_SINGLE_WORDS = new Set();
+for (const w of ALL_WORDS) {
+  const forms =
+    w.category === "noun"
+      ? [w.singular, w.plural]
+      : [w.de, ...(Array.isArray(w.alt) ? w.alt : w.alt ? [w.alt] : [])];
+  for (const raw of forms.flat()) {
+    const clean = String(raw || "").replace(/\|/g, "").trim().toLowerCase();
+    if (clean && !clean.includes(" ")) {
+      VOCAB_SINGLE_WORDS.add(clean);
+    }
+  }
+}
 const MAX_IMPORT_BYTES = 1024 * 1024;
 let aiTutor = null;
 let lessonSelectCtrl = null;
 let dictLessonSelectCtrl = null;
 let activeDictPopoverTrigger = null;
+let exampleChunksCache = null;
+const clozeCache = new Map();
 
-function toNonNegativeInt(val) {
-  const num = Number(val);
-  return Number.isFinite(num) && num > 0 ? Math.floor(num) : 0;
-}
-
-function sanitizeDebt(val) {
-  const num = Number(val);
-  return Number.isFinite(num) ? Math.max(-3, Math.min(0, Math.trunc(num))) : 0;
+async function loadExampleChunks() {
+  if (!exampleChunksCache) {
+    const mod = await import("./data/example-chunks.js");
+    exampleChunksCache = mod.EXAMPLE_CHUNKS;
+  }
+  return exampleChunksCache;
 }
 
 function maybeAutoCloseAi() {
@@ -153,9 +179,9 @@ function normalizeDailyState(rawDaily) {
     return {
       date: today,
       count: 0,
+      newCount: 0,
       streakDays: 0,
-      lastCompletedDate: null,
-      goalCelebratedDate: null
+      lastCompletedDate: null
     };
   }
 
@@ -168,14 +194,10 @@ function normalizeDailyState(rawDaily) {
     DATE_KEY_PATTERN.test(rawDaily.lastCompletedDate)
       ? rawDaily.lastCompletedDate
       : null;
-  const goalCelebratedDate =
-    typeof rawDaily.goalCelebratedDate === "string" &&
-    rawDaily.goalCelebratedDate === today
-      ? rawDaily.goalCelebratedDate
-      : null;
 
   const isSameDay = savedDate === today;
   const count = isSameDay ? toNonNegativeInt(rawDaily.count) : 0;
+  const newCount = isSameDay ? toNonNegativeInt(rawDaily.newCount) : 0;
 
   let streakDays = toNonNegativeInt(rawDaily.streakDays);
   if (lastCompletedDate !== today && lastCompletedDate !== yesterday) {
@@ -185,9 +207,9 @@ function normalizeDailyState(rawDaily) {
   return {
     date: today,
     count,
+    newCount,
     streakDays,
-    lastCompletedDate,
-    goalCelebratedDate
+    lastCompletedDate
   };
 }
 
@@ -207,8 +229,6 @@ function createDefaultState() {
     settings: {
       mode: "mixed",
       lesson: "all",
-      direction: "tr-de",
-      dailyGoal: 20,
       roundSize: "off",
       speechEngine: "browser",
       autoSpeak: false,
@@ -225,6 +245,7 @@ function createDefaultState() {
     cards: {},
     mistakes: {},
     mistakeClearedAt: {},
+    conjMistakes: {},
     hiddenWords: {},
     hiddenRestoredAt: {},
     starredNotes: {},
@@ -234,26 +255,9 @@ function createDefaultState() {
   };
 }
 
-function sanitizeClearedAt(rawCleared) {
-  const clean = {};
-  if (!rawCleared || typeof rawCleared !== "object") {
-    return clean;
-  }
-  for (const [id, ts] of Object.entries(rawCleared)) {
-    if (!WORD_BY_ID.has(id)) {
-      continue;
-    }
-    const num = Number(ts);
-    if (Number.isFinite(num) && num > 0) {
-      clean[id] = num;
-    }
-  }
-  return clean;
-}
-
 function sanitizeHiddenState(rawHidden, rawRestored) {
-  const hiddenRestoredAt = sanitizeClearedAt(rawRestored);
-  const candidateHidden = sanitizeClearedAt(rawHidden);
+  const hiddenRestoredAt = sanitizeTimestampMap(rawRestored, WORD_ID_SET);
+  const candidateHidden = sanitizeTimestampMap(rawHidden, WORD_ID_SET);
   const hiddenWords = {};
   for (const [id, ts] of Object.entries(candidateHidden)) {
     if (ts > (hiddenRestoredAt[id] || 0)) {
@@ -263,26 +267,9 @@ function sanitizeHiddenState(rawHidden, rawRestored) {
   return { hiddenWords, hiddenRestoredAt };
 }
 
-function sanitizeNoteTimestampMap(rawMap) {
-  const clean = {};
-  if (!rawMap || typeof rawMap !== "object") {
-    return clean;
-  }
-  for (const [id, ts] of Object.entries(rawMap)) {
-    if (!NOTE_ID_SET.has(id)) {
-      continue;
-    }
-    const num = Number(ts);
-    if (Number.isFinite(num) && num > 0) {
-      clean[id] = num;
-    }
-  }
-  return clean;
-}
-
 function sanitizeStarredNotesState(rawStarred, rawRemoved) {
-  const starredNotesRemovedAt = sanitizeNoteTimestampMap(rawRemoved);
-  const candidateStarred = sanitizeNoteTimestampMap(rawStarred);
+  const starredNotesRemovedAt = sanitizeTimestampMap(rawRemoved, NOTE_ID_SET);
+  const candidateStarred = sanitizeTimestampMap(rawStarred, NOTE_ID_SET);
   const starredNotes = {};
   for (const [id, ts] of Object.entries(candidateStarred)) {
     if (ts > (starredNotesRemovedAt[id] || 0)) {
@@ -292,23 +279,6 @@ function sanitizeStarredNotesState(rawStarred, rawRemoved) {
   return { starredNotes, starredNotesRemovedAt };
 }
 
-function sanitizeMistakes(rawMistakes) {
-  const clean = {};
-  if (!rawMistakes || typeof rawMistakes !== "object") {
-    return clean;
-  }
-  for (const [id, entry] of Object.entries(rawMistakes)) {
-    if (!WORD_BY_ID.has(id) || !entry || typeof entry !== "object") {
-      continue;
-    }
-    const streak = Math.min(10, toNonNegativeInt(entry.streak));
-    const misses = Math.max(1, toNonNegativeInt(entry.misses));
-    const updatedAt = toNonNegativeInt(entry.updatedAt) || Date.now();
-    clean[id] = { streak, misses, updatedAt };
-  }
-  return clean;
-}
-
 function getMistakeClearTargetBox(card) {
   const box = card?.box || 1;
   const rawMax = Number(card?.maxBox);
@@ -316,16 +286,6 @@ function getMistakeClearTargetBox(card) {
     ? Math.max(box, Math.min(5, Math.floor(rawMax)))
     : box;
   return Math.max(3, maxBox);
-}
-
-function sanitizeMasteryStreak(val, box) {
-  if (box < 4) {
-    return 0;
-  }
-  const num = Number(val);
-  return Number.isFinite(num)
-    ? Math.max(0, Math.min(BOX5_INTERVAL_DAYS.length - 1, Math.floor(num)))
-    : 0;
 }
 
 function isCardBox5Mastered(card) {
@@ -341,42 +301,6 @@ function isCardBox5Mastered(card) {
 function getBox5IntervalDays(card) {
   const idx = sanitizeMasteryStreak(card?.masteryStreak, card?.box ?? 1);
   return BOX5_INTERVAL_DAYS[idx] ?? BOX5_INTERVAL_DAYS[0];
-}
-
-function sanitizeCards(rawCards) {
-  const clean = {};
-  if (!rawCards || typeof rawCards !== "object") {
-    return clean;
-  }
-  for (const [id, entry] of Object.entries(rawCards)) {
-    if (!WORD_BY_ID.has(id) || !entry || typeof entry !== "object") {
-      continue;
-    }
-    const boxNum = Number(entry.box);
-    const rawBox = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
-    const rawMaxBox = Number(entry.maxBox);
-    const maxBox = Number.isFinite(rawMaxBox)
-      ? Math.max(rawBox, Math.min(5, Math.floor(rawMaxBox)))
-      : rawBox;
-    const box = maxBox >= 5 ? 5 : rawBox;
-    const debt = sanitizeDebt(entry.debt);
-    const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
-    const seen = toNonNegativeInt(entry.seen);
-    const correct = Math.min(seen, toNonNegativeInt(entry.correct));
-    const lastSeenAt = toNonNegativeInt(entry.lastSeenAt);
-    const nextReviewAt = toNonNegativeInt(entry.nextReviewAt);
-    clean[id] = {
-      box,
-      maxBox,
-      debt,
-      masteryStreak,
-      seen,
-      correct,
-      lastSeenAt,
-      nextReviewAt
-    };
-  }
-  return clean;
 }
 
 function loadState() {
@@ -399,9 +323,6 @@ function loadState() {
       parsed.settings?.lesson === "all" || lessons.includes(parsed.settings?.lesson)
         ? parsed.settings.lesson
         : "all";
-    const direction = "tr-de";
-    const rawGoal = Number(parsed.settings?.dailyGoal);
-    const dailyGoal = VALID_DAILY_GOALS.includes(rawGoal) ? rawGoal : 20;
     const roundSize = VALID_ROUND_SIZES.includes(parsed.settings?.roundSize)
       ? parsed.settings.roundSize
       : "off";
@@ -442,8 +363,6 @@ function loadState() {
       settings: {
         mode,
         lesson,
-        direction,
-        dailyGoal,
         roundSize,
         speechEngine,
         autoSpeak,
@@ -453,15 +372,16 @@ function loadState() {
       daily: normalizedDaily,
       dailyDue: normalizeDailyDueState(parsed.dailyDue),
       dailyHistory,
-      cards: sanitizeCards(parsed.cards),
-      mistakes: sanitizeMistakes(parsed.mistakes),
-      mistakeClearedAt: sanitizeClearedAt(parsed.mistakeClearedAt),
+      cards: sanitizeCards(parsed.cards, WORD_ID_SET),
+      mistakes: sanitizeMistakes(parsed.mistakes, WORD_ID_SET),
+      mistakeClearedAt: sanitizeTimestampMap(parsed.mistakeClearedAt, WORD_ID_SET),
+      conjMistakes: sanitizeConjMistakes(parsed.conjMistakes, CONJ_PAIR_KEY_SET),
       hiddenWords,
       hiddenRestoredAt,
       starredNotes,
       starredNotesRemovedAt,
-      updatedAt: toNonNegativeInt(parsed.updatedAt),
-      resetAt: toNonNegativeInt(parsed.resetAt)
+      updatedAt: clampTimestamp(parsed.updatedAt),
+      resetAt: clampTimestamp(parsed.resetAt)
     };
   } catch {
     return defaults;
@@ -490,7 +410,6 @@ let appState = loadState();
 const runtime = {
   activeTab: "study",
   sessionAnswered: 0,
-  sessionCorrect: 0,
   sessionStreak: 0,
   roundAnswered: 0,
   roundCorrect: 0,
@@ -501,7 +420,6 @@ const runtime = {
   currentWord: null,
   currentCloze: null,
   currentQuestionType: "typing",
-  currentDirection: "tr-de",
   currentOptions: [],
   answered: false,
   lastWrongSnapshot: null,
@@ -510,9 +428,12 @@ const runtime = {
   lastWordId: null,
   recentWordIds: [],
   roundCorrectWordIds: new Set(),
+  missedThisSession: new Set(),
   dictFilter: "all",
   dictLesson: "all",
   dictQuery: "",
+  dictVisibleLimit: DICT_PAGE_SIZE,
+  dictSearchTimer: null,
   grammarSubTab: "drill",
   grammarNoteCategory: "all",
   grammarInitialized: false,
@@ -521,11 +442,7 @@ const runtime = {
   conjMode: "choice",
   conjCurrent: null,
   conjLastPairKey: "",
-  conjAnswered: false,
-  conjScore: 0,
-  conjAnsweredCount: 0,
-  conjStreak: 0,
-  conjMistakes: {}
+  conjAnswered: false
 };
 
 const els = {
@@ -584,9 +501,6 @@ const els = {
   dueModeBtn: document.querySelector('.mode-btn[data-mode="due"]'),
   dueBadge: document.getElementById("due-badge"),
   dueDoneMark: document.getElementById("due-done-mark"),
-  dueBanner: document.getElementById("due-banner"),
-  dueBannerText: document.getElementById("due-banner-text"),
-  btnStartDue: document.getElementById("btn-start-due"),
   mistakesBadge: document.getElementById("mistakes-badge"),
   deckRight: document.querySelector(".deck-right"),
   lessonSelect: document.getElementById("lesson-select"),
@@ -688,6 +602,8 @@ const els = {
   dictHiddenBadge: document.getElementById("dict-hidden-badge"),
   dictCount: document.getElementById("dict-count"),
   dictList: document.getElementById("dict-list"),
+  dictMoreWrap: document.getElementById("dict-more-wrap"),
+  dictLoadMore: document.getElementById("dict-load-more"),
   dictEmpty: document.getElementById("dict-empty"),
   dictEmptyText: document.getElementById("dict-empty-text"),
   dictClearFilters: document.getElementById("dict-clear-filters"),
@@ -710,6 +626,7 @@ const els = {
   statMistakes: document.getElementById("stat-mistakes"),
   activityHeatmap: document.getElementById("activity-heatmap"),
   rhythmActiveDays: document.getElementById("rhythm-active-days"),
+  heatmapStatus: document.getElementById("heatmap-status"),
   srsSummary: document.getElementById("srs-summary"),
   levelProgressList: document.getElementById("level-progress-list"),
   settingsTtsBtns: Array.from(
@@ -730,6 +647,7 @@ const els = {
   syncConnected: document.getElementById("sync-connected"),
   syncConnectedInfo: document.getElementById("sync-connected-info"),
   gistTokenInput: document.getElementById("gist-token-input"),
+  syncSessionOnly: document.getElementById("sync-session-only"),
   btnSyncConnect: document.getElementById("btn-sync-connect"),
   btnSyncNow: document.getElementById("btn-sync-now"),
   btnSyncDisconnect: document.getElementById("btn-sync-disconnect"),
@@ -743,6 +661,8 @@ const els = {
   undoToast: document.getElementById("undo-toast"),
   undoToastText: document.getElementById("undo-toast-text"),
   btnUndoHide: document.getElementById("btn-undo-hide"),
+  swUpdateToast: document.getElementById("sw-update-toast"),
+  btnSwReload: document.getElementById("btn-sw-reload"),
   srAnnouncer: document.getElementById("sr-announcer")
 };
 
@@ -758,6 +678,13 @@ function isSpeechSupported() {
   return (
     "speechSynthesis" in window &&
     typeof window.SpeechSynthesisUtterance === "function"
+  );
+}
+
+function isAnySpeechAvailable() {
+  return (
+    isSpeechSupported() ||
+    (appState?.settings?.speechEngine === "gemini" && hasConfiguredGeminiKey())
   );
 }
 
@@ -1234,6 +1161,7 @@ function initLessonSelectControls() {
       ariaLabel: "Sözlük ders filtresi",
       onChange: (nextDictLesson) => {
         runtime.dictLesson = nextDictLesson;
+        runtime.dictVisibleLimit = DICT_PAGE_SIZE;
         renderDictionary();
       }
     });
@@ -1385,18 +1313,6 @@ function updateTopControls() {
   if (els.dueDoneMark) {
     els.dueDoneMark.hidden = !(dueCount === 0 && hasAnySeenCards);
   }
-  if (els.dueBanner && els.dueBannerText) {
-    const showBanner = dueCount > 0 && appState.settings.mode !== "due";
-    els.dueBanner.hidden = !showBanner;
-    if (showBanner) {
-      els.dueBannerText.textContent = "";
-      els.dueBannerText.appendChild(document.createTextNode("Tekrar vakti gelen "));
-      const strong = document.createElement("strong");
-      strong.textContent = `${dueCount} kart`;
-      els.dueBannerText.appendChild(strong);
-      els.dueBannerText.appendChild(document.createTextNode(" bekliyor"));
-    }
-  }
 
   const inDueMode = appState.settings.mode === "due";
   els.studyCard?.classList.toggle("is-due-mode", inDueMode);
@@ -1475,8 +1391,15 @@ function stripSentencePunct(str) {
 }
 
 function buildClozeForWord(word) {
+  if (!word) {
+    return null;
+  }
+  if (clozeCache.has(word.id)) {
+    return clozeCache.get(word.id);
+  }
   const fullSentence = word?.example?.de;
   if (!fullSentence) {
+    clozeCache.set(word.id, null);
     return null;
   }
 
@@ -1525,7 +1448,7 @@ function buildClozeForWord(word) {
         target,
         ...entry.group.filter((item) => item.toLowerCase() !== target.toLowerCase())
       ];
-      return {
+      const result = {
         before,
         after,
         maskedSentence,
@@ -1535,9 +1458,12 @@ function buildClozeForWord(word) {
         trCue: word.example.tr || word.tr,
         fullSentence
       };
+      clozeCache.set(word.id, result);
+      return result;
     }
   }
 
+  clozeCache.set(word.id, null);
   return null;
 }
 
@@ -1589,6 +1515,10 @@ function pickNextWord(pool) {
         ? fallbackPool
         : roundPool;
   const isDueMode = appState.settings.mode === "due";
+  const dailyNewReached =
+    appState.settings.lesson === "all" &&
+    normalizeDailyState(appState.daily).newCount >= DAILY_NEW_SOFT_CAP &&
+    weightedList.some((w) => appState.cards[w.id]?.seen > 0);
 
   const weights = weightedList.map((word) => {
     const card = appState.cards[word.id];
@@ -1605,7 +1535,7 @@ function pickNextWord(pool) {
       return Math.min(10, (5 + Math.min(2, mistake.misses * 0.5)) * debtBoost);
     }
     if (!card || !card.seen) {
-      return 5.5;
+      return dailyNewReached ? 0.2 : 5.5;
     }
     if (isCardDue(card, now)) {
       return Math.min(9, 4.5 * debtBoost);
@@ -1878,12 +1808,6 @@ function updateRoundProgressBar() {
   els.roundProgressTrack.hidden = false;
   const pct = Math.min(100, Math.round((runtime.roundAnswered / target) * 100));
   els.roundProgressFill.style.width = `${pct}%`;
-}
-
-function getScopedMistakeCount(lesson = appState.settings.lesson) {
-  return getWordsForLesson(lesson).filter(
-    (word) => !isWordHidden(word.id) && Boolean(appState.mistakes[word.id])
-  ).length;
 }
 
 function populateBoxPips(container, wordId) {
@@ -2189,7 +2113,6 @@ function showNextCard({ preserveWord = false } = {}) {
   const word = canPreserve ? runtime.currentWord : pickNextWord(pool);
   const questionType = decideQuestionType(word);
   const clozeData = questionType === "cloze" ? buildClozeForWord(word) : null;
-  const direction = questionType === "articles" ? "de-tr" : "tr-de";
 
   runtime.currentWord = word;
   runtime.currentCloze = clozeData;
@@ -2204,7 +2127,6 @@ function showNextCard({ preserveWord = false } = {}) {
   runtime.typoRetryUsed = false;
   runtime.selectedArticle = null;
   runtime.currentQuestionType = questionType;
-  runtime.currentDirection = direction;
   runtime.currentOptions =
     questionType === "choice" ? buildChoiceOptions(word) : [];
   updateRoundProgressBar();
@@ -2223,7 +2145,7 @@ function showNextCard({ preserveWord = false } = {}) {
     questionType === "cloze" ? "Cümle İçi Boşluk" : getKindLabel(word);
   els.promptTr.classList.toggle("is-cloze-prompt", questionType === "cloze");
 
-  const speechReady = isSpeechSupported();
+  const speechReady = isAnySpeechAvailable();
 
   if (questionType === "cloze" && clozeData) {
     els.studyCard.dataset.gender = "neutral";
@@ -2588,8 +2510,12 @@ function isNearTypoMatch(candidate, expectedList, forbiddenList = []) {
   if (forbiddenSet.has(cand)) {
     return false;
   }
-  for (const expected of toArray(expectedList)) {
-    const exp = normalizeTypoCompare(expected);
+  const expectedNormalized = toArray(expectedList).map(normalizeTypoCompare).filter(Boolean);
+  const expectedSet = new Set(expectedNormalized);
+  if (VOCAB_SINGLE_WORDS.has(cand) && !expectedSet.has(cand)) {
+    return false;
+  }
+  for (const exp of expectedNormalized) {
     if (isWithinOneEdit(cand, exp)) {
       return true;
     }
@@ -3277,13 +3203,13 @@ function recordCardReview(
         inDueMode || wasDueToday
           ? now
           : prev.nextReviewAt || getNextReviewTimestamp(1, now);
-    } else if (prev.box === 3 && !isProduction && !thresholdUnlocked) {
+    } else if (prev.box === 3 && !isProduction) {
       nextBox = 3;
       heldAtBox3 = true;
       nextReviewAt = prev.nextReviewAt || now;
     } else if (prev.box >= 5) {
       nextBox = 5;
-      if (prevIsDue) {
+      if (prevIsDue && !runtime.missedThisSession.has(wordId)) {
         nextMasteryStreak = Math.min(
           BOX5_INTERVAL_DAYS.length - 1,
           prevMasteryStreak + 1
@@ -3319,13 +3245,14 @@ function recordCardReview(
       }
     }
   } else {
+    runtime.missedThisSession.add(wordId);
     if (prev.box === 1) {
       nextBox = 1;
       nextDebt = prev.correct === 0 ? Math.max(-3, prevDebt - 1) : prevDebt;
-    } else if (prev.box >= 5 || prevMaxBox >= 5) {
-      nextBox = 5;
+    } else if (prev.box >= 5) {
+      nextBox = 3;
       nextDebt = 0;
-      nextMasteryStreak = Math.max(0, prevMasteryStreak - 1);
+      nextMasteryStreak = 0;
     } else {
       nextBox = Math.max(1, prev.box - 2);
       nextDebt = 0;
@@ -3347,6 +3274,9 @@ function recordCardReview(
 
   appState.daily = normalizeDailyState(appState.daily);
   appState.daily.count += 1;
+  if (prev.seen === 0) {
+    appState.daily.newCount = (appState.daily.newCount || 0) + 1;
+  }
 
   const today = getLocalDateKey();
   const yesterday = getYesterdayDateKey();
@@ -3414,7 +3344,6 @@ function finalizeTurn(word, isCorrect, details) {
       runtime.roundCorrectWordIds.add(word.id);
       runtime.roundCorrect += 1;
     }
-    runtime.sessionCorrect += 1;
     runtime.sessionStreak += 1;
     appState.progress.totalCorrect += 1;
     if (runtime.sessionStreak > appState.progress.bestStreak) {
@@ -3618,6 +3547,7 @@ function undoLastWrongAnswer() {
   const snap = runtime.lastWrongSnapshot;
   runtime.lastWrongSnapshot = null;
   const wordId = snap.wordId;
+  runtime.missedThisSession.delete(wordId);
 
   if (snap.card) {
     appState.cards[wordId] = { ...snap.card };
@@ -3859,7 +3789,7 @@ async function handleSentenceCoachSubmit() {
     badge.textContent = result.isCorrect ? "Doğru" : result.errorType;
     head.appendChild(badge);
 
-    if (isSpeechSupported() && result.corrected) {
+    if (isAnySpeechAvailable() && result.corrected) {
       const speakBtn = document.createElement("button");
       speakBtn.type = "button";
       speakBtn.className = "speak-btn speak-btn-sm";
@@ -3986,12 +3916,10 @@ function renderFeedback(word, isCorrect, details, mistakeStatusText) {
     els.feedbackNote.hidden = true;
   }
 
-  const speechReady = isSpeechSupported();
+  const speechReady = isAnySpeechAvailable();
   if (word.example && word.example.de) {
     els.feedbackExampleDe.textContent = word.example.de;
-    const hasChunks =
-      Array.isArray(EXAMPLE_CHUNKS[word.id]) &&
-      EXAMPLE_CHUNKS[word.id].length > 0;
+    const hasChunks = Boolean(word.example?.de);
     if (hasChunks) {
       els.feedbackExampleDe.classList.add("is-chunk-trigger");
       els.feedbackExampleDe.tabIndex = 0;
@@ -4203,8 +4131,7 @@ function preparePopoverTrigger(triggerEl) {
   return pop;
 }
 
-function appendChunkTiles(pop, wordId) {
-  const chunks = EXAMPLE_CHUNKS[wordId];
+function appendChunkTiles(pop, chunks) {
   if (!Array.isArray(chunks) || chunks.length === 0) return false;
 
   const chunksWrap = document.createElement("div");
@@ -4231,7 +4158,7 @@ function appendChunkTiles(pop, wordId) {
   return true;
 }
 
-function openDictExamplePopover(triggerEl, word) {
+async function openDictExamplePopover(triggerEl, word) {
   if (!word?.example?.tr) return;
   const pop = preparePopoverTrigger(triggerEl);
   if (!pop) return;
@@ -4244,7 +4171,7 @@ function openDictExamplePopover(triggerEl, word) {
   trEl.textContent = word.example.tr;
   headEl.appendChild(trEl);
 
-  if (word.example?.de && isSpeechSupported()) {
+  if (word.example?.de && isAnySpeechAvailable()) {
     const speakBtn = document.createElement("button");
     speakBtn.type = "button";
     speakBtn.className = "speak-btn speak-btn-sm dict-popover-speak";
@@ -4260,7 +4187,9 @@ function openDictExamplePopover(triggerEl, word) {
 
   pop.appendChild(headEl);
 
-  appendChunkTiles(pop, word.id);
+  const chunksMap = await loadExampleChunks();
+  if (activeDictPopoverTrigger !== triggerEl) return;
+  appendChunkTiles(pop, chunksMap[word.id]);
 
   pop.hidden = false;
   positionDictExamplePopover(triggerEl);
@@ -4289,13 +4218,14 @@ function openClozeMeaningPopover(triggerEl, word) {
   announce(word.hint ? `${word.tr} (${word.hint})` : word.tr);
 }
 
-function openFeedbackChunksPopover(triggerEl, word) {
-  const chunks = EXAMPLE_CHUNKS[word?.id];
+async function openFeedbackChunksPopover(triggerEl, word) {
+  const chunksMap = await loadExampleChunks();
+  const chunks = chunksMap[word?.id];
   if (!Array.isArray(chunks) || chunks.length === 0) return;
   const pop = preparePopoverTrigger(triggerEl);
   if (!pop) return;
 
-  appendChunkTiles(pop, word.id);
+  appendChunkTiles(pop, chunks);
 
   pop.hidden = false;
   positionDictExamplePopover(triggerEl);
@@ -4344,15 +4274,17 @@ function renderDictionary() {
     }
     els.dictList.hidden = true;
     els.dictEmpty.hidden = false;
+    if (els.dictMoreWrap) els.dictMoreWrap.hidden = true;
     return;
   }
   els.dictList.hidden = false;
   els.dictEmpty.hidden = true;
 
-  const speechReady = isSpeechSupported();
+  const speechReady = isAnySpeechAvailable();
+  const visibleItems = items.slice(0, runtime.dictVisibleLimit);
   const fragment = document.createDocumentFragment();
 
-  for (const word of items) {
+  for (const word of visibleItems) {
     const isHidden = isWordHidden(word.id);
     const li = document.createElement("li");
     li.className = isHidden ? "dict-item is-hidden-item" : "dict-item";
@@ -4524,6 +4456,13 @@ function renderDictionary() {
   }
 
   els.dictList.appendChild(fragment);
+  if (els.dictMoreWrap && els.dictLoadMore) {
+    const remaining = items.length - visibleItems.length;
+    els.dictMoreWrap.hidden = remaining <= 0;
+    if (remaining > 0) {
+      els.dictLoadMore.textContent = `Daha fazla göster (${remaining} kaldı)`;
+    }
+  }
   if (runtime.activeTab === "dictionary") {
     aiTutor?.refreshContext();
   }
@@ -4608,10 +4547,20 @@ function renderActivityHeatmap() {
     cell.dataset.col = colIdx <= 1 ? "left" : colIdx >= 5 ? "right" : "mid";
     cell.setAttribute("aria-label", tooltipText);
     cell.setAttribute("tabindex", "0");
+    cell.addEventListener("click", () => {
+      if (els.heatmapStatus) {
+        els.heatmapStatus.textContent = tooltipText;
+        els.heatmapStatus.hidden = false;
+      }
+      announce(tooltipText);
+    });
     fragment.appendChild(cell);
   });
 
   els.activityHeatmap.appendChild(fragment);
+  if (els.heatmapStatus) {
+    els.heatmapStatus.hidden = true;
+  }
   els.activityHeatmap.setAttribute(
     "aria-label",
     `Son 4 haftalık çalışma ritmi: ${activeDays} aktif gün`
@@ -4846,6 +4795,7 @@ function refreshBackupModal() {
             dictLessonSelectCtrl?.setValue(lessonItem.title);
             runtime.dictFilter = "unlearned";
             runtime.dictQuery = "";
+            runtime.dictVisibleLimit = DICT_PAGE_SIZE;
             if (els.dictSearch) {
               els.dictSearch.value = "";
             }
@@ -4902,6 +4852,9 @@ function refreshSyncUI() {
   const connected = Boolean(cfg.token);
   if (els.syncDisconnected) els.syncDisconnected.hidden = connected;
   if (els.syncConnected) els.syncConnected.hidden = !connected;
+  if (els.syncSessionOnly && !connected) {
+    els.syncSessionOnly.checked = Boolean(cfg.sessionOnly);
+  }
 
   if (els.syncMeta) {
     if (!connected) {
@@ -4977,13 +4930,15 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
       localState: appState,
       validWordIds,
       validNoteIds: NOTE_ID_SET,
+      validVerbIds: CONJ_PAIR_KEY_SET,
       normalizeDailyFn: normalizeDailyState
     });
 
     saveSyncConfig({
       token: activeToken,
       gistId: result.gistId,
-      lastSyncAt: Date.now()
+      lastSyncAt: Date.now(),
+      sessionOnly: customToken ? Boolean(els.syncSessionOnly?.checked) : savedCfg.sessionOnly
     });
 
     if (result.localChanged) {
@@ -5069,6 +5024,7 @@ function exportBackupJson() {
     cards: appState.cards,
     mistakes: appState.mistakes,
     mistakeClearedAt: appState.mistakeClearedAt,
+    conjMistakes: appState.conjMistakes,
     hiddenWords: appState.hiddenWords,
     hiddenRestoredAt: appState.hiddenRestoredAt,
     starredNotes: appState.starredNotes,
@@ -5105,8 +5061,13 @@ async function importBackupJson(file) {
     if (
       !parsed ||
       typeof parsed !== "object" ||
+      Array.isArray(parsed) ||
       parsed.app !== "DeutschKarte" ||
-      !parsed.progress
+      !parsed.progress ||
+      typeof parsed.progress !== "object" ||
+      Array.isArray(parsed.progress) ||
+      (parsed.version !== undefined &&
+        (!Number.isFinite(Number(parsed.version)) || Number(parsed.version) <= 0))
     ) {
       showBackupStatus(
         "Geçersiz yedek dosyası. Lütfen DeutschKarte yedeği seçin.",
@@ -5115,8 +5076,18 @@ async function importBackupJson(file) {
       return;
     }
 
-    const cleanMistakes = sanitizeMistakes(parsed.mistakes);
-    const cleanCards = sanitizeCards(parsed.cards);
+    if (
+      typeof window.confirm === "function" &&
+      !window.confirm(
+        "Mevcut ilerlemenizin üzerine bu yedek dosyası yazılacak. Devam etmek istiyor musunuz?"
+      )
+    ) {
+      showBackupStatus("Yedek geri yükleme iptal edildi.");
+      return;
+    }
+
+    const cleanMistakes = sanitizeMistakes(parsed.mistakes, WORD_ID_SET);
+    const cleanCards = sanitizeCards(parsed.cards, WORD_ID_SET);
     const { hiddenWords, hiddenRestoredAt } = sanitizeHiddenState(
       parsed.hiddenWords,
       parsed.hiddenRestoredAt
@@ -5132,7 +5103,6 @@ async function importBackupJson(file) {
       toNonNegativeInt(parsed.progress.totalCorrect)
     );
     const bestStreak = toNonNegativeInt(parsed.progress.bestStreak);
-    const rawGoal = Number(parsed.settings?.dailyGoal);
 
     const importedDaily = normalizeDailyState(parsed.daily);
     const importedHistory = sanitizeDailyHistory(parsed.dailyHistory);
@@ -5153,8 +5123,6 @@ async function importBackupJson(file) {
           lessons.includes(parsed.settings?.lesson)
             ? parsed.settings.lesson
             : "all",
-        direction: "tr-de",
-        dailyGoal: VALID_DAILY_GOALS.includes(rawGoal) ? rawGoal : 20,
         roundSize: VALID_ROUND_SIZES.includes(parsed.settings?.roundSize)
           ? parsed.settings.roundSize
           : "off",
@@ -5175,13 +5143,14 @@ async function importBackupJson(file) {
       dailyHistory: importedHistory,
       cards: cleanCards,
       mistakes: cleanMistakes,
-      mistakeClearedAt: sanitizeClearedAt(parsed.mistakeClearedAt),
+      mistakeClearedAt: sanitizeTimestampMap(parsed.mistakeClearedAt, WORD_ID_SET),
+      conjMistakes: sanitizeConjMistakes(parsed.conjMistakes, CONJ_PAIR_KEY_SET),
       hiddenWords,
       hiddenRestoredAt,
       starredNotes,
       starredNotesRemovedAt,
       updatedAt: Date.now(),
-      resetAt: toNonNegativeInt(parsed.resetAt)
+      resetAt: clampTimestamp(parsed.resetAt)
     };
     if (VALID_THEMES.includes(parsed.settings?.theme)) {
       applyTheme(parsed.settings.theme, true);
@@ -5380,7 +5349,7 @@ function showNextConjugation() {
       : pairs;
   let totalWeight = 0;
   const weighted = filteredPairs.map((p) => {
-    const w = (runtime.conjMistakes[p.pairKey] || 0) > 0 ? 3 : 1;
+    const w = (appState.conjMistakes[p.pairKey] || 0) > 0 ? 3 : 1;
     totalWeight += w;
     return { item: p, weight: w };
   });
@@ -5426,7 +5395,7 @@ function showNextConjugation() {
     els.conjTrCue.textContent = `${slot.tr} · ${verb.tr}`;
   }
   if (els.conjSpeakPrompt) {
-    els.conjSpeakPrompt.hidden = !isSpeechSupported();
+    els.conjSpeakPrompt.hidden = !isAnySpeechAvailable();
   }
 
   if (els.conjFeedbackArea) els.conjFeedbackArea.hidden = true;
@@ -5590,17 +5559,17 @@ function finalizeConjugation(isCorrect, customTip) {
   const spokenTarget = getConjugationSpokenText(verb, slot);
 
   runtime.conjAnswered = true;
-  runtime.conjAnsweredCount += 1;
   if (isCorrect) {
-    runtime.conjScore += 1;
-    if (runtime.conjMistakes[pairKey]) {
-      runtime.conjMistakes[pairKey] -= 1;
-      if (runtime.conjMistakes[pairKey] <= 0) {
-        delete runtime.conjMistakes[pairKey];
+    if (appState.conjMistakes[pairKey]) {
+      appState.conjMistakes[pairKey] -= 1;
+      if (appState.conjMistakes[pairKey] <= 0) {
+        delete appState.conjMistakes[pairKey];
       }
+      saveState({ sync: true });
     }
   } else {
-    runtime.conjMistakes[pairKey] = (runtime.conjMistakes[pairKey] || 0) + 1;
+    appState.conjMistakes[pairKey] = (appState.conjMistakes[pairKey] || 0) + 1;
+    saveState({ sync: true });
   }
 
   if (els.conjGroupLabel) {
@@ -5673,7 +5642,7 @@ function finalizeConjugation(isCorrect, customTip) {
     }
   }
 
-  const speechReady = isSpeechSupported();
+  const speechReady = isAnySpeechAvailable();
   if (els.conjSpeak) {
     els.conjSpeak.hidden = !speechReady;
   }
@@ -5846,7 +5815,7 @@ function renderGrammarNotes() {
   }
   renderGrammarNoteFilters();
   els.grammarNotesList.innerHTML = "";
-  const speechReady = isSpeechSupported();
+  const speechReady = isAnySpeechAvailable();
   const fragment = document.createDocumentFragment();
   const visibleNotes = getFilteredGrammarNotes();
 
@@ -6226,14 +6195,6 @@ function bindEvents() {
     });
   }
 
-  els.btnStartDue?.addEventListener("click", () => {
-    setPracticeShelfOpen(false);
-    runtime.dueInitialCount = getDueWords().length;
-    appState.settings.mode = "due";
-    saveState({ sync: false, preserveTimestamp: true });
-    showNextCard({ preserveWord: true });
-  });
-
   els.btnRoundContinue?.addEventListener("click", continueFromRoundSummary);
   els.btnRoundMistakes?.addEventListener("click", () => {
     resetRoundTracker();
@@ -6361,7 +6322,20 @@ function bindEvents() {
   });
 
   els.dictSearch?.addEventListener("input", () => {
-    runtime.dictQuery = els.dictSearch.value;
+    if (runtime.dictSearchTimer) {
+      window.clearTimeout(runtime.dictSearchTimer);
+    }
+    const nextQuery = els.dictSearch.value;
+    runtime.dictSearchTimer = window.setTimeout(() => {
+      runtime.dictSearchTimer = null;
+      runtime.dictQuery = nextQuery;
+      runtime.dictVisibleLimit = DICT_PAGE_SIZE;
+      renderDictionary();
+    }, 150);
+  });
+
+  els.dictLoadMore?.addEventListener("click", () => {
+    runtime.dictVisibleLimit += DICT_PAGE_SIZE;
     renderDictionary();
   });
 
@@ -6380,6 +6354,7 @@ function bindEvents() {
   for (const chip of els.dictFilterChips) {
     chip.addEventListener("click", () => {
       runtime.dictFilter = chip.dataset.filter;
+      runtime.dictVisibleLimit = DICT_PAGE_SIZE;
       syncDictFilterUI();
       setDictShelfOpen(null, false);
       renderDictionary();
@@ -6390,6 +6365,7 @@ function bindEvents() {
     runtime.dictFilter = "all";
     runtime.dictLesson = "all";
     runtime.dictQuery = "";
+    runtime.dictVisibleLimit = DICT_PAGE_SIZE;
     els.dictSearch.value = "";
     dictLessonSelectCtrl?.setValue("all");
     syncDictFilterUI();
@@ -6629,9 +6605,9 @@ function bindEvents() {
     appState.resetAt = now;
     appState.updatedAt = now;
     runtime.sessionAnswered = 0;
-    runtime.sessionCorrect = 0;
     runtime.sessionStreak = 0;
     runtime.recentWordIds = [];
+    runtime.missedThisSession.clear();
     resetRoundTracker();
     hideUndoToast();
     saveState({ sync: true, preserveTimestamp: true });
@@ -6874,22 +6850,78 @@ function bindEvents() {
   });
 }
 
+function bindArrowTabNavigation(containerSelector, buttonSelector) {
+  const container = document.querySelector(containerSelector);
+  if (!container) return;
+  container.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const buttons = Array.from(container.querySelectorAll(buttonSelector));
+    const idx = buttons.indexOf(document.activeElement);
+    if (idx < 0 || buttons.length < 2) return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === "ArrowRight"
+        ? (idx + 1) % buttons.length
+        : (idx - 1 + buttons.length) % buttons.length;
+    buttons[nextIdx].focus();
+    buttons[nextIdx].click();
+  });
+}
+
 function registerServiceWorker() {
-  if ("serviceWorker" in navigator) {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    let reloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (hadController && !reloading) {
-        reloading = true;
-        window.location.reload();
-      }
-    });
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {
+  bindArrowTabNavigation(".primary-nav", ".nav-btn");
+  bindArrowTabNavigation(".grammar-subnav", ".grammar-sub-btn");
+  bindArrowTabNavigation(".modal-tabs", ".modal-tab-btn");
+
+  if (!("serviceWorker" in navigator)) {
+    return;
+  }
+  let userTriggeredReload = false;
+  let waitingWorker = null;
+
+  const showUpdateToast = (worker) => {
+    if (!worker || !els.swUpdateToast) return;
+    waitingWorker = worker;
+    els.swUpdateToast.hidden = false;
+  };
+
+  els.btnSwReload?.addEventListener("click", () => {
+    if (!waitingWorker) return;
+    userTriggeredReload = true;
+    waitingWorker.postMessage({ type: "SKIP_WAITING" });
+  });
+
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (userTriggeredReload) {
+      userTriggeredReload = false;
+      window.location.reload();
+    }
+  });
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showUpdateToast(reg.waiting);
+        }
+        reg.addEventListener("updatefound", () => {
+          const installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener("statechange", () => {
+            if (
+              installing.state === "installed" &&
+              navigator.serviceWorker.controller
+            ) {
+              showUpdateToast(reg.waiting || installing);
+            }
+          });
+        });
+      })
+      .catch(() => {
         // Silent fallback if SW registration fails
       });
-    });
-  }
+  });
 }
 
 function buildAiScreenContext() {

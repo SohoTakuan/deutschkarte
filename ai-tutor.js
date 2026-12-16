@@ -23,7 +23,8 @@ const MAX_PROMPT_LENGTH = 1500;
 const REQUEST_TIMEOUT_MS = 15000;
 const MODEL_COOLDOWN_MS = 60_000;
 const MODEL_UNAVAILABLE_COOLDOWN_MS = 10 * 60_000;
-const CREDENTIAL_PATTERN = /^[\x21-\x7E]{20,256}$/;
+const GEMINI_KEY_PATTERN = /^AIza[0-9A-Za-z_-]{20,256}$/;
+const GITHUB_TOKEN_PREFIX_PATTERN = /^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/i;
 const MAX_COACH_SENTENCE_LENGTH = 300;
 const GEMINI_TTS_MODELS = [
   { id: "gemini-3.8-flash-lite-tts", verbatimPrompt: true },
@@ -55,7 +56,14 @@ let ttsStatusState = {
 };
 
 function isValidApiKeyFormat(key) {
-  return typeof key === "string" && CREDENTIAL_PATTERN.test(key.trim());
+  if (typeof key !== "string") {
+    return false;
+  }
+  const trimmed = key.trim();
+  if (!trimmed || GITHUB_TOKEN_PREFIX_PATTERN.test(trimmed)) {
+    return false;
+  }
+  return GEMINI_KEY_PATTERN.test(trimmed);
 }
 
 function sanitizeUpstreamError(message, apiKey) {
@@ -109,9 +117,9 @@ function loadAiConfig() {
     if (localCfg) {
       return localCfg;
     }
-    return { apiKey: "", model: DEFAULT_MODEL, sessionOnly: false };
+    return { apiKey: "", model: DEFAULT_MODEL, sessionOnly: true };
   } catch {
-    return { apiKey: "", model: DEFAULT_MODEL, sessionOnly: false };
+    return { apiKey: "", model: DEFAULT_MODEL, sessionOnly: true };
   }
 }
 
@@ -1194,8 +1202,11 @@ export function initAiTutor({ getScreenContext, announce }) {
     }
 
     if (enteredKey && !isValidApiKeyFormat(enteredKey)) {
+      const isGithubLike = GITHUB_TOKEN_PREFIX_PATTERN.test(enteredKey);
       setStatus(
-        "Anahtar biçimi geçersiz: boşluksuz, yalnızca ASCII karakterlerden oluşan en az 20 karakterli anahtar girin.",
+        isGithubLike
+          ? "Bu bir GitHub token'ı gibi görünüyor; buraya Google Gemini API anahtarı (AIza...) girin."
+          : "Anahtar biçimi geçersiz: boşluksuz, 'AIza' ile başlayan geçerli bir Google Gemini API anahtarı girin.",
         "error"
       );
       dom.apiKeyInput?.focus();

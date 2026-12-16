@@ -1267,7 +1267,7 @@ export const lesson10 = {
       lesson: "Ders 10",
       tr: "Yanında / Bitişiğinde (dikey temas, yer edatı)",
       de: "an",
-      hint: "Dikey yüzeye bitişik temas bildiren iki harfli yer edatı",
+      hint: "Dikey yüzeye bitişik temas bildiren yer edatı",
       note: "İki yönlü (Wechselpräposition) edattır: 'Nerede?' (Wo?) sorusunda Dativ (-e / -de / -den) alır ('an der Wand' = duvarda, 'am Fenster' = pencere kenarında); 'Nereye?' (Wohin?) sorusunda Akkusativ (-i Hâli) alır ('an die Wand').",
       example: {
         de: "Die Uhr hängt an der Wand über dem Schreibtisch.",
@@ -1280,7 +1280,7 @@ export const lesson10 = {
       lesson: "Ders 10",
       tr: "Üzerinde / Üstünde (yatay temas, yer edatı)",
       de: "auf",
-      hint: "Yatay yüzeye temas bildiren üç harfli yer edatı",
+      hint: "Yatay yüzeye temas bildiren yer edatı",
       note: "Yatay temas bildirir: 'Wo?' sorusunda Dativ (-e / -de / -den) alır ('auf dem Tisch' = masanın üstünde); 'Wohin?' sorusunda Akkusativ (-i Hâli) alır ('auf den Tisch').",
       example: {
         de: "Mein Laptop liegt auf dem Tisch neben den Büchern.",
@@ -1355,7 +1355,7 @@ export const lesson10 = {
       lesson: "Ders 10",
       tr: "Üzerinde / Yukarısında (temassız, yer edatı)",
       de: "über",
-      hint: "Temas olmadan yukarıda bulunmayı bildiren dört harfli yer edatı",
+      hint: "Temas olmadan yukarıda bulunmayı bildiren yer edatı",
       note: "Temas olmadan yukarıda olmayı bildirir ('Wo?' → Dativ (-e / -de / -den): 'über dem Sofa' = koltuğun üzerinde). Yatay temas varsa 'auf' kullanılır. Zıt anlamlısı: unter.",
       example: {
         de: "Die helle Lampe hängt direkt über dem Esstisch.",

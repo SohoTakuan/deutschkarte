@@ -815,11 +815,6 @@ export const EXAMPLE_CHUNKS = {
     ["ist", "... (dir)"],
     ["mein Heimatland", "benim memleketim"]
   ],
-  l3_10: [
-    ["Mein Nachname", "Soyadım"],
-    ["steht direkt", "doğrudan ... (yazıyor / duruyor)"],
-    ["neben meinem Vornamen.", "adımın yanında."]
-  ],
   l3_11: [
     ["Mein Onkel", "Amcam"],
     ["wohnt", "yaşıyor"],

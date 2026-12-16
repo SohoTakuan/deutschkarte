@@ -131,14 +131,6 @@
           </div>
         </div>
 
-        <div id="due-banner" class="due-banner" hidden>
-          <div class="due-banner-copy">
-            <span class="due-banner-dot" aria-hidden="true"></span>
-            <span id="due-banner-text" class="due-banner-text"></span>
-          </div>
-          <button type="button" id="btn-start-due" class="due-banner-btn">Başla</button>
-        </div>
-
         <article id="study-card" class="study-card" data-gender="neutral">
           <div class="card-accent-bar" aria-hidden="true"></div>
           <div id="round-progress-track" class="round-progress-track" aria-hidden="true">
@@ -357,8 +349,8 @@
             </div>
             <p id="round-summary-mastered" class="round-summary-mastered" hidden></p>
             <div class="round-summary-actions">
-              <button type="button" id="btn-round-continue" class="btn-summary-primary">Yeni tura başla</button>
-              <button type="button" id="btn-round-mistakes" class="btn-summary-secondary" hidden>Zorlandıklarımı çalış</button>
+              <button type="button" id="btn-round-continue" class="btn-primary">Yeni tura başla</button>
+              <button type="button" id="btn-round-mistakes" class="btn-secondary" hidden>Zorlandıklarımı çalış</button>
             </div>
           </div>
         </article>
@@ -566,6 +558,9 @@
         </div>
 
         <ul id="dict-list" class="dict-list"></ul>
+        <div id="dict-more-wrap" class="dict-more-wrap" hidden>
+          <button type="button" id="dict-load-more" class="btn-secondary">Daha fazla göster</button>
+        </div>
         <div id="dict-empty" class="dict-empty" hidden>
           <p id="dict-empty-text">Arama ölçütünüze uygun kelime bulunamadı.</p>
           <button type="button" id="dict-clear-filters" class="btn-secondary">Filtreleri temizle</button>
@@ -625,6 +620,7 @@
             <span class="heatmap-cell" data-level="3"></span>
             <span class="rhythm-legend-label">Çok</span>
           </div>
+          <p id="heatmap-status" class="heatmap-status" hidden></p>
         </div>
 
         <div class="level-progress-section">
@@ -686,6 +682,10 @@
                   >
                   <button type="button" id="btn-sync-connect" class="btn-primary">Bağlan ve eşitle</button>
                 </div>
+                <label class="pref-check sync-session-check">
+                  <input type="checkbox" id="sync-session-only">
+                  <span>Token'ı yalnızca bu sekme oturumunda tut (paylaşılan cihaz için)</span>
+                </label>
                 <a
                   href="https://github.com/settings/tokens/new?description=DeutschKarte&scopes=gist"
                   target="_blank"
@@ -756,7 +756,7 @@
     <span class="ai-fab-label">Sor</span>
   </button>
 
-  <aside id="ai-drawer" class="ai-drawer" role="dialog" aria-label="Almanca Asistan" hidden>
+  <aside id="ai-drawer" class="ai-drawer" role="dialog" aria-modal="true" aria-label="Almanca Asistan" hidden>
     <header class="ai-drawer-head">
       <div class="ai-drawer-title-wrap">
         <h2 class="ai-drawer-title">Almanca Asistan</h2>
@@ -841,6 +841,11 @@
   </aside>
 
   <div id="dict-example-popover" class="dict-example-popover" role="region" aria-label="Türkçe anlam ve kelime parçaları" hidden></div>
+
+  <div id="sw-update-toast" class="sw-update-toast" role="status" aria-live="polite" hidden>
+    <span>Yeni sürüm hazır</span>
+    <button type="button" id="btn-sw-reload" class="sw-update-btn">Yenile</button>
+  </div>
 
   <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
 

@@ -1072,6 +1072,76 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_perfekt_overview",
+    category: "tenses",
+    lesson: "Ders 11",
+    level: "A1",
+    badge: "Geçmiş Zaman",
+    title: "Geçmiş Zaman (das Perfekt): haben / sein + Partizip II",
+    summary:
+      "Günlük konuşmada geçmiş zaman için en sık das Perfekt kullanılır. Çekimli yardımcı fiil (haben veya sein) cümlenin 2. pozisyonuna gelir, fiilin Partizip II biçimi ise cümlenin en sonuna (Satzklammer) yerleşir.",
+    table: {
+      headers: [
+        "Grup / Kural",
+        "Yardımcı Fiil",
+        "Örnek Cümle (Perfekt)",
+        "Partizip II Biçimi"
+      ],
+      rows: [
+        { section: "Yardımcı Fiil Seçimi: haben vs. sein" },
+        [
+          "Çoğu fiil (eylem / durum)",
+          "[[haben]]",
+          "Ich [[habe]] gestern eine Jacke [[gekauft]].",
+          "kaufen → [[gekauft]]"
+        ],
+        [
+          "Hareket / yer değiştirme",
+          "[[sein]]",
+          "Wir [[sind]] mit der U-Bahn [[gefahren]].",
+          "fahren → [[gefahren]]"
+        ],
+        [
+          "Durum değişikliği / sein / bleiben",
+          "[[sein]]",
+          "Der Zug [[ist]] pünktlich [[angekommen]].",
+          "an|kommen → [[angekommen]]"
+        ],
+        { section: "Partizip II Kuruluş Kuralları" },
+        [
+          "Düzenli fiil (ge- … -t)",
+          "haben",
+          "Sie [[hat]] heute viel [[gearbeitet]].",
+          "arbeiten → [[gearbeitet]]"
+        ],
+        [
+          "-ieren ile bitenler (ge- yok)",
+          "haben",
+          "Er [[hat]] Informatik [[studiert]].",
+          "studieren → [[studiert]]"
+        ],
+        [
+          "Ayrılabilen fiil (ön ek + ge-)",
+          "haben / sein",
+          "Ich [[habe]] das Buch [[zurückgegeben]].",
+          "zurück|geben → zurück[[ge]]geben"
+        ],
+        [
+          "Ayrılamayan fiil (be-, ver-, er-…)",
+          "haben",
+          "Wir [[haben]] alles [[verstanden]].",
+          "verstehen → [[verstanden]] (ge- yok)"
+        ]
+      ]
+    },
+    tip:
+      "Kısa kural: 1) Yer değiştiren hareket fiilleri (gehen, fahren, kommen, fliegen, umsteigen) ile sein, bleiben, werden fiilleri 'sein' alır; diğer tüm fiillerin büyük çoğunluğu 'haben' alır. 2) Ayrılamayan ön eklerde (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-) ve '-ieren' fiillerinde 'ge-' eki gelmez.",
+    example: {
+      de: "Gestern bin ich zum Bahnhof gefahren und habe dort meine Fahrkarte gekauft.",
+      tr: "Dün gara gittim ve orada biletimi satın aldım."
+    }
+  },
+  {
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",

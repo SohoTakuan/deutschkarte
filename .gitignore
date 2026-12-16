@@ -21,3 +21,7 @@ deutschkarte-yedek-*.json
 *.png
 !icons/*.png
 ham_notlar/
+ALMANYA_YOL_HARITASI*.html
+almanya-yedek-*.json
+*.bak
+wechselpraepositionen/

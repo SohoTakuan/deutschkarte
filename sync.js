@@ -1,61 +1,29 @@
+import {
+  clampTimestamp,
+  sanitizeCardEntry,
+  sanitizeConjMistakes,
+  sanitizeDailyDue,
+  sanitizeDailyHistory,
+  sanitizeDebt,
+  sanitizeMasteryStreak,
+  sanitizeMistakeEntry,
+  sanitizeTimestampMap,
+  toNonNegativeInt,
+  VALID_ROUND_SIZES,
+  VALID_SPEECH_ENGINES
+} from "./state-utils.js";
+
+export { sanitizeDailyHistory };
+
 export const SYNC_STORAGE_KEY = "deutschkarte_gist_sync_v1";
 export const GIST_FILENAME = "deutschkarte-sync.json";
 export const GIST_DESCRIPTION = "DeutschKarte ilerleme senkronizasyonu";
 const GIST_API_BASE = "https://api.github.com/gists";
 const GIST_RAW_ORIGIN = "https://gist.githubusercontent.com";
-const VALID_DAILY_GOALS = [10, 20, 30, 50];
-const VALID_ROUND_SIZES = ["off", "10", "20"];
-const VALID_SPEECH_ENGINES = ["browser", "gemini"];
 const SYNC_TIMEOUT_MS = 20000;
 const MAX_GIST_BYTES = 1024 * 1024;
-const TOKEN_PATTERN = /^[\x21-\x7E]{20,256}$/;
-const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const DAILY_HISTORY_RETENTION_DAYS = 60;
-
-function toNonNegativeInt(val) {
-  const num = Number(val);
-  return Number.isFinite(num) && num > 0 ? Math.floor(num) : 0;
-}
-
-function sanitizeDebt(val) {
-  const num = Number(val);
-  return Number.isFinite(num) ? Math.max(-3, Math.min(0, Math.trunc(num))) : 0;
-}
-
-function sanitizeMasteryStreak(val, box) {
-  if (box < 4) {
-    return 0;
-  }
-  const num = Number(val);
-  return Number.isFinite(num) ? Math.max(0, Math.min(2, Math.floor(num))) : 0;
-}
-
-function getLocalDateKeyOffset(daysAgo = 0) {
-  const now = new Date();
-  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
-  const y = target.getFullYear();
-  const m = String(target.getMonth() + 1).padStart(2, "0");
-  const d = String(target.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-export function sanitizeDailyHistory(rawHistory) {
-  const clean = {};
-  if (!rawHistory || typeof rawHistory !== "object" || Array.isArray(rawHistory)) {
-    return clean;
-  }
-  const cutoff = getLocalDateKeyOffset(DAILY_HISTORY_RETENTION_DAYS - 1);
-  for (const [dateKey, countVal] of Object.entries(rawHistory)) {
-    if (!DATE_KEY_PATTERN.test(dateKey) || dateKey < cutoff) {
-      continue;
-    }
-    const count = toNonNegativeInt(countVal);
-    if (count > 0) {
-      clean[dateKey] = count;
-    }
-  }
-  return clean;
-}
+const GITHUB_TOKEN_PATTERN = /^(ghp_[A-Za-z0-9_]{20,250}|github_pat_[A-Za-z0-9_]{20,250})$/;
+const GEMINI_KEY_PREFIX_PATTERN = /^AIza/i;
 
 function mergeDailyHistory(localHist, remoteHist) {
   const merged = sanitizeDailyHistory(localHist);
@@ -65,21 +33,6 @@ function mergeDailyHistory(localHist, remoteHist) {
     }
   }
   return merged;
-}
-
-function sanitizeDailyDue(raw, activeDate = "") {
-  const date =
-    typeof raw?.date === "string" && DATE_KEY_PATTERN.test(raw.date)
-      ? raw.date
-      : "";
-  if (activeDate && date !== activeDate) {
-    return { date: activeDate, answered: 0, correct: 0, mastered: 0 };
-  }
-  const effectiveDate = activeDate || date;
-  const answered = toNonNegativeInt(raw?.answered);
-  const correct = Math.min(answered, toNonNegativeInt(raw?.correct));
-  const mastered = Math.min(correct, toNonNegativeInt(raw?.mastered));
-  return { date: effectiveDate, answered, correct, mastered };
 }
 
 function mergeDailyDue(localRaw, remoteRaw, activeDate) {
@@ -92,93 +45,100 @@ function mergeDailyDue(localRaw, remoteRaw, activeDate) {
 }
 
 export function isValidTokenFormat(token) {
-  return typeof token === "string" && TOKEN_PATTERN.test(token.trim());
+  if (typeof token !== "string") {
+    return false;
+  }
+  const trimmed = token.trim();
+  if (!trimmed || GEMINI_KEY_PREFIX_PATTERN.test(trimmed)) {
+    return false;
+  }
+  return GITHUB_TOKEN_PATTERN.test(trimmed);
 }
 
 export function isValidGistId(gistId) {
   return typeof gistId === "string" && /^[a-fA-F0-9]{8,64}$/.test(gistId.trim());
 }
 
-export function loadSyncConfig() {
-  if (typeof localStorage === "undefined") {
-    return { token: "", gistId: "", lastSyncAt: 0 };
+function parseSyncConfigRaw(raw, fallbackSessionOnly) {
+  if (!raw) {
+    return null;
   }
+  const parsed = JSON.parse(raw);
+  const rawToken = typeof parsed?.token === "string" ? parsed.token.trim() : "";
+  const rawGistId = typeof parsed?.gistId === "string" ? parsed.gistId.trim() : "";
+  return {
+    token: isValidTokenFormat(rawToken) ? rawToken : "",
+    gistId: isValidGistId(rawGistId) ? rawGistId : "",
+    lastSyncAt: toNonNegativeInt(parsed?.lastSyncAt),
+    sessionOnly:
+      typeof parsed?.sessionOnly === "boolean" ? parsed.sessionOnly : fallbackSessionOnly
+  };
+}
+
+export function loadSyncConfig() {
   try {
-    const raw = localStorage.getItem(SYNC_STORAGE_KEY);
-    if (!raw) {
-      return { token: "", gistId: "", lastSyncAt: 0 };
+    if (typeof sessionStorage !== "undefined") {
+      const sessionCfg = parseSyncConfigRaw(sessionStorage.getItem(SYNC_STORAGE_KEY), true);
+      if (sessionCfg) {
+        return sessionCfg;
+      }
     }
-    const parsed = JSON.parse(raw);
-    const rawGistId = typeof parsed?.gistId === "string" ? parsed.gistId.trim() : "";
-    return {
-      token: typeof parsed?.token === "string" ? parsed.token.trim() : "",
-      gistId: isValidGistId(rawGistId) ? rawGistId : "",
-      lastSyncAt: Number(parsed?.lastSyncAt) || 0
-    };
+    if (typeof localStorage !== "undefined") {
+      const localCfg = parseSyncConfigRaw(localStorage.getItem(SYNC_STORAGE_KEY), false);
+      if (localCfg) {
+        return localCfg;
+      }
+    }
+    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: false };
   } catch {
-    return { token: "", gistId: "", lastSyncAt: 0 };
+    return { token: "", gistId: "", lastSyncAt: 0, sessionOnly: false };
   }
 }
 
 export function saveSyncConfig(config) {
-  if (typeof localStorage === "undefined") {
-    return;
-  }
+  const rawToken = String(config?.token || "").trim();
+  const rawGistId = String(config?.gistId || "").trim();
+  const sessionOnly = Boolean(config?.sessionOnly);
+  const payload = {
+    token: isValidTokenFormat(rawToken) ? rawToken : "",
+    gistId: isValidGistId(rawGistId) ? rawGistId : "",
+    lastSyncAt: toNonNegativeInt(config?.lastSyncAt),
+    sessionOnly
+  };
   try {
-    const rawGistId = String(config?.gistId || "").trim();
-    localStorage.setItem(
-      SYNC_STORAGE_KEY,
-      JSON.stringify({
-        token: String(config?.token || "").trim(),
-        gistId: isValidGistId(rawGistId) ? rawGistId : "",
-        lastSyncAt: Number(config?.lastSyncAt) || 0
-      })
-    );
+    const serialized = JSON.stringify(payload);
+    if (sessionOnly) {
+      if (typeof sessionStorage !== "undefined") {
+        sessionStorage.setItem(SYNC_STORAGE_KEY, serialized);
+      }
+      if (typeof localStorage !== "undefined") {
+        localStorage.removeItem(SYNC_STORAGE_KEY);
+      }
+    } else {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(SYNC_STORAGE_KEY, serialized);
+      }
+      if (typeof sessionStorage !== "undefined") {
+        sessionStorage.removeItem(SYNC_STORAGE_KEY);
+      }
+    }
   } catch {
     // Ignore storage quota errors
   }
+  return payload;
 }
 
 export function clearSyncConfig() {
-  if (typeof localStorage === "undefined") {
-    return;
-  }
   try {
-    localStorage.removeItem(SYNC_STORAGE_KEY);
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(SYNC_STORAGE_KEY);
+    }
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem(SYNC_STORAGE_KEY);
+    }
   } catch {
     // Ignore storage removal errors
   }
-}
-
-function sanitizeCardEntry(entry) {
-  if (!entry || typeof entry !== "object") {
-    return null;
-  }
-  const boxNum = Number(entry.box);
-  const rawBox = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
-  const rawMaxBox = Number(entry.maxBox);
-  const maxBox = Number.isFinite(rawMaxBox)
-    ? Math.max(rawBox, Math.min(5, Math.floor(rawMaxBox)))
-    : rawBox;
-  const box = maxBox >= 5 ? 5 : rawBox;
-  const debt = sanitizeDebt(entry.debt);
-  const masteryStreak = sanitizeMasteryStreak(entry.masteryStreak, box);
-  const seen = toNonNegativeInt(entry.seen);
-  const correct = Math.min(seen, toNonNegativeInt(entry.correct));
-  const lastSeenAt = toNonNegativeInt(entry.lastSeenAt);
-  const nextReviewAt = toNonNegativeInt(entry.nextReviewAt);
-  return { box, maxBox, debt, masteryStreak, seen, correct, lastSeenAt, nextReviewAt };
-}
-
-function sanitizeMistakeEntry(entry) {
-  if (!entry || typeof entry !== "object") {
-    return null;
-  }
-  return {
-    streak: Math.min(10, toNonNegativeInt(entry.streak)),
-    misses: Math.max(1, toNonNegativeInt(entry.misses)),
-    updatedAt: toNonNegativeInt(entry.updatedAt)
-  };
 }
 
 function pickNewerCard(a, b) {
@@ -216,8 +176,7 @@ function pickNewerCard(a, b) {
 
 function pickSharedSnapshot(state) {
   return {
-    resetAt: Number(state.resetAt) || 0,
-    dailyGoal: state.settings?.dailyGoal,
+    resetAt: clampTimestamp(state.resetAt),
     roundSize: VALID_ROUND_SIZES.includes(state.settings?.roundSize)
       ? state.settings.roundSize
       : "off",
@@ -228,8 +187,8 @@ function pickSharedSnapshot(state) {
     progress: state.progress,
     daily: {
       date: state.daily?.date || "",
-      count: Number(state.daily?.count) || 0,
-      streakDays: Number(state.daily?.streakDays) || 0,
+      count: toNonNegativeInt(state.daily?.count),
+      streakDays: toNonNegativeInt(state.daily?.streakDays),
       lastCompletedDate: state.daily?.lastCompletedDate || null
     },
     dailyDue: sanitizeDailyDue(state.dailyDue, state.daily?.date || ""),
@@ -237,6 +196,7 @@ function pickSharedSnapshot(state) {
     cards: state.cards || {},
     mistakes: state.mistakes || {},
     mistakeClearedAt: state.mistakeClearedAt || {},
+    conjMistakes: state.conjMistakes || {},
     hiddenWords: state.hiddenWords || {},
     hiddenRestoredAt: state.hiddenRestoredAt || {},
     starredNotes: state.starredNotes || {},
@@ -255,21 +215,6 @@ function stableStringify(value) {
   return `{${keys
     .map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`)
     .join(",")}}`;
-}
-
-function sanitizeTimestampMap(rawMap, validIds) {
-  const clean = {};
-  if (!rawMap || typeof rawMap !== "object") {
-    return clean;
-  }
-  const hasFilter = validIds && typeof validIds.has === "function";
-  for (const [id, ts] of Object.entries(rawMap)) {
-    const num = Number(ts);
-    if ((hasFilter ? validIds.has(id) : Boolean(id)) && Number.isFinite(num) && num > 0) {
-      clean[id] = num;
-    }
-  }
-  return clean;
 }
 
 function mergeHiddenState(
@@ -312,7 +257,8 @@ export function mergeStates(
   remoteState,
   validWordIds,
   normalizeDailyFn,
-  validNoteIds = null
+  validNoteIds = null,
+  validVerbIds = null
 ) {
   const normalizeDaily =
     typeof normalizeDailyFn === "function"
@@ -335,12 +281,11 @@ export function mergeStates(
     };
   }
 
-  const localUpdatedAt = toNonNegativeInt(localState.updatedAt);
-  const remoteUpdatedAt = toNonNegativeInt(remoteState.updatedAt);
-  const localResetAt = toNonNegativeInt(localState.resetAt);
-  const remoteResetAt = toNonNegativeInt(remoteState.resetAt);
-  const remoteGoalNum = Number(remoteState.settings?.dailyGoal);
-  const safeRemoteGoal = VALID_DAILY_GOALS.includes(remoteGoalNum) ? remoteGoalNum : null;
+  const now = Date.now();
+  const localUpdatedAt = clampTimestamp(localState.updatedAt, now);
+  const remoteUpdatedAt = clampTimestamp(remoteState.updatedAt, now);
+  const localResetAt = clampTimestamp(localState.resetAt, now);
+  const remoteResetAt = clampTimestamp(remoteState.resetAt, now);
   const safeRemoteRoundSize = VALID_ROUND_SIZES.includes(remoteState.settings?.roundSize)
     ? remoteState.settings.roundSize
     : null;
@@ -377,7 +322,6 @@ export function mergeStates(
     const adopted = {
       settings: {
         ...localState.settings,
-        dailyGoal: safeRemoteGoal ?? localState.settings.dailyGoal,
         roundSize: safeRemoteRoundSize ?? localState.settings.roundSize ?? "off",
         speechEngine:
           safeRemoteSpeechEngine ?? localState.settings.speechEngine ?? "browser",
@@ -404,6 +348,7 @@ export function mergeStates(
       cards: {},
       mistakes: {},
       mistakeClearedAt: {},
+      conjMistakes: sanitizeConjMistakes(remoteState.conjMistakes, validVerbIds),
       hiddenWords: adoptedHiddenWords,
       hiddenRestoredAt: adoptedHiddenRestoredAt,
       starredNotes: adoptedStarredNotes,
@@ -414,19 +359,14 @@ export function mergeStates(
 
     for (const [id, entry] of Object.entries(remoteState.cards || {})) {
       if (validWordIds.has(id)) {
-        const clean = sanitizeCardEntry(entry);
+        const clean = sanitizeCardEntry(entry, now);
         if (clean) adopted.cards[id] = clean;
       }
     }
-    for (const [id, ts] of Object.entries(remoteState.mistakeClearedAt || {})) {
-      const tsNum = Number(ts);
-      if (validWordIds.has(id) && Number.isFinite(tsNum) && tsNum > 0) {
-        adopted.mistakeClearedAt[id] = tsNum;
-      }
-    }
+    adopted.mistakeClearedAt = sanitizeTimestampMap(remoteState.mistakeClearedAt, validWordIds);
     for (const [id, entry] of Object.entries(remoteState.mistakes || {})) {
       if (validWordIds.has(id)) {
-        const clean = sanitizeMistakeEntry(entry);
+        const clean = sanitizeMistakeEntry(entry, now);
         if (clean && clean.updatedAt > (adopted.mistakeClearedAt[id] || 0)) {
           adopted.mistakes[id] = clean;
         }
@@ -455,8 +395,8 @@ export function mergeStates(
   ]);
   for (const id of allCardIds) {
     if (!validWordIds.has(id)) continue;
-    const localCard = sanitizeCardEntry(localState.cards?.[id]);
-    const remoteCard = sanitizeCardEntry(remoteState.cards?.[id]);
+    const localCard = sanitizeCardEntry(localState.cards?.[id], now);
+    const remoteCard = sanitizeCardEntry(remoteState.cards?.[id], now);
     const winner = pickNewerCard(localCard, remoteCard);
     if (winner) {
       mergedCards[id] = winner;
@@ -464,18 +404,11 @@ export function mergeStates(
   }
 
   // Merge mistake tombstones + active mistakes
-  const mergedClearedAt = {};
-  const allClearedIds = new Set([
-    ...Object.keys(localState.mistakeClearedAt || {}),
-    ...Object.keys(remoteState.mistakeClearedAt || {})
-  ]);
-  for (const id of allClearedIds) {
-    if (!validWordIds.has(id)) continue;
-    const ts = Math.max(
-      Number(localState.mistakeClearedAt?.[id]) || 0,
-      Number(remoteState.mistakeClearedAt?.[id]) || 0
-    );
-    if (ts > 0) {
+  const localCleared = sanitizeTimestampMap(localState.mistakeClearedAt, validWordIds);
+  const remoteCleared = sanitizeTimestampMap(remoteState.mistakeClearedAt, validWordIds);
+  const mergedClearedAt = { ...localCleared };
+  for (const [id, ts] of Object.entries(remoteCleared)) {
+    if (ts > (mergedClearedAt[id] || 0)) {
       mergedClearedAt[id] = ts;
     }
   }
@@ -487,8 +420,8 @@ export function mergeStates(
   ]);
   for (const id of allMistakeIds) {
     if (!validWordIds.has(id)) continue;
-    const localM = sanitizeMistakeEntry(localState.mistakes?.[id]);
-    const remoteM = sanitizeMistakeEntry(remoteState.mistakes?.[id]);
+    const localM = sanitizeMistakeEntry(localState.mistakes?.[id], now);
+    const remoteM = sanitizeMistakeEntry(remoteState.mistakes?.[id], now);
     let chosen = null;
     if (localM && remoteM) {
       chosen = remoteM.updatedAt > localM.updatedAt ? remoteM : localM;
@@ -497,6 +430,15 @@ export function mergeStates(
     }
     if (chosen && chosen.updatedAt > (mergedClearedAt[id] || 0)) {
       mergedMistakes[id] = chosen;
+    }
+  }
+
+  const mergedConjMistakes = sanitizeConjMistakes(localState.conjMistakes, validVerbIds);
+  for (const [id, cnt] of Object.entries(
+    sanitizeConjMistakes(remoteState.conjMistakes, validVerbIds)
+  )) {
+    if (cnt > (mergedConjMistakes[id] || 0)) {
+      mergedConjMistakes[id] = cnt;
     }
   }
 
@@ -514,9 +456,7 @@ export function mergeStates(
     date: localDaily.date,
     count: Math.max(localDaily.count, remoteDaily.count),
     streakDays: Math.max(localDaily.streakDays, remoteDaily.streakDays),
-    lastCompletedDate: latestCompleted || null,
-    goalCelebratedDate:
-      localDaily.goalCelebratedDate || remoteDaily.goalCelebratedDate || null
+    lastCompletedDate: latestCompleted || null
   };
 
   // Merge cumulative progress
@@ -525,23 +465,18 @@ export function mergeStates(
   const localCorrect = toNonNegativeInt(localState.progress?.totalCorrect);
   const remoteCorrect = toNonNegativeInt(remoteState.progress?.totalCorrect);
 
-  let mergedAnswered = Math.max(localAnswered, remoteAnswered);
-  let mergedCorrect = Math.max(localCorrect, remoteCorrect);
-  // If remote has newer total stats than local and no overlap info, keep consistent upper bound
-  mergedCorrect = Math.min(mergedAnswered, mergedCorrect);
+  const mergedAnswered = Math.max(localAnswered, remoteAnswered);
+  const mergedCorrect = Math.min(mergedAnswered, Math.max(localCorrect, remoteCorrect));
 
   const mergedBestStreak = Math.max(
     toNonNegativeInt(localState.progress?.bestStreak),
     toNonNegativeInt(remoteState.progress?.bestStreak)
   );
 
-  // Preserve current device's active study UI mode/lesson/direction, sync preferences from newer edit
+  // Preserve current device's active study UI mode/lesson, sync preferences from newer edit
   const preferRemotePrefs = remoteUpdatedAt > localUpdatedAt;
   const mergedSettings = {
     ...localState.settings,
-    dailyGoal: preferRemotePrefs
-      ? safeRemoteGoal ?? localState.settings.dailyGoal
-      : localState.settings.dailyGoal,
     roundSize: preferRemotePrefs
       ? safeRemoteRoundSize ?? localState.settings.roundSize ?? "off"
       : localState.settings.roundSize ?? "off",
@@ -605,6 +540,7 @@ export function mergeStates(
     cards: mergedCards,
     mistakes: mergedMistakes,
     mistakeClearedAt: mergedClearedAt,
+    conjMistakes: mergedConjMistakes,
     hiddenWords: mergedHiddenWords,
     hiddenRestoredAt: mergedRestoredAt,
     starredNotes: mergedStarredNotes,
@@ -698,7 +634,12 @@ export async function findExistingSyncGist(token) {
   if (!Array.isArray(gists)) {
     return null;
   }
-  return gists.find((gist) => gist?.files && gist.files[GIST_FILENAME]) || null;
+  return (
+    gists.find(
+      (gist) =>
+        gist?.public === false && gist?.files && gist.files[GIST_FILENAME]
+    ) || null
+  );
 }
 
 export async function fetchSyncGistContent(token, gistId) {
@@ -708,6 +649,12 @@ export async function fetchSyncGistContent(token, gistId) {
   const gist = await githubGistRequest(`${GIST_API_BASE}/${encodeURIComponent(gistId)}`, token, {
     method: "GET"
   });
+  if (gist?.public !== false) {
+    throw new SyncHttpError(
+      "Güvenlik nedeniyle yalnızca gizli (Secret) Gist üzerinden senkronizasyon yapılır.",
+      0
+    );
+  }
   const file = gist?.files?.[GIST_FILENAME];
   if (!file) {
     return null;
@@ -764,10 +711,9 @@ function buildRemotePayload(state) {
     app: "DeutschKarte",
     syncVersion: 1,
     syncedAt: new Date().toISOString(),
-    updatedAt: Number(state.updatedAt) || 0,
-    resetAt: Number(state.resetAt) || 0,
+    updatedAt: clampTimestamp(state.updatedAt),
+    resetAt: clampTimestamp(state.resetAt),
     settings: {
-      dailyGoal: state.settings.dailyGoal,
       roundSize: VALID_ROUND_SIZES.includes(state.settings?.roundSize)
         ? state.settings.roundSize
         : "off",
@@ -783,6 +729,7 @@ function buildRemotePayload(state) {
     cards: state.cards,
     mistakes: state.mistakes,
     mistakeClearedAt: state.mistakeClearedAt || {},
+    conjMistakes: state.conjMistakes || {},
     hiddenWords: state.hiddenWords || {},
     hiddenRestoredAt: state.hiddenRestoredAt || {},
     starredNotes: state.starredNotes || {},
@@ -831,12 +778,16 @@ export async function syncWithGitHubGist({
   localState,
   validWordIds,
   validNoteIds = null,
+  validVerbIds = null,
   normalizeDailyFn
 }) {
   const cleanToken = String(token || "").trim();
   if (!isValidTokenFormat(cleanToken)) {
+    const isGeminiLike = GEMINI_KEY_PREFIX_PATTERN.test(cleanToken);
     throw new SyncHttpError(
-      "Lütfen boşluksuz, yalnızca ASCII karakterlerden oluşan geçerli bir GitHub token'ı girin.",
+      isGeminiLike
+        ? "Bu bir Google Gemini anahtarı gibi görünüyor; buraya GitHub Personal Access Token (ghp_... / github_pat_...) girin."
+        : "Lütfen geçerli bir GitHub Personal Access Token (ghp_... veya github_pat_...) girin.",
       0
     );
   }
@@ -882,7 +833,8 @@ export async function syncWithGitHubGist({
     remoteState,
     validWordIds,
     normalizeDailyFn,
-    validNoteIds
+    validNoteIds,
+    validVerbIds
   );
 
   if (remoteNeedsPush || !remoteState) {

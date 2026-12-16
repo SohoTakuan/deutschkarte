@@ -1,6 +1,7 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 const openInstances = new Set();
 let globalListenersAttached = false;
+let selectInstanceCounter = 0;
 
 function createChevronSvg() {
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -50,6 +51,8 @@ export function createCustomSelect(container, { ariaLabel = "", onChange } = {})
   }
 
   attachGlobalListeners();
+  selectInstanceCounter += 1;
+  const baseId = container.id || `cs-${selectInstanceCounter}`;
   container.classList.add("custom-select");
   container.innerHTML = "";
 
@@ -109,6 +112,7 @@ export function createCustomSelect(container, { ariaLabel = "", onChange } = {})
   function setFocusedIndex(nextIndex) {
     if (optionElements.length === 0) {
       focusedIndex = -1;
+      menu.removeAttribute("aria-activedescendant");
       return;
     }
     const clamped =
@@ -120,12 +124,14 @@ export function createCustomSelect(container, { ariaLabel = "", onChange } = {})
     });
     const activeEl = optionElements[focusedIndex];
     if (activeEl) {
+      menu.setAttribute("aria-activedescendant", activeEl.id);
       activeEl.scrollIntoView({ block: "nearest" });
     }
   }
 
   function createOptionElement(opt, index) {
     const optEl = document.createElement("div");
+    optEl.id = `${baseId}-opt-${index}`;
     optEl.className = "custom-select-option";
     optEl.setAttribute("role", "option");
     optEl.dataset.value = opt.value;
@@ -250,6 +256,7 @@ export function createCustomSelect(container, { ariaLabel = "", onChange } = {})
     for (const optEl of optionElements) {
       optEl.classList.remove("is-focused");
     }
+    menu.removeAttribute("aria-activedescendant");
     focusedIndex = -1;
     if (restoreFocus) {
       trigger.focus();
@@ -295,6 +302,23 @@ export function createCustomSelect(container, { ariaLabel = "", onChange } = {})
       close({ restoreFocus: true });
     } else if (e.key === "Tab") {
       close({ restoreFocus: false });
+    } else if (
+      e.key.length === 1 &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      /\S/.test(e.key)
+    ) {
+      const ch = e.key.toLocaleLowerCase("tr-TR");
+      const total = flatOptions.length;
+      for (let offset = 1; offset <= total; offset += 1) {
+        const candidateIdx = (Math.max(0, focusedIndex) + offset) % total;
+        if (flatOptions[candidateIdx].label.toLocaleLowerCase("tr-TR").startsWith(ch)) {
+          e.preventDefault();
+          setFocusedIndex(candidateIdx);
+          break;
+        }
+      }
     }
   });
 

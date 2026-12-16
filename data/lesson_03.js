@@ -123,20 +123,6 @@ export const lesson03 = {
       }
     },
     {
-      id: "l3_10",
-      category: "noun",
-      lesson: "Ders 3",
-      tr: "Soyadı",
-      article: "der",
-      singular: ["Nachname", "Familienname"],
-      plural: ["Nachnamen", "Familiennamen"],
-      note: "Eş anlamlısı: der Familienname. Yazmalı ve boşluk doldurma modlarında ikisi de kabul edilir.",
-      example: {
-        de: "Mein Nachname steht direkt neben meinem Vornamen.",
-        tr: "Soyadım doğrudan adımın yanında yazıyor."
-      }
-    },
-    {
       id: "l3_11",
       category: "noun",
       lesson: "Ders 3",

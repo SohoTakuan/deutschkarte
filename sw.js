@@ -1,4 +1,5 @@
-const CACHE_VERSION = "deutschkarte-v187";
+const CACHE_VERSION = "deutschkarte-v188";
+const FONT_CACHE_LIMIT = 30;
 
 const PRECACHE_URLS = [
   "./",
@@ -8,6 +9,7 @@ const PRECACHE_URLS = [
   "./boot-guard.js",
   "./custom-select.js",
   "./tts-cache.js",
+  "./state-utils.js",
   "./app.js",
   "./ai-tutor.js",
   "./sync.js",
@@ -31,17 +33,55 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png"
 ];
 
+function isValidAssetResponse(request, url, response) {
+  if (!response || !response.ok || response.type !== "basic" || response.redirected) {
+    return false;
+  }
+  const ct = (response.headers.get("content-type") || "").toLowerCase();
+  const path = url.pathname.toLowerCase();
+  if (path.endsWith(".js") || path.endsWith(".mjs")) {
+    return ct.includes("javascript") || ct.includes("ecmascript");
+  }
+  if (path.endsWith(".css")) {
+    return ct.includes("text/css");
+  }
+  if (path.endsWith(".json") || path.endsWith("manifest.json")) {
+    return ct.includes("json");
+  }
+  if (path.endsWith(".svg") || path.endsWith(".png")) {
+    return ct.includes("image/");
+  }
+  if (request.mode === "navigate" || path.endsWith(".html") || path.endsWith("/")) {
+    return ct.includes("text/html");
+  }
+  return true;
+}
+
+async function trimCacheLimit(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) {
+    return;
+  }
+  const excess = keys.length - maxEntries;
+  await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then((cache) =>
-      Promise.all(
+      Promise.allSettled(
         PRECACHE_URLS.map((url) =>
           cache.add(new Request(url, { cache: "reload" }))
         )
       )
     )
   );
-  self.skipWaiting();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -68,7 +108,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Runtime cache for Google Fonts (stale-while-revalidate)
+  // Runtime cache for Google Fonts (stale-while-revalidate with entry cap)
   if (
     url.origin === "https://fonts.googleapis.com" ||
     url.origin === "https://fonts.gstatic.com"
@@ -77,9 +117,10 @@ self.addEventListener("fetch", (event) => {
       caches.open(CACHE_VERSION).then(async (cache) => {
         const cached = await cache.match(request);
         const networkPromise = fetch(request)
-          .then((response) => {
-            if (response && response.ok) {
-              cache.put(request, response.clone());
+          .then(async (response) => {
+            if (response && response.ok && !response.redirected) {
+              await cache.put(request, response.clone());
+              await trimCacheLimit(cache, FONT_CACHE_LIMIT + PRECACHE_URLS.length);
             }
             return response;
           })
@@ -94,27 +135,35 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first with coherent cache fallback for all local app assets
-  // Keeps HTML, CSS, JS, and lesson modules 100% version-synced while online,
-  // and serves the precached bundle cleanly while offline.
+  // Stale-while-revalidate for local app assets: instant startup + background refresh
   event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response && response.ok && response.type === "basic") {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+    caches.open(CACHE_VERSION).then(async (cache) => {
+      const cached = await cache.match(request, { ignoreSearch: true });
+      const networkPromise = fetch(request)
+        .then((response) => {
+          if (isValidAssetResponse(request, url, response)) {
+            cache.put(request, response.clone());
+          }
+          return response;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkPromise);
+        return cached;
+      }
+
+      const networkResponse = await networkPromise;
+      if (networkResponse) {
+        return networkResponse;
+      }
+      if (request.mode === "navigate") {
+        const fallbackHtml = await cache.match("./index.html");
+        if (fallbackHtml) {
+          return fallbackHtml;
         }
-        return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request, { ignoreSearch: true });
-        if (cached) {
-          return cached;
-        }
-        if (request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
-        return Response.error();
-      })
+      }
+      return Response.error();
+    })
   );
 });

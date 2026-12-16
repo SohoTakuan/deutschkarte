@@ -819,7 +819,7 @@ export const lesson09 = {
       lesson: "Ders 9",
       tr: "İlk önce / Henüz / Ancak (zaman ve sıra)",
       de: "erst",
-      hint: "Sıra veya beklenenden geç/az olma anlamı veren dört harfli zarf",
+      hint: "Sıra veya beklenenden geç/az olma anlamı veren zarf",
       note: "İki temel anlamı vardır: 1) Sıralama ('ilk önce': Erst essen wir, dann gehen wir), 2) Beklenenden geç/az ('ancak / henüz': Es ist erst acht Uhr = Saat henüz sekiz).",
       example: {
         de: "Wir lernen erst die neuen Wörter und machen dann die Übung.",
@@ -885,7 +885,7 @@ export const lesson09 = {
       lesson: "Ders 9",
       tr: "Hâlâ / Henüz / Daha",
       de: "noch",
-      hint: "Süren bir durumu veya eklemeyi bildiren dört harfli zarf",
+      hint: "Süren bir durumu veya eklemeyi bildiren zarf",
       note: "Süren durumu ('Er schläft noch' = Hâlâ uyuyor), olumsuzda 'henüz' ('noch nicht' = henüz değil) veya eklemeyi ('noch ein Kaffee' = bir kahve daha) ifade eder.",
       example: {
         de: "Es ist schon spät, aber Lukas arbeitet noch im Büro.",
@@ -909,7 +909,7 @@ export const lesson09 = {
       lesson: "Ders 9",
       tr: "Bile / Zaten / Çoktan",
       de: "schon",
-      hint: "Beklenenden erken veya tamamlanmış durumu bildiren beş harfli zarf",
+      hint: "Beklenenden erken veya tamamlanmış durumu bildiren zarf",
       note: "Bir şeyin beklenenden önce gerçekleştiğini veya çoktan bittiğini vurgular: 'Es ist schon zwölf Uhr!' (Saat çoktan on iki olmuş!). Zıt anlamlısı: 'noch nicht' (henüz değil).",
       example: {
         de: "Ich bin schon fertig mit meinen Hausaufgaben.",
@@ -1242,7 +1242,7 @@ export const lesson09 = {
       lesson: "Ders 9",
       tr: "Gibi (karşılaştırma)",
       de: "wie",
-      hint: "Eşitlik ve benzetme bildiren üç harfli karşılaştırma sözcüğü",
+      hint: "Eşitlik ve benzetme bildiren karşılaştırma sözcüğü",
       note: "Eşitlik/benzetme karşılaştırmasında kullanılır: 'so pünktlich wie du' (senin kadar dakik), 'wie immer' (her zamanki gibi). Soru sözcüğü olarak 'Nasıl?' anlamı da vardır.",
       example: {
         de: "Er ist heute genauso pünktlich wie immer.",

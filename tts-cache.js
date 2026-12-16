@@ -3,8 +3,10 @@ const TTS_STORE_NAME = "clips";
 const TTS_DB_VERSION = 1;
 const MAX_TTS_DB_ENTRIES = 600;
 const MAX_TTS_DB_BYTES = 100 * 1024 * 1024;
+const PRUNE_WRITE_INTERVAL = 15;
 
 let dbPromise = null;
+let writeCount = 0;
 
 function openTtsDb() {
   if (typeof indexedDB === "undefined") {
@@ -58,6 +60,15 @@ export async function getCachedTtsAudio(key) {
         if (!rec || !rec.bytes) {
           resolve(null);
           return;
+        }
+        try {
+          const touchTx = db.transaction(TTS_STORE_NAME, "readwrite");
+          touchTx.objectStore(TTS_STORE_NAME).put({
+            ...rec,
+            updatedAt: Date.now()
+          });
+        } catch {
+          // Ignore LRU touch errors
         }
         resolve({
           bytes: new Uint8Array(rec.bytes),
@@ -145,7 +156,10 @@ export async function putCachedTtsAudio(
       resolve();
     }
   });
-  await pruneTtsCacheIfNeeded(db);
+  writeCount += 1;
+  if (writeCount % PRUNE_WRITE_INTERVAL === 0) {
+    await pruneTtsCacheIfNeeded(db);
+  }
 }
 
 export async function getTtsCacheStats() {
