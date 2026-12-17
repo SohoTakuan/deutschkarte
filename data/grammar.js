@@ -2036,6 +2036,65 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_negation_nicht_kein",
+    category: "general",
+    lesson: "Ders 12",
+    wide: true,
+    level: "A1",
+    badge: "Olumsuzluk",
+    title: "Olumsuz Yapma: nicht ve kein (Konum ve Ayrım)",
+    summary:
+      "'nicht' ile tek bir sözcük/sözcük grubu veya tüm cümle olumsuz yapılabilir: yalnızca belirli bir öğeyi olumsuzladığında o öğenin hemen önünde yer alır; tüm cümleyi olumsuzladığında ise çoğunlukla cümlenin olabildiğince sonuna (ikinci fiil/mastar varsa ondan hemen önce) konur. Belirsiz artikeli (ein/eine) olan veya artikelsiz isimler ise 'kein' ile olumsuz yapılır.",
+    table: {
+      headers: ["Durum / Kural", "Soru / Olumlu Cümle", "Olumsuz Cümle"],
+      rows: [
+        { section: "nicht: Sözcük veya Sözcük Grubunu Olumsuzlama (hemen önünde)" },
+        [
+          "Belirli artikelli isim (der / die / das)",
+          "Sind das die Birnen von Klara?",
+          "Nein, das sind [[nicht]] die Birnen von Klara."
+        ],
+        [
+          "Sıfat (Adjektiv)",
+          "Sind die Birnen frisch?",
+          "Nein, die Birnen sind [[nicht]] frisch."
+        ],
+        [
+          "Zarf (Adverb)",
+          "Isst Inge gerne Birnen?",
+          "Nein, Inge isst [[nicht]] gerne Birnen."
+        ],
+        { section: "nicht: Tüm Cümleyi Olumsuzlama (sona yakın / mastardan önce)" },
+        [
+          "Tek fiilli cümle",
+          "Isst Inge die Birnen?",
+          "Nein, Inge isst die Birnen [[nicht]]."
+        ],
+        [
+          "İki fiilli / modal cümle",
+          "Möchte Inge die Birnen essen?",
+          "Nein, sie möchte die Birnen [[nicht]] essen."
+        ],
+        { section: "kein: Belirsiz Artikelli ve Artikelsiz İsimler" },
+        [
+          "Belirsiz artikelli isim (ein / eine)",
+          "Ist das ein Apfel?",
+          "Nein, das ist [[kein]] Apfel. Das ist eine Birne."
+        ],
+        [
+          "Artikelsiz isim (çoğul / sayılamayan)",
+          "Isst Inge Birnen?",
+          "Nein, Inge isst [[keine]] Birnen."
+        ]
+      ]
+    },
+    tip: "Kısa kural: 'kein' sözcüğü ismin cinsiyetine ve hâline göre — Nominativ (Yalın), Akkusativ (-i Hâli), Dativ (-e / -de / -den) — form değiştirir; tekilde belirsiz artikel (ein/eine) ile aynı çekim eklerini alır, çoğulda ise 'keine' / 'keinen' olur.",
+    example: {
+      de: "Ist das ein Apfel? – Nein, das ist kein Apfel, und die Birnen sind nicht frisch.",
+      tr: "Bu bir elma mı? – Hayır, bu bir elma değil ve armutlar taze değil."
+    }
+  },
+  {
     id: "note_zu_adjective",
     category: "general",
     wide: true,
