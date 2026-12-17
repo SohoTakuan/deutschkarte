@@ -2494,6 +2494,55 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_interrogative_welch",
+    category: "general",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Soru",
+    title: "Soru Sözcükleri: welch- (Nominativ ve Akkusativ)",
+    summary:
+      "welch- (hangi) soru sözcüğü belirli bir kişiyi ya da nesneyi sorarken veya birden fazla seçenek arasından seçim yaparken kullanılır. Bir isimden önce gelir ve belirli artikellerle (der / die / das / den) aynı son ekleri alır.",
+    table: {
+      headers: [
+        "Cinsiyet / Sayı",
+        "Nominativ (Yalın)",
+        "Akkusativ (-i Hâli)",
+        "Örnek Soru"
+      ],
+      rows: [
+        [
+          "Eril (der → den)",
+          "welch[[er]]",
+          "welch[[en]]",
+          "[[Welcher]] Salat ist am besten? · [[Welchen]] Salat möchten Sie?"
+        ],
+        [
+          "Dişil (die → die)",
+          "welch[[e]]",
+          "welch[[e]]",
+          "[[Welche]] Suppe schmeckt gut? · [[Welche]] Beilage nehmen Sie?"
+        ],
+        [
+          "Nötr (das → das)",
+          "welch[[es]]",
+          "welch[[es]]",
+          "[[Welches]] Gericht ist vegetarisch? · [[Welches]] Menü möchten Sie?"
+        ],
+        [
+          "Çoğul (die → die)",
+          "welch[[e]]",
+          "welch[[e]]",
+          "[[Welche]] Getränke sind kalt? · [[Welche]] Nudeln magst du?"
+        ]
+      ]
+    },
+    tip: "Kısa kural: welch- son ekleri belirli artikelle birebir eşleşir (der → welcher, den → welchen, die → welche, das → welches). Nominativ (Yalın) ile Akkusativ (-i Hâli) arasında yalnızca eril (der) isimlerde değişim olur: Welcher Salat ist am besten? (Der Salat ...) ↔ Welchen Salat möchten Sie? (Den Salat ...).",
+    example: {
+      de: "Welcher Salat ist am besten? – Der Salat „Fantasia“ schmeckt sehr gut. Welchen Salat möchten Sie? – Den Salat „Fantasia“ bitte.",
+      tr: "Hangi salata en iyisi? – „Fantasia“ salatası çok lezzetli. Hangi salatayı istersiniz? – Lütfen „Fantasia“ salatasını."
+    }
+  },
+  {
     id: "note_wo_wohin_woher",
     category: "general",
     level: "A1",
