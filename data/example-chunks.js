@@ -4603,5 +4603,129 @@ export const EXAMPLE_CHUNKS = {
   l11_84: [
     ["Der Stau auf der Autobahn", "Otobandaki trafik sıkışıklığı"],
     ["war heute Morgen wirklich schrecklich.", "bu sabah gerçekten korkunçtu."]
+  ],
+  l12_01: [
+    ["Ich esse jeden Morgen zum Frühstück", "Her sabah kahvaltıda yiyorum"],
+    ["eine reife Banane.", "olgun bir muz."]
+  ],
+  l12_02: [
+    ["Welche Beilage möchten Sie gern", "Hangi garnitürü istersiniz"],
+    ["zu Ihrem Fisch bestellen?", "balığınızın yanında sipariş etmek?"]
+  ],
+  l12_03: [
+    ["Am Wochenende bekommen wir netten Besuch", "Hafta sonunda hoş misafirlerimiz geliyor"],
+    ["von unseren Freunden aus Köln.", "Köln'deki arkadaşlarımızdan."]
+  ],
+  l12_04: [
+    ["Diese grüne Birne", "Bu yeşil armut"],
+    ["schmeckt wirklich sehr süß und saftig.", "gerçekten çok tatlı ve sulu."]
+  ],
+  l12_05: [
+    ["Wir kochen heute Abend frischen Brokkoli", "Bu akşam taze brokoli pişiriyoruz"],
+    ["als leichtes Gemüse.", "hafif bir sebze olarak."]
+  ],
+  l12_06: [
+    ["Mein Vater kauft beim Bäcker", "Babam fırından alıyor"],
+    ["immer ein dunkles Brot.", "her zaman koyu renkli bir ekmek."]
+  ],
+  l12_07: [
+    ["Zum Frühstück esse ich am liebsten", "Kahvaltıda en çok yemeyi severim"],
+    ["ein warmes Brötchen mit Käse.", "peynirli sıcak bir küçük ekmek."]
+  ],
+  l12_08: [
+    ["Steht die frische Butter noch im Kühlschrank", "Taze tereyağı hâlâ buzdolabında mı"],
+    ["oder schon auf dem Tisch?", "yoksa çoktan masanın üzerinde mi?"]
+  ],
+  l12_09: [
+    ["Meine Schwester lebt vegetarisch", "Kız kardeşim vejetaryen yaşıyor"],
+    ["und isst überhaupt kein Fleisch.", "ve hiç et yemiyor."]
+  ],
+  l12_10: [
+    ["Für den gemischten Salat", "Karışık salata için"],
+    ["schneide ich zuerst eine Gurke in Scheiben.", "önce bir salatalığı dilimler hâlinde kesiyorum."]
+  ],
+  l12_11: [
+    ["Im Sommer essen wir im Garten", "Yazın bahçede yiyoruz"],
+    ["oft frische Himbeeren mit Eis.", "sık sık dondurmayla taze ahududu."]
+  ],
+  l12_12: [
+    ["Dieser cremige Joghurt", "Bu kremsi yoğurt"],
+    ["schmeckt mit etwas Honig besonders gut.", "biraz balla özellikle çok lezzetli oluyor."]
+  ],
+  l12_13: [
+    ["An kalten Wintertagen", "Soğuk kış günlerinde"],
+    ["trinke ich abends gern eine Tasse heißen Kakao.", "akşamları bir fincan sıcak kakao içmeyi severim."]
+  ],
+  l12_14: [
+    ["Für die Gemüsesuppe", "Sebze çorbası için"],
+    ["brauche ich noch drei frische Karotten.", "hâlâ üç taze havuca ihtiyacım var."]
+  ],
+  l12_15: [
+    ["In Deutschland isst man sehr gern", "Almanya'da çok sevilerek yenir"],
+    ["gekochte Kartoffeln zum Mittagessen.", "öğle yemeğinde haşlanmış patates."]
+  ],
+  l12_16: [
+    ["Eine frische Kiwi", "Taze bir kivi"],
+    ["enthält besonders viel Vitamin C.", "özellikle çok fazla C vitamini içerir."]
+  ],
+  l12_17: [
+    ["Auf mein Brötchen", "Küçük ekmeğimin üzerine"],
+    ["streiche ich morgens am liebsten süße Marmelade.", "sabahları en çok tatlı reçel sürmeyi severim."]
+  ],
+  l12_18: [
+    ["Kannst du bitte nach dem Kochen", "Yemek pişirdikten sonra lütfen"],
+    ["den Müll nach unten bringen?", "çöpü aşağıya götürebilir misin?"]
+  ],
+  l12_19: [
+    ["Die Kinder essen am liebsten Nudeln", "Çocuklar en çok makarna yemeyi seviyor"],
+    ["mit einer leckeren Tomatensoße.", "lezzetli bir domates sosuyla."]
+  ],
+  l12_20: [
+    ["Auf dem Wochenmarkt kaufen wir", "Semt pazarında satın alıyoruz"],
+    ["jedes Wochenende frisches Obst und Gemüse.", "her hafta sonu taze meyve ve sebze."]
+  ],
+  l12_21: [
+    ["Ich presse jeden Morgen zwei Orangen", "Her sabah iki portakal sıkıyorum"],
+    ["für einen frischen Saft aus.", "taze bir meyve suyu için."]
+  ],
+  l12_22: [
+    ["Zum Dessert essen wir", "Tatlı olarak yiyoruz"],
+    ["frischen Quark mit Erdbeeren.", "çilekli taze quark peyniri."]
+  ],
+  l12_23: [
+    ["Zu dem gegrillten Hähnchen", "Izgara tavuğun yanına"],
+    ["koche ich heute weißen Reis.", "bugün beyaz pilav pişiriyorum."]
+  ],
+  l12_24: [
+    ["Im Restaurant bestellt mein Bruder gern", "Restoranda erkek kardeşim severek sipariş eder"],
+    ["ein saftiges Steak mit Salat.", "salata eşliğinde sulu bir biftek."]
+  ],
+  l12_25: [
+    ["Auf dem Grill braten wir heute Abend", "Bu akşam ızgarada kızartıyoruz"],
+    ["verschiedene Würste und Gemüse.", "çeşitli sosisler ve sebzeler."]
+  ],
+  l12_26: [
+    ["Für den heißen Tee", "Sıcak çay için"],
+    ["schneide ich eine gelbe Zitrone auf.", "sarı bir limonu kesip açıyorum."]
+  ],
+  l12_27: [
+    ["Kannst du bitte das Fenster öffnen,", "Pencereyi açabilir misin lütfen,"],
+    ["es ist hier sehr warm?", "burası çok sıcak?"]
+  ],
+  l12_28: [
+    ["Italienisches Essen", "İtalyan yemekleri"],
+    ["ist bei unseren Schülern besonders beliebt.", "öğrencilerimiz arasında özellikle popüler."]
+  ],
+  l12_29: [
+    ["Ich nehme ein großes Steak", "Büyük bir biftek alıyorum"],
+    ["und dazu einen gemischten Salat.", "ve yanında karışık bir salata."]
+  ],
+  l12_30: [
+    ["Mein Lieblings-Café liegt gleich um die Ecke", "En sevdiğim kafe hemen köşeyi dönünce"],
+    ["in der Marktstraße.", "Marktstraße üzerinde."]
+  ],
+  l12_31: [
+    ["Die Tassen und Gläser stehen", "Fincanlar ve bardaklar duruyor"],
+    ["ganz oben im Küchenschrank.", "mutfak dolabının en üstünde."]
   ]
 };
