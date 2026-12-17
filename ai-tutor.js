@@ -23,7 +23,7 @@ const MAX_PROMPT_LENGTH = 1500;
 const REQUEST_TIMEOUT_MS = 15000;
 const MODEL_COOLDOWN_MS = 60_000;
 const MODEL_UNAVAILABLE_COOLDOWN_MS = 10 * 60_000;
-const GEMINI_KEY_PATTERN = /^AIza[0-9A-Za-z_-]{20,256}$/;
+const GEMINI_KEY_PATTERN = /^(?:AIza[0-9A-Za-z_-]{20,256}|AQ\.[0-9A-Za-z_.-]{20,256})$/;
 const GITHUB_TOKEN_PREFIX_PATTERN = /^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/i;
 const MAX_COACH_SENTENCE_LENGTH = 300;
 const GEMINI_TTS_MODELS = [
@@ -71,7 +71,7 @@ function sanitizeUpstreamError(message, apiKey) {
   if (apiKey) {
     clean = clean.split(apiKey).join("[gizli]");
   }
-  clean = clean.replace(/AIza[A-Za-z0-9_-]{10,}/g, "[gizli]");
+  clean = clean.replace(/(?:AIza[A-Za-z0-9_-]{10,}|AQ\.[A-Za-z0-9_.-]{10,})/g, "[gizli]");
   if (clean.length > 180) {
     clean = `${clean.slice(0, 179)}…`;
   }
@@ -967,7 +967,7 @@ export function initAiTutor({ getScreenContext, announce }) {
       dom.apiKeyInput.value = "";
       dom.apiKeyInput.placeholder = config.apiKey
         ? "Kayıtlı anahtar mevcut (değiştirmek için yenisini girin)"
-        : "AIza...";
+        : "AIza... veya AQ....";
     }
     if (dom.btnRemoveKey) {
       dom.btnRemoveKey.hidden = !config.apiKey;
@@ -1211,8 +1211,8 @@ export function initAiTutor({ getScreenContext, announce }) {
       const isGithubLike = GITHUB_TOKEN_PREFIX_PATTERN.test(enteredKey);
       setStatus(
         isGithubLike
-          ? "Bu bir GitHub token'ı gibi görünüyor; buraya Google Gemini API anahtarı (AIza...) girin."
-          : "Anahtar biçimi geçersiz: boşluksuz, 'AIza' ile başlayan geçerli bir Google Gemini API anahtarı girin.",
+          ? "Bu bir GitHub token'ı gibi görünüyor; buraya Google Gemini API anahtarı (AIza... veya AQ....) girin."
+          : "Anahtar biçimi geçersiz: boşluksuz, 'AIza...' veya 'AQ....' ile başlayan geçerli bir Google Gemini API anahtarı girin.",
         "error"
       );
       dom.apiKeyInput?.focus();

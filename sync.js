@@ -23,7 +23,7 @@ const GIST_RAW_ORIGIN = "https://gist.githubusercontent.com";
 const SYNC_TIMEOUT_MS = 20000;
 const MAX_GIST_BYTES = 1024 * 1024;
 const GITHUB_TOKEN_PATTERN = /^(ghp_[A-Za-z0-9_]{20,250}|github_pat_[A-Za-z0-9_]{20,250})$/;
-const GEMINI_KEY_PREFIX_PATTERN = /^AIza/i;
+const GEMINI_KEY_PREFIX_PATTERN = /^(?:AIza|AQ\.)/i;
 
 function mergeDailyHistory(localHist, remoteHist) {
   const merged = sanitizeDailyHistory(localHist);
