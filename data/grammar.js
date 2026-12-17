@@ -2800,5 +2800,68 @@ export const GRAMMAR_NOTES = [
       de: "Zuerst sehen Nico und Emma fern. Dann essen sie Eis. Danach spielen sie zusammen.",
       tr: "İlk önce Nico ve Emma televizyon izliyorlar. Sonra dondurma yiyorlar. Ardından birlikte oynuyorlar."
     }
+  },
+  {
+    id: "note_comparison_degrees_1",
+    category: "general",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Üstünlük Dereceleri",
+    title: "Üstünlük Dereceleri (1): Positiv, Komparativ, Superlativ (gern · gut · viel)",
+    summary:
+      "Sıfatlar ve bazı zarflar canlıları veya nesneleri karşılaştırmak için üç dereceye ayrılır: temel biçim (der Positiv), üstünlük derecesi (der Komparativ) ve en üstünlük derecesi (der Superlativ). Temel A1 sözcüklerinden gern, gut ve viel tamamen düzensiz çekimlenir.",
+    table: {
+      headers: [
+        "Derece / Sözcük",
+        "Düzey",
+        "Biçimler (Positiv → Komparativ → Superlativ)",
+        "Örnek Cümle"
+      ],
+      rows: [
+        { section: "Üç Derece ve Kullanım Farkı" },
+        [
+          "der Positiv (Temel biçim)",
+          "+",
+          "Özelliği yalın olarak tanımlar (ör. gut)",
+          "Der Kaffee in der Cafeteria schmeckt [[gut]]."
+        ],
+        [
+          "der Komparativ (Üstünlük)",
+          "++",
+          "İki şeyi kıyaslayıp farkı belirtir (ör. besser)",
+          "Aber im Café „Zum Glück“ schmeckt der Kaffee [[besser]]."
+        ],
+        [
+          "der Superlativ (En üstünlük)",
+          "+++",
+          "Özelliğin en üst düzeyini belirtir (ör. am besten)",
+          "Im Restaurant von Max und Tarek schmeckt der Kaffee [[am besten]]."
+        ],
+        { section: "Düzensiz Üstünlük Dereceleri (gern · gut · viel)" },
+        [
+          "gern (severek)",
+          "+ · ++ · +++",
+          "gern → [[lieber]] → [[am liebsten]]",
+          "Ich esse [[gern]] Tomatensuppe, [[lieber]] Nudeln und [[am liebsten]] Pizza."
+        ],
+        [
+          "gut (iyi)",
+          "+ · ++ · +++",
+          "gut → [[besser]] → [[am besten]]",
+          "Der Kaffee schmeckt [[gut]], dort [[besser]] und hier [[am besten]]."
+        ],
+        [
+          "viel (çok)",
+          "+ · ++ · +++",
+          "viel → [[mehr]] → [[am meisten]]",
+          "Ich trinke [[viel]] Wasser, noch [[mehr]] Tee und [[am meisten]] Kaffee."
+        ]
+      ]
+    },
+    tip: "Dil bilgisi terimleri: der Positiv (temel biçim: gut), der Komparativ (üstünlük derecesi: besser), der Superlativ (en üstünlük derecesi: am besten). Dikkat: gern, gut ve viel düzenli '-er / am -sten' kuralına uymaz; kökleri değişir. İki öğeyi tek cümlede kıyaslarken Komparativ + als kullanılır (ör. 'Ich esse Nudeln lieber als Suppe.').",
+    example: {
+      de: "Ich esse gern Tomatensuppe, aber ich esse lieber Nudeln. Und am liebsten esse ich Pizza.",
+      tr: "Domates çorbasını severek yerim, ama makarnayı daha severek yerim. En severek ise pizza yerim."
+    }
   }
 ];
