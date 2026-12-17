@@ -30,7 +30,7 @@ function scoreGermanVoice(voice) {
     score += 20;
   }
   if (/(hedda|stefan)/i.test(name) && !/(natural|online)/i.test(name)) {
-    score -= 10;
+    score -= 20;
   }
   return score;
 }
@@ -143,7 +143,7 @@ function speakWithBrowserVoice(text) {
     const utterance = new window.SpeechSynthesisUtterance(text);
     utterance.lang = "de-DE";
     utterance.rate = 0.94;
-    const voice = cachedGermanVoice || resolveGermanVoice();
+    const voice = resolveGermanVoice() || cachedGermanVoice;
     if (voice) {
       utterance.voice = voice;
     }
@@ -200,12 +200,18 @@ export function createTtsEngine({
         const now = Date.now();
         if (now - lastTtsNoticeAt > 60_000) {
           lastTtsNoticeAt = now;
-          const isQuota = err?.status === 429 || err?.code === "TTS_COOLDOWN";
-          onNotice?.(
-            isQuota
-              ? "Gemini ses kotası geçici olarak doldu, tarayıcı sesi kullanılıyor."
-              : "Gemini sesine şu an ulaşılamıyor, tarayıcı sesi kullanılıyor."
-          );
+          const status = Number(err?.status) || 0;
+          let notice = "Gemini sesine şu an ulaşılamıyor — tarayıcı sesi kullanılıyor.";
+          if (err?.code === "NO_API_KEY") {
+            notice = "Gemini API anahtarı bulunamadı — tarayıcı sesi kullanılıyor.";
+          } else if (err?.code === "OFFLINE") {
+            notice = "Çevrimdışı mod — tarayıcı sesi kullanılıyor.";
+          } else if (status === 429 || err?.code === "TTS_COOLDOWN") {
+            notice = "Gemini ses kotası geçici olarak doldu — tarayıcı sesi kullanılıyor.";
+          } else if (status === 401 || status === 403) {
+            notice = "Gemini API anahtarı geçersiz veya yetkisiz — tarayıcı sesi kullanılıyor.";
+          }
+          onNotice?.(notice);
         }
         onStatusChange?.();
       } finally {

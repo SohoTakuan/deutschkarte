@@ -692,6 +692,8 @@ const els = {
   btnUndoHide: document.getElementById("btn-undo-hide"),
   swUpdateToast: document.getElementById("sw-update-toast"),
   btnSwReload: document.getElementById("btn-sw-reload"),
+  ttsNoticeToast: document.getElementById("tts-notice-toast"),
+  ttsNoticeText: document.getElementById("tts-notice-text"),
   srAnnouncer: document.getElementById("sr-announcer")
 };
 
@@ -701,7 +703,7 @@ const ttsEngine = createTtsEngine({
   getSpeechEngine: () => appState?.settings?.speechEngine,
   hasGeminiKey: hasConfiguredGeminiKey,
   synthesizeGermanSpeech,
-  onNotice: announce,
+  onNotice: (msg) => showTtsNotice(msg),
   onStatusChange: updateTtsEngineNote
 });
 
@@ -910,6 +912,28 @@ function getWordShortLabel(word) {
 
 let undoToastTimer = null;
 let lastHiddenWordId = null;
+let ttsNoticeTimer = null;
+
+function showTtsNotice(message) {
+  if (!message) {
+    return;
+  }
+  announce(message);
+  if (!els.ttsNoticeToast || !els.ttsNoticeText) {
+    return;
+  }
+  if (ttsNoticeTimer) {
+    window.clearTimeout(ttsNoticeTimer);
+  }
+  els.ttsNoticeText.textContent = message;
+  els.ttsNoticeToast.hidden = false;
+  ttsNoticeTimer = window.setTimeout(() => {
+    if (els.ttsNoticeToast) {
+      els.ttsNoticeToast.hidden = true;
+    }
+    ttsNoticeTimer = null;
+  }, 5000);
+}
 
 function hideUndoToast() {
   if (undoToastTimer) {

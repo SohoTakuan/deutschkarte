@@ -107,13 +107,19 @@ function loadAiConfig() {
       typeof sessionStorage !== "undefined" ? sessionStorage.getItem(AI_STORAGE_KEY) : null,
       true
     );
-    if (sessionCfg) {
-      return sessionCfg;
-    }
     const localCfg = parseStoredAiConfig(
       typeof localStorage !== "undefined" ? localStorage.getItem(AI_STORAGE_KEY) : null,
       false
     );
+    if (sessionCfg && sessionCfg.apiKey) {
+      return sessionCfg;
+    }
+    if (localCfg && localCfg.apiKey) {
+      return localCfg;
+    }
+    if (sessionCfg) {
+      return sessionCfg;
+    }
     if (localCfg) {
       return localCfg;
     }
