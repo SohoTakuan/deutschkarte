@@ -1220,6 +1220,75 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_nominativ_akkusativ_focus",
+    category: "cases",
+    lesson: "Ders 12",
+    wide: true,
+    level: "A1",
+    badge: "Nominativ & Akkusativ",
+    title: "Nominativ (Yalın) ve Akkusativ (-i Hâli): Cümle İşlevi, Fiiller ve Terimler",
+    summary:
+      "Cümlenin öznesi (das Subjekt) her zaman Nominativ (Yalın) hâldedir; sein gibi fiillerde cümlede ikinci bir Nominativ (Yalın) daha bulunabilir. Pek çok fiilin gerektirdiği doğrudan nesne (das Objekt) ise Akkusativ (-i Hâli) olur ve bu hâlde yalnızca eril artikel şekil değiştirir.",
+    table: {
+      headers: ["Konu / Cinsiyet", "Nominativ (Yalın)", "Akkusativ (-i Hâli)"],
+      rows: [
+        { section: "Cümle İçinde Nominativ (Yalın) ve Akkusativ (-i Hâli)" },
+        [
+          "Özne (das Subjekt)",
+          "[[Der Mann]] sucht seinen Schlüssel.",
+          "— (özne daima Nominativ)"
+        ],
+        [
+          "sein ile ikinci Nominativ",
+          "[[Der Mann]] ist [[mein Freund]].",
+          "— (sein Akkusativ almaz)"
+        ],
+        [
+          "Doğrudan nesne (das Objekt)",
+          "Der Mann / Nico / Inge (özne)",
+          "sucht [[seinen Schlüssel]] · öffnet [[die Tür]] · bereitet [[das Mittagessen]] vor."
+        ],
+        { section: "Artikeller Özeti (der / ein / kein — yalnızca eril değişir)" },
+        [
+          "Eril (Maskulin)",
+          "der / ein / kein",
+          "[[den]] / [[einen]] / [[keinen]]"
+        ],
+        [
+          "Dişil (Feminin)",
+          "die / eine / keine",
+          "die / eine / keine"
+        ],
+        [
+          "Nötr (Neutrum)",
+          "das / ein / kein",
+          "das / ein / kein"
+        ],
+        [
+          "Çoğul (Plural)",
+          "die / — / keine",
+          "die / — / keine"
+        ],
+        { section: "Dilbilgisi Terimleri (Kasus / Fälle)" },
+        [
+          "das Subjekt (Satzgegenstand)",
+          "Cümlede eylemi yapan veya odak olan özne",
+          "Daima Nominativ (Yalın) hâldedir (der/ein, die/eine, das/ein, die/-)."
+        ],
+        [
+          "das Objekt (Satzergänzung)",
+          "Eylemin hedefi olan nesne",
+          "Çoğu fiilde Akkusativ (-i Hâli) olur (den/einen, die/eine, das/ein, die/-)."
+        ]
+      ]
+    },
+    tip: "Akkusativ (-i Hâli) nesne gerektiren başlıca A1 fiilleri: haben, lernen, brauchen, anrufen, essen, trinken, nehmen, suchen, kennen, machen, lieben, hassen, besuchen, besichtigen, bestellen, bekommen, mögen, putzen, kontrollieren, vorbereiten, waschen, öffnen, schließen, reparieren.",
+    example: {
+      de: "Der Mann ist mein Freund. Er sucht seinen Schlüssel und Nico öffnet die Tür.",
+      tr: "Bu adam benim arkadaşım. Anahtarını arıyor ve Nico kapıyı açıyor."
+    }
+  },
+  {
     id: "note_dativ_focus",
     category: "cases",
     lesson: "Ders 10",
