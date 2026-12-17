@@ -414,7 +414,7 @@ export const CONJUGATION_VERBS = [
     },
     principalParts: "mag · mochte · hat gemocht",
     ruleTip:
-      "Modal fiil düzeniyle çekimlenir: tekilde kök mag- olur ve ich mag ile er/sie/es mag aynıdır; çoğulda mög- korunur (wir mögen, ihr mögt).",
+      "Modal fiiller grubundadır ancak ikinci bir mastar fiil yerine doğrudan Akkusativ (-i Hâli) nesne alır (ich mag keinen Kohlrabi). Tekilde ünlü değişir (ö → a: ich mag, du magst, er/sie/es mag), çoğulda mög- korunur (wir mögen, ihr mögt).",
     example: {
       de: "Ich mag Pizza mit Käse und Tomaten.",
       tr: "Peynirli ve domatesli pizzayı severim."
@@ -753,7 +753,7 @@ export const GRAMMAR_NOTES = [
     badge: "Düzensiz",
     title: "İstek ve Beğeni Fiilleri: möchten ve mögen",
     summary:
-      "möchten, mögen fiilinin kibar istek biçimidir ('isterim'). İkisinde de 1. (ich) ve 3. tekil şahıs (er/sie/es) çekimleri birbirinin aynısıdır.",
+      "mögen modal fiiller (Modalverben) grubuna girer; ancak diğer modal fiillerden (können, müssen, wollen) farklı olarak mastar hâlindeki ikinci bir fiille değil, doğrudan Akkusativ (-i Hâli) nesneyle kullanılır. Tekilde ünlü değişir (ö → a: ich mag, du magst, er/sie/es mag), çoğulda ö korunur. möchten ise mögen fiilinin kibar istek biçimidir ('isterim'); her ikisinde de 1. (ich) ve 3. tekil şahıs (er/sie/es) ek almadan aynıdır.",
     table: {
       headers: ["Zamir", "möchten (istemek)", "mögen (sevmek / hoşlanmak)"],
       rows: [
@@ -765,10 +765,10 @@ export const GRAMMAR_NOTES = [
         ["sie / Sie", "möchten", "mögen"]
       ]
     },
-    tip: "İpucu: ich ve er/sie/es biçimleri aynıdır (möchte / möchte; mag / mag) — ek -t gelmez.",
+    tip: "İki kural: 1) können, müssen ve wollen gibi mögen fiilinde de tekilde ünlü değişir (ö → a) ve ich ile er/sie/es biçimleri aynıdır (mag / mag; möchte / möchte — -t gelmez). 2) mögen doğrudan Akkusativ (-i Hâli) nesne alır: 'Magst du Kohlrabi? – Nein, ich mag keinen Kohlrabi.'",
     example: {
-      de: "Ich mag Pizza und ich möchte bitte einen Kaffee.",
-      tr: "Pizzayı severim ve lütfen bir kahve istiyorum."
+      de: "Magst du Kohlrabi? – Nein, ich mag keinen Kohlrabi, aber ich möchte bitte einen Salat.",
+      tr: "Alabaş sever misin? – Hayır, alabaş sevmem, ama lütfen bir salata istiyorum."
     }
   },
   {
