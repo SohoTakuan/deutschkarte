@@ -2,7 +2,7 @@ export const lesson12 = {
   id: "lesson_12",
   level: "A1",
   title: "Ders 12",
-  subtitle: "Yiyecekler, meyve-sebze ve mutfak",
+  subtitle: "Yiyecekler, içecekler, restoran ve mutfak",
   items: [
     // İsimler (Nomen)
     {
@@ -422,6 +422,241 @@ export const lesson12 = {
       example: {
         de: "Die Tassen und Gläser stehen ganz oben im Küchenschrank.",
         tr: "Fincanlar ve bardaklar mutfak dolabının en üstünde duruyor."
+      }
+    },
+
+    // İsimler (Nomen) — Bölüm 2
+    {
+      id: "l12_32",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Alkol / Alkollü içecek",
+      article: "der",
+      singular: "Alkohol",
+      plural: "",
+      onlySingular: true,
+      example: {
+        de: "Ich trinke unter der Woche überhaupt keinen Alkohol.",
+        tr: "Hafta içi hiç alkol içmiyorum."
+      }
+    },
+    {
+      id: "l12_33",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Sodalı elma suyu",
+      article: "die",
+      singular: "Apfelsaftschorle",
+      plural: "Apfelsaftschorlen",
+      note: "Kısa biçimi günlük dilde çok yaygındır: 'die Apfelschorle, die Apfelschorlen'.",
+      example: {
+        de: "Im Sommer bestelle ich im Biergarten gern eine kalte Apfelsaftschorle.",
+        tr: "Yazın bira bahçesinde soğuk bir sodalı elma suyu sipariş etmeyi severim."
+      }
+    },
+    {
+      id: "l12_34",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Yemek (tabak / menü yemeği)",
+      article: "das",
+      singular: "Gericht",
+      plural: "Gerichte",
+      note: "Restoran menüsündeki hazırlanmış yemekler için kullanılır (ör. 'das Tagesgericht' — günün yemeği). Ayrıca hukukta 'mahkeme' anlamı da vardır.",
+      example: {
+        de: "Dieses vegetarische Gericht mit Gemüse schmeckt wirklich wunderbar.",
+        tr: "Sebzeli bu vejetaryen yemek gerçekten harika."
+      }
+    },
+    {
+      id: "l12_35",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Alabaş / Kolorabi",
+      article: "der",
+      singular: "Kohlrabi",
+      plural: "Kohlrabis",
+      example: {
+        de: "Auf dem Markt kaufe ich heute einen frischen Kohlrabi für die Suppe.",
+        tr: "Pazarda bugün çorba için taze bir alabaş satın alıyorum."
+      }
+    },
+    {
+      id: "l12_36",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Menü",
+      article: "das",
+      singular: "Menü",
+      plural: "Menüs",
+      note: "Genellikle çorba, ana yemek ve tatlıdan oluşan sabit yemek takımını ifade eder; tüm yemeklerin yazılı olduğu liste ise 'die Speisekarte'dir.",
+      example: {
+        de: "Am Mittag bietet das kleine Restaurant ein günstiges Menü mit Suppe an.",
+        tr: "Öğlen küçük restoran çorbalı uygun fiyatlı bir menü sunuyor."
+      }
+    },
+    {
+      id: "l12_37",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Maden suyu",
+      article: "das",
+      singular: "Mineralwasser",
+      plural: "Mineralwässer",
+      note: "Sayıyla birlikte sipariş verilirken çoğul eki almaz: 'Wir nehmen zwei Mineralwasser, bitte.'",
+      example: {
+        de: "Ich trinke zum Essen am liebsten ein Glas kaltes Mineralwasser.",
+        tr: "Yemeğin yanında en çok bir bardak soğuk maden suyu içmeyi severim."
+      }
+    },
+    {
+      id: "l12_38",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Krep / Pankek",
+      article: "der",
+      singular: "Pfannkuchen",
+      plural: "Pfannkuchen",
+      note: "Bileşik isim: die Pfanne (tava) + der Kuchen (kek). Berlin ve Doğu Almanya'da ayrıca marmelatlı çörek (Berliner) anlamında da kullanılır.",
+      example: {
+        de: "Am Sonntagmorgen backt mein Vater frische Pfannkuchen mit Apfelmus.",
+        tr: "Pazar sabahı babam elma püreli taze krepler pişiriyor."
+      }
+    },
+    {
+      id: "l12_39",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Şey / Eşya",
+      article: "die",
+      singular: "Sache",
+      plural: "Sachen",
+      note: "Çoğul biçimi 'die Sachen' günlük dilde genellikle 'eşyalar / kıyafetler' anlamında kullanılır: 'Pack bitte deine Sachen ein!'",
+      example: {
+        de: "Vergiss bitte nicht deine Sachen im Klassenzimmer!",
+        tr: "Lütfen eşyalarını sınıfta unutma!"
+      }
+    },
+
+    // Fiiller (Verben) — Bölüm 2
+    {
+      id: "l12_40",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Lezzetli olmak / Tadı hoşuna gitmek",
+      de: "schmecken",
+      note: "Temel biçimler: schmeckt · schmeckte · hat geschmeckt. Kime lezzetli geldiği Dativ (-e / -de / -den) ile ifade edilir: 'Die Suppe schmeckt mir sehr gut.'",
+      example: {
+        de: "Die frischen Erdbeeren aus dem Garten schmecken wirklich fantastisch.",
+        tr: "Bahçeden gelen taze çilekler gerçekten harika lezzetli."
+      }
+    },
+    {
+      id: "l12_41",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Tekrar gelmek / Geri gelmek",
+      de: "wieder|kommen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: kommt wieder · kam wieder · ist wiedergekommen. Perfekt biçiminde hareket/yer değişimi nedeniyle 'sein' ile kurulur.",
+      example: {
+        de: "Das Essen war hier so lecker, wir wollen bald wiederkommen.",
+        tr: "Buradaki yemek o kadar lezzetliydi ki yakında tekrar gelmek istiyoruz."
+      }
+    },
+
+    // Sıfat / Zarf / Edat / Zamir (Adjektiv / Adverb / Präposition / Pronomen)
+    {
+      id: "l12_42",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Hepsi / Her şey",
+      de: "alles",
+      note: "Belgisiz zamirdir (Indefinitpronomen) ve her zaman 3. tekil şahıs fiil çekimi alır: 'Alles ist gut.'",
+      example: {
+        de: "Vielen Dank für die Hilfe, jetzt ist alles fertig für das Abendessen.",
+        tr: "Yardım için çok teşekkürler, artık akşam yemeği için her şey hazır."
+      }
+    },
+    {
+      id: "l12_43",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "-dan / -den (karşılaştırma) / -e göre / olarak",
+      de: "als",
+      note: "Karşılaştırma (Komparativ) cümlelerinde '-dan / -e göre' anlamı verir ('Tee ist günstiger als Kaffee'); meslek veya rol bildirirken 'olarak' anlamında kullanılır ('Er arbeitet als Koch').",
+      example: {
+        de: "Frisches Obst ist viel gesünder als süße Schokolade.",
+        tr: "Taze meyve, tatlı çikolatadan çok daha sağlıklıdır."
+      }
+    },
+    {
+      id: "l12_44",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "O nedenle / Yani / Öyleyse",
+      de: "also",
+      note: "Sonuç bildirir; cümle başında kullanıldığında fiil hemen ardından 2. sıraya gelir: 'Ich habe Hunger, also koche ich jetzt.'",
+      example: {
+        de: "Der Kühlschrank ist ganz leer, also müssen wir heute einkaufen gehen.",
+        tr: "Buzdolabı tamamen boş, o nedenle bugün alışverişe gitmemiz gerekiyor."
+      }
+    },
+    {
+      id: "l12_45",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "En severek / En çok",
+      de: "am liebsten",
+      note: "'gern' zarfının üstünlük (Superlativ) biçimidir: gern → lieber → am liebsten.",
+      example: {
+        de: "Am Wochenende koche ich am liebsten eine große Schüssel Pasta.",
+        tr: "Hafta sonunda en severek büyük bir kâse makarna pişiririm."
+      }
+    },
+    {
+      id: "l12_46",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Neredeyse / Hemen hemen",
+      de: "fast",
+      example: {
+        de: "Das Mittagessen ist fast fertig, wir können gleich essen.",
+        tr: "Öğle yemeği neredeyse hazır, birazdan yiyebiliriz."
+      }
+    },
+    {
+      id: "l12_47",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Sağlıklı",
+      de: "gesund",
+      note: "Derecelendirme (Steigerung): gesund → gesünder → am gesündesten (alternatif: gesunder → am gesundesten). Zıt anlamlısı: ungesund (sağlıksız).",
+      example: {
+        de: "Viel Gemüse und wenig Zucker sind sehr gesund für den Körper.",
+        tr: "Bol sebze ve az şeker vücut için çok sağlıklıdır."
+      }
+    },
+    {
+      id: "l12_48",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Başına / Her ... için",
+      de: "pro",
+      note: "Miktar, birim veya süre başına oran bildirir: 'pro Person' (kişi başına), 'pro Woche' (haftada), 'pro Kilo' (kilo başına).",
+      example: {
+        de: "Das Mittagsmenü kostet nur zwölf Euro pro Person.",
+        tr: "Öğle menüsü kişi başına sadece on iki euro."
+      }
+    },
+    {
+      id: "l12_49",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Vejetaryen (sıfat / etsiz)",
+      de: "vegetarisch",
+      example: {
+        de: "Auf der Speisekarte gibt es heute drei Gerichte, die komplett vegetarisch sind.",
+        tr: "Menüde bugün tamamen vejetaryen olan üç yemek var."
       }
     }
   ]

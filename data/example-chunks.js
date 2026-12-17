@@ -4727,5 +4727,84 @@ export const EXAMPLE_CHUNKS = {
   l12_31: [
     ["Die Tassen und Gläser stehen", "Fincanlar ve bardaklar duruyor"],
     ["ganz oben im Küchenschrank.", "mutfak dolabının en üstünde."]
+  ],
+  l12_32: [
+    ["Ich trinke", "İçmiyorum"],
+    ["unter der Woche", "hafta içi"],
+    ["überhaupt keinen Alkohol.", "hiç alkol."]
+  ],
+  l12_33: [
+    ["Im Sommer bestelle ich im Biergarten gern", "Yazın bira bahçesinde severek sipariş ederim"],
+    ["eine kalte Apfelsaftschorle.", "soğuk bir sodalı elma suyu."]
+  ],
+  l12_34: [
+    ["Dieses vegetarische Gericht", "Bu vejetaryen yemek"],
+    ["mit Gemüse", "sebzeli"],
+    ["schmeckt wirklich wunderbar.", "gerçekten harika lezzetli."]
+  ],
+  l12_35: [
+    ["Auf dem Markt kaufe ich heute", "Pazarda bugün satın alıyorum"],
+    ["einen frischen Kohlrabi", "taze bir alabaş"],
+    ["für die Suppe.", "çorba için."]
+  ],
+  l12_36: [
+    ["Am Mittag bietet das kleine Restaurant", "Öğlen küçük restoran sunuyor"],
+    ["ein günstiges Menü mit Suppe an.", "çorbalı uygun fiyatlı bir menü."]
+  ],
+  l12_37: [
+    ["Ich trinke zum Essen am liebsten", "Yemeğin yanında en çok içmeyi severim"],
+    ["ein Glas kaltes Mineralwasser.", "bir bardak soğuk maden suyu."]
+  ],
+  l12_38: [
+    ["Am Sonntagmorgen backt mein Vater", "Pazar sabahı babam pişiriyor"],
+    ["frische Pfannkuchen mit Apfelmus.", "elma püreli taze krepler."]
+  ],
+  l12_39: [
+    ["Vergiss bitte nicht", "Lütfen unutma"],
+    ["deine Sachen", "eşyalarını"],
+    ["im Klassenzimmer!", "sınıfta!"]
+  ],
+  l12_40: [
+    ["Die frischen Erdbeeren aus dem Garten", "Bahçeden gelen taze çilekler"],
+    ["schmecken wirklich fantastisch.", "gerçekten harika lezzetli."]
+  ],
+  l12_41: [
+    ["Das Essen war hier so lecker,", "Buradaki yemek o kadar lezzetliydi ki"],
+    ["wir wollen bald wiederkommen.", "yakında tekrar gelmek istiyoruz."]
+  ],
+  l12_42: [
+    ["Vielen Dank für die Hilfe,", "Yardım için çok teşekkürler,"],
+    ["jetzt ist alles fertig", "artık her şey hazır"],
+    ["für das Abendessen.", "akşam yemeği için."]
+  ],
+  l12_43: [
+    ["Frisches Obst ist", "Taze meyve ... (dir)"],
+    ["viel gesünder als", "...'dan çok daha sağlıklı"],
+    ["süße Schokolade.", "tatlı çikolata."]
+  ],
+  l12_44: [
+    ["Der Kühlschrank ist ganz leer,", "Buzdolabı tamamen boş,"],
+    ["also müssen wir heute einkaufen gehen.", "o nedenle bugün alışverişe gitmemiz gerekiyor."]
+  ],
+  l12_45: [
+    ["Am Wochenende koche ich am liebsten", "Hafta sonunda en severek pişiririm"],
+    ["eine große Schüssel Pasta.", "büyük bir kâse makarna."]
+  ],
+  l12_46: [
+    ["Das Mittagessen ist fast fertig,", "Öğle yemeği neredeyse hazır,"],
+    ["wir können gleich essen.", "birazdan yiyebiliriz."]
+  ],
+  l12_47: [
+    ["Viel Gemüse und wenig Zucker", "Bol sebze ve az şeker"],
+    ["sind sehr gesund", "çok sağlıklıdır"],
+    ["für den Körper.", "vücut için."]
+  ],
+  l12_48: [
+    ["Das Mittagsmenü kostet", "Öğle menüsü tutuyor"],
+    ["nur zwölf Euro pro Person.", "kişi başına sadece on iki euro."]
+  ],
+  l12_49: [
+    ["Auf der Speisekarte gibt es heute drei Gerichte,", "Menüde bugün üç yemek var,"],
+    ["die komplett vegetarisch sind.", "tamamen vejetaryen olan."]
   ]
 };
