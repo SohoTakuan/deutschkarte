@@ -720,6 +720,50 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_separable_verbs_2",
+    category: "regular",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Ayrılabilir Fiil",
+    title: "Ayrılabilen Fiiller (2): Tek Fiilli Cümle vs. Modal Fiil ile Kullanım",
+    summary:
+      "ab-, an-, auf-, aus-, ein-, mit-, nach-, weg-, zu- gibi ön eklere sahip ayrılabilen fiillerde (das trennbare Verb) cümlede başka fiil yoksa çekimli kök 2. sırada, ön ek en sonda yer alır. Modal fiille (können, müssen, wollen, möchten) kullanıldığında ise ayrılabilen fiil mastar hâlde cümle sonunda kalır ve ön ek ayrılmaz.",
+    table: {
+      headers: ["Cümle Türü", "2. Sıra (Çekimli Fiil)", "Cümle Sonu", "Örnek Cümle"],
+      rows: [
+        [
+          "Tek fiilli cümle (ayrılır)",
+          "Çekimli kök ([[wasche]])",
+          "Ayrılan ön ek ([[ab]])",
+          "Ich [[wasche]] lieber [[ab]]."
+        ],
+        [
+          "Tek fiilli cümle (ayrılır)",
+          "Çekimli kök ([[hänge]])",
+          "Ayrılan ön ek ([[auf]])",
+          "Ich [[hänge]] die Wäsche [[auf]]."
+        ],
+        [
+          "Modal fiilli cümle (ayrılmaz)",
+          "Modal fiil ([[möchte]])",
+          "Bitişik mastar ([[abwaschen]])",
+          "Ich [[möchte]] lieber [[abwaschen]]."
+        ],
+        [
+          "Modal fiilli soru (ayrılmaz)",
+          "Modal fiil ([[möchtest]])",
+          "Bitişik mastar ([[aufhängen]])",
+          "Nico, [[möchtest]] du die Wäsche [[aufhängen]]?"
+        ]
+      ]
+    },
+    tip: "Kısa kural ve terim: das trennbare Verb = cümlede ayrılıp en sona gidebilen ön ekli fiil (ab-, an-, auf-, aus-, ein-, mit-, nach-, weg-, zu-). Cümlede modal fiil varsa 2. sırayı modal fiil alır; ayrılabilen fiil ise mastar hâlde (bölünmeden, bitişik yazılmış olarak) cümle sonuna gider: 'Ich wasche ab.' ↔ 'Ich möchte abwaschen.'",
+    example: {
+      de: "Nico, möchtest du die Wäsche aufhängen? Oder möchtest du lieber abwaschen? – Ich wasche lieber ab.",
+      tr: "Nico, çamaşırları asmak ister misin? Yoksa bulaşık yıkamayı mı tercih edersin? – Bulaşık yıkamayı tercih ederim."
+    }
+  },
+  {
     id: "note_sein_haben",
     category: "irregular",
     lesson: "Ders 2",
