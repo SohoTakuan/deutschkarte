@@ -2912,5 +2912,49 @@ export const GRAMMAR_NOTES = [
       de: "Ich esse gern Tomatensuppe, aber ich esse lieber Nudeln. Und am liebsten esse ich Pizza.",
       tr: "Domates çorbasını severek yerim, ama makarnayı daha severek yerim. En severek ise pizza yerim."
     }
+  },
+  {
+    id: "note_comparison_wie_als",
+    category: "general",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Karşılaştırma",
+    title: "Karşılaştırma: wie ve als (Eşitlik ve Eşitsizlik)",
+    summary:
+      "İki canlıyı veya nesneyi kıyaslarken eşitlik için (genau)so + temel biçim (der Positiv) + wie, fark / eşitsizlik için üstünlük derecesi (der Komparativ) + als kullanılır. Eşitsizlik ayrıca nicht so + temel biçim + wie yapısıyla da ifade edilebilir.",
+    table: {
+      headers: ["Durum", "Kalıp", "Kullanım", "Örnek Cümle"],
+      rows: [
+        [
+          "Eşitlik (=)",
+          "[[so]] + Positiv + [[wie]]",
+          "İki şeyin aynı düzeyde olduğunu bildirir",
+          "Sebastian kocht [[so]] gut [[wie]] Lisa."
+        ],
+        [
+          "Vurgulu eşitlik (=)",
+          "[[genauso]] + Positiv + [[wie]]",
+          "Eşitliği vurgular ('tıpkı ... kadar')",
+          "Max arbeitet [[genauso]] viel [[wie]] Tarek."
+        ],
+        [
+          "Eşitsizlik (≠)",
+          "Komparativ + [[als]]",
+          "Üstünlük derecesiyle fark bildirir",
+          "Tarek kocht [[besser als]] Sebastian. · Max putzt [[mehr als]] Inge."
+        ],
+        [
+          "Olumsuz eşitsizlik (≠)",
+          "[[nicht so]] + Positiv + [[wie]]",
+          "'... kadar ... değil' anlamı verir",
+          "Lisa schläft [[nicht so]] viel [[wie]] Emma."
+        ]
+      ]
+    },
+    tip: "Altın kural: Temel biçim (der Positiv) daima 'wie' ile, üstünlük derecesi (der Komparativ) ise daima 'als' ile eşleşir ('besser wie' yanlıştır — doğrusu 'besser als'!). 'nicht so ... wie' yapısında sıfat veya zarf temel biçimde kalır, Komparativ yapılmaz.",
+    example: {
+      de: "Max arbeitet genauso viel wie Tarek, aber Tarek kocht besser als Sebastian.",
+      tr: "Max, Tarek kadar çok çalışıyor ama Tarek, Sebastian'dan daha iyi yemek pişiriyor."
+    }
   }
 ];
