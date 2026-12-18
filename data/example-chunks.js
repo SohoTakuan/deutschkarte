@@ -4931,5 +4931,87 @@ export const EXAMPLE_CHUNKS = {
   l12_80: [
     ["Mein Schreibtisch ist nach einer langen Arbeitswoche", "Çalışma masam uzun bir iş haftasından sonra"],
     ["leider ziemlich unordentlich.", "ne yazık ki oldukça dağınık."]
+  ],
+
+  // Ders 13 (l13_01 - l13_20)
+  l13_01: [
+    ["Die Kinder spielen im Park stundenlang", "Çocuklar parkta saatlerce oynuyorlar"],
+    ["mit einem roten Ball.", "kırmızı bir topla."]
+  ],
+  l13_02: [
+    ["In meiner Freizeit", "Boş zamanımda"],
+    ["treibe ich gern Sport oder lese ein Buch.", "spor yapmayı veya kitap okumayı severim."]
+  ],
+  l13_03: [
+    ["Jeden Sonntag laufe ich fünf Kilometer", "Her pazar beş kilometre koşuyorum"],
+    ["durch den Stadtpark.", "şehir parkında."]
+  ],
+  l13_04: [
+    ["Im Gasthaus bestellt mein Onkel am liebsten", "Lokantada amcam en çok sipariş etmeyi sever"],
+    ["ein Wiener Schnitzel mit Kartoffelsalat.", "patates salatalı bir Viyana şnitzeli."]
+  ],
+  l13_05: [
+    ["Nach einem langen Arbeitstag", "Uzun bir iş gününden sonra"],
+    ["hilft mir ruhiges Yoga sehr beim Entspannen.", "sakin yoga gevşememe çok yardımcı oluyor."]
+  ],
+  l13_06: [
+    ["Am Wochenende fährt mein Großvater oft an den See,", "Hafta sonunda büyükbabam sık sık göle gider,"],
+    ["um zu angeln.", "balık tutmak için."]
+  ],
+  l13_07: [
+    ["Im Urlaub möchte ich", "Tatilde istiyorum"],
+    ["die alten Gebäude und die Natur fotografieren.", "eski binaları ve doğayı fotoğraflamak."]
+  ],
+  l13_08: [
+    ["Morgens vor dem Frühstück will ich", "Sabah kahvaltıdan önce istiyorum"],
+    ["eine halbe Stunde im Park joggen.", "parkta yarım saat tempolu koşu yapmak."]
+  ],
+  l13_09: [
+    ["Mein Bruder trainiert für den Marathon", "Erkek kardeşim maraton için antrenman yapıyor"],
+    ["und kann sehr schnell laufen.", "ve çok hızlı koşabiliyor."]
+  ],
+  l13_10: [
+    ["Zusammen im Team Fußball zu spielen", "Takım hâlinde birlikte futbol oynamak"],
+    ["kann wirklich viel Spaß machen.", "gerçekten çok eğlenceli olabilir."]
+  ],
+  l13_11: [
+    ["Nach dem Abendessen wollen wir noch ein bisschen", "Akşam yemeğinden sonra biraz daha istiyoruz"],
+    ["am Fluss spazieren gehen.", "nehir kenarında yürüyüşe çıkmak."]
+  ],
+  l13_12: [
+    ["Um fit und gesund zu bleiben,", "Zinde ve sağlıklı kalmak için,"],
+    ["sollte man regelmäßig Sport treiben.", "düzenli olarak spor yapmak gerekir."]
+  ],
+  l13_13: [
+    ["Im Herbst fahren viele Familien in die Berge,", "Sonbaharda birçok aile dağlara gider,"],
+    ["um dort zu wandern.", "orada doğa yürüyüşü yapmak için."]
+  ],
+  l13_14: [
+    ["Die lange Wanderung auf den Berg", "Dağa yapılan uzun doğa yürüyüşü"],
+    ["war heute ziemlich anstrengend.", "bugün oldukça zorlayıcıydı."]
+  ],
+  l13_15: [
+    ["Wir treffen uns mindestens einmal pro Woche", "Haftada en az bir kez buluşuyoruz"],
+    ["zum gemeinsamen Joggen.", "birlikte tempolu koşu yapmak için."]
+  ],
+  l13_16: [
+    ["Am See zu sitzen und ruhig zu angeln", "Göl kenarında oturup sakin sakin balık tutmayı"],
+    ["finde ich besonders entspannend.", "özellikle rahatlatıcı buluyorum."]
+  ],
+  l13_17: [
+    ["Das Essen ist endlich auf dem Tisch —", "Yemek sonunda masada —"],
+    ["Guten Appetit!", "Afiyet olsun!"]
+  ],
+  l13_18: [
+    ["Diese Ausstellung über moderne Fotografie", "Modern fotoğrafçılık üzerine bu sergi"],
+    ["ist wirklich sehr interessant.", "gerçekten çok ilginç."]
+  ],
+  l13_19: [
+    ["Den ganzen Sonntag nur auf dem Sofa zu liegen", "Tüm pazar günü sadece kanepede uzanmayı"],
+    ["finde ich ziemlich langweilig.", "oldukça sıkıcı buluyorum."]
+  ],
+  l13_20: [
+    ["Nach zehn Kilometern im Park", "Parkta on kilometreden sonra"],
+    ["bin ich abends wirklich sehr müde.", "akşamları gerçekten çok yorgun oluyorum."]
   ]
 };
