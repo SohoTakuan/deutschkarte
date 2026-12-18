@@ -358,7 +358,7 @@ export const lesson04 = {
       id: "l4_27",
       category: "noun",
       lesson: "Ders 4",
-      tr: "Menü / Yemek listesi",
+      tr: "Yemek listesi / Restoran menüsü",
       article: "die",
       singular: "Speisekarte",
       plural: "Speisekarten",

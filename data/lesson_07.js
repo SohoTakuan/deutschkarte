@@ -334,7 +334,7 @@ export const lesson07 = {
       id: "l7_26",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Çoğunlukla / Genellikle",
+      tr: "Çoğunlukla / Ekseriyetle",
       de: "meist",
       alt: ["meistens"],
       note: "'meistens' zarfının kısa biçimidir; ikisi de yaygın kullanılır.",
@@ -347,7 +347,7 @@ export const lesson07 = {
       id: "l7_27",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Cana yakın / Hoş / Kibar",
+      tr: "Cana yakın / Hoş / Tatlı",
       de: "nett",
       note: "Derecelendirme (Steigerung): nett → netter → am nettesten.",
       example: {
@@ -359,7 +359,7 @@ export const lesson07 = {
       id: "l7_28",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Sıklıkla / Sık sık",
+      tr: "Sık sık (kısa zarf)",
       de: "oft",
       note: "Derecelendirme (Steigerung): oft → öfter → am öftesten.",
       example: {
@@ -501,7 +501,7 @@ export const lesson07 = {
       id: "l7_39",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Rahat / Sıcak ve konforlu",
+      tr: "Samimi / Sıcak ve keyifli (ortam, mekân)",
       de: "gemütlich",
       note: "Derecelendirme (Steigerung): gemütlich → gemütlicher → am gemütlichsten. Zıt anlamlısı: ungemütlich.",
       example: {
@@ -591,7 +591,7 @@ export const lesson07 = {
       id: "l7_46",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Kısa",
+      tr: "Kısa (süre / mesafe / nesne)",
       de: "kurz",
       note: "Derecelendirme (Steigerung): kurz → kürzer → am kürzesten.",
       example: {
@@ -603,7 +603,7 @@ export const lesson07 = {
       id: "l7_47",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Uzun",
+      tr: "Uzun (süre / mesafe / nesne)",
       de: "lang",
       note: "Derecelendirme (Steigerung): lang → länger → am längsten.",
       example: {
@@ -669,7 +669,7 @@ export const lesson07 = {
       id: "l7_52",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Sakin / Sessiz",
+      tr: "Sakin / Huzurlu (gürültüsüz)",
       de: "ruhig",
       note: "Derecelendirme (Steigerung): ruhig → ruhiger → am ruhigsten.",
       example: {
@@ -720,7 +720,7 @@ export const lesson07 = {
       id: "l7_56",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Konforsuz / Rahatsız",
+      tr: "Soğuk / Keyifsiz (ortam, mekân)",
       de: "ungemütlich",
       note: "Derecelendirme (Steigerung): ungemütlich → ungemütlicher → am ungemütlichsten. Zıt anlamlısı: gemütlich.",
       example: {
@@ -745,7 +745,7 @@ export const lesson07 = {
       id: "l7_58",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Rahat / Konforlu (oturma, giyim)",
+      tr: "Rahat / Konforlu (koltuk, kıyafet)",
       de: "bequem",
       hint: "Koltuk, yatak veya ayakkabı için rahat",
       note: "Derecelendirme (Steigerung): bequem → bequemer → am bequemsten. Zıt anlamlısı: unbequem.",
@@ -1099,7 +1099,7 @@ export const lesson07 = {
       id: "l7_85",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Rahatsız / Rahat değil (oturma, giyim)",
+      tr: "Rahatsız / Konforsuz (koltuk, kıyafet)",
       de: "unbequem",
       hint: "Koltuk, sandalye veya yatak için rahatsız",
       note: "Derecelendirme (Steigerung): unbequem → unbequemer → am unbequemsten. Zıt anlamlısı: bequem.",
@@ -1163,7 +1163,7 @@ export const lesson07 = {
       id: "l7_90",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Yakında / Az sonra",
+      tr: "Yakında / Az sonra (zaman)",
       de: "bald",
       example: {
         de: "Wir ziehen bald in unsere neue Wohnung um.",

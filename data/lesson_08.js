@@ -635,7 +635,7 @@ export const lesson08 = {
       id: "l8_50",
       category: "phrase",
       lesson: "Ders 8",
-      tr: "Asla",
+      tr: "Asla / Hiç (kısa zarf)",
       de: "nie",
       example: {
         de: "Ich trinke am späten Abend nie Kaffee.",

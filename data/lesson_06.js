@@ -644,7 +644,7 @@ export const lesson06 = {
       id: "l6_49",
       category: "noun",
       lesson: "Ders 6",
-      tr: "Oda",
+      tr: "Oda (ev, otel)",
       article: "das",
       singular: "Zimmer",
       plural: "Zimmer",
@@ -805,7 +805,7 @@ export const lesson06 = {
       id: "l6_62",
       category: "phrase",
       lesson: "Ders 6",
-      tr: "Büyük / Uzun",
+      tr: "Büyük / Uzun boylu",
       de: "groß",
       note: "Derecelendirme (Steigerung): groß → größer → am größten. Zıddı: klein.",
       example: {
@@ -817,7 +817,7 @@ export const lesson06 = {
       id: "l6_63",
       category: "phrase",
       lesson: "Ders 6",
-      tr: "Küçük / Kısa",
+      tr: "Küçük / Kısa boylu",
       de: "klein",
       note: "Derecelendirme (Steigerung): klein → kleiner → am kleinsten. Zıddı: groß.",
       example: {

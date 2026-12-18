@@ -4918,7 +4918,7 @@ export const EXAMPLE_CHUNKS = {
   ],
   l12_77: [
     ["Nach dem Putzen sieht die ganze Wohnung", "Temizlikten sonra tüm daire görünüyor"],
-    ["endlich wieder sehr ordentlich aus.", "sonunda yeniden çok düzenli."]
+    ["endlich wieder sehr ordentlich aus.", "sonunda yeniden çok derli toplu."]
   ],
   l12_78: [
     ["Wir putzen das Bad und die Küche", "Banyoyu ve mutfağı temizliyoruz"],

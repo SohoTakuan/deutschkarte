@@ -485,7 +485,7 @@ export const lesson12 = {
       id: "l12_36",
       category: "noun",
       lesson: "Ders 12",
-      tr: "Menü",
+      tr: "Sabit menü (çorba, ana yemek, tatlı takımı)",
       article: "das",
       singular: "Menü",
       plural: "Menüs",
@@ -828,7 +828,7 @@ export const lesson12 = {
       id: "l12_62",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Bulaşık yıkamak",
+      tr: "Bulaşık yıkamak (ayrılabilir fiil)",
       de: "ab|waschen",
       note: "Ayrılabilen (trennbar) fiil, kök ünlüsü değişir (a → ä: du wäschst ab, er wäscht ab). Temel biçimler: wäscht ab · wusch ab · hat abgewaschen. Akkusativ (-i Hâli) alır.",
       example: {
@@ -900,7 +900,7 @@ export const lesson12 = {
       id: "l12_68",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Elektrikli süpürgeyle süpürmek / Emerek çekmek",
+      tr: "Süpürgeyle çekmek / Emerek çekmek (tek köklü fiil)",
       de: "saugen",
       note: "Temel biçimler: saugt · saugte · hat gesaugt. Ev işleri bağlamında 'staubsaugen' fiilinin kısa biçimi olarak kullanılır.",
       example: {
@@ -912,7 +912,7 @@ export const lesson12 = {
       id: "l12_69",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Bulaşık yıkamak / Durulamak",
+      tr: "Bulaşık yıkamak / Durulamak (tek parçalı fiil)",
       de: "spülen",
       note: "Temel biçimler: spült · spülte · hat gespült. Akkusativ (-i Hâli) alır: 'die Gläser / das Geschirr spülen'.",
       example: {
@@ -924,7 +924,7 @@ export const lesson12 = {
       id: "l12_70",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Elektrikli süpürgeyle temizlemek",
+      tr: "Elektrikli süpürgeyle süpürmek (bileşik fiil)",
       de: "staubsaugen",
       note: "Temel biçimler: staubsaugt · staubsaugte · hat gestaubsaugt (ayrılmaz biçimde kullanımı standarttır; kısa biçimi: 'saugen').",
       example: {
@@ -962,7 +962,7 @@ export const lesson12 = {
       id: "l12_73",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Sık sık / Sıklıkla (sıfat / zarf)",
+      tr: "Sıklıkla / Sık görülen (sıfat ve zarf)",
       de: "häufig",
       note: "Derecelendirme (Steigerung): häufig → häufiger → am häufigsten. 'oft' ile yakın anlamlıdır; isimden önce sıfat olarak da kullanılabilir ('ein häufiger Fehler').",
       example: {
@@ -974,9 +974,9 @@ export const lesson12 = {
       id: "l12_74",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Yolunda / Tamam / Düzgün",
+      tr: "Yolunda / Tamam / Sorun yok",
       de: "in Ordnung",
-      note: "Hem 'her şey yolunda / sorun yok' ('Alles ist in Ordnung.') hem de 'düzenli' anlamında kullanılır.",
+      note: "Durumun veya işin sorunsuz, yolunda olduğunu belirtir: 'Alles ist in Ordnung.' (Her şey yolunda.)",
       example: {
         de: "Danke für deine Hilfe beim Aufräumen, jetzt ist wieder alles in Ordnung.",
         tr: "Toplama konusundaki yardımın için teşekkürler, şimdi her şey yeniden yolunda."
@@ -986,7 +986,7 @@ export const lesson12 = {
       id: "l12_75",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Asla / Hiçbir zaman",
+      tr: "Hiçbir zaman / Kesinlikle asla (vurgulu)",
       de: "niemals",
       note: "'nie' zarfının daha vurgulu eş anlamlısıdır; cümlede zaten olumsuzluk taşıdığı için ayrıca 'nicht' kullanılmaz.",
       example: {
@@ -1009,21 +1009,21 @@ export const lesson12 = {
       id: "l12_77",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Düzenli / Derli toplu",
+      tr: "Derli toplu / Tertipli (mekân, eşya)",
       de: "ordentlich",
-      note: "Derecelendirme (Steigerung): ordentlich → ordentlicher → am ordentlichsten. Zıt anlamlısı: 'unordentlich' (dağınık).",
+      note: "Fiziksel düzen ve tertip bildirir (oda, masa, ev vb.). Derecelendirme: ordentlich → ordentlicher → am ordentlichsten. Zıt anlamlısı: 'unordentlich' (dağınık). Zaman sıklığı için 'regelmäßig' kullanılır.",
       example: {
         de: "Nach dem Putzen sieht die ganze Wohnung endlich wieder sehr ordentlich aus.",
-        tr: "Temizlikten sonra tüm daire sonunda yeniden çok düzenli görünüyor."
+        tr: "Temizlikten sonra tüm daire sonunda yeniden çok derli toplu görünüyor."
       }
     },
     {
       id: "l12_78",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Düzenli olarak / Düzenli",
+      tr: "Düzenli olarak / Belirli aralıklarla (sıklık)",
       de: "regelmäßig",
-      note: "Derecelendirme (Steigerung): regelmäßig → regelmäßiger → am regelmäßigsten. Zıt anlamlısı: 'unregelmäßig' (düzensiz).",
+      note: "Zaman ve sıklık bildirir (belirli aralıklarla tekrarlanan işler). Derecelendirme: regelmäßig → regelmäßiger → am regelmäßigsten. Zıt anlamlısı: 'unregelmäßig'. Fiziksel tertip için 'ordentlich' kullanılır.",
       example: {
         de: "Wir putzen das Bad und die Küche regelmäßig jeden Samstagvormittag.",
         tr: "Banyoyu ve mutfağı düzenli olarak her cumartesi öğleden önce temizliyoruz."

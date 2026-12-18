@@ -300,7 +300,7 @@ export const lesson01 = {
       id: "l1_23",
       category: "noun",
       lesson: "Ders 1",
-      tr: "Danışma / Bilgi",
+      tr: "Bilgi / Danışma masası",
       article: "die",
       singular: "Information",
       plural: "Informationen",

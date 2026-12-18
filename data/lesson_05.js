@@ -551,7 +551,7 @@ export const lesson05 = {
       id: "l5_42",
       category: "phrase",
       lesson: "Ders 5",
-      tr: "Yakında / Yakınında",
+      tr: "Yakınında / Civarda (konum)",
       de: "in der Nähe",
       alt: ["in der Nähe von"],
       note: "Bir yerin yakınında demek için 'in der Nähe von + yer' kalıbı kullanılır: in der Nähe von Berlin.",

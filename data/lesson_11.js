@@ -376,7 +376,7 @@ export const lesson11 = {
       id: "l11_28",
       category: "noun",
       lesson: "Ders 11",
-      tr: "Dükkân / Mağaza",
+      tr: "Dükkân / Küçük mağaza (eril)",
       article: "der",
       singular: "Laden",
       plural: "Läden",
