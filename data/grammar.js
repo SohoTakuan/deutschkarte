@@ -2366,6 +2366,37 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_gehen_infinitive",
+    category: "general",
+    lesson: "Ders 13",
+    level: "A1",
+    badge: "Fiil Kalıbı",
+    title: "Fiil Kalıbı: gehen + Mastar (Infinitiv)",
+    summary:
+      "Başka bir yerde bir eylem yapmak üzere bir yerden ayrılıp gitmeyi anlatırken gehen fiili ikinci bir fiille birlikte kullanılır (arbeiten gehen, einkaufen gehen, spazieren gehen, angeln gehen, schwimmen gehen, schlafen gehen). Bu kalıpta gehen özneye göre çekimlenip 2. sırada yer alır; ikinci fiil ise mastar hâlde (Infinitiv) cümlenin en sonuna gider.",
+    table: {
+      headers: [
+        "Sabit Kalıp",
+        "1. Sıra",
+        "2. Sıra (gehen)",
+        "Orta Alan + Mastar (Son)"
+      ],
+      rows: [
+        ["arbeiten gehen (işe gitmek)", "Ich", "[[gehe]]", "morgen [[arbeiten]]."],
+        ["spazieren gehen (yürüyüşe çıkmak)", "Inge", "[[geht]]", "im Park [[spazieren]]."],
+        ["angeln gehen (balık tutmaya gitmek)", "Wir", "[[gehen]]", "gerne [[angeln]]."],
+        ["schwimmen gehen (yüzmeye gitmek)", "Ich", "[[gehe]]", "gerne [[schwimmen]]."],
+        ["einkaufen gehen (alışverişe gitmek)", "Sie", "[[geht]]", "am Samstag [[einkaufen]]."],
+        ["schlafen gehen (uyumaya gitmek)", "Die Kinder", "[[gehen]]", "um neun Uhr [[schlafen]]."]
+      ]
+    },
+    tip: "Kısa kural: gehen + mastar kalıbı tıpkı modal fiiller gibi cümle çerçevesi (Satzklammer) kurar — gehen 2. sırada çekimlenir, ikinci fiil 'zu' almadan mastar hâlde en sonda durur ('Ich gehe morgen arbeiten.'). Ayrılabilen 'einkaufen' fiili mastar olduğu için bölünmez ('Wir gehen einkaufen.').",
+    example: {
+      de: "Gehst du gerne schwimmen? – Ja, ich gehe gerne schwimmen, und am Sonntag gehen wir angeln.",
+      tr: "Yüzmeye gitmeyi sever misin? – Evet, yüzmeye gitmeyi severim; pazar günü de balık tutmaya gidiyoruz."
+    }
+  },
+  {
     id: "note_sentence_terms",
     category: "general",
     level: "A1",
