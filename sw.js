@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v208";
+const CACHE_VERSION = "deutschkarte-v209";
 const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 
@@ -29,7 +29,6 @@ const PRECACHE_URLS = [
   "./data/lesson_10.js",
   "./data/lesson_11.js",
   "./data/lesson_12.js",
-  "./data/lesson_13.js",
   "./data/grammar.js",
   "./data/example-chunks.js",
   "./icons/icon.svg",

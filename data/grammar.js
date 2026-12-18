@@ -2368,7 +2368,7 @@ export const GRAMMAR_NOTES = [
   {
     id: "note_gehen_infinitive",
     category: "general",
-    lesson: "Ders 13",
+    lesson: "Ders 12",
     level: "A1",
     badge: "Fiil Kalıbı",
     title: "Fiil Kalıbı: gehen + Mastar (Infinitiv)",
