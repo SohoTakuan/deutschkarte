@@ -4806,5 +4806,130 @@ export const EXAMPLE_CHUNKS = {
   l12_49: [
     ["Auf der Speisekarte gibt es heute drei Gerichte,", "Menüde bugün üç yemek var,"],
     ["die komplett vegetarisch sind.", "tamamen vejetaryen olan."]
+  ],
+  l12_50: [
+    ["Das kleine Baby schläft endlich ruhig", "Küçük bebek sonunda sakin bir şekilde uyuyor"],
+    ["in seinem Bett.", "yatağında."]
+  ],
+  l12_51: [
+    ["Ich nehme den Besen", "Süpürgeyi alıyorum"],
+    ["und kehre schnell den Küchenboden.", "ve mutfak zeminini hızlıca süpürüyorum."]
+  ],
+  l12_52: [
+    ["Nach dem Abendessen", "Akşam yemeğinden sonra"],
+    ["stellen wir das schmutzige Geschirr", "kirli bulaşıkları koyuyoruz"],
+    ["in die Spülmaschine.", "bulaşık makinesine."]
+  ],
+  l12_53: [
+    ["Kannst du mir bitte ein Glas kaltes Wasser", "Bana bir bardak soğuk su ... lütfen"],
+    ["aus der Küche bringen?", "mutfaktan getirebilir misin?"]
+  ],
+  l12_54: [
+    ["Am Samstag teilen wir uns", "Cumartesi günü paylaşıyoruz"],
+    ["die gesamte Hausarbeit gerecht auf.", "tüm ev işini adil bir şekilde."]
+  ],
+  l12_55: [
+    ["Seine Großmutter war viele Jahre lang Hausfrau", "Büyükannesi uzun yıllar ev hanımıydı"],
+    ["und hat sich um vier Kinder gekümmert.", "ve dört çocukla ilgilendi."]
+  ],
+  l12_56: [
+    ["In unserer WG helfen alle", "Öğrenci evimizde herkes yardım ediyor"],
+    ["jeden Abend gemeinsam im Haushalt.", "her akşam ev işlerinde birlikte."]
+  ],
+  l12_57: [
+    ["Nach der Geburt des Babys", "Bebeğin doğumundan sonra"],
+    ["bleibt mein Bruder ein Jahr als Hausmann zu Hause.", "erkek kardeşim bir yıl ev erkeği olarak evde kalıyor."]
+  ],
+  l12_58: [
+    ["Die Spülmaschine ist fertig,", "Bulaşık makinesi bitti,"],
+    ["kannst du sie bitte ausräumen?", "onu boşaltabilir misin lütfen?"]
+  ],
+  l12_59: [
+    ["Unser alter Staubsauger ist leider sehr laut", "Eski elektrikli süpürgemiz ne yazık ki çok gürültülü"],
+    ["beim Putzen.", "temizlik yaparken."]
+  ],
+  l12_60: [
+    ["Bei schönem Wetter hänge ich die nasse Wäsche gern", "Güzel havada ıslak çamaşırları severek asarım"],
+    ["auf dem Balkon auf.", "balkona."]
+  ],
+  l12_61: [
+    ["Ich wasche die Teller ab", "Ben tabakları yıkıyorum"],
+    ["und du kannst sie mit dem Tuch abtrocknen.", "ve sen onları bezle kurulayabilirsin."]
+  ],
+  l12_62: [
+    ["Wir haben keine Spülmaschine,", "Bulaşık makinemiz yok,"],
+    ["also müssen wir das Geschirr von Hand abwaschen.", "o nedenle bulaşıkları elle yıkamamız gerekiyor."]
+  ],
+  l12_63: [
+    ["Kannst du bitte die frisch gewaschene Wäsche", "Yeni yıkanmış çamaşırları ... lütfen"],
+    ["draußen aufhängen?", "dışarıya asabilir misin?"]
+  ],
+  l12_64: [
+    ["Morgens vor der Arbeit muss ich noch schnell", "Sabah işe gitmeden önce hâlâ hızlıca"],
+    ["die Spülmaschine ausräumen.", "bulaşık makinesini boşaltmam gerekiyor."]
+  ],
+  l12_65: [
+    ["Nach dem Einkaufen wollen wir sofort", "Alışverişten sonra hemen istiyoruz"],
+    ["alle Lebensmittel in den Kühlschrank einräumen.", "tüm yiyecekleri buzdolabına yerleştirmek."]
+  ],
+  l12_66: [
+    ["Nach dem Kochen muss ich", "Yemek pişirdikten sonra gerekiyor"],
+    ["den Boden in der Küche noch schnell kehren.", "mutfak zeminini hâlâ hızlıca süpürmem."]
+  ],
+  l12_67: [
+    ["Zur Party am Samstag möchte ich", "Cumartesi günkü partiye istiyorum"],
+    ["einen frischen Nudelsalat mitbringen.", "taze bir makarna salatası getirmek."]
+  ],
+  l12_68: [
+    ["Im Wohnzimmer liegt viel Staub,", "Oturma odasında çok toz var,"],
+    ["ich muss den Teppich heute saugen.", "bugün halıyı elektrikli süpürgeyle süpürmem gerekiyor."]
+  ],
+  l12_69: [
+    ["Nach dem Kaffee muss ich nur noch", "Kahveden sonra sadece gerekiyor"],
+    ["die zwei Tassen und drei Gläser spülen.", "iki fincanı ve üç bardağı yıkamam."]
+  ],
+  l12_70: [
+    ["Am Wochenende muss ich", "Hafta sonunda gerekiyor"],
+    ["das ganze Wohnzimmer gründlich staubsaugen.", "tüm oturma odasını iyice elektrikli süpürgeyle temizlemem."]
+  ],
+  l12_71: [
+    ["Mein Bruder hilft im Haushalt", "Erkek kardeşim ev işlerinde yardım ediyor"],
+    ["genauso oft wie meine Schwester.", "kız kardeşim kadar sık."]
+  ],
+  l12_72: [
+    ["In unserer Wohnung machen alle Mitbewohner", "Dairemizde tüm ev arkadaşları yapıyor"],
+    ["gleich viel Hausarbeit.", "eşit derecede ev işi."]
+  ],
+  l12_73: [
+    ["In dieser großen Familie muss man", "Bu büyük ailede gerekiyor"],
+    ["sehr häufig Wäsche waschen.", "çok sık çamaşır yıkamak."]
+  ],
+  l12_74: [
+    ["Danke für deine Hilfe beim Aufräumen,", "Toplama konusundaki yardımın için teşekkürler,"],
+    ["jetzt ist wieder alles in Ordnung.", "şimdi her şey yeniden yolunda."]
+  ],
+  l12_75: [
+    ["Er lässt das schmutzige Geschirr niemals", "Kirli bulaşıkları asla bırakmaz"],
+    ["über Nacht in der Küche stehen.", "gece boyunca mutfakta."]
+  ],
+  l12_76: [
+    ["Das Zimmer war völlig chaotisch,", "Oda tamamen karmaşıktı,"],
+    ["so unordentlich will ich nie mehr wohnen.", "bir daha asla bu kadar dağınık yaşamak istemiyorum."]
+  ],
+  l12_77: [
+    ["Nach dem Putzen sieht die ganze Wohnung", "Temizlikten sonra tüm daire görünüyor"],
+    ["endlich wieder sehr ordentlich aus.", "sonunda yeniden çok düzenli."]
+  ],
+  l12_78: [
+    ["Wir putzen das Bad und die Küche", "Banyoyu ve mutfağı temizliyoruz"],
+    ["regelmäßig jeden Samstagvormittag.", "düzenli olarak her cumartesi öğleden önce."]
+  ],
+  l12_79: [
+    ["Bei drei Kindern im Haus", "Evde üç çocuk olunca"],
+    ["läuft die Waschmaschine fast ständig.", "çamaşır makinesi neredeyse sürekli çalışıyor."]
+  ],
+  l12_80: [
+    ["Mein Schreibtisch ist nach einer langen Arbeitswoche", "Çalışma masam uzun bir iş haftasından sonra"],
+    ["leider ziemlich unordentlich.", "ne yazık ki oldukça dağınık."]
   ]
 };

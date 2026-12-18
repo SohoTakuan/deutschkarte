@@ -2,7 +2,7 @@ export const lesson12 = {
   id: "lesson_12",
   level: "A1",
   title: "Ders 12",
-  subtitle: "Yiyecekler, içecekler, restoran ve mutfak",
+  subtitle: "Yiyecekler, restoran ve ev işleri",
   items: [
     // İsimler (Nomen)
     {
@@ -657,6 +657,399 @@ export const lesson12 = {
       example: {
         de: "Auf der Speisekarte gibt es heute drei Gerichte, die komplett vegetarisch sind.",
         tr: "Menüde bugün tamamen vejetaryen olan üç yemek var."
+      }
+    },
+
+    // İsimler (Nomen) — Ev İşleri
+    {
+      id: "l12_50",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Bebek",
+      article: "das",
+      singular: "Baby",
+      plural: "Babys",
+      example: {
+        de: "Das kleine Baby schläft endlich ruhig in seinem Bett.",
+        tr: "Küçük bebek sonunda yatağında sakin bir şekilde uyuyor."
+      }
+    },
+    {
+      id: "l12_51",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Süpürge (el süpürgesi)",
+      article: "der",
+      singular: "Besen",
+      plural: "Besen",
+      example: {
+        de: "Ich nehme den Besen und kehre schnell den Küchenboden.",
+        tr: "Süpürgeyi alıp mutfak zeminini hızlıca süpürüyorum."
+      }
+    },
+    {
+      id: "l12_52",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Bulaşık / Yemek takımı",
+      article: "das",
+      singular: "Geschirr",
+      plural: "",
+      onlySingular: true,
+      example: {
+        de: "Nach dem Abendessen stellen wir das schmutzige Geschirr in die Spülmaschine.",
+        tr: "Akşam yemeğinden sonra kirli bulaşıkları bulaşık makinesine koyuyoruz."
+      }
+    },
+    {
+      id: "l12_53",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Bardak / Cam",
+      article: "das",
+      singular: "Glas",
+      plural: "Gläser",
+      example: {
+        de: "Kannst du mir bitte ein Glas kaltes Wasser aus der Küche bringen?",
+        tr: "Bana mutfaktan bir bardak soğuk su getirebilir misin lütfen?"
+      }
+    },
+    {
+      id: "l12_54",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Ev işi",
+      article: "die",
+      singular: "Hausarbeit",
+      plural: "Hausarbeiten",
+      note: "Bileşik isim: das Haus (ev) + die Arbeit (iş). Akademik bağlamda 'dönem ödevi' anlamına da gelir.",
+      example: {
+        de: "Am Samstag teilen wir uns die gesamte Hausarbeit gerecht auf.",
+        tr: "Cumartesi günü tüm ev işini adil bir şekilde paylaşıyoruz."
+      }
+    },
+    {
+      id: "l12_55",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Ev hanımı",
+      article: "die",
+      singular: "Hausfrau",
+      plural: "Hausfrauen",
+      example: {
+        de: "Seine Großmutter war viele Jahre lang Hausfrau und hat sich um vier Kinder gekümmert.",
+        tr: "Büyükannesi uzun yıllar ev hanımıydı ve dört çocukla ilgilendi."
+      }
+    },
+    {
+      id: "l12_56",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Ev işleri / Hanehalkı",
+      article: "der",
+      singular: "Haushalt",
+      plural: "Haushalte",
+      note: "'den Haushalt machen' = ev işlerini yapmak; ayrıca 'bütçe' anlamında da kullanılır.",
+      example: {
+        de: "In unserer WG helfen alle jeden Abend gemeinsam im Haushalt.",
+        tr: "Öğrenci evimizde herkes her akşam ev işlerinde birlikte yardım ediyor."
+      }
+    },
+    {
+      id: "l12_57",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Ev erkeği",
+      article: "der",
+      singular: "Hausmann",
+      plural: "Hausmänner",
+      example: {
+        de: "Nach der Geburt des Babys bleibt mein Bruder ein Jahr als Hausmann zu Hause.",
+        tr: "Bebeğin doğumundan sonra erkek kardeşim bir yıl ev erkeği olarak evde kalıyor."
+      }
+    },
+    {
+      id: "l12_58",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Bulaşık makinesi",
+      article: "die",
+      singular: "Spülmaschine",
+      plural: "Spülmaschinen",
+      note: "Bileşik isim: spülen (bulaşık yıkamak) + die Maschine (makine). Eş anlamlısı: 'der Geschirrspüler'.",
+      example: {
+        de: "Die Spülmaschine ist fertig, kannst du sie bitte ausräumen?",
+        tr: "Bulaşık makinesi bitti, onu boşaltabilir misin lütfen?"
+      }
+    },
+    {
+      id: "l12_59",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Elektrikli süpürge",
+      article: "der",
+      singular: "Staubsauger",
+      plural: "Staubsauger",
+      note: "Bileşik isim: der Staub (toz) + der Sauger (emici).",
+      example: {
+        de: "Unser alter Staubsauger ist leider sehr laut beim Putzen.",
+        tr: "Eski elektrikli süpürgemiz temizlik yaparken ne yazık ki çok gürültülü."
+      }
+    },
+    {
+      id: "l12_60",
+      category: "noun",
+      lesson: "Ders 12",
+      tr: "Çamaşır",
+      article: "die",
+      singular: "Wäsche",
+      plural: "",
+      onlySingular: true,
+      example: {
+        de: "Bei schönem Wetter hänge ich die nasse Wäsche gern auf dem Balkon auf.",
+        tr: "Güzel havada ıslak çamaşırları balkona asmayı severim."
+      }
+    },
+
+    // Fiiller (Verben) — Ev İşleri
+    {
+      id: "l12_61",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Kurulamak",
+      de: "ab|trocknen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: trocknet ab · trocknete ab · hat abgetrocknet. Akkusativ (-i Hâli) alır: 'das Geschirr abtrocknen'.",
+      example: {
+        de: "Ich wasche die Teller ab und du kannst sie mit dem Tuch abtrocknen.",
+        tr: "Ben tabakları yıkıyorum, sen de onları bezle kurulayabilirsin."
+      }
+    },
+    {
+      id: "l12_62",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Bulaşık yıkamak",
+      de: "ab|waschen",
+      note: "Ayrılabilen (trennbar) fiil, kök ünlüsü değişir (a → ä: du wäschst ab, er wäscht ab). Temel biçimler: wäscht ab · wusch ab · hat abgewaschen. Akkusativ (-i Hâli) alır.",
+      example: {
+        de: "Wir haben keine Spülmaschine, also müssen wir das Geschirr von Hand abwaschen.",
+        tr: "Bulaşık makinemiz yok, o nedenle bulaşıkları elle yıkamamız gerekiyor."
+      }
+    },
+    {
+      id: "l12_63",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Asmak (çamaşır, tablo vb.)",
+      de: "auf|hängen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: hängt auf · hängte auf · hat aufgehängt. Akkusativ (-i Hâli) alır: 'die Wäsche aufhängen'.",
+      example: {
+        de: "Kannst du bitte die frisch gewaschene Wäsche draußen aufhängen?",
+        tr: "Yeni yıkanmış çamaşırları dışarıya asabilir misin lütfen?"
+      }
+    },
+    {
+      id: "l12_64",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Boşaltmak / Çıkarıp yerine kaldırmak",
+      de: "aus|räumen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: räumt aus · räumte aus · hat ausgeräumt. Akkusativ (-i Hâli) alır: 'die Spülmaschine ausräumen'. Zıt anlamlısı: 'ein|räumen'.",
+      example: {
+        de: "Morgens vor der Arbeit muss ich noch schnell die Spülmaschine ausräumen.",
+        tr: "Sabah işe gitmeden önce hâlâ hızlıca bulaşık makinesini boşaltmam gerekiyor."
+      }
+    },
+    {
+      id: "l12_65",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Yerleştirmek / İçine dizmek",
+      de: "ein|räumen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: räumt ein · räumte ein · hat eingeräumt. Akkusativ (-i Hâli) alır: 'die Spülmaschine / den Schrank einräumen'. Zıt anlamlısı: 'aus|räumen'.",
+      example: {
+        de: "Nach dem Einkaufen wollen wir sofort alle Lebensmittel in den Kühlschrank einräumen.",
+        tr: "Alışverişten sonra tüm yiyecekleri hemen buzdolabına yerleştirmek istiyoruz."
+      }
+    },
+    {
+      id: "l12_66",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Süpürmek (süpürgeyle)",
+      de: "kehren",
+      note: "Temel biçimler: kehrt · kehrte · hat gekehrt. Akkusativ (-i Hâli) alır: 'den Boden / den Hof kehren'.",
+      example: {
+        de: "Nach dem Kochen muss ich den Boden in der Küche noch schnell kehren.",
+        tr: "Yemek pişirdikten sonra mutfak zeminini hâlâ hızlıca süpürmem gerekiyor."
+      }
+    },
+    {
+      id: "l12_67",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Beraberinde getirmek / Yanında getirmek",
+      de: "mit|bringen",
+      note: "Ayrılabilen (trennbar) fiil. Temel biçimler: bringt mit · brachte mit · hat mitgebracht. Kime getirildiği Dativ (-e / -de / -den), ne getirildiği Akkusativ (-i Hâli) ile ifade edilir.",
+      example: {
+        de: "Zur Party am Samstag möchte ich einen frischen Nudelsalat mitbringen.",
+        tr: "Cumartesi günkü partiye taze bir makarna salatası getirmek istiyorum."
+      }
+    },
+    {
+      id: "l12_68",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Elektrikli süpürgeyle süpürmek / Emerek çekmek",
+      de: "saugen",
+      note: "Temel biçimler: saugt · saugte · hat gesaugt. Ev işleri bağlamında 'staubsaugen' fiilinin kısa biçimi olarak kullanılır.",
+      example: {
+        de: "Im Wohnzimmer liegt viel Staub, ich muss den Teppich heute saugen.",
+        tr: "Oturma odasında çok toz var, bugün halıyı elektrikli süpürgeyle süpürmem gerekiyor."
+      }
+    },
+    {
+      id: "l12_69",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Bulaşık yıkamak / Durulamak",
+      de: "spülen",
+      note: "Temel biçimler: spült · spülte · hat gespült. Akkusativ (-i Hâli) alır: 'die Gläser / das Geschirr spülen'.",
+      example: {
+        de: "Nach dem Kaffee muss ich nur noch die zwei Tassen und drei Gläser spülen.",
+        tr: "Kahveden sonra sadece iki fincanı ve üç bardağı yıkamam gerekiyor."
+      }
+    },
+    {
+      id: "l12_70",
+      category: "verb",
+      lesson: "Ders 12",
+      tr: "Elektrikli süpürgeyle temizlemek",
+      de: "staubsaugen",
+      note: "Temel biçimler: staubsaugt · staubsaugte · hat gestaubsaugt (ayrılmaz biçimde kullanımı standarttır; kısa biçimi: 'saugen').",
+      example: {
+        de: "Am Wochenende muss ich das ganze Wohnzimmer gründlich staubsaugen.",
+        tr: "Hafta sonunda tüm oturma odasını iyice elektrikli süpürgeyle temizlemem gerekiyor."
+      }
+    },
+
+    // Sıfat / Zarf / Kalıplar (Adjektiv / Adverb / Redemittel)
+    {
+      id: "l12_71",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Aynı şekilde / Tıpkı ... kadar",
+      de: "genauso",
+      note: "Eşitlik karşılaştırmasında 'genauso + sıfat/zarf + wie' kalıbıyla kullanılır: 'Ich koche genauso gern wie du.'",
+      example: {
+        de: "Mein Bruder hilft im Haushalt genauso oft wie meine Schwester.",
+        tr: "Erkek kardeşim ev işlerinde kız kardeşim kadar sık yardım ediyor."
+      }
+    },
+    {
+      id: "l12_72",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Eşit / Aynı derecede / Hemen",
+      de: "gleich",
+      note: "Karşılaştırmada 'eşit / aynı' ('gleich viel', 'gleich groß'), zaman zarfı olarak ise 'hemen / birazdan' ('Ich komme gleich.') anlamına gelir.",
+      example: {
+        de: "In unserer Wohnung machen alle Mitbewohner gleich viel Hausarbeit.",
+        tr: "Dairemizde tüm ev arkadaşları eşit derecede ev işi yapıyor."
+      }
+    },
+    {
+      id: "l12_73",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Sık sık / Sıklıkla (sıfat / zarf)",
+      de: "häufig",
+      note: "Derecelendirme (Steigerung): häufig → häufiger → am häufigsten. 'oft' ile yakın anlamlıdır; isimden önce sıfat olarak da kullanılabilir ('ein häufiger Fehler').",
+      example: {
+        de: "In dieser großen Familie muss man sehr häufig Wäsche waschen.",
+        tr: "Bu büyük ailede çok sık çamaşır yıkamak gerekiyor."
+      }
+    },
+    {
+      id: "l12_74",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Yolunda / Tamam / Düzgün",
+      de: "in Ordnung",
+      note: "Hem 'her şey yolunda / sorun yok' ('Alles ist in Ordnung.') hem de 'düzenli' anlamında kullanılır.",
+      example: {
+        de: "Danke für deine Hilfe beim Aufräumen, jetzt ist wieder alles in Ordnung.",
+        tr: "Toplama konusundaki yardımın için teşekkürler, şimdi her şey yeniden yolunda."
+      }
+    },
+    {
+      id: "l12_75",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Asla / Hiçbir zaman",
+      de: "niemals",
+      note: "'nie' zarfının daha vurgulu eş anlamlısıdır; cümlede zaten olumsuzluk taşıdığı için ayrıca 'nicht' kullanılmaz.",
+      example: {
+        de: "Er lässt das schmutzige Geschirr niemals über Nacht in der Küche stehen.",
+        tr: "Kirli bulaşıkları gece boyunca asla mutfakta bırakmaz."
+      }
+    },
+    {
+      id: "l12_76",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Bir daha asla / Artık hiç",
+      de: "nie mehr",
+      example: {
+        de: "Das Zimmer war völlig chaotisch, so unordentlich will ich nie mehr wohnen.",
+        tr: "Oda tamamen karmaşıktı, bir daha asla bu kadar dağınık yaşamak istemiyorum."
+      }
+    },
+    {
+      id: "l12_77",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Düzenli / Derli toplu",
+      de: "ordentlich",
+      note: "Derecelendirme (Steigerung): ordentlich → ordentlicher → am ordentlichsten. Zıt anlamlısı: 'unordentlich' (dağınık).",
+      example: {
+        de: "Nach dem Putzen sieht die ganze Wohnung endlich wieder sehr ordentlich aus.",
+        tr: "Temizlikten sonra tüm daire sonunda yeniden çok düzenli görünüyor."
+      }
+    },
+    {
+      id: "l12_78",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Düzenli olarak / Düzenli",
+      de: "regelmäßig",
+      note: "Derecelendirme (Steigerung): regelmäßig → regelmäßiger → am regelmäßigsten. Zıt anlamlısı: 'unregelmäßig' (düzensiz).",
+      example: {
+        de: "Wir putzen das Bad und die Küche regelmäßig jeden Samstagvormittag.",
+        tr: "Banyoyu ve mutfağı düzenli olarak her cumartesi öğleden önce temizliyoruz."
+      }
+    },
+    {
+      id: "l12_79",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Sürekli / Durmadan",
+      de: "ständig",
+      example: {
+        de: "Bei drei Kindern im Haus läuft die Waschmaschine fast ständig.",
+        tr: "Evde üç çocuk olunca çamaşır makinesi neredeyse sürekli çalışıyor."
+      }
+    },
+    {
+      id: "l12_80",
+      category: "phrase",
+      lesson: "Ders 12",
+      tr: "Dağınık / Düzensiz",
+      de: "unordentlich",
+      note: "Derecelendirme (Steigerung): unordentlich → unordentlicher → am unordentlichsten. 'un-' olumsuzluk ön ekiyle türetilmiştir (zıt anlamlısı: 'ordentlich').",
+      example: {
+        de: "Mein Schreibtisch ist nach einer langen Arbeitswoche leider ziemlich unordentlich.",
+        tr: "Çalışma masam uzun bir iş haftasından sonra ne yazık ki oldukça dağınık."
       }
     }
   ]
