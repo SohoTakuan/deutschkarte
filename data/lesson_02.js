@@ -428,7 +428,7 @@ export const lesson02 = {
       id: "l2_32",
       category: "verb",
       lesson: "Ders 2",
-      tr: "Olmak",
+      tr: "Olmak (durum / kimlik)",
       de: "sein",
       note: "ist · war · ist gewesen",
       example: {
@@ -527,7 +527,7 @@ export const lesson02 = {
       id: "l2_40",
       category: "verb",
       lesson: "Ders 2",
-      tr: "Çalışmak",
+      tr: "Çalışmak (iş yapmak)",
       de: "arbeiten",
       note: "arbeitet · arbeitete · hat gearbeitet (kök -t ile bittiği için du arbeitest, er arbeitet olur).",
       example: {

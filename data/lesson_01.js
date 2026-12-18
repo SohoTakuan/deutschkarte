@@ -886,7 +886,7 @@ export const lesson01 = {
       id: "l1_69",
       category: "verb",
       lesson: "Ders 1",
-      tr: "Harflerini kodlamak / söylemek",
+      tr: "Harf harf kodlamak",
       de: "etwas buchstabieren",
       alt: ["buchstabieren"],
       example: {

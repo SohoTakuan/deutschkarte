@@ -391,7 +391,7 @@ export const lesson12 = {
       id: "l12_29",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Yanında / Buna ek olarak",
+      tr: "Buna ek olarak / Eşliğinde",
       de: "dazu",
       note: "Genellikle bir yemeğin veya içeceğin eşliğinde 'yanında / buna ek olarak' anlamında kullanılır.",
       example: {
@@ -458,7 +458,7 @@ export const lesson12 = {
       id: "l12_34",
       category: "noun",
       lesson: "Ders 12",
-      tr: "Yemek (tabak / menü yemeği)",
+      tr: "Tabak yemek / Menü yemeği",
       article: "das",
       singular: "Gericht",
       plural: "Gerichte",
@@ -828,7 +828,7 @@ export const lesson12 = {
       id: "l12_62",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Bulaşık yıkamak (ayrılabilir fiil)",
+      tr: "Bulaşık yıkamak",
       de: "ab|waschen",
       note: "Ayrılabilen (trennbar) fiil, kök ünlüsü değişir (a → ä: du wäschst ab, er wäscht ab). Temel biçimler: wäscht ab · wusch ab · hat abgewaschen. Akkusativ (-i Hâli) alır.",
       example: {
@@ -900,7 +900,7 @@ export const lesson12 = {
       id: "l12_68",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Süpürgeyle çekmek / Emerek çekmek (tek köklü fiil)",
+      tr: "Emmek / Süpürgeyle çekmek",
       de: "saugen",
       note: "Temel biçimler: saugt · saugte · hat gesaugt. Ev işleri bağlamında 'staubsaugen' fiilinin kısa biçimi olarak kullanılır.",
       example: {
@@ -912,7 +912,7 @@ export const lesson12 = {
       id: "l12_69",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Bulaşık yıkamak / Durulamak (tek parçalı fiil)",
+      tr: "Durulamak / Çalkalamak",
       de: "spülen",
       note: "Temel biçimler: spült · spülte · hat gespült. Akkusativ (-i Hâli) alır: 'die Gläser / das Geschirr spülen'.",
       example: {
@@ -924,7 +924,7 @@ export const lesson12 = {
       id: "l12_70",
       category: "verb",
       lesson: "Ders 12",
-      tr: "Elektrikli süpürgeyle süpürmek (bileşik fiil)",
+      tr: "Elektrikli süpürgeyle temizlemek",
       de: "staubsaugen",
       note: "Temel biçimler: staubsaugt · staubsaugte · hat gestaubsaugt (ayrılmaz biçimde kullanımı standarttır; kısa biçimi: 'saugen').",
       example: {
@@ -962,7 +962,7 @@ export const lesson12 = {
       id: "l12_73",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Sıklıkla / Sık görülen (sıfat ve zarf)",
+      tr: "Sıklıkla / Sık rastlanan",
       de: "häufig",
       note: "Derecelendirme (Steigerung): häufig → häufiger → am häufigsten. 'oft' ile yakın anlamlıdır; isimden önce sıfat olarak da kullanılabilir ('ein häufiger Fehler').",
       example: {
@@ -986,7 +986,7 @@ export const lesson12 = {
       id: "l12_75",
       category: "phrase",
       lesson: "Ders 12",
-      tr: "Hiçbir zaman / Kesinlikle asla (vurgulu)",
+      tr: "Hiçbir zaman / Kesinlikle olmaz",
       de: "niemals",
       note: "'nie' zarfının daha vurgulu eş anlamlısıdır; cümlede zaten olumsuzluk taşıdığı için ayrıca 'nicht' kullanılmaz.",
       example: {

@@ -1128,7 +1128,7 @@ export const lesson09 = {
       id: "l9_83",
       category: "phrase",
       lesson: "Ders 9",
-      tr: "Sorun yok. / Tamam, önemli değil. (samimi)",
+      tr: "Sorun yok. / Önemli değil. (samimi)",
       de: "Ist schon gut.",
       alt: ["Ist schon gut"],
       hint: "Günlük konuşmada yatıştırma tonlu kısa özür kabul ifadesi",
