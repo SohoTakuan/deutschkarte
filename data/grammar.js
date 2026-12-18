@@ -2858,6 +2858,43 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_frequency_adverbs_2",
+    category: "general",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Sıklık Zarfları",
+    title: "Zarflar: Sıklık (2) — Genişletilmiş Basamak ve Cümle Başı Vurgusu",
+    summary:
+      "Sıklık zarfları (nie/niemals → selten → manchmal → regelmäßig → oft/häufig → immer/ständig) bir eylemin ne sıklıkta yapıldığını artan derecede gösterir. Çoğunlukla çekimli fiilden hemen sonra yer alırlar; ancak özellikle vurgulamak istediğinde zarfı cümlenin başına (1. sıraya) alabilirsin — bu durumda çekimli fiil 2. sırada kalır, özne 3. sıraya geçer.",
+    table: {
+      headers: [
+        "Basamak / Konum",
+        "1. Sıra / Zarf",
+        "2. Sıra (Fiil / Anlam)",
+        "Devamı / Örnek Cümle"
+      ],
+      rows: [
+        { section: "Artan Sıklık Basamağı (0 → %100)" },
+        ["1. En düşük (%0)", "[[nie]] / [[niemals]]", "asla / hiçbir zaman", "Du räumst [[nie]] dein Zimmer auf."],
+        ["2. Düşük", "[[selten]]", "nadiren", "Er spült [[selten]] das Geschirr."],
+        ["3. Orta", "[[manchmal]]", "bazen", "Wir saugen [[manchmal]] abends."],
+        ["4. Düzenli", "[[regelmäßig]]", "düzenli olarak", "Sie putzen [[regelmäßig]] die Küche."],
+        ["5. Yüksek", "[[oft]] / [[häufig]]", "sık sık / sıklıkla", "Ich wasche [[häufig]] die Wäsche."],
+        ["6. En yüksek (%100)", "[[immer]] / [[ständig]]", "her zaman / sürekli", "Ich muss [[immer]] dein dreckiges Geschirr spülen."],
+        { section: "Vurgu İçin Cümle Başına Alma (Inversion)" },
+        ["Normal dizilim", "Du", "[[räumst]]", "[[nie]] dein Zimmer auf."],
+        ["Vurgulu (zarf başta)", "[[Nie]]", "[[räumst]]", "[[du]] dein Zimmer auf!"],
+        ["Normal dizilim", "Ich", "[[muss]]", "[[immer]] dein dreckiges Geschirr spülen."],
+        ["Vurgulu (zarf başta)", "[[Immer]]", "[[muss]]", "[[ich]] dein dreckiges Geschirr spülen!"]
+      ]
+    },
+    tip: "İki temel nokta: 1) Eş anlamlı çiftler birbirinin yerine kullanılabilir: nie ≈ niemals (daha vurgulu), oft ≈ häufig, immer ≈ ständig (süreklilik / sitem tonu). 2) Sıklık zarfı 1. sıraya geldiğinde çekimli fiil kesinlikle 2. sırada kalır ve özne fiilden sonraya kayar ('Nie räumst du...' — 'Nie du räumst...' yanlıştır!).",
+    example: {
+      de: "Nie räumst du dein Zimmer auf! Und immer muss ich dein dreckiges Geschirr spülen!",
+      tr: "Odanı asla toplamıyorsun! Ve her zaman senin kirli bulaşıklarını ben yıkamak zorunda kalıyorum!"
+    }
+  },
+  {
     id: "note_sequence_adverbs",
     category: "general",
     level: "A1",
