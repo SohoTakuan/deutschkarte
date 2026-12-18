@@ -235,7 +235,7 @@ export const lesson07 = {
       id: "l7_18",
       category: "verb",
       lesson: "Ders 7",
-      tr: "Yaşamak",
+      tr: "Yaşamak (hayatta / bir ülkede)",
       de: "leben",
       note: "Düzenli fiil. Temel biçimler: lebt · lebte · hat gelebt.",
       example: {
@@ -877,7 +877,7 @@ export const lesson07 = {
       id: "l7_68",
       category: "noun",
       lesson: "Ders 7",
-      tr: "Elbise dolabı / Gardırop",
+      tr: "Elbise dolabı",
       article: "der",
       singular: "Kleiderschrank",
       plural: "Kleiderschränke",

@@ -633,7 +633,7 @@ export const lesson11 = {
       id: "l11_48",
       category: "noun",
       lesson: "Ders 11",
-      tr: "Tren / Demiryolu / Raylı sistem",
+      tr: "Demiryolu / Raylı sistem",
       article: "die",
       singular: "Bahn",
       plural: "Bahnen",
@@ -811,7 +811,7 @@ export const lesson11 = {
       id: "l11_61",
       category: "verb",
       lesson: "Ders 11",
-      tr: "Varmak / Ulaşmak / Gelmek (hedefe)",
+      tr: "Varmak / Ulaşmak (hedefe)",
       de: "an|kommen",
       note: "Ayrılabilen (trennbar) fiil: kommt an · kam an · ist angekommen (Perfekt 'sein' ile yapılır). Yer belirtirken 'in + Dativ (-e / -de / -den)' veya 'am Bahnhof' kullanılır.",
       example: {

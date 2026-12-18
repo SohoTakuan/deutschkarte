@@ -154,7 +154,7 @@ export const lesson08 = {
       id: "l8_12",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Başlamak",
+      tr: "Başlamak (ayrılmaz fiil)",
       de: "beginnen",
       note: "Ayrılamayan (untrennbar) düzensiz fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz). Temel biçimler: beginnt · begann · hat begonnen.",
       example: {
@@ -501,7 +501,7 @@ export const lesson08 = {
       id: "l8_39",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Dışarı çıkmak",
+      tr: "Gezmeye / Eğlenmeye çıkmak",
       de: "aus|gehen",
       hint: "Sosyal olarak dışarı çıkmak (arkadaşlarla / akşam)",
       note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen.",
@@ -550,7 +550,7 @@ export const lesson08 = {
       id: "l8_43",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Bilmek",
+      tr: "Bilmek (bilgi, gerçek)",
       de: "wissen",
       note: "Düzensiz fiil (ich weiß, du weißt, er/sie/es weiß). Temel biçimler: weiß · wusste · hat gewusst.",
       example: {
@@ -923,7 +923,7 @@ export const lesson08 = {
       id: "l8_72",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Birlikte gitmek / Gelmek",
+      tr: "Birlikte gelmek / Eşlik etmek",
       de: "mit|kommen",
       note: "Ayrılabilen (trennbar) düzensiz fiil (mit jemandem mitkommen — 'mit' Dativ (-e / -de / -den) alır). Temel biçimler: kommt mit · kam mit · ist mitgekommen.",
       example: {
@@ -1102,7 +1102,7 @@ export const lesson08 = {
       id: "l8_86",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Ziyaret etmek",
+      tr: "Ziyaret etmek (kişi, kurs, yer)",
       de: "besuchen",
       note: "Ayrılamayan (untrennbar) düzenli fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz; + Akkusativ (-i Hâli): jemanden/etwas besuchen). Temel biçimler: besucht · besuchte · hat besucht.",
       example: {
@@ -1348,7 +1348,7 @@ export const lesson08 = {
       id: "l8_106",
       category: "phrase",
       lesson: "Ders 8",
-      tr: "İlk önce / Önce",
+      tr: "İlk önce / Öncelikle (sıralama)",
       de: "zuerst",
       note: "Kısa biçimi 'erst' olarak da kullanılır. Sıralama kalıbı: zuerst (ilk önce) → dann (sonra) → danach (sonra da).",
       example: {

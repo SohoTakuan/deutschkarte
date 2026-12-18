@@ -211,7 +211,7 @@ export const lesson05 = {
       id: "l5_16",
       category: "verb",
       lesson: "Ders 5",
-      tr: "Gezmek / Ziyaret etmek (tarihî yer)",
+      tr: "Gezmek / İncelemek (müze, tarihî yer)",
       de: "besichtigen",
       alt: ["etwas besichtigen"],
       note: "Ayrılmaz önekli düzenli fiil (+ Akkusativ: etwas besichtigen), Perfekt'te 'ge-' almaz: er/sie/es besichtigt, Präteritum: besichtigte, Perfekt: hat besichtigt.",

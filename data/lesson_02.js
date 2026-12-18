@@ -490,7 +490,7 @@ export const lesson02 = {
       id: "l2_37",
       category: "verb",
       lesson: "Ders 2",
-      tr: "Oturmak / Yaşamak (ikamet etmek)",
+      tr: "İkamet etmek (bir adreste oturmak)",
       de: "wohnen",
       note: "wohnt · wohnte · hat gewohnt",
       example: {
