@@ -205,7 +205,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Buçuk",
       de: "halb",
-      note: "Almancada saat söylerken 'halb' bir sonraki saate göre söylenir: 'halb vier' = 03:30 (dördün yarısı), 'halb acht' = 07:30.",
+      note: "Miktar belirtirken 'ein halbes Kilo' (yarım kilo) denir. Almancada saat söylerken 'halb' bir sonraki saate göre söylenir: 'halb vier' = 03:30 (dördün yarısı), 'halb acht' = 07:30.",
       example: {
         de: "Wir treffen uns morgen um halb acht vor der Schule.",
         tr: "Yarın saat yedi buçukta okulun önünde buluşuyoruz."

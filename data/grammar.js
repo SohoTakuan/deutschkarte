@@ -1379,6 +1379,9 @@ export const GRAMMAR_NOTES = [
         ["[[neben]]", "yanında", "Emma steht [[neben dem]] Stuhl.", "der Stuhl → dem Stuhl"],
         ["[[zwischen]]", "arasında", "Emma steht [[zwischen den]] Stühle[[n]].", "Çoğul: den + isme [[-n]]"],
         { section: "in + Dativ (-e / -de / -den) ile Hızlı Örnekler (Wo?)" },
+        ["Alışveriş yeri", "in + der", "[[In der]] Metzgerei. · [[In der]] Bäckerei.", "die Metzgerei · die Bäckerei"],
+        ["Alışveriş yeri", "in + dem = [[im]]", "[[Im]] Supermarkt. · [[Im]] Obstgeschäft.", "der Supermarkt · das Obstgeschäft"],
+        ["Pazar", "auf + dem", "[[Auf dem]] Markt.", "der Markt · Wo kauft Inge ein?"],
         ["Eril / Nötr", "in + dem = [[im]]", "[[Im]] Flur. · [[Im]] Büro.", "der Flur · das Büro"],
         ["Dişil", "in + der", "[[In der]] Cafeteria.", "die Cafeteria"],
         ["Çoğul", "in + den + -n", "[[In den]] Konferenzräume[[n]].", "die Konferenzräume"]
