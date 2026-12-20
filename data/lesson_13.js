@@ -2,7 +2,7 @@ export const lesson13 = {
   "id": "lesson_13",
   "level": "A1",
   "title": "Ders 13",
-  "subtitle": "Miktarlar ve fiyatlar",
+  "subtitle": "Miktarlar, fiyatlar ve alışveriş",
   "items": [
     {
       "id": "l13_01",
@@ -380,6 +380,221 @@ export const lesson13 = {
       "example": {
         "de": "Das Wasser im Restaurant ist nicht umsonst.",
         "tr": "Restoranda su bedava değil."
+      }
+    },
+    {
+      "id": "l13_30",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Bütün hâlde / Dilimlenmemiş",
+      "de": "am Stück",
+      "note": "Ekmek, peynir veya et alırken kesilmeden tek parça (bütün) olarak istendiğinde kullanılır.",
+      "example": {
+        "de": "Ich nehme das Brot bitte am Stück, nicht geschnitten.",
+        "tr": "Ekmeği lütfen bütün hâlde alayım, dilimlenmemiş olsun."
+      }
+    },
+    {
+      "id": "l13_31",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Elmalı pasta",
+      "article": "der",
+      "singular": "Apfelkuchen",
+      "plural": "Apfelkuchen",
+      "note": "Bileşik isim: der Apfel (elma) + der Kuchen (kek/pasta); artikel son sözcükten (der) gelir.",
+      "example": {
+        "de": "Der Apfelkuchen aus der Bäckerei schmeckt wunderbar.",
+        "tr": "Fırından alınan elmalı pasta çok lezzetli."
+      }
+    },
+    {
+      "id": "l13_32",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Başka bir şey var mıydı?",
+      "de": "Darf es sonst noch was sein?",
+      "alt": [
+        "Darf es sonst noch etwas sein?"
+      ],
+      "note": "Konuşma dilinde 'etwas' yerine sıkça 'was' kullanılır; alışverişte satıcının ek istek sorma kalıbıdır.",
+      "example": {
+        "de": "Hier ist Ihr Brot. Darf es sonst noch was sein?",
+        "tr": "Ekmeğiniz buyurun. Başka bir şey var mıydı?"
+      }
+    },
+    {
+      "id": "l13_33",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Hepsi bu kadar.",
+      "de": "Das ist alles.",
+      "alt": [
+        "Das ist alles"
+      ],
+      "example": {
+        "de": "Danke, das ist alles. Ich möchte bitte zahlen.",
+        "tr": "Teşekkürler, hepsi bu kadar. Ödemek istiyorum lütfen."
+      }
+    },
+    {
+      "id": "l13_34",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "O hâlde ... tutuyor.",
+      "de": "Das macht dann ...",
+      "alt": [
+        "Das macht dann"
+      ],
+      "note": "Sipariş veya alışveriş tamamlandığında kasiyerin toplam tutarı söylerken kullandığı kalıptır.",
+      "example": {
+        "de": "Das macht dann vier Euro fünfzig, bitte.",
+        "tr": "O hâlde dört avro elli sent tutuyor, lütfen."
+      }
+    },
+    {
+      "id": "l13_35",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Başka bir arzunuz var mı?",
+      "de": "Haben Sie sonst noch einen Wunsch?",
+      "note": "Alışveriş sonunda satıcının kullandığı resmî kapanış sorusudur. 'einen Wunsch' Akkusativ (-i Hâli) biçimindedir.",
+      "example": {
+        "de": "Guten Tag, Frau Weber! Haben Sie sonst noch einen Wunsch?",
+        "tr": "İyi günler Bayan Weber! Başka bir arzunuz var mı?"
+      }
+    },
+    {
+      "id": "l13_36",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Yarısı",
+      "article": "die",
+      "singular": "Hälfte",
+      "plural": "Hälften",
+      "example": {
+        "de": "Ich kaufe nur die Hälfte vom Kuchen.",
+        "tr": "Pastanın sadece yarısını alıyorum."
+      }
+    },
+    {
+      "id": "l13_37",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "... almak isterim / ... rica ediyorum",
+      "de": "Ich hätte gerne ...",
+      "alt": [
+        "Ich hätte gern ...",
+        "Ich hätte gerne",
+        "Ich hätte gern"
+      ],
+      "note": "Alışverişte ve restoranda çok kibar isteme kalıbıdır ('gern' veya 'gerne' ikisi de doğrudur; 'haben' fiilinin Konjunktiv II biçimidir). Akkusativ (-i Hâli) ile kullanılır.",
+      "example": {
+        "de": "Guten Tag! Ich hätte gerne zwei Brötchen.",
+        "tr": "İyi günler! İki küçük ekmek rica ediyorum."
+      }
+    },
+    {
+      "id": "l13_38",
+      "category": "verb",
+      "lesson": "Ders 13",
+      "tr": "Kesmek / Dilimlemek",
+      "de": "schneiden",
+      "note": "Düzensiz fiil (etwas schneiden). Akkusativ (-i Hâli) alır. schneidet – schnitt – hat geschnitten.",
+      "example": {
+        "de": "Können Sie das Brot bitte in Scheiben schneiden?",
+        "tr": "Ekmeği lütfen dilimler hâlinde kesebilir misiniz?"
+      }
+    },
+    {
+      "id": "l13_39",
+      "category": "verb",
+      "lesson": "Ders 13",
+      "tr": "Emin olmak",
+      "de": "sicher sein",
+      "alt": [
+        "sich sicher sein"
+      ],
+      "note": "Dönüşlü olarak 'sich (Dativ -e / -de / -den) sicher sein' şeklinde de kullanılır: Ich bin mir sicher. Çekim: ist sicher – war sicher – ist sicher gewesen.",
+      "example": {
+        "de": "Du kannst sicher sein, dass der Käse frisch ist.",
+        "tr": "Peynirin taze olduğundan emin olabilirsin."
+      }
+    },
+    {
+      "id": "l13_40",
+      "category": "verb",
+      "lesson": "Ders 13",
+      "tr": "Unutmak",
+      "de": "vergessen",
+      "note": "Ayrılamayan (untrennbar) fiil. Akkusativ (-i Hâli) alır (etwas/jemanden vergessen). vergisst – vergaß – hat vergessen.",
+      "example": {
+        "de": "Ich darf beim Einkaufen die Milch nicht vergessen.",
+        "tr": "Alışverişte sütü unutmamalıyım."
+      }
+    },
+    {
+      "id": "l13_41",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Poşet / Torba",
+      "article": "die",
+      "singular": "Tüte",
+      "plural": "Tüten",
+      "example": {
+        "de": "Brauchen Sie eine Tüte für die Äpfel?",
+        "tr": "Elmalar için bir poşete ihtiyacınız var mı?"
+      }
+    },
+    {
+      "id": "l13_42",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Ne arzu edersiniz?",
+      "de": "Was darf es sein?",
+      "note": "Fırın, kasap ve pazar tezgâhında satıcının müşteriyi karşılarken sorduğu standart açılış sorusudur.",
+      "example": {
+        "de": "Guten Morgen! Was darf es sein?",
+        "tr": "Günaydın! Ne arzu edersiniz?"
+      }
+    },
+    {
+      "id": "l13_43",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Ne alırdınız?",
+      "de": "Was hätten Sie gern?",
+      "alt": [
+        "Was hätten Sie gerne?"
+      ],
+      "note": "Satıcının müşteriye kibar biçimde ne istediğini sorduğu kalıptır ('gern' veya 'gerne' kullanılabilir).",
+      "example": {
+        "de": "Guten Tag, Herr Becker! Was hätten Sie gern?",
+        "tr": "İyi günler Bay Becker! Ne alırdınız?"
+      }
+    },
+    {
+      "id": "l13_44",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Sizin için ne yapabilirim?",
+      "de": "Was kann ich für Sie tun?",
+      "note": "Mağaza ve hizmet ortamlarında resmî yardım/karşılama kalıbıdır. 'für' edatı Akkusativ (-i Hâli) alır.",
+      "example": {
+        "de": "Hallo, willkommen im Laden! Was kann ich für Sie tun?",
+        "tr": "Merhaba, dükkâna hoş geldiniz! Sizin için ne yapabilirim?"
+      }
+    },
+    {
+      "id": "l13_45",
+      "category": "verb",
+      "lesson": "Ders 13",
+      "tr": "Geri almak",
+      "de": "zurück|bekommen",
+      "note": "Ayrılabilir (trennbar) fiil; 'be-' ön eki nedeniyle Partizip II'de 'ge-' almaz. Akkusativ (-i Hâli) alır. bekommt zurück – bekam zurück – hat zurückbekommen.",
+      "example": {
+        "de": "An der Kasse kannst du zwei Euro zurückbekommen.",
+        "tr": "Kasada iki avro geri alabilirsin."
       }
     }
   ]
