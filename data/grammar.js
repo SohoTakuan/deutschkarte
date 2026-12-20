@@ -2621,6 +2621,37 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_wie_viel_price",
+    category: "general",
+    lesson: "Ders 13",
+    level: "A1",
+    badge: "Soru",
+    title: "Soru Sözcükleri: wie viel ve wie teuer (Fiyat Sorma)",
+    summary:
+      "W sorularında soru sözcüğü 1. pozisyonda, çekimli fiil 2. pozisyonda yer alır. Tek sözcük yerine 'wie + sıfat' (wie viel, wie teuer) gibi birden fazla sözcükten oluşan soru ifadeleri de bir bütün olarak 1. pozisyonu doldurur. Fiyat sorarken 'Wie viel kosten ...?', 'Was kosten ...?' ve 'Wie teuer sind ...?' eş anlamlıdır.",
+    table: {
+      headers: [
+        "1. Poz. (Soru İfadesi)",
+        "2. Poz. (Fiil)",
+        "Özne — Nominativ (Yalın)",
+        "Sayı Uyumu"
+      ],
+      rows: [
+        ["Was", "koste[[t]]", "[[das Fleisch]]?", "Tekil (Singular)"],
+        ["Wie viel", "koste[[t]]", "[[das Fleisch]]?", "Tekil (Singular)"],
+        ["Wie teuer", "[[ist]]", "[[das Fleisch]]?", "Tekil (Singular)"],
+        ["Wie viel", "koste[[n]]", "[[die Gurken]]?", "Çoğul (Plural)"],
+        ["Was", "koste[[n]]", "[[die Gurken]]?", "Çoğul (Plural)"],
+        ["Wie teuer", "[[sind]]", "[[die Gurken]]?", "Çoğul (Plural)"]
+      ]
+    },
+    tip: "Özne–fiil uyumuna dikkat: W sorularında özne fiilden sonra gelir, ancak fiil çekimini belirleyen yine öznedir. Özne tekilse (das Fleisch → kostet / ist), çoğulsa (die Gurken → kosten / sind) seçilir.",
+    example: {
+      de: "Wie viel kostet das Fleisch? Und wie viel kosten die Gurken?",
+      tr: "Et ne kadar? Peki salatalıklar ne kadar?"
+    }
+  },
+  {
     id: "note_wo_wohin_woher",
     category: "general",
     level: "A1",
