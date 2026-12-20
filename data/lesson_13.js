@@ -596,6 +596,174 @@ export const lesson13 = {
         "de": "An der Kasse kannst du zwei Euro zurückbekommen.",
         "tr": "Kasada iki avro geri alabilirsin."
       }
+    },
+    {
+      "id": "l13_46",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Çiftçi (erkek)",
+      "article": "der",
+      "singular": "Bauer",
+      "plural": "Bauern",
+      "note": "n-Deklination (zayıf çekimli eril isim): Nominativ (Yalın) dışında '-n' eki alır (den Bauern, dem Bauern).",
+      "example": {
+        "de": "Der Bauer verkauft frische Eier auf dem Markt.",
+        "tr": "Çiftçi pazarda taze yumurta satıyor."
+      }
+    },
+    {
+      "id": "l13_47",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Çiftçi (kadın)",
+      "article": "die",
+      "singular": "Bäuerin",
+      "plural": "Bäuerinnen",
+      "note": "-in ekiyle türetilen kadın meslek/kişi adları her zaman 'die' artikeli alır ve çoğulda '-nen' eki gelir.",
+      "example": {
+        "de": "Die Bäuerin bringt frische Milch vom Hof.",
+        "tr": "Kadın çiftçi çiftlikten taze süt getiriyor."
+      }
+    },
+    {
+      "id": "l13_48",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Hurma",
+      "article": "die",
+      "singular": "Dattel",
+      "plural": "Datteln",
+      "example": {
+        "de": "Jede Dattel aus dieser Packung ist sehr süß.",
+        "tr": "Bu paketteki her hurma çok tatlı."
+      }
+    },
+    {
+      "id": "l13_49",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "İndirim marketi",
+      "article": "der",
+      "singular": "Discounter",
+      "plural": "Discounter",
+      "note": "İngilizceden geçen bir sözcüktür; düşük fiyatlı süpermarket zincirlerini (ör. Aldi, Lidl) ifade eder.",
+      "example": {
+        "de": "Im Discounter sind viele Lebensmittel sehr günstig.",
+        "tr": "İndirim marketinde birçok gıda maddesi çok uygun fiyatlı."
+      }
+    },
+    {
+      "id": "l13_50",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Taze",
+      "de": "frisch",
+      "note": "Derecelendirme: frisch – frischer – am frischsten / am frischesten.",
+      "example": {
+        "de": "Das Brot aus der Bäckerei ist heute besonders frisch.",
+        "tr": "Fırından alınan ekmek bugün özellikle taze."
+      }
+    },
+    {
+      "id": "l13_51",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Uygun fiyatlı / Hesaplı",
+      "de": "günstig",
+      "note": "Derecelendirme: günstig – günstiger – am günstigsten. 'billig' (ucuz) sözcüğünden daha olumlu bir anlam taşır; fiyat-performans açısından hesaplı demektir.",
+      "example": {
+        "de": "Die Äpfel auf dem Markt sind heute wirklich günstig.",
+        "tr": "Pazardaki elmalar bugün gerçekten uygun fiyatlı."
+      }
+    },
+    {
+      "id": "l13_52",
+      "category": "verb",
+      "lesson": "Ders 13",
+      "tr": "İndirimde olmak",
+      "de": "im Angebot sein",
+      "note": "im = in dem (Dativ -e / -de / -den). Çekim: ist im Angebot – war im Angebot – ist im Angebot gewesen.",
+      "example": {
+        "de": "Die Tomaten können morgen im Angebot sein.",
+        "tr": "Domatesler yarın indirimde olabilir."
+      }
+    },
+    {
+      "id": "l13_53",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Ürün",
+      "article": "das",
+      "singular": "Produkt",
+      "plural": "Produkte",
+      "example": {
+        "de": "Dieses Produkt kommt direkt aus der Region.",
+        "tr": "Bu ürün doğrudan bölgeden geliyor."
+      }
+    },
+    {
+      "id": "l13_54",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Ne istersiniz?",
+      "de": "Sie wünschen?",
+      "note": "Mağaza, fırın ve restoranda satıcının müşteriye sorduğu çok kısa ve kibar karşılama sorusudur.",
+      "example": {
+        "de": "Guten Tag, Frau Weber! Sie wünschen?",
+        "tr": "İyi günler Bayan Weber! Ne istersiniz?"
+      }
+    },
+    {
+      "id": "l13_55",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Tatlı / Şekerli",
+      "de": "süß",
+      "note": "Derecelendirme: süß – süßer – am süßesten. Hem yiyeceklerin tadı hem de günlük dilde 'sevimli' anlamında kullanılır.",
+      "example": {
+        "de": "Die roten Trauben sind im Sommer besonders süß.",
+        "tr": "Kırmızı üzümler yazın özellikle tatlı olur."
+      }
+    },
+    {
+      "id": "l13_56",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Üzüm",
+      "article": "die",
+      "singular": "Traube",
+      "plural": "Trauben",
+      "note": "Günlük alışverişte çoğunlukla çoğul ('die Trauben' veya 'die Weintrauben') olarak kullanılır.",
+      "example": {
+        "de": "Ich nehme ein halbes Kilo grüne Trauben.",
+        "tr": "Yarım kilo yeşil üzüm alıyorum."
+      }
+    },
+    {
+      "id": "l13_57",
+      "category": "phrase",
+      "lesson": "Ders 13",
+      "tr": "Domatesin fiyatı ne?",
+      "de": "Wie teuer sind die Tomaten?",
+      "note": "Çoğul ürünler için 'Wie teuer sind ...?', tekil ürünler için 'Wie teuer ist ...?' kalıbı kullanılır.",
+      "example": {
+        "de": "Entschuldigung, wie teuer sind die Tomaten?",
+        "tr": "Affedersiniz, domatesin fiyatı ne?"
+      }
+    },
+    {
+      "id": "l13_58",
+      "category": "noun",
+      "lesson": "Ders 13",
+      "tr": "Haftalık pazar",
+      "article": "der",
+      "singular": "Wochenmarkt",
+      "plural": "Wochenmärkte",
+      "note": "Bileşik isim: die Woche (hafta) + der Markt (pazar). Haftanın belirli günlerinde kurulan açık gıda pazarıdır.",
+      "example": {
+        "de": "Am Samstag gehen wir zusammen auf den Wochenmarkt.",
+        "tr": "Cumartesi günü birlikte haftalık pazara gidiyoruz."
+      }
     }
   ]
 };
