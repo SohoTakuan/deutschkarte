@@ -23,6 +23,9 @@ const MAX_PROMPT_LENGTH = 1500;
 const REQUEST_TIMEOUT_MS = 15000;
 const MODEL_COOLDOWN_MS = 60_000;
 const MODEL_UNAVAILABLE_COOLDOWN_MS = 10 * 60_000;
+const TTS_RATE_LIMIT_COOLDOWN_MS = 15_000;
+const TTS_TRANSIENT_COOLDOWN_MS = 10_000;
+const TTS_MANUAL_PROBE_MIN_WAIT_MS = 4_000;
 const GEMINI_KEY_PATTERN = /^(?:AIza[0-9A-Za-z_-]{20,256}|AQ\.[0-9A-Za-z_.-]{20,256})$/;
 const GITHUB_TOKEN_PREFIX_PATTERN = /^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/i;
 const MAX_COACH_SENTENCE_LENGTH = 300;
@@ -47,6 +50,8 @@ const mnemonicCache = new Map();
 const ttsAudioCache = new Map();
 const modelCooldownUntil = new Map();
 const ttsModelCooldownUntil = new Map();
+const ttsModelLastFailAt = new Map();
+const ttsModelUnavailable = new Set();
 let preferredModelIndex = 0;
 let ttsStatusState = {
   activeModel: null,
@@ -54,6 +59,26 @@ let ttsStatusState = {
   lastErrorMessage: "",
   updatedAt: 0
 };
+
+export function resetTtsCooldowns({ includeUnavailable = false } = {}) {
+  ttsModelCooldownUntil.clear();
+  ttsModelLastFailAt.clear();
+  if (includeUnavailable) {
+    ttsModelUnavailable.clear();
+  }
+  ttsStatusState = {
+    ...ttsStatusState,
+    lastErrorCode: null,
+    lastErrorMessage: "",
+    updatedAt: Date.now()
+  };
+}
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("online", () => {
+    resetTtsCooldowns();
+  });
+}
 
 function isValidApiKeyFormat(key) {
   if (typeof key !== "string") {
@@ -156,6 +181,9 @@ function saveAiConfig(config) {
     }
   } catch {
     // Ignore storage quota errors
+  }
+  if (safe.apiKey) {
+    resetTtsCooldowns({ includeUnavailable: true });
   }
   return safe;
 }
@@ -706,6 +734,22 @@ export function getTtsStatusInfo() {
   };
 }
 
+function markTtsModelCooldown(model, status, retryAfterMs = 0) {
+  const now = Date.now();
+  ttsModelLastFailAt.set(model, now);
+  let durationMs = TTS_TRANSIENT_COOLDOWN_MS;
+  if (status === 404) {
+    ttsModelUnavailable.add(model);
+    durationMs = MODEL_UNAVAILABLE_COOLDOWN_MS;
+  } else if (status === 429) {
+    durationMs =
+      Number.isFinite(retryAfterMs) && retryAfterMs > 0
+        ? Math.min(30_000, Math.max(3_000, retryAfterMs))
+        : TTS_RATE_LIMIT_COOLDOWN_MS;
+  }
+  ttsModelCooldownUntil.set(model, now + durationMs);
+}
+
 function buildTtsPromptText(cleanText, verbatimPrompt) {
   if (verbatimPrompt) {
     return cleanText;
@@ -760,6 +804,11 @@ async function requestSingleTtsModel({ ttsModel, cleanText, voiceName, apiKey })
   if (!response.ok) {
     const err = new Error(`TTS HTTP ${response.status}`);
     err.status = response.status;
+    const retryAfterHeader = response.headers?.get?.("Retry-After");
+    const retrySec = Number(retryAfterHeader);
+    if (Number.isFinite(retrySec) && retrySec > 0) {
+      err.retryAfterMs = retrySec * 1000;
+    }
     throw err;
   }
 
@@ -782,7 +831,7 @@ async function requestSingleTtsModel({ ttsModel, cleanText, voiceName, apiKey })
 
 export async function synthesizeGermanSpeech(
   text,
-  { voiceName = DEFAULT_TTS_VOICE } = {}
+  { voiceName = DEFAULT_TTS_VOICE, userInitiated = false } = {}
 ) {
   const cleanText = String(text || "").trim().slice(0, MAX_TTS_TEXT_LENGTH);
   if (!cleanText) {
@@ -811,14 +860,31 @@ export async function synthesizeGermanSpeech(
     (entry) => getModelCooldownRemaining(ttsModelCooldownUntil, entry.id) === 0
   );
 
-  if (readyModels.length === 0) {
+  let modelsToTry = readyModels;
+  if (readyModels.length === 0 && userInitiated) {
+    const now = Date.now();
+    const probeCandidates = GEMINI_TTS_MODELS.filter(
+      (entry) =>
+        !ttsModelUnavailable.has(entry.id) &&
+        now - (ttsModelLastFailAt.get(entry.id) || 0) >= TTS_MANUAL_PROBE_MIN_WAIT_MS
+    ).sort(
+      (a, b) =>
+        (ttsModelCooldownUntil.get(a.id) || 0) -
+        (ttsModelCooldownUntil.get(b.id) || 0)
+    );
+    if (probeCandidates.length > 0) {
+      modelsToTry = [probeCandidates[0]];
+    }
+  }
+
+  if (modelsToTry.length === 0) {
     const err = new Error("Gemini ses kotası geçici olarak beklemede.");
     err.code = "TTS_COOLDOWN";
     throw err;
   }
 
   let lastError = null;
-  for (const ttsModel of readyModels) {
+  for (const ttsModel of modelsToTry) {
     try {
       const payload = await requestSingleTtsModel({
         ttsModel,
@@ -827,6 +893,8 @@ export async function synthesizeGermanSpeech(
         apiKey
       });
       ttsModelCooldownUntil.delete(ttsModel.id);
+      ttsModelLastFailAt.delete(ttsModel.id);
+      ttsModelUnavailable.delete(ttsModel.id);
       ttsStatusState = {
         activeModel: ttsModel.id,
         lastErrorCode: null,
@@ -839,7 +907,7 @@ export async function synthesizeGermanSpeech(
     } catch (err) {
       lastError = err;
       const status = Number(err?.status) || 0;
-      if (status === 400 || status === 401 || status === 403) {
+      if (status === 401 || status === 403) {
         ttsStatusState = {
           activeModel: null,
           lastErrorCode: status,
@@ -848,11 +916,14 @@ export async function synthesizeGermanSpeech(
         };
         throw err;
       }
-      if ([404, 429, 500, 502, 503, 504].includes(status) || err?.message === "TTS audio missing") {
-        markModelCooldown(ttsModelCooldownUntil, ttsModel.id, status || 500);
+      if (status === 400 || err?.message === "TTS audio missing") {
         continue;
       }
-      break;
+      if ([404, 429, 500, 502, 503, 504].includes(status)) {
+        markTtsModelCooldown(ttsModel.id, status, err?.retryAfterMs);
+        continue;
+      }
+      continue;
     }
   }
 

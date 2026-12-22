@@ -180,12 +180,15 @@ export function createTtsEngine({
         triggerBtn.classList.add("is-loading");
       }
       try {
-        const audio = await synthesizeGermanSpeech(text);
+        const audio = await synthesizeGermanSpeech(text, {
+          userInitiated: Boolean(triggerBtn)
+        });
         if (myReqId !== speechRequestId) {
           return;
         }
         if (audio) {
           await playSynthesizedAudio(audio);
+          lastTtsNoticeAt = 0;
           onStatusChange?.();
           return;
         }

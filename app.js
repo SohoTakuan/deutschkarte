@@ -42,6 +42,7 @@ import {
   getTtsStatusInfo,
   hasConfiguredGeminiKey,
   initAiTutor,
+  resetTtsCooldowns,
   synthesizeGermanSpeech
 } from "./ai-tutor.js";
 import { createTtsEngine, isSpeechSupported } from "./tts-engine.js";
@@ -6563,6 +6564,9 @@ function bindEvents() {
         return;
       }
       appState.settings.speechEngine = nextEngine;
+      if (nextEngine === "gemini") {
+        resetTtsCooldowns({ includeUnavailable: true });
+      }
       saveState({ sync: true });
       refreshBackupModal();
     });
