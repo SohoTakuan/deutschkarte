@@ -2507,6 +2507,42 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_instructions_imperativ_infinitiv",
+    category: "general",
+    lesson: "Ders 13",
+    level: "A1",
+    badge: "Talimat",
+    title: "Talimatlar: Resmî Emir Kipi (Sie) ve Mastar (der Infinitiv)",
+    summary:
+      "Talimatları (ör. yemek tarifleri veya kullanım kılavuzları) ifade etmenin iki yaygın yolu vardır: Resmî emir kipinde çekimli fiil 1. pozisyona, 'Sie' zamiri hemen arkasına gelir. Yazılı talimatlarda ise özne çıkarılarak mastar (der Infinitiv) kullanılabilir; bu durumda fiil cümlenin en sonuna gider.",
+    table: {
+      headers: [
+        "Kullanım",
+        "1. Pozisyon / Başlangıç",
+        "2. Pozisyon / Orta",
+        "Son / Devamı"
+      ],
+      rows: [
+        { section: "Resmî Emir Kipi (Sie — Fiil 1. Pozisyonda)" },
+        ["Emir (Sie)", "[[Schneiden]]", "[[Sie]]", "den Käse in Würfel."],
+        ["Emir (Sie)", "[[Legen]]", "[[Sie]]", "den Käse auf die Pizza."],
+        ["Emir (Sie)", "[[Schieben]]", "[[Sie]]", "die Pizza in den Ofen."],
+        {
+          section:
+            "Mastar ile Yazılı Talimat (der Infinitiv — Özne Yok, Fiil Sonda)"
+        },
+        ["Mastar (Infinitiv)", "Den Käse", "in Würfel", "[[schneiden]]."],
+        ["Mastar (Infinitiv)", "Den Käse", "auf die Pizza", "[[legen]]."],
+        ["Mastar (Infinitiv)", "Die Pizza", "in den Ofen", "[[schieben]]."]
+      ]
+    },
+    tip: "Dil bilgisi terimi — der Infinitiv: Mastar, fiilin ek almamış ve çekimlenmemiş temel hâlidir; sözlüklerde ve kelime listelerinde bu biçimde yer alır ve Almancada genellikle -(e)n ile biter (schneiden, legen, schieben). Yemek tariflerinde öznesiz mastar kullanımı çok yaygındır.",
+    example: {
+      de: "Den Käse in Würfel schneiden, auf die Pizza legen und die Pizza in den Ofen schieben.",
+      tr: "Peyniri küp küp doğrayın, pizzanın üzerine koyun ve pizzayı fırına sürün."
+    }
+  },
+  {
     id: "note_pronoun_man",
     category: "general",
     level: "A1",
