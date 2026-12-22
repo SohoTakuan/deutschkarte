@@ -1037,7 +1037,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Durmak / Ayakta durmak",
       de: "stehen",
-      note: "Düzensiz fiil (du stehst, er/sie/es steht). Temel biçimler: steht · stand · hat gestanden (Güney Almanya ve Avusturya'da 'ist gestanden').",
+      note: "Düzensiz fiil (du stehst, er/sie/es steht). Temel biçimler: steht · stand · hat gestanden (Güney Almanya ve Avusturya'da 'ist gestanden'). Ayrıca metinde veya listede 'yer almak, yazılı olmak' anlamında da kullanılır: Die Zutaten stehen im Rezept.",
       example: {
         de: "Zwei große Pflanzen stehen neben der Tür.",
         tr: "İki büyük bitki kapının yanında duruyor."
