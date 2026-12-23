@@ -79,6 +79,7 @@ export const lesson02 = {
       article: "der",
       singular: "Freund",
       plural: "Freunde",
+      note: "'mein Freund' bağlama göre 'erkek arkadaşım / sevgilim' anlamına gelebilir; yalnızca arkadaş demek için 'ein Freund von mir' kullanılır. Sadece tanışık olunan kişi için 'der Bekannte' denir.",
       example: {
         de: "Lukas ist mein bester Freund.",
         tr: "Lukas benim en iyi arkadaşım."
@@ -442,7 +443,7 @@ export const lesson02 = {
       lesson: "Ders 2",
       tr: "Konuşmak",
       de: "sprechen",
-      note: "spricht · sprach · hat gesprochen (du sprichst, er/sie/es spricht)",
+      note: "spricht · sprach · hat gesprochen (du sprichst, er/sie/es spricht). Dil konuşmak (Deutsch sprechen) veya resmî/nötr görüşmek için kullanılır; samimi sohbet etmek için 'reden', somut bir söz söylemek için 'sagen' tercih edilir.",
       example: {
         de: "Sprechen Sie Deutsch oder Englisch?",
         tr: "Almanca mı yoksa İngilizce mi konuşuyorsunuz?"

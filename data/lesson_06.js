@@ -553,6 +553,7 @@ export const lesson06 = {
       article: "das",
       singular: "Haus",
       plural: "Häuser",
+      note: "Müstakil ev veya bina bütününü ifade eder; apartman içindeki tek bir daire için 'die Wohnung' kullanılır.",
       example: {
         de: "Das Haus meiner Großeltern hat einen großen Garten.",
         tr: "Büyükannemle büyükbabamın evinin büyük bir bahçesi var."
@@ -621,7 +622,7 @@ export const lesson06 = {
       article: "die",
       singular: "Wohnung",
       plural: "Wohnungen",
-      note: "İlanlarda sıkça 'Whg.' şeklinde kısaltılır.",
+      note: "İlanlarda sıkça 'Whg.' şeklinde kısaltılır. Apartman içindeki tek bir daireyi ifade eder; müstakil ev veya tüm bina için 'das Haus' kullanılır.",
       example: {
         de: "Die Wohnung ist hell und hat drei große Zimmer.",
         tr: "Daire aydınlık ve üç büyük odası var."
@@ -648,6 +649,7 @@ export const lesson06 = {
       article: "das",
       singular: "Zimmer",
       plural: "Zimmer",
+      note: "Ev ve oteldeki yaşam odaları için kullanılır (Wohnzimmer, Hotelzimmer). Toplantı, derslik veya genel kapalı mekânlar için 'der Raum' tercih edilir.",
       example: {
         de: "Mein Zimmer hat ein großes Fenster mit Blick auf den Park.",
         tr: "Odamın parka bakan büyük bir penceresi var."
@@ -784,7 +786,7 @@ export const lesson06 = {
       lesson: "Ders 6",
       tr: "Ucuz",
       de: "billig",
-      note: "Derecelendirme (Steigerung): billig → billiger → am billigsten. Zıddı: teuer.",
+      note: "Derecelendirme (Steigerung): billig → billiger → am billigsten. Zıddı: teuer. 'billig' yalnızca düşük fiyatı (bazen düşük kalite çağrışımıyla) vurgular; olumlu anlamda 'uygun fiyatlı / hesaplı' demek için 'günstig' tercih edilir.",
       example: {
         de: "Manche Fahrräder in diesem Laden sind wirklich billig.",
         tr: "Bu dükkândaki bazı bisikletler gerçekten ucuz."

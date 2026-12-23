@@ -380,6 +380,7 @@ export const lesson11 = {
       article: "der",
       singular: "Laden",
       plural: "Läden",
+      note: "Günlük konuşmada özellikle küçük ve orta ölçekli fiziksel dükkânlar (butik, manav, kitapçı) için en yaygın sözcüktür. Daha nötr/genel mağaza veya 'iş / ticaret' anlamı için 'das Geschäft' kullanılır.",
       example: {
         de: "Dieser kleine Laden verkauft frisches Obst und Gemüse.",
         tr: "Bu küçük dükkân taze meyve ve sebze satıyor."

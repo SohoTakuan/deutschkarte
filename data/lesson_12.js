@@ -830,7 +830,7 @@ export const lesson12 = {
       lesson: "Ders 12",
       tr: "Bulaşık yıkamak",
       de: "ab|waschen",
-      note: "Ayrılabilen (trennbar) fiil, kök ünlüsü değişir (a → ä: du wäschst ab, er wäscht ab). Temel biçimler: wäscht ab · wusch ab · hat abgewaschen. Akkusativ (-i Hâli) alır.",
+      note: "Ayrılabilen (trennbar) fiil, kök ünlüsü değişir (a → ä: du wäschst ab, er wäscht ab). Temel biçimler: wäscht ab · wusch ab · hat abgewaschen. Akkusativ (-i Hâli) alır. Özellikle elde bulaşık yıkamak içindir; genel yıkama (el, çamaşır) için 'waschen', bulaşık/bardak durulamak için 'spülen' kullanılır.",
       example: {
         de: "Wir haben keine Spülmaschine, also müssen wir das Geschirr von Hand abwaschen.",
         tr: "Bulaşık makinemiz yok, o nedenle bulaşıkları elle yıkamamız gerekiyor."
@@ -1035,6 +1035,7 @@ export const lesson12 = {
       lesson: "Ders 12",
       tr: "Sürekli / Durmadan",
       de: "ständig",
+      note: "'immer' nötr 'her zaman' anlamındayken, 'ständig' genellikle şikâyet veya vurguyla 'sürekli / durmadan' anlamı taşır.",
       example: {
         de: "Bei drei Kindern im Haus läuft die Waschmaschine fast ständig.",
         tr: "Evde üç çocuk olunca çamaşır makinesi neredeyse sürekli çalışıyor."

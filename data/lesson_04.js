@@ -430,7 +430,7 @@ export const lesson04 = {
       tr: "Tanımak (kişi, yer, şey)",
       de: "kennen",
       alt: ["jemanden kennen", "etwas kennen"],
-      note: "Düzensiz fiil (+ Akkusativ: jemanden/etwas kennen): er/sie/es kennt, Präteritum: kannte, Perfekt: hat gekannt.",
+      note: "Düzensiz fiil (+ Akkusativ: jemanden/etwas kennen): er/sie/es kennt, Präteritum: kannte, Perfekt: hat gekannt. 'wissen' bir bilgiyi/gerçeği bilmek içindir; 'kennen' ise kişi, yer, kitap veya filmi tanımak/bilmek için kullanılır.",
       example: {
         de: "Wir kennen diese Stadt schon sehr gut.",
         tr: "Bu şehri zaten çok iyi tanıyoruz."
@@ -444,7 +444,7 @@ export const lesson04 = {
       de: "möchten",
       alt: ["möchte"],
       hint: "Kibar istek fiili",
-      note: "Kibar istek belirtmek için kullanılır (mögen fiilinin Konjunktiv II biçimi): ich/er/sie/es möchte, geçmiş zamanı: wollte.",
+      note: "Kibar istek belirtmek için kullanılır (mögen fiilinin Konjunktiv II biçimi): ich/er/sie/es möchte, geçmiş zamanı: wollte. 'wollen' kesin niyet bildirirken, 'möchten' kafe, restoran ve günlük ricada kibar istek ifade eder.",
       example: {
         de: "Wir möchten bitte zwei Kaffee bestellen.",
         tr: "Lütfen iki kahve sipariş etmek istiyoruz."
@@ -457,7 +457,7 @@ export const lesson04 = {
       tr: "Almak",
       de: "nehmen",
       alt: ["etwas nehmen"],
-      note: "Düzensiz fiil (+ Akkusativ: etwas nehmen): du nimmst, er/sie/es nimmt, Präteritum: nahm, Perfekt: hat genommen.",
+      note: "Düzensiz fiil (+ Akkusativ: etwas nehmen): du nimmst, er/sie/es nimmt, Präteritum: nahm, Perfekt: hat genommen. Sipariş verirken ('Ich nehme einen Kaffee.') veya bir şeyi seçip alırken kullanılır; hediye/maaş gibi dışarıdan elde etmek için 'bekommen', satın almak için 'kaufen' kullanılır.",
       example: {
         de: "Wir nehmen heute ein großes Wasser und einen Tee.",
         tr: "Bugün büyük bir su ve bir çay alıyoruz."
@@ -531,7 +531,7 @@ export const lesson04 = {
       tr: "Çok (miktar)",
       de: "viel",
       hint: "İsimlerin önünde miktar belirtir",
-      note: "Derecelendirme (Steigerung): viel → mehr → am meisten.",
+      note: "Derecelendirme (Steigerung): viel → mehr → am meisten. İsimlerin önünde miktar ('viel Wasser') ve bazı fiillerle ('viel arbeiten') kullanılır; sıfat ve zarfların önünde derece için 'sehr' (sehr gut) kullanılır.",
       example: {
         de: "Im Sommer trinke ich jeden Tag viel Wasser.",
         tr: "Yazın her gün çok su içerim."
@@ -919,7 +919,7 @@ export const lesson04 = {
       tr: "Söylemek / Bir şey söylemek",
       de: "sagen",
       alt: ["etwas sagen"],
-      note: "Düzenli fiil (+ Akkusativ: etwas sagen): ich sage, er/sie/es sagt, Präteritum: sagte, Perfekt: hat gesagt.",
+      note: "Düzenli fiil (+ Akkusativ: etwas sagen): ich sage, er/sie/es sagt, Präteritum: sagte, Perfekt: hat gesagt. 'sprechen' ve 'reden' genel konuşma eylemini, 'sagen' ise belirli bir sözü veya bilgiyi söylemeyi ifade eder.",
       example: {
         de: "Bitte sagen Sie mir, wie viel das kostet.",
         tr: "Lütfen bana bunun ne kadar tuttuğunu söyleyin."

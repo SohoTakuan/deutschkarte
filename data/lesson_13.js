@@ -23,7 +23,7 @@ export const lesson13 = {
       "lesson": "Ders 13",
       "tr": "Almak / Elde etmek",
       "de": "bekommen",
-      "note": "Ayrılamayan (untrennbar) fiil. bekommen – bekam – hat bekommen.",
+      "note": "Ayrılamayan (untrennbar) fiil. bekommen – bekam – hat bekommen. 'kaufen' parayla satın almak, 'nehmen' seçip/eline almak, 'bekommen' ise bir şeyi elde etmek / teslim almak (maaş, hediye, cevap) anlamındadır.",
       "example": {
         "de": "Ich bekomme heute mein Gehalt.",
         "tr": "Bugün maaşımı alıyorum."
@@ -195,6 +195,7 @@ export const lesson13 = {
       "article": "der",
       "singular": "Markt",
       "plural": "Märkte",
+      "note": "Genel olarak açık pazar, çarşı veya ekonomik piyasa anlamındadır; haftanın belirli günlerinde kurulan taze gıda pazarı için 'der Wochenmarkt' kullanılır.",
       "example": {
         "de": "Auf dem Markt kaufe ich Gemüse.",
         "tr": "Pazardan sebze alıyorum."
@@ -312,7 +313,7 @@ export const lesson13 = {
       "lesson": "Ders 13",
       "tr": "Sohbet etmek",
       "de": "reden",
-      "note": "über jemanden/etwas reden – redete – hat geredet.",
+      "note": "über jemanden/etwas reden – redete – hat geredet. 'sprechen' daha nötr/resmîdir ve dil konuşmak için kullanılır; 'reden' günlük dilde daha samimi 'sohbet etmek / konuşmak' anlamındadır.",
       "example": {
         "de": "Wir reden über die Reise und trinken Kaffee.",
         "tr": "Yolculuk hakkında sohbet ediyor ve kahve içiyoruz."

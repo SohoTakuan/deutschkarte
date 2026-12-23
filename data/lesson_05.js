@@ -643,7 +643,7 @@ export const lesson05 = {
       singular: "Job",
       plural: "Jobs",
       hint: "Günlük dilde iş (İngilizce kökenli)",
-      note: "İngilizce kökenli günlük sözcüktür: einen Job finden / haben.",
+      note: "İngilizce kökenli günlük sözcüktür: einen Job finden / haben. Eğitim gerektiren kalıcı meslek için 'der Beruf', genel çalışma eylemi veya işyeri için 'die Arbeit' kullanılır.",
       example: {
         de: "Nach dem Studium hat sie sofort einen guten Job gefunden.",
         tr: "Üniversiteden sonra hemen iyi bir iş buldu."

@@ -80,6 +80,7 @@ export const lesson10 = {
       article: "der",
       singular: "Beruf",
       plural: "Berufe",
+      note: "Eğitim veya uzmanlık gerektiren uzun vadeli meslek ('Was sind Sie von Beruf?'). Geçici/günlük iş için 'der Job', genel çalışma eylemi veya işyeri için 'die Arbeit' kullanılır.",
       example: {
         de: "Welchen Beruf möchtest du später einmal lernen?",
         tr: "İleride hangi mesleği öğrenmek istiyorsun?"
@@ -212,6 +213,7 @@ export const lesson10 = {
       article: "das",
       singular: "Geschäft",
       plural: "Geschäfte",
+      note: "Daha nötr/resmî mağaza veya genel alışveriş yerleri ('Die Geschäfte schließen um 20 Uhr.') için kullanılır; ayrıca 'iş / ticaret' (Geschäfte machen) anlamı vardır. Günlük dilde küçük dükkânlar için 'der Laden' daha yaygındır.",
       example: {
         de: "Das Geschäft in der Stadtmitte ist bis zwanzig Uhr geöffnet.",
         tr: "Şehir merkezindeki mağaza saat yirmiye kadar açık."
@@ -1552,7 +1554,7 @@ export const lesson10 = {
       lesson: "Ders 10",
       tr: "İstemek (kesin niyet)",
       de: "wollen",
-      note: "Modal fiil: will · wollte · hat gewollt. Tekilde ünlü değişir (o → i): ich will, du willst, er/sie/es will; wir/sie/Sie wollen, ihr wollt.",
+      note: "Modal fiil: will · wollte · hat gewollt. Tekilde ünlü değişir (o → i): ich will, du willst, er/sie/es will; wir/sie/Sie wollen, ihr wollt. 'wollen' kesin niyet ve güçlü istek bildirir (sipariş verirken kaba kaçabilir); kibar istek için 'möchten' veya 'Ich hätte gerne ...' kullanılır.",
       example: {
         de: "Wir wollen im Sommer zusammen nach Berlin reisen.",
         tr: "Yazın birlikte Berlin'e seyahat etmek istiyoruz."

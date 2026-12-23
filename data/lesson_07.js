@@ -361,7 +361,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Sık sık",
       de: "oft",
-      note: "Derecelendirme (Steigerung): oft → öfter → am öftesten.",
+      note: "Derecelendirme (Steigerung): oft → öfter → am öftesten. Günlük konuşmada en yaygın 'sık sık' zarfıdır; 'häufig' biraz daha resmîdir ve isim önünde sıfat olarak da kullanılır (ein häufiger Fehler).",
       example: {
         de: "Wir treffen uns oft nach dem Deutschkurs im Park.",
         tr: "Almanca kursundan sonra sık sık parkta buluşuyoruz."
@@ -1307,6 +1307,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Her zaman / Daima",
       de: "immer",
+      note: "Nötr olarak 'her zaman / daima' demektir; rahatsız edici derecede aralıksız süren durumlar için 'ständig' kullanılır.",
       example: {
         de: "In der Küche ist es am Abend immer warm und gemütlich.",
         tr: "Mutfakta akşamları her zaman sıcak ve rahat oluyor."
@@ -1413,7 +1414,7 @@ export const lesson07 = {
       tr: "Temizlemek",
       de: "putzen",
       alt: ["etwas putzen"],
-      note: "Düzenli fiil (+ Akkusativ (-i Hâli): etwas putzen): du putzt, er/sie/es putzt. Temel biçimler: putzt · putzte · hat geputzt.",
+      note: "Düzenli fiil (+ Akkusativ (-i Hâli): etwas putzen): du putzt, er/sie/es putzt. Temel biçimler: putzt · putzte · hat geputzt. Su/deterjanla kir ve toz temizlemek (Boden, Fenster, Zähne putzen) içindir; dağınık eşyaları yerine koyup toparlamak için 'auf|räumen' kullanılır.",
       example: {
         de: "Am Samstag putzen wir zusammen die Küche und das Bad.",
         tr: "Cumartesi günü birlikte mutfağı ve banyoyu temizliyoruz."

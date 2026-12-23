@@ -156,7 +156,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Başlamak (ders, film, toplantı)",
       de: "beginnen",
-      note: "Ayrılamayan (untrennbar) düzensiz fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz). Temel biçimler: beginnt · begann · hat begonnen.",
+      note: "Ayrılamayan (untrennbar) düzensiz fiil (be- ön eki ayrılmaz, Perfekt'te 'ge-' almaz). Temel biçimler: beginnt · begann · hat begonnen. 'an|fangen' ile eş anlamlıdır; 'beginnen' daha çok yazılı ve resmî dilde (ders, film, toplantı başlarken), 'an|fangen' ise günlük konuşmada yaygındır.",
       example: {
         de: "Die Kurse beginnen am Montag pünktlich um neun Uhr.",
         tr: "Kurslar pazartesi günü tam saat dokuzda başlıyor."
@@ -479,7 +479,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Toplamak / Ortalığı toparlamak",
       de: "auf|räumen",
-      note: "Ayrılabilir fiil (auf|räumen) · Akkusativ (-i Hâli) alır (etwas aufräumen). Temel biçimler: räumt auf · räumte auf · hat aufgeräumt.",
+      note: "Ayrılabilir fiil (auf|räumen) · Akkusativ (-i Hâli) alır (etwas aufräumen). Temel biçimler: räumt auf · räumte auf · hat aufgeräumt. Dağınık eşyaları yerine koyup düzenlemek içindir; kir veya toz silip temizlemek için 'putzen' kullanılır.",
       example: {
         de: "Am Samstag muss ich zuerst mein Zimmer aufräumen.",
         tr: "Cumartesi günü önce odamı toplamak zorundayım."
@@ -504,7 +504,7 @@ export const lesson08 = {
       tr: "Gezmeye / Eğlenmeye çıkmak",
       de: "aus|gehen",
       hint: "Sosyal olarak dışarı çıkmak (arkadaşlarla / akşam)",
-      note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen.",
+      note: "Ayrılabilir fiil (aus|gehen). Temel biçimler: geht aus · ging aus · ist ausgegangen. Akşam yemeğe veya eğlenceye dışarı çıkmak anlamındadır; yalnızca fiziksel olarak kapalı alandan açık havaya çıkmak için 'raus|gehen' kullanılır.",
       example: {
         de: "Am Wochenende möchten wir zusammen mit Freunden ausgehen.",
         tr: "Hafta sonu arkadaşlarla birlikte dışarı çıkmak istiyoruz."
@@ -552,7 +552,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Bilmek (bilgi, gerçek)",
       de: "wissen",
-      note: "Düzensiz fiil (ich weiß, du weißt, er/sie/es weiß). Temel biçimler: weiß · wusste · hat gewusst.",
+      note: "Düzensiz fiil (ich weiß, du weißt, er/sie/es weiß). Temel biçimler: weiß · wusste · hat gewusst. 'kennen' kişi/yer tanımak içindir; 'wissen' ise bir olguyu, cevabı veya bilgiyi bilmek için kullanılır (Ich weiß, dass ...).",
       example: {
         de: "Viele Studenten wissen die Antwort auf diese Frage.",
         tr: "Birçok öğrenci bu sorunun cevabını biliyor."
@@ -637,6 +637,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Asla / Hiç",
       de: "nie",
+      note: "Günlük dilde 'hiç / asla' için en yaygın zarftır (ayrıca 'nicht' almaz). Daha güçlü vurgu için 'niemals' kullanılır.",
       example: {
         de: "Ich trinke am späten Abend nie Kaffee.",
         tr: "Akşam geç saatte asla kahve içmem."
@@ -901,7 +902,7 @@ export const lesson08 = {
       lesson: "Ders 8",
       tr: "Yemek pişirmek",
       de: "kochen",
-      note: "Düzenli fiil. Temel biçimler: kocht · kochte · hat gekocht.",
+      note: "Düzenli fiil. Temel biçimler: kocht · kochte · hat gekocht. Tencerede/suda pişirmek veya genel olarak yemek yapmak için kullanılır; fırında pişirmek için 'backen', tavada yağda kızartmak için 'braten' kullanılır.",
       example: {
         de: "Am Abend möchten wir zusammen Pasta mit Gemüse kochen.",
         tr: "Akşam birlikte sebzeli makarna pişirmek istiyoruz."
@@ -1226,7 +1227,7 @@ export const lesson08 = {
       tr: "Dışarı çıkmak (açık havaya)",
       de: "raus|gehen",
       hint: "Tek sözcüklü ayrılabilir fiil (evden dışarı / açık havaya)",
-      note: "Ayrılabilen (trennbar) düzensiz fiil ('hinausgehen' / 'herausgehen' günlük kısaltması). Temel biçimler: geht raus · ging raus · ist rausgegangen.",
+      note: "Ayrılabilen (trennbar) düzensiz fiil ('hinausgehen' / 'herausgehen' günlük kısaltması). Temel biçimler: geht raus · ging raus · ist rausgegangen. Fiziksel olarak kapalı alandan dışarı çıkmak içindir; akşam gezmeye/eğlenmeye çıkmak için 'aus|gehen' kullanılır.",
       example: {
         de: "Bei diesem schönen Wetter möchte ich unbedingt rausgehen.",
         tr: "Bu güzel havada mutlaka dışarı çıkmak istiyorum."
