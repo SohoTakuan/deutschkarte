@@ -725,6 +725,7 @@ export const lesson02 = {
       lesson: "Ders 2",
       tr: "Şimdi",
       de: "jetzt",
+      note: "Genel olarak 'şimdi / hemen' demektir. Tam o anda süren bir eylemi vurgulamak için 'gerade' ('Ich esse gerade.'), 'şu an / şimdilik' demek için 'im Moment' kullanılır.",
       example: {
         de: "Ich habe jetzt einen Kurs.",
         tr: "Şimdi bir kursum var."

@@ -79,6 +79,7 @@ export const lesson11 = {
       article: "der",
       singular: "Koffer",
       plural: "Koffer",
+      note: "Sert kapaklı veya tekerlekli bavul/valiz için kullanılır; yumuşak seyahat çantası için 'die Reisetasche', tüm yol eşyaları için tekil 'das Gepäck' (bagaj) kullanılır.",
       example: {
         de: "Mein schwerer Koffer steht schon neben der Tür.",
         tr: "Ağır valizim şimdiden kapının yanında duruyor."

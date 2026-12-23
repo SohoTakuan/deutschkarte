@@ -288,6 +288,7 @@ export const lesson05 = {
       lesson: "Ders 5",
       tr: "Şu anda",
       de: "im Moment",
+      note: "'Şu an / şimdilik' (geçici durum) anlamındadır. Genel 'şimdi' için 'jetzt', tam o anda süren eylemi vurgulamak için 'gerade' kullanılır.",
       example: {
         de: "Im Moment habe ich leider keine Zeit.",
         tr: "Şu anda maalesef hiç vaktim yok."

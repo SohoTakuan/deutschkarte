@@ -199,6 +199,7 @@ export const lesson07 = {
       article: "der",
       singular: "Urlaub",
       plural: "Urlaube",
+      note: "Çalışanların işten aldığı yıllık izin veya tatil için kullanılır ('Urlaub nehmen / machen'). Okul ve üniversite tatili için çoğul 'die Ferien' kullanılır.",
       example: {
         de: "Im August fahren wir für zwei Wochen in den Urlaub.",
         tr: "Ağustosta iki haftalığına tatile gidiyoruz."
