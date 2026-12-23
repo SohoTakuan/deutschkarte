@@ -1241,6 +1241,73 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_partizip2_regular",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Partizip II",
+    title: "Partizip II (1): Düzenli Fiiller (ge- … -t ve ge- Almayanlar)",
+    summary:
+      "Düzenli fiillerde Partizip II kural olarak 'ge- + fiil kökü + -t' biçiminde kurulur. Kökü -t, -d veya telaffuzu zor bir ünsüz kümesiyle biten fiillerde araya '-e-' girer (-et). '-ieren' ile biten ve ayrılamayan ön ekli (be-, ent-, er-, ver-, zer-) fiillerde ise 'ge-' ön eki kullanılmaz.",
+    table: {
+      headers: ["Grup / Kural", "Mastar (Infinitiv)", "Yapı", "Partizip II"],
+      rows: [
+        { section: "Standart Düzenli Fiiller (ge- + kök + -t)" },
+        ["Standart kural", "machen", "ge- + mach + -t", "[[ge]]mach[[t]]"],
+        [
+          "Standart kural",
+          "frühstücken",
+          "ge- + frühstück + -t",
+          "[[ge]]frühstück[[t]]"
+        ],
+        ["Standart kural", "kochen", "ge- + koch + -t", "[[ge]]koch[[t]]"],
+        {
+          section:
+            "Kökü -t, -d veya Ünsüz Kümesiyle Bitenler (ge- + kök + -et)"
+        },
+        [
+          "-t ile biten kök",
+          "arbeiten",
+          "ge- + arbeit + -et",
+          "[[ge]]arbeit[[et]]"
+        ],
+        [
+          "Ünsüz kümesi (-fn)",
+          "öffnen",
+          "ge- + öffn + -et",
+          "[[ge]]öffn[[et]]"
+        ],
+        {
+          section:
+            "ge- Ön Eki Almayan Düzenli Fiiller (-ieren ve Ayrılamayan Ön Ekler)"
+        },
+        [
+          "-ieren fiili",
+          "fotografieren",
+          "fotografier + -t",
+          "fotografier[[t]] (ge- yok)"
+        ],
+        [
+          "-ieren fiili",
+          "reservieren",
+          "reservier + -t",
+          "reservier[[t]] (ge- yok)"
+        ],
+        [
+          "Ayrılamayan ön ek (be-)",
+          "besuchen",
+          "besuch + -t",
+          "besuch[[t]] (ge- yok)"
+        ]
+      ]
+    },
+    tip: "Dil bilgisi terimi — das Partizip II: Fiilden türetilen ve sıfat gibi de kullanılabilen özel biçimdir; özellikle Perfekt geçmiş zamanda yardımcı fiille birlikte kullanılır. Ayrılamayan ön ekler (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-) ve '-ieren' fiilleri asla 'ge-' almaz.",
+    example: {
+      de: "Gestern habe ich lange gearbeitet, gekocht, viel fotografiert und meine Freunde besucht.",
+      tr: "Dün uzun süre çalıştım, yemek pişirdim, çok fotoğraf çektim ve arkadaşlarımı ziyaret ettim."
+    }
+  },
+  {
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",
