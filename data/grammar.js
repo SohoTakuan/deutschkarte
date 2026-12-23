@@ -1198,6 +1198,49 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_perfekt_haben",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Geçmiş Zaman",
+    title: "Perfekt (1): haben Yardımcı Fiili ve Cümle Dizilimi",
+    summary:
+      "Konuşma dilinde geçmişteki eylemler çoğunlukla das Perfekt ile anlatılır. İki parçadan oluşur: 2. pozisyonda şimdiki zamandaki gibi çekimlenen yardımcı fiil (çoğunlukla haben), cümlenin en sonunda ise değişmeyen (şahsa göre çekimlenmeyen) Partizip II biçimi yer alır.",
+    table: {
+      headers: [
+        "Cümle Türü",
+        "1. Pozisyon",
+        "2. Poz. (haben — çekimli)",
+        "Orta + Son (Partizip II)"
+      ],
+      rows: [
+        [
+          "Bildirme (Zaman başta)",
+          "Gestern",
+          "[[haben]]",
+          "wir eine Wanderung [[gemacht]]."
+        ],
+        [
+          "W-Sorusu",
+          "Was",
+          "[[habt]]",
+          "ihr gestern [[gemacht]]?"
+        ],
+        [
+          "Bildirme (Özne başta)",
+          "Wir",
+          "[[haben]]",
+          "eine Wanderung [[gemacht]]."
+        ]
+      ]
+    },
+    tip: "Dil bilgisi terimi — das Perfekt: Geçmişi ifade eden, çekimli yardımcı fiil (haben veya sein) + Partizip II ile kurulan fiil zamanıdır. Partizip II fiillerin çoğu 'ge-' ön ekiyle başlar ve cümle sonunda şahsa göre değişmeden (çekimsiz) kalır.",
+    example: {
+      de: "Was habt ihr gestern gemacht? – Gestern haben wir eine Wanderung gemacht.",
+      tr: "Dün ne yaptınız? – Dün bir doğa yürüyüşü yaptık."
+    }
+  },
+  {
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",
