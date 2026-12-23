@@ -1308,6 +1308,38 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_praeteritum_vs_perfekt",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Karşılaştırma",
+    title: "Geçmiş Zaman Seçimi: Präteritum mu, Perfekt mi?",
+    summary:
+      "Geçmişteki bir eylemi anlatırken hem Präteritum hem de Perfekt dilbilgisel olarak doğrudur; ancak kullanım alanları farklıdır. Yazı dilinde Präteritum, konuşma dilinde ise Perfekt öne çıkar — tek önemli istisna: sein, haben ve modal fiiller konuşma dilinde de neredeyse her zaman Präteritum ile kullanılır.",
+    table: {
+      headers: ["Zaman", "Nerede Kullanılır?", "Önemli Fiil Kuralı", "Örnek"],
+      rows: [
+        [
+          "[[Präteritum]]",
+          "Yazı dili: gazete haberleri, kitaplar, edebî metinler",
+          "[[sein]], [[haben]] ve [[modal fiiller]] konuşma dilinde de Präteritum alır.",
+          "Ich [[war]] im Urlaub und [[hatte]] viel Zeit. · Wir [[wollten]] ans Meer fahren."
+        ],
+        [
+          "[[Perfekt]]",
+          "Konuşma dili ve resmî olmayan yazışmalar (kişisel e-posta, mesaj)",
+          "Çoğu eylem fiili konuşmada Perfekt alır; sein, haben ve modal fiillerde nadirdir.",
+          "Gestern [[haben]] wir eine Wanderung [[gemacht]] und viel [[fotografiert]]."
+        ]
+      ]
+    },
+    tip: "Pratik konuşma kuralı: Günlük konuşmada 'sein (war)', 'haben (hatte)' ve modal fiiller (konnte, musste, wollte) için Präteritum; diğer tüm eylem fiilleri (gemacht, gekauft, gefahren) için Perfekt kullan.",
+    example: {
+      de: "Ich war am Wochenende am Meer, hatte tolles Wetter und habe viele Fotos gemacht.",
+      tr: "Hafta sonu deniz kenarındaydım, harika hava vardı ve çok fotoğraf çektim."
+    }
+  },
+  {
     id: "note_nominativ_akkusativ",
     category: "cases",
     level: "A1",
