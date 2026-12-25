@@ -1241,6 +1241,57 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_perfekt_sein",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Geçmiş Zaman",
+    title: "Perfekt (2): sein Yardımcı Fiili (Hareket, Durum Değişikliği ve İstisnalar)",
+    summary:
+      "Perfekt geçmiş zaman çoğunlukla haben ile kurulur; ancak belirli bir yönde hareket/yer değişikliği bildiren fiiller, durum değişikliği veya kontrol edilemeyen bir olayı anlatan fiiller ile sein, bleiben ve werden fiilleri sein yardımcı fiiliyle kurulur. Diğer tüm fiiller (özellikle Akkusativ (-i Hâli) nesne alabilenler) haben alır.",
+    table: {
+      headers: [
+        "Grup / Kural",
+        "Örnek Fiiller",
+        "Yardımcı Fiil",
+        "Örnek Cümle (Perfekt)"
+      ],
+      rows: [
+        { section: "sein Yardımcı Fiili Alan Fiiller" },
+        [
+          "Hareket / yer değişikliği",
+          "gehen, fahren, fliegen, schwimmen, reisen",
+          "[[sein]]",
+          "Wir [[sind]] im See [[geschwommen]]."
+        ],
+        [
+          "Durum değişikliği / kendiliğinden olan olay",
+          "ein|schlafen, auf|wachen, passieren",
+          "[[sein]]",
+          "Ich [[bin]] spät [[eingeschlafen]] und erst um 11 Uhr [[aufgewacht]]."
+        ],
+        [
+          "Üç özel fiil (sein · bleiben · werden)",
+          "sein, bleiben, werden",
+          "[[sein]]",
+          "Wir [[sind]] drei Tage [[geblieben]]. · Das Wetter [[ist]] schlechter [[geworden]]."
+        ],
+        { section: "haben Yardımcı Fiili Alan Fiiller" },
+        [
+          "Diğer tüm fiiller (özellikle Akkusativ (-i Hâli) nesne alanlar)",
+          "machen, kaufen, essen, trinken …",
+          "[[haben]]",
+          "Wir [[haben]] einen Spaziergang [[gemacht]]."
+        ]
+      ]
+    },
+    tip: "Kısa not: 'sein' fiilinin Perfekt biçimi 'ist gewesen'dir ('Wir sind in der Nähe von Hamburg gewesen.'); ancak günlük konuşmada 'sein' için neredeyse her zaman Präteritum ('Wir waren ...') tercih edilir. Akkusativ (-i Hâli) nesne alan fiiller kural olarak 'haben' ile kurulur.",
+    example: {
+      de: "Wir sind drei Tage bei meinem Onkel geblieben, sind im See geschwommen und haben einen Spaziergang gemacht.",
+      tr: "Üç gün amcamda kaldık, gölde yüzdük ve bir yürüyüş yaptık."
+    }
+  },
+  {
     id: "note_partizip2_regular",
     category: "tenses",
     lesson: "Ders 14",
