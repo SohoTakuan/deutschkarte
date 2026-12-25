@@ -3238,6 +3238,40 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_comparison_degrees_2",
+    category: "general",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Üstünlük Dereceleri",
+    title: "Üstünlük Dereceleri (2): Düzenli Kuruluş (-er / am …-sten), Umlaut ve -esten",
+    summary:
+      "Düzenli sıfatlarda üstünlük derecesi (Komparativ) 'temel form + -er', en üstünlük derecesi (Superlativ) 'am + temel form + -sten' ile kurulur. a, o, u ünlülü birçok tek heceli sıfat (ve gesund) umlaut alır; -t, -d, -s, -z, -ß, -sch veya -x ile bitenler ise kolay telaffuz için en üstünlükte '-esten' eki alır.",
+    table: {
+      headers: [
+        "Grup / Kural",
+        "Positiv (Temel)",
+        "Komparativ (+ -er)",
+        "Superlativ (am …-(e)sten)"
+      ],
+      rows: [
+        { section: "Düzenli Üstünlük Dereceleri (-er / am …-sten)" },
+        ["Standart kural", "schwer", "schwer[[er]]", "am schwer[[sten]]"],
+        ["Standart kural", "schön", "schön[[er]]", "am schön[[sten]]"],
+        { section: "Umlaut Alanlar (a → ä, o → ö, u → ü — Tek Heceliler ve gesund)" },
+        ["a → ä", "warm", "w[[ä]]rm[[er]]", "am w[[ä]]rm[[sten]]"],
+        ["u → ü (iki heceli istisna)", "gesund", "ges[[ü]]nd[[er]]", "am ges[[ü]]nd[[esten]]"],
+        { section: "-esten Alanlar (-t, -d, -s, -z, -ß, -sch, -x ile Bitenler)" },
+        ["-t + Umlaut", "kalt", "k[[ä]]lt[[er]]", "am k[[ä]]lt[[esten]]"],
+        ["-ß ile biten", "heiß", "heiß[[er]]", "am heiß[[esten]]"]
+      ]
+    },
+    tip: "Kısa kural: 1) Düzenli kuruluş: schwer → schwerer → am schwersten. 2) a, o, u ünlülü tek heceli pek çok sıfat (warm, kalt, alt, jung, groß, kurz) ve iki heceli 'gesund' umlaut alır. 3) Kökü -t, -d, -s, -z, -ß, -sch, -x ile bitenlerde Superlativ telaffuz kolaylığı için '-esten' olur (am kältesten, am heißesten). 4) gut/gern/viel düzensizdir (besser, lieber, mehr).",
+    example: {
+      de: "Die Tasche ist schwer, Nicos Tasche ist schwerer und der Koffer ist am schwersten.",
+      tr: "Çanta ağır, Nico'nun çantası daha ağır ve valiz en ağır."
+    }
+  },
+  {
     id: "note_comparison_wie_als",
     category: "general",
     lesson: "Ders 12",
