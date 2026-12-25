@@ -2982,6 +2982,61 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_time_seasons_months",
+    category: "general",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Zaman İfadesi",
+    title: "Zaman İfadeleri: Mevsimler ve Aylar (im = in + dem)",
+    summary:
+      "Bir olayın hangi mevsimde veya ayda gerçekleştiğini söylerken 'in' edatı + Dativ (-e / -de / -den) kullanılır. Tüm mevsimler ve aylar eril ('der') olduğu için 'in + dem' birleşerek her zaman 'im' biçimine dönüşür.",
+    table: {
+      headers: [
+        "Mevsim / Ay (der)",
+        "Zaman İfadesi (im)",
+        "Örnek Cümle",
+        "Türkçe"
+      ],
+      rows: [
+        [
+          "der Frühling",
+          "[[im]] Frühling",
+          "[[Im]] Frühling ist es manchmal regnerisch.",
+          "İlkbaharda hava bazen yağmurlu olur."
+        ],
+        [
+          "der Sommer",
+          "[[im]] Sommer",
+          "[[Im]] Sommer ist es warm und sonnig.",
+          "Yazın hava sıcak ve güneşli olur."
+        ],
+        [
+          "der Herbst",
+          "[[im]] Herbst",
+          "[[Im]] Herbst ist es nass und windig.",
+          "Sonbaharda hava ıslak ve rüzgârlı olur."
+        ],
+        [
+          "der Winter",
+          "[[im]] Winter",
+          "[[Im]] Winter ist es kalt und dunkel.",
+          "Kışın hava soğuk ve karanlık olur."
+        ],
+        [
+          "Aylar (der Dezember, der Januar …)",
+          "[[im]] Dezember / [[im]] Januar",
+          "[[Im]] Dezember und [[im]] Januar ist es am kältesten.",
+          "Aralık ve ocak aylarında hava en soğuk olur."
+        ]
+      ]
+    },
+    tip: "Kısa kural: Tüm mevsim adları (der Frühling, der Sommer, der Herbst, der Winter) ve 12 ayın tamamı eril ('der') artikeli alır; bu nedenle Dativ (-e / -de / -den) hâlinde daima 'in + dem = im' ile kullanılır. 'Im Sommer' 1. pozisyonda olduğunda çekimli fiil hemen 2. pozisyona gelir (Im Sommer ist es warm.).",
+    example: {
+      de: "Im Sommer ist es warm und sonnig, aber im Dezember und im Januar ist es am kältesten.",
+      tr: "Yazın hava sıcak ve güneşli olur, ama aralık ve ocak aylarında en soğuk olur."
+    }
+  },
+  {
     id: "note_times_of_day",
     category: "general",
     level: "A1",
