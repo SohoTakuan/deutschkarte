@@ -1398,6 +1398,37 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_partizip2_separable",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Partizip II",
+    title: "Partizip II (3): Ayrılabilen Fiiller (Ön Ek + ge- + Kök)",
+    summary:
+      "Ayrılabilen (trennbar) fiillerin Partizip II biçiminde '-ge-' eki başa değil, ayrılabilir ön ek ile fiil kökünün arasına girer. Düzenli ayrılabilen fiiller '-t', düzensiz ayrılabilen fiiller ise çoğunlukla '-en' (ve varsa kök değişimi) ile biter.",
+    table: {
+      headers: [
+        "Tür",
+        "Mastar (Ayrılabilen)",
+        "Yapı (Ön Ek + ge- + Kök)",
+        "Partizip II"
+      ],
+      rows: [
+        { section: "Düzenli Ayrılabilen Fiiller (ön ek + ge- + kök + -t)" },
+        ["Düzenli", "auf|räumen", "auf + ge- + räum + -t", "auf[[ge]]räum[[t]]"],
+        ["Düzenli", "ein|kaufen", "ein + ge- + kauf + -t", "ein[[ge]]kauf[[t]]"],
+        { section: "Düzensiz Ayrılabilen Fiiller (ön ek + ge- + kök + -en)" },
+        ["Düzensiz", "fern|sehen", "fern + ge- + seh + -en", "fern[[ge]]seh[[en]]"],
+        ["Düzensiz (ei → ie)", "mit|schreiben", "mit + ge- + schrieb + -en", "mit[[ge]]schr[[ie]]b[[en]]"]
+      ]
+    },
+    tip: "Kısa kural: Ayrılabilen fiillerde (auf|, ein|, mit|, fern|, ab|, an|, aus|, weg|, zurück|) 'ge-' daima ön ek ile kök arasına girer ve tek sözcük olarak bitişik yazılır (aufgeräumt, eingekauft, ferngesehen). İstisna: Kökün kendisi ayrılamayan ön ekli ('zurück|bekommen → zurückbekommen') veya '-ieren' ile bitiyorsa 'ge-' hiç gelmez.",
+    example: {
+      de: "Gestern habe ich mein Zimmer aufgeräumt, eingekauft, im Kurs mitgeschrieben und am Abend ferngesehen.",
+      tr: "Dün odamı topladım, alışveriş yaptım, kursta not aldım ve akşam televizyon izledim."
+    }
+  },
+  {
     id: "note_praeteritum_vs_perfekt",
     category: "tenses",
     lesson: "Ders 14",
