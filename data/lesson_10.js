@@ -1517,6 +1517,7 @@ export const lesson10 = {
       article: "die",
       singular: "Reise",
       plural: "Reisen",
+      note: "Genellikle birkaç gün veya daha uzun süren uzak seyahatler için kullanılır; günübirlik kısa geziler için 'der Ausflug' tercih edilir.",
       example: {
         de: "Unsere Reise nach Österreich beginnt nächsten Montag.",
         tr: "Avusturya yolculuğumuz gelecek pazartesi başlıyor."

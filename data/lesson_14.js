@@ -73,7 +73,7 @@ export const lesson14 = {
       "id": "l14_06",
       "category": "phrase",
       "lesson": "Ders 14",
-      "tr": "Hiçbir şey",
+      "tr": "Hiç ama hiçbir şey",
       "de": "gar nichts",
       "note": "'nichts' (hiçbir şey) sözcüğünün 'gar' ile güçlendirilmiş vurgulu biçimidir; cümlede ayrıca 'nicht' kullanılmaz.",
       "example": {
@@ -277,7 +277,7 @@ export const lesson14 = {
       "article": "die",
       "singular": "Wanderung",
       "plural": "Wanderungen",
-      "note": "-ung ekiyle biten tüm isimler dişil ('die') artikeli alır; fiili 'wandern'dır.",
+      "note": "-ung ekiyle biten tüm isimler dişil ('die') artikeli alır; fiili 'wandern'dır. Dağda veya doğada uzun, sportif yürüyüş içindir; parkta veya şehirde kısa ve rahat gezinti için 'der Spaziergang' kullanılır.",
       "example": {
         "de": "Am Samstag machen wir eine lange Wanderung im Wald.",
         "tr": "Cumartesi günü ormanda uzun bir doğa yürüyüşü yapıyoruz."
@@ -609,6 +609,214 @@ export const lesson14 = {
       "example": {
         "de": "Im Winter schneit es in den Bergen sehr oft.",
         "tr": "Kışın dağlarda çok sık kar yağıyor."
+      }
+    },
+    {
+      "id": "l14_48",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Korku",
+      "article": "die",
+      "singular": "Angst",
+      "plural": "Ängste",
+      "note": "'Bir şeyden korkmak' kalıbı: Angst vor + Dativ (-e / -de / -den) haben ('Ich habe Angst vor Hunden.').",
+      "example": {
+        "de": "Viele Kinder haben im Dunkeln ein bisschen Angst.",
+        "tr": "Birçok çocuk karanlıkta biraz korkuyor."
+      }
+    },
+    {
+      "id": "l14_49",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Günübirlik gezi / Kısa gezi",
+      "article": "der",
+      "singular": "Ausflug",
+      "plural": "Ausflüge",
+      "note": "Genellikle bir günlük veya kısa süreli yakın çevre gezisi için kullanılır ('einen Ausflug machen'). Uzun süreli ve uzak yolculuklar için 'die Reise' kullanılır.",
+      "example": {
+        "de": "Am Sonntag machen wir einen Ausflug an den See.",
+        "tr": "Pazar günü göl kenarına günübirlik bir gezi yapıyoruz."
+      }
+    },
+    {
+      "id": "l14_50",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Zemin / Döşeme / Toprak",
+      "article": "der",
+      "singular": "Boden",
+      "plural": "Böden",
+      "note": "Hem oda/bina zemini ('auf dem Boden sitzen') hem de 'toprak' anlamında kullanılır; bina katı için 'das Erdgeschoss / die Etage' kullanılır.",
+      "example": {
+        "de": "Nach dem Regen ist der Boden im Wald sehr nass.",
+        "tr": "Yağmurdan sonra ormandaki zemin çok ıslak."
+      }
+    },
+    {
+      "id": "l14_51",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Kuzen (erkek)",
+      "article": "der",
+      "singular": "Cousin",
+      "plural": "Cousins",
+      "note": "Fransızca kökenlidir ([kuˈzɛ̃ː] diye okunur); kadın kuzen için 'die Cousine' kullanılır.",
+      "example": {
+        "de": "Mein Cousin wohnt mit seiner Familie in München.",
+        "tr": "Erkek kuzenim ailesiyle Münih'te oturuyor."
+      }
+    },
+    {
+      "id": "l14_52",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Kuzen (kadın)",
+      "article": "die",
+      "singular": "Cousine",
+      "plural": "Cousinen",
+      "note": "Fransızca kökenlidir ([kuˈziːnə] diye okunur); erkek kuzen için 'der Cousin' kullanılır.",
+      "example": {
+        "de": "Meine Cousine heiratet im nächsten Sommer.",
+        "tr": "Kadın kuzenim önümüzdeki yaz evleniyor."
+      }
+    },
+    {
+      "id": "l14_53",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Rahatlamış / Stressiz / Sakin",
+      "de": "entspannt",
+      "note": "Derecelendirme: entspannt – entspannter – am entspanntesten. Kişinin kendini stressiz/rahatlamış hissetmesini anlatır ('Ich bin entspannt.'). Rahatlatıcı etkinlik/ortam için 'entspannend', konforlu eşya/kıyafet için 'bequem' kullanılır.",
+      "example": {
+        "de": "Nach zwei Wochen Urlaub am Meer bin ich endlich wieder entspannt.",
+        "tr": "Deniz kenarında iki haftalık tatilden sonra sonunda yeniden rahatladım."
+      }
+    },
+    {
+      "id": "l14_54",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Mangal yapmak / Izgara yapmak",
+      "de": "grillen",
+      "note": "Düzenli fiil: grillt – grillte – hat gegrillt. Hem geçişsiz ('Wir grillen im Garten.') hem Akkusativ (-i Hâli) ile ('Gemüse grillen') kullanılır.",
+      "example": {
+        "de": "Bei diesem sonnigen Wetter wollen wir heute Abend im Garten grillen.",
+        "tr": "Bu güneşli havada bu akşam bahçede mangal yapmak istiyoruz."
+      }
+    },
+    {
+      "id": "l14_55",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Düğün",
+      "article": "die",
+      "singular": "Hochzeit",
+      "plural": "Hochzeiten",
+      "example": {
+        "de": "Die Hochzeit meiner Schwester findet im Juni statt.",
+        "tr": "Kız kardeşimin düğünü haziranda gerçekleşiyor."
+      }
+    },
+    {
+      "id": "l14_56",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Gülmek",
+      "de": "lachen",
+      "note": "Düzenli fiil: lacht – lachte – hat gelacht. 'Bir şeye gülmek' için 'über + Akkusativ (-i Hâli)' kullanılır; sessizce gülümsemek için 'lächeln' kullanılır.",
+      "example": {
+        "de": "Bei diesem Film müssen wir immer sehr viel lachen.",
+        "tr": "Bu filmde her zaman çok gülmek zorunda kalıyoruz."
+      }
+    },
+    {
+      "id": "l14_57",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Uzun zaman önce olmak",
+      "de": "lange her sein",
+      "note": "ist lange her – war lange her – ist lange her gewesen. Bir olayın üzerinden uzun süre geçtiğini bildirir: 'Das ist schon lange her.'",
+      "example": {
+        "de": "Unser letzter Urlaub am Meer kann doch nicht so lange her sein.",
+        "tr": "Deniz kenarındaki son tatilimiz o kadar uzun zaman önce olamaz."
+      }
+    },
+    {
+      "id": "l14_58",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Hiçbir şey",
+      "de": "nichts",
+      "note": "Belgisiz zamirdir; cümlede zaten olumsuzluk taşıdığı için ayrıca 'nicht' kullanılmaz. Daha güçlü vurgu ('hiç ama hiçbir şey') için 'gar nichts' kullanılır.",
+      "example": {
+        "de": "Ich habe heute im Laden leider nichts Passendes gefunden.",
+        "tr": "Bugün dükkânda maalesef uygun hiçbir şey bulamadım."
+      }
+    },
+    {
+      "id": "l14_59",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Seyahat etmek",
+      "de": "reisen",
+      "note": "Düzenli fiil: reist – reiste – ist gereist (hareket bildirdiği için Perfekt 'sein' ile kurulur). 'fahren' belirli bir araçla gitmeyi, 'reisen' ise genel olarak gezi/tatil amaçlı seyahat etmeyi vurgular.",
+      "example": {
+        "de": "Nächstes Jahr möchten wir im Herbst durch Italien reisen.",
+        "tr": "Gelecek yıl sonbaharda İtalya boyunca seyahat etmek istiyoruz."
+      }
+    },
+    {
+      "id": "l14_60",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Yürüyüş / Gezinti",
+      "article": "der",
+      "singular": "Spaziergang",
+      "plural": "Spaziergänge",
+      "note": "Parkta, şehirde veya sahilde kısa ve rahat yürüyüş/gezinti için kullanılır ('einen Spaziergang machen'). Dağda veya doğada uzun, sportif yürüyüş için 'die Wanderung' kullanılır.",
+      "example": {
+        "de": "Nach dem Abendessen machen wir noch einen kurzen Spaziergang im Park.",
+        "tr": "Akşam yemeğinden sonra parkta kısa bir yürüyüş daha yapıyoruz."
+      }
+    },
+    {
+      "id": "l14_61",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Satmak",
+      "de": "verkaufen",
+      "note": "Ayrılamayan (untrennbar) fiil (Perfekt'te 'ge-' almaz). Akkusativ (-i Hâli) alır: verkauft – verkaufte – hat verkauft. Zıt anlamlısı: 'kaufen' (satın almak).",
+      "example": {
+        "de": "Mein Onkel möchte sein altes Auto bald verkaufen.",
+        "tr": "Amcam eski arabasını yakında satmak istiyor."
+      }
+    },
+    {
+      "id": "l14_62",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Uzaklara gitmek / Başka yere gitmek (araçla)",
+      "de": "weg|fahren",
+      "note": "Ayrılabilen (trennbar) düzensiz fiil (a → ä): fährt weg – fuhr weg – ist weggefahren (Perfekt 'sein' ile kurulur). Bir yerden araçla ayrılıp başka bir yere veya tatile gitmeyi ifade eder.",
+      "example": {
+        "de": "In den Sommerferien möchten wir für zwei Wochen wegfahren.",
+        "tr": "Yaz tatilinde iki haftalığına uzaklara gitmek istiyoruz."
+      }
+    },
+    {
+      "id": "l14_63",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Hava / Hava durumu",
+      "article": "das",
+      "singular": "Wetter",
+      "plural": "",
+      "onlySingular": true,
+      "note": "Hava durumunu (güneş, yağmur, sıcaklık) ifade eder; solunan hava için 'die Luft' kullanılır.",
+      "example": {
+        "de": "Das Wetter an der Nordsee wechselt im Herbst sehr schnell.",
+        "tr": "Kuzey Denizi'nde hava durumu sonbaharda çok hızlı değişiyor."
       }
     }
   ]

@@ -1254,7 +1254,7 @@ export const lesson12 = {
       lesson: "Ders 12",
       tr: "Rahatlatıcı / Dinlendirici",
       de: "entspannend",
-      note: "Derecelendirme (Steigerung): entspannend → entspannender → am entspannendsten. Zıt anlamlısı: 'anstrengend' (zorlayıcı).",
+      note: "Derecelendirme (Steigerung): entspannend → entspannender → am entspannendsten. Zıt anlamlısı: 'anstrengend' (zorlayıcı). Etkinlik veya ortam için 'rahatlatıcı' demektir; kişinin kendini stressiz/rahatlamış hissetmesi için 'entspannt' kullanılır.",
       example: {
         de: "Am See zu sitzen und ruhig zu angeln finde ich besonders entspannend.",
         tr: "Göl kenarında oturup sakin sakin balık tutmayı özellikle rahatlatıcı buluyorum."
