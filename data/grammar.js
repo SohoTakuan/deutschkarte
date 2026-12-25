@@ -1359,6 +1359,45 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_partizip2_irregular",
+    category: "tenses",
+    lesson: "Ders 14",
+    level: "A1",
+    badge: "Partizip II",
+    title: "Partizip II (2): Düzensiz Fiiller (ge- … -en, Kök Değişimi ve İstisnalar)",
+    summary:
+      "Çoğu düzensiz fiilde Partizip II yine 'ge-' ile başlar ancak '-t' yerine çoğunlukla '-en' ile biter ve fiil kökündeki ünlü sıkça değişir. Kesin bir ünlü değişim kuralı olmadığı için bu biçimler tek tek ezberlenmelidir. Ayrılamayan ön ekli düzensiz fiiller ise (be-, ver- …) 'ge-' almaz.",
+    table: {
+      headers: [
+        "Grup / Özellik",
+        "Mastar (Infinitiv)",
+        "Yapı / Değişim",
+        "Partizip II"
+      ],
+      rows: [
+        { section: "Standart Düzensiz Fiiller (ge- + kök + -en)" },
+        ["Kök aynı", "fahren", "ge- + fahr + -en", "[[ge]]fahr[[en]]"],
+        ["ie → o", "fliegen", "ge- + flog + -en", "[[ge]]fl[[o]]g[[en]]"],
+        ["i → u", "singen", "ge- + sung + -en", "[[ge]]s[[u]]ng[[en]]"],
+        ["ei → ie", "bleiben", "ge- + blieb + -en", "[[ge]]bl[[ie]]b[[en]]"],
+        { section: "Ayrılamayan Ön Ekli Düzensiz Fiiller (ge- Yok)" },
+        ["be- (i → o)", "beginnen", "begonn + -en", "beg[[o]]nn[[en]] (ge- yok)"],
+        ["ver- (kök aynı)", "vergessen", "vergess + -en", "vergess[[en]] (ge- yok)"],
+        ["ver- (ie → o)", "verlieren", "verlor + -en", "verl[[o]]r[[en]] (ge- yok)"],
+        { section: "Özel Değişim Gösteren Sık Fiiller" },
+        ["Araya -g- girer", "essen", "ge- + gess + -en", "[[geg]]ess[[en]]"],
+        ["Kök tamamen değişir", "gehen", "ge- + gang + -en", "[[ge]]g[[ang]][[en]]"],
+        ["Karma (kök + -t)", "wissen", "ge- + wuss + -t", "[[ge]]w[[u]]ss[[t]]"],
+        ["ver- + kök değişimi", "verstehen", "verstand + -en", "verst[[and]][[en]] (ge- yok)"]
+      ]
+    },
+    tip: "Dil bilgisi terimleri — regelmäßig (düzenli): Sabit bir kurala göre oluşan biçimler (machen → gemacht). unregelmäßig (düzensiz): Genel bir kurala uymayan, kök değişimi veya özel son ek gösteren ve tek tek öğrenilmesi gereken biçimler (fliegen → geflogen, essen → gegessen, wissen → gewusst).",
+    example: {
+      de: "Wir sind nach Spanien geflogen, sind fünf Tage geblieben, haben gut gegessen und viel gesungen.",
+      tr: "İspanya'ya uçtuk, beş gün kaldık, güzel yemek yedik ve çok şarkı söyledik."
+    }
+  },
+  {
     id: "note_praeteritum_vs_perfekt",
     category: "tenses",
     lesson: "Ders 14",
