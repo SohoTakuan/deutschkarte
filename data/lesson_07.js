@@ -1506,7 +1506,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Sıcak / Ilık",
       de: "warm",
-      note: "Derecelendirme (Steigerung): warm → wärmer → am wärmsten. Zıt anlamlısı: kalt.",
+      note: "Derecelendirme (Steigerung): warm → wärmer → am wärmsten. Zıt anlamlısı: kalt. 'warm' hoş/ılık sıcaklığı ifade eder; çok yüksek veya yakıcı sıcaklık için 'heiß' kullanılır.",
       example: {
         de: "Dank der Heizung ist es im Winter im Zimmer schön warm.",
         tr: "Kalorifer sayesinde kışın oda güzelce sıcak oluyor."

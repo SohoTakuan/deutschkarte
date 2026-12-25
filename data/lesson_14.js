@@ -2,7 +2,7 @@ export const lesson14 = {
   "id": "lesson_14",
   "level": "A1",
   "title": "Ders 14",
-  "subtitle": "Tatil ve seyahat",
+  "subtitle": "Tatil, seyahat ve hava durumu",
   "items": [
     {
       "id": "l14_01",
@@ -317,6 +317,298 @@ export const lesson14 = {
       "example": {
         "de": "Im Sommer möchten meine Freunde am See zelten.",
         "tr": "Yazın arkadaşlarım göl kenarında kamp yapmak istiyor."
+      }
+    },
+    {
+      "id": "l14_25",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Tanınmış / Bilinen",
+      "de": "bekannt",
+      "note": "Derecelendirme: bekannt – bekannter – am bekanntesten. Geniş kitlelerce bilinen kişi, yer veya eser için kullanılır; çok yüksek ün için 'berühmt' (meşhur) daha güçlüdür.",
+      "example": {
+        "de": "Diese kleine Insel ist bei Touristen sehr bekannt.",
+        "tr": "Bu küçük ada turistler arasında çok tanınmış."
+      }
+    },
+    {
+      "id": "l14_26",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Yaprak / Kâğıt yaprağı",
+      "article": "das",
+      "singular": "Blatt",
+      "plural": "Blätter",
+      "note": "Hem ağaç yaprağı hem de tek bir kâğıt yaprağı (ein Blatt Papier) anlamında kullanılır.",
+      "example": {
+        "de": "Im Herbst fällt jedes gelbe Blatt von den Bäumen.",
+        "tr": "Sonbaharda her sarı yaprak ağaçlardan düşüyor."
+      }
+    },
+    {
+      "id": "l14_27",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Çiçek",
+      "article": "die",
+      "singular": "Blume",
+      "plural": "Blumen",
+      "example": {
+        "de": "Im Frühling blüht wieder jede Blume im Park.",
+        "tr": "İlkbaharda parkta her çiçek yeniden açıyor."
+      }
+    },
+    {
+      "id": "l14_28",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Üşümek / Donmak",
+      "de": "frieren",
+      "note": "Düzensiz fiil: friert – fror – hat gefroren. İnsan için 'üşümek' (Ich friere.), su/hava için 'donmak' (Es friert. / Der See ist gefroren — durum değişikliğinde 'sein') anlamında kullanılır.",
+      "example": {
+        "de": "Ohne warme Jacke muss ich bei diesem Wind frieren.",
+        "tr": "Sıcak tutan ceket olmadan bu rüzgârda üşümek zorundayım."
+      }
+    },
+    {
+      "id": "l14_29",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "İlkbahar",
+      "article": "der",
+      "singular": "Frühling",
+      "plural": "Frühlinge",
+      "note": "Tüm mevsim adları eril ('der') artikeli alır ve zaman ifadesinde 'im' (Dativ (-e / -de / -den)) ile kullanılır: im Frühling. Çoğulu nadiren kullanılır.",
+      "example": {
+        "de": "Im Frühling werden die Tage endlich wieder länger.",
+        "tr": "İlkbaharda günler sonunda yeniden uzuyor."
+      }
+    },
+    {
+      "id": "l14_30",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Yeşil",
+      "de": "grün",
+      "example": {
+        "de": "Nach dem Regen ist der Wald im Mai schön grün.",
+        "tr": "Yağmurdan sonra mayısta orman güzelce yeşil."
+      }
+    },
+    {
+      "id": "l14_31",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Çok sıcak / Kaynar",
+      "de": "heiß",
+      "note": "Derecelendirme: heiß – heißer – am heißesten. 'warm' hoş/ılık sıcaklığı, 'heiß' ise yakıcı veya çok yüksek sıcaklığı (hava, çay, çorba) ifade eder.",
+      "example": {
+        "de": "Im Juli ist es am Strand mittags oft zu heiß.",
+        "tr": "Temmuzda öğlenleri plajda hava sık sık aşırı sıcak oluyor."
+      }
+    },
+    {
+      "id": "l14_32",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Sonbahar",
+      "article": "der",
+      "singular": "Herbst",
+      "plural": "Herbste",
+      "note": "Tüm mevsim adları eril ('der') artikeli alır ve 'im Herbst' (Dativ (-e / -de / -den)) şeklinde kullanılır. Çoğulu nadiren kullanılır.",
+      "example": {
+        "de": "Im Herbst ist das Wetter oft kühl und windig.",
+        "tr": "Sonbaharda hava sık sık serin ve rüzgârlı oluyor."
+      }
+    },
+    {
+      "id": "l14_33",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Mevsim",
+      "article": "die",
+      "singular": "Jahreszeit",
+      "plural": "Jahreszeiten",
+      "note": "Bileşik isim: das Jahr (yıl) + die Zeit (zaman); artikel son sözcükten (die) gelir.",
+      "example": {
+        "de": "Welche Jahreszeit gefällt dir am besten?",
+        "tr": "Hangi mevsim en çok hoşuna gidiyor?"
+      }
+    },
+    {
+      "id": "l14_34",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Soğuk",
+      "de": "kalt",
+      "note": "Derecelendirme: kalt – kälter – am kältesten. Zıt anlamlıları: 'warm' (ılık/sıcak) ve 'heiß' (çok sıcak).",
+      "example": {
+        "de": "Im Januar ist es in den Bergen sehr kalt.",
+        "tr": "Ocak ayında dağlarda hava çok soğuk oluyor."
+      }
+    },
+    {
+      "id": "l14_35",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Soğuk hava / Soğukluk",
+      "article": "die",
+      "singular": "Kälte",
+      "plural": "",
+      "onlySingular": true,
+      "note": "'kalt' sıfatından türeyen isimdir ve yalnızca tekil kullanılır; 'soğuklar / dondurucu soğuk' anlamını verir.",
+      "example": {
+        "de": "Bei dieser starken Kälte bleiben wir lieber zu Hause.",
+        "tr": "Bu şiddetli soğukta evde kalmayı tercih ediyoruz."
+      }
+    },
+    {
+      "id": "l14_36",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Yanına almak / Beraberinde götürmek",
+      "de": "mit|nehmen",
+      "note": "Ayrılabilen (trennbar) düzensiz fiil (e → i: du nimmst mit, er nimmt mit). Akkusativ (-i Hâli) alır: nimmt mit – nahm mit – hat mitgenommen.",
+      "example": {
+        "de": "Bei dem Regen solltest du unbedingt eine Jacke mitnehmen.",
+        "tr": "Bu yağmurda mutlaka bir ceket yanına almalısın."
+      }
+    },
+    {
+      "id": "l14_37",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Islak",
+      "de": "nass",
+      "note": "Derecelendirme: nass – nasser (veya nässer) – am nassesten (veya am nässesten). Zıt anlamlısı: 'trocken' (kuru).",
+      "example": {
+        "de": "Nach dem langen Spaziergang im Regen sind meine Schuhe nass.",
+        "tr": "Yağmurdaki uzun yürüyüşten sonra ayakkabılarım ıslak."
+      }
+    },
+    {
+      "id": "l14_38",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Yağmurlu",
+      "de": "regnerisch",
+      "note": "Derecelendirme: regnerisch – regnerischer – am regnerischsten. Zıt anlamlısı: 'sonnig' (güneşli) veya 'trocken' (kuru).",
+      "example": {
+        "de": "Im November ist das Wetter leider oft grau und regnerisch.",
+        "tr": "Kasım ayında hava maalesef sık sık kapalı ve yağmurlu oluyor."
+      }
+    },
+    {
+      "id": "l14_39",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Fena / Vahim / Ciddi (olumsuz)",
+      "de": "schlimm",
+      "note": "Derecelendirme: schlimm – schlimmer – am schlimmsten. 'schlecht' kalite/durum olarak genel 'kötü' demektir (schlechtes Wetter); 'schlimm' ise üzücü, ciddi veya kaygı verici ('fena / vahim': ein schlimmer Unfall, Nicht so schlimm!) anlamı taşır.",
+      "example": {
+        "de": "Es regnet ein bisschen, aber das ist nicht so schlimm.",
+        "tr": "Biraz yağmur yağıyor ama bu o kadar da fena değil."
+      }
+    },
+    {
+      "id": "l14_40",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Kayak yapmak",
+      "de": "Ski fahren",
+      "note": "fährt Ski – fuhr Ski – ist Ski gefahren (hareket bildirdiği için Perfekt 'sein' ile kurulur; a → ä: du fährst, er fährt).",
+      "example": {
+        "de": "Im Winter wollen wir in den Alpen Ski fahren.",
+        "tr": "Kışın Alplerde kayak yapmak istiyoruz."
+      }
+    },
+    {
+      "id": "l14_41",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Yaz",
+      "article": "der",
+      "singular": "Sommer",
+      "plural": "Sommer",
+      "note": "Tüm mevsim adları eril ('der') artikeli alır ve 'im Sommer' (Dativ (-e / -de / -den)) şeklinde kullanılır.",
+      "example": {
+        "de": "Im Sommer fahren wir am liebsten ans Meer.",
+        "tr": "Yazın en çok deniz kenarına gitmeyi severiz."
+      }
+    },
+    {
+      "id": "l14_42",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Güneşli",
+      "de": "sonnig",
+      "note": "Derecelendirme: sonnig – sonniger – am sonnigsten ('die Sonne' = güneş kökünden gelir).",
+      "example": {
+        "de": "Am Wochenende wird es warm und sonnig.",
+        "tr": "Hafta sonu hava sıcak ve güneşli olacak."
+      }
+    },
+    {
+      "id": "l14_43",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Heyecan verici / Sürükleyici",
+      "de": "spannend",
+      "note": "Derecelendirme: spannend – spannender – am spannendsten. Film, kitap veya etkinlik için 'sürükleyici / heyecan verici' anlamındadır (kişinin hissettiği heyecan için 'aufgeregt' kullanılır). Zıddı: 'langweilig'.",
+      "example": {
+        "de": "Das neue Buch über diese Reise ist wirklich spannend.",
+        "tr": "Bu yolculuk hakkındaki yeni kitap gerçekten heyecan verici."
+      }
+    },
+    {
+      "id": "l14_44",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Sıcaklık / Hava sıcaklığı",
+      "article": "die",
+      "singular": "Temperatur",
+      "plural": "Temperaturen",
+      "example": {
+        "de": "Heute liegt die Temperatur bei zwanzig Grad.",
+        "tr": "Bugün hava sıcaklığı yirmi derece civarında."
+      }
+    },
+    {
+      "id": "l14_45",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Kuru",
+      "de": "trocken",
+      "note": "Derecelendirme: trocken – trockener – am trockensten. Zıt anlamlısı: 'nass' (ıslak).",
+      "example": {
+        "de": "Im Juli ist es im Süden meist sehr warm und trocken.",
+        "tr": "Temmuzda güneyde hava çoğunlukla çok sıcak ve kuru oluyor."
+      }
+    },
+    {
+      "id": "l14_46",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Rüzgârlı",
+      "de": "windig",
+      "note": "Derecelendirme: windig – windiger – am windigsten ('der Wind' = rüzgâr kökünden gelir).",
+      "example": {
+        "de": "An der Küste ist es im Herbst fast immer windig.",
+        "tr": "Kıyıda sonbaharda hava neredeyse her zaman rüzgârlı oluyor."
+      }
+    },
+    {
+      "id": "l14_47",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Kış",
+      "article": "der",
+      "singular": "Winter",
+      "plural": "Winter",
+      "note": "Tüm mevsim adları eril ('der') artikeli alır ve 'im Winter' (Dativ (-e / -de / -den)) şeklinde kullanılır.",
+      "example": {
+        "de": "Im Winter schneit es in den Bergen sehr oft.",
+        "tr": "Kışın dağlarda çok sık kar yağıyor."
       }
     }
   ]
