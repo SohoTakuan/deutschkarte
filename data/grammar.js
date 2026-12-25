@@ -3293,19 +3293,19 @@ export const GRAMMAR_NOTES = [
           "Vurgulu eşitlik (=)",
           "[[genauso]] + Positiv + [[wie]]",
           "Eşitliği vurgular ('tıpkı ... kadar')",
-          "Max arbeitet [[genauso]] viel [[wie]] Tarek."
+          "Max arbeitet [[genauso]] viel [[wie]] Tarek. · Nina ist [[genauso]] groß [[wie]] Nico."
         ],
         [
           "Eşitsizlik (≠)",
           "Komparativ + [[als]]",
           "Üstünlük derecesiyle fark bildirir",
-          "Tarek kocht [[besser als]] Sebastian. · Max putzt [[mehr als]] Inge."
+          "Tarek kocht [[besser als]] Sebastian. · Nico ist [[größer als]] Lisa. · Nico ist [[kleiner als]] Sebastian."
         ],
         [
           "Olumsuz eşitsizlik (≠)",
           "[[nicht so]] + Positiv + [[wie]]",
           "'... kadar ... değil' anlamı verir",
-          "Lisa schläft [[nicht so]] viel [[wie]] Emma."
+          "Lisa schläft [[nicht so]] viel [[wie]] Emma. · Lisa ist [[nicht so]] groß [[wie]] Nico."
         ]
       ]
     },
