@@ -784,10 +784,6 @@ export function createGrammarRoundController({
     els.grammarSummaryExitBtn?.addEventListener("click", () => {
       exit();
     });
-
-    els.grammarBackToStudyBtn?.addEventListener("click", () => {
-      exit();
-    });
   }
 
   bindEvents();

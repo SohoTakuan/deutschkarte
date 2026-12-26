@@ -613,7 +613,6 @@ const els = {
   grammarOrderCheck: document.getElementById("grammar-order-check"),
   grammarOrderClear: document.getElementById("grammar-order-clear"),
   grammarUnknownBtn: document.getElementById("grammar-unknown-btn"),
-  grammarBackToStudyBtn: document.getElementById("grammar-back-to-study"),
   grammarFeedbackArea: document.getElementById("grammar-feedback-area"),
   grammarFeedbackBanner: document.getElementById("grammar-feedback-banner"),
   grammarLapseTag: document.getElementById("grammar-lapse-tag"),
