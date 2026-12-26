@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v229";
+const CACHE_VERSION = "deutschkarte-v230";
 const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   "./tts-cache.js",
   "./tts-engine.js",
   "./state-utils.js",
+  "./dict-search.js",
   "./app.js",
   "./ai-tutor.js",
   "./sync.js",

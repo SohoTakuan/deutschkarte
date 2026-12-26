@@ -47,6 +47,7 @@ import {
 } from "./ai-tutor.js";
 import { createTtsEngine, isSpeechSupported } from "./tts-engine.js";
 import { createCustomSelect } from "./custom-select.js";
+import { rankDictionaryWords } from "./dict-search.js";
 
 const STORAGE_KEY = "deutschkarte_state_v1";
 const THEME_STORAGE_KEY = "deutschkarte_theme";
@@ -787,21 +788,6 @@ function collapseSpaces(str) {
 
 function normalizeApostrophes(str) {
   return str.replace(/[’`´]/g, "'");
-}
-
-function normalizeSearchText(str) {
-  return String(str || "")
-    .toLocaleLowerCase("tr-TR")
-    .replace(/ä/g, "a")
-    .replace(/ö/g, "o")
-    .replace(/ü/g, "u")
-    .replace(/ß/g, "ss")
-    .replace(/ğ/g, "g")
-    .replace(/ş/g, "s")
-    .replace(/ı/g, "i")
-    .replace(/ç/g, "c")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function formatGermanVariants(article, forms) {
@@ -3880,9 +3866,8 @@ function renderFeedback(word, isCorrect, details, mistakeStatusText) {
 
 function getFilteredDictionaryWords() {
   const baseWords = getWordsForLesson(runtime.dictLesson);
-  const query = normalizeSearchText(runtime.dictQuery.trim());
 
-  return baseWords.filter((word) => {
+  const filtered = baseWords.filter((word) => {
     const hidden = isWordHidden(word.id);
     if (runtime.dictFilter === "hidden") {
       if (!hidden) {
@@ -3927,28 +3912,10 @@ function getFilteredDictionaryWords() {
       return false;
     }
 
-    if (!query) {
-      return true;
-    }
-
-    const haystack = [
-      word.tr,
-      word.de,
-      stripSeparablePipe(word.de),
-      ...toArray(word.alt),
-      ...toArray(word.singular),
-      ...toArray(word.plural),
-      word.article,
-      word.note,
-      word.hint,
-      word.example?.de,
-      word.example?.tr
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    return normalizeSearchText(haystack).includes(query);
+    return true;
   });
+
+  return rankDictionaryWords(filtered, runtime.dictQuery);
 }
 
 function createSpeakerSvg() {
