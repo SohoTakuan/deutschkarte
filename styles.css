@@ -2807,6 +2807,46 @@ button {
   border-radius: var(--radius-control);
 }
 
+.stat-box-interactive {
+  position: relative;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+
+.stat-box-interactive:hover,
+.stat-box-interactive:focus-visible,
+.stat-box-interactive.is-open {
+  border-color: var(--rule-strong);
+}
+
+.stat-streak-tip {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  background-color: var(--card);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 6px 18px var(--dialog-shadow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.stat-box-interactive:hover .stat-streak-tip,
+.stat-box-interactive:focus-visible .stat-streak-tip,
+.stat-box-interactive.is-open .stat-streak-tip {
+  opacity: 1;
+}
+
 .stat-label {
   display: block;
   font-size: 0.8125rem;

@@ -20,7 +20,6 @@ import {
 } from "./sync.js";
 import {
   clampTimestamp,
-  computeFullDayStats,
   computeStreakFromHistory,
   DATE_KEY_PATTERN,
   getLocalDateKeyOffset,
@@ -750,12 +749,11 @@ const els = {
   modalPanelSettings: document.getElementById("modal-panel-settings"),
   statLearned: document.getElementById("stat-learned"),
   statDailyStreak: document.getElementById("stat-daily-streak"),
+  statStreakBox: document.getElementById("stat-streak-box"),
+  statGrammarStreakTip: document.getElementById("stat-grammar-streak-tip"),
   statTotal: document.getElementById("stat-total"),
   statAccuracy: document.getElementById("stat-accuracy"),
   statBestStreak: document.getElementById("stat-best-streak"),
-  statMistakes: document.getElementById("stat-mistakes"),
-  statGrammarStreak: document.getElementById("stat-grammar-streak"),
-  statFullDay28: document.getElementById("stat-full-day-28"),
   activityHeatmap: document.getElementById("activity-heatmap"),
   rhythmActiveDays: document.getElementById("rhythm-active-days"),
   heatmapStatus: document.getElementById("heatmap-status"),
@@ -4688,26 +4686,18 @@ function refreshBackupModal() {
   els.statTotal.textContent = String(totalAnswered);
   els.statAccuracy.textContent = `%${accuracy}`;
   els.statBestStreak.textContent = String(bestStreak);
-  els.statMistakes.textContent = String(getActiveMistakeCount());
   const todayKey = getLocalDateKey();
   const grammarStreak = computeStreakFromHistory(
     appState.dailyGrammarHistory,
     todayKey,
     GRAMMAR_ROUND_SIZE
   );
-  const vocabTodayDone = getDueWords().length === 0 && appState.daily.count > 0;
-  const { fullDays28 } = computeFullDayStats(
-    appState.dailyHistory,
-    appState.dailyGrammarHistory,
-    vocabTodayDone,
-    todayKey,
-    GRAMMAR_ROUND_SIZE
-  );
-  if (els.statGrammarStreak) {
-    els.statGrammarStreak.textContent = `${grammarStreak} gün`;
+  if (els.statGrammarStreakTip) {
+    els.statGrammarStreakTip.textContent = `Kural serisi: ${grammarStreak} gün`;
   }
-  if (els.statFullDay28) {
-    els.statFullDay28.textContent = `${fullDays28} / 28`;
+  if (els.statStreakBox) {
+    els.statStreakBox.classList.remove("is-open");
+    els.statStreakBox.setAttribute("aria-expanded", "false");
   }
   renderActivityHeatmap();
 
@@ -6577,6 +6567,11 @@ function bindEvents() {
     if (e.target === els.grammarNoteModal) {
       els.grammarNoteModal.close();
     }
+  });
+  els.statStreakBox?.addEventListener("click", () => {
+    const nextOpen = !els.statStreakBox.classList.contains("is-open");
+    els.statStreakBox.classList.toggle("is-open", nextOpen);
+    els.statStreakBox.setAttribute("aria-expanded", String(nextOpen));
   });
   els.btnRoundMistakes?.addEventListener("click", () => {
     resetRoundTracker();

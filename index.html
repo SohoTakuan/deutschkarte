@@ -733,10 +733,11 @@
             <span class="stat-label">Öğrenilen</span>
             <strong id="stat-learned" class="stat-value">0 / 0</strong>
           </div>
-          <div class="stat-box">
+          <button type="button" id="stat-streak-box" class="stat-box stat-box-interactive" aria-expanded="false">
             <span class="stat-label">Günlük seri</span>
             <strong id="stat-daily-streak" class="stat-value">0 gün</strong>
-          </div>
+            <span id="stat-grammar-streak-tip" class="stat-streak-tip" role="status">Kural serisi: 0 gün</span>
+          </button>
           <div class="stat-box">
             <span class="stat-label">Genel doğruluk</span>
             <strong id="stat-accuracy" class="stat-value">%0</strong>
@@ -746,9 +747,6 @@
         <div class="stats-substrip">
           <span>Toplam cevap: <strong id="stat-total">0</strong></span>
           <span>En uzun seri: <strong id="stat-best-streak">0</strong></span>
-          <span>Zorlandıklarım: <strong id="stat-mistakes">0</strong></span>
-          <span>Kural serisi: <strong id="stat-grammar-streak">0 gün</strong></span>
-          <span>Tam Gün (28g): <strong id="stat-full-day-28">0 / 28</strong></span>
         </div>
 
         <div class="rhythm-section">
