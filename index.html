@@ -121,6 +121,14 @@
           <div class="session-metrics">
             <span class="metric-item">Bugün: <strong id="daily-progress">0</strong></span>
             <span class="metric-item metric-secondary">Öğrenilen: <strong id="mastered-count">0 / 0</strong></span>
+            <button type="button" id="btn-grammar-round" class="session-grammar-btn" aria-pressed="false">
+              <span>Kural</span>
+              <strong id="grammar-round-count">0/10</strong>
+            </button>
+            <span id="full-day-pill" class="full-day-pill" title="Tam Gün: Kelime + Kural">
+              <span>Tam Gün</span>
+              <strong id="full-day-count">0/2</strong>
+            </span>
           </div>
           <div class="session-actions">
             <div id="session-round-group" class="round-toggle-group" role="group" aria-label="Tur uzunluğu">
@@ -350,7 +358,134 @@
             <p id="round-summary-mastered" class="round-summary-mastered" hidden></p>
             <div class="round-summary-actions">
               <button type="button" id="btn-round-continue" class="btn-primary">Yeni tura başla</button>
+              <button type="button" id="btn-round-grammar" class="btn-primary" hidden>Kural Turunu Bitir (10)</button>
               <button type="button" id="btn-round-mistakes" class="btn-secondary" hidden>Zorlandıklarımı çalış</button>
+            </div>
+          </div>
+        </article>
+
+        <article id="grammar-round-card" class="study-card grammar-round-card" data-gender="neutral" hidden>
+          <div class="card-accent-bar" aria-hidden="true"></div>
+          <div class="round-progress-track" aria-hidden="true">
+            <div id="grammar-progress-fill" class="round-progress-fill"></div>
+          </div>
+
+          <div id="grammar-active-body" class="card-body">
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span id="grammar-rule-label" class="meta-lesson">Kural Pratiği</span>
+                <span id="grammar-meta-retry" class="grammar-retry-tag" hidden>Telafi</span>
+              </div>
+              <div class="card-meta-right grammar-meta-right">
+                <span id="grammar-box-label" class="meta-kind">Kutu 1</span>
+                <span id="grammar-meta-remaining" class="grammar-stat-chip">Kalan 10</span>
+                <span id="grammar-meta-accuracy" class="grammar-stat-chip">%–</span>
+                <span id="grammar-meta-streak" class="grammar-stat-chip">Seri 0</span>
+              </div>
+            </div>
+
+            <div class="card-prompt">
+              <p id="grammar-retry-summary" class="grammar-retry-summary" hidden></p>
+              <h1 id="grammar-prompt-main" class="prompt-title grammar-prompt-title">Yükleniyor...</h1>
+              <p id="grammar-prompt-tr" class="prompt-hint" hidden></p>
+              <p id="grammar-prompt-hint" class="prompt-hint" hidden></p>
+              <button type="button" id="grammar-btn-hint" class="hint-reveal-btn" hidden>İpucunu göster (kutu sabit kalır)</button>
+            </div>
+
+            <div id="grammar-choice-area" class="answer-area" hidden>
+              <div id="grammar-choice-list" class="choice-list" role="group" aria-label="Kural seçenekleri"></div>
+            </div>
+
+            <div id="grammar-typing-area" class="answer-area" hidden>
+              <div class="field-group">
+                <label for="grammar-typing-input" class="field-label">Doğru Almanca biçimi yaz (ä / ö / ü / ß zorunlu)</label>
+                <input
+                  type="text"
+                  id="grammar-typing-input"
+                  class="text-input"
+                  placeholder="Cevabı yazın..."
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                >
+              </div>
+              <div class="card-actions">
+                <button type="button" id="grammar-typing-check" class="btn-primary">Kontrol et</button>
+              </div>
+            </div>
+
+            <div id="grammar-order-area" class="answer-area" hidden>
+              <div class="field-group">
+                <span class="field-label">Cümle sırası</span>
+                <div id="grammar-order-answer" class="order-answer-zone" role="region" aria-label="Kurulan cümle"></div>
+              </div>
+              <div id="grammar-order-pool" class="order-chips-bank" role="group" aria-label="Sözcük parçaları"></div>
+              <div class="card-actions">
+                <button type="button" id="grammar-order-check" class="btn-primary">Kontrol et</button>
+                <button type="button" id="grammar-order-clear" class="btn-secondary">Temizle</button>
+              </div>
+            </div>
+
+            <div class="grammar-pre-actions">
+              <button type="button" id="grammar-unknown-btn" class="text-action">Bilmiyorum (yanlış say)</button>
+              <button type="button" id="grammar-back-to-study" class="text-action">Kelime kartlarına dön</button>
+            </div>
+
+            <div id="grammar-feedback-area" class="feedback-area" hidden>
+              <div id="grammar-feedback-banner" class="feedback-banner"></div>
+              <p id="grammar-lapse-tag" class="grammar-lapse-tag" hidden></p>
+              <div id="grammar-contrast-row" class="grammar-contrast-row" hidden></div>
+              <p id="grammar-why-line" class="grammar-why-line" hidden></p>
+              <div class="grammar-feedback-links">
+                <button type="button" id="grammar-reveal-rule-btn" class="text-action" hidden>Kuralı göster</button>
+                <button type="button" id="grammar-open-note-btn" class="text-action" hidden>Notu aç</button>
+              </div>
+              <div id="grammar-full-sentence" class="feedback-example" hidden>
+                <div class="example-copy">
+                  <span id="grammar-full-sentence-de" class="example-de"></span>
+                  <span id="grammar-full-sentence-tr" class="example-tr"></span>
+                </div>
+                <button type="button" id="grammar-speak-answer" class="speak-btn speak-btn-sm" title="Cümleyi dinle" aria-label="Cümleyi dinle">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="grammar-echo-box" class="echo-fix-box" hidden>
+                <label for="grammar-echo-input" id="grammar-echo-prompt" class="field-label"></label>
+                <input
+                  type="text"
+                  id="grammar-echo-input"
+                  class="text-input"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                >
+              </div>
+              <div class="card-actions">
+                <button type="button" id="grammar-next-btn" class="btn-primary">Sonraki soru</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="grammar-summary-body" class="card-round-summary" hidden>
+            <div class="round-summary-top">
+              <span class="round-summary-kicker">Günün Kural Turu</span>
+            </div>
+            <div class="round-summary-hero">
+              <strong id="grammar-summary-hero" class="round-summary-hero-value">%0</strong>
+              <div class="round-summary-hero-copy">
+                <h2 id="grammar-summary-title" class="round-summary-title">Kural turu tamamlandı</h2>
+                <p id="grammar-summary-compare" class="round-summary-detail"></p>
+              </div>
+            </div>
+            <div id="grammar-weak-list" class="grammar-weak-list" hidden></div>
+            <div class="round-summary-actions">
+              <button type="button" id="grammar-summary-extra" class="btn-primary">Ekstra Tur (10)</button>
+              <button type="button" id="grammar-summary-exit" class="btn-secondary">Çalış'a dön</button>
             </div>
           </div>
         </article>
@@ -358,7 +493,7 @@
 
       <section id="grammar-view" class="view-section" aria-label="Çekim ve Ders Notları" hidden>
         <div class="grammar-subnav" role="group" aria-label="Çekim ve notlar alt bölümleri">
-          <button type="button" id="grammar-sub-drill" class="grammar-sub-btn is-active" aria-pressed="true">Çekim Pratiği</button>
+          <button type="button" id="grammar-sub-drill" class="grammar-sub-btn is-active" aria-pressed="true">Serbest Çekim</button>
           <button type="button" id="grammar-sub-notes" class="grammar-sub-btn" aria-pressed="false">Ders Notları ve Tablolar</button>
         </div>
 
@@ -606,6 +741,8 @@
           <span>Toplam cevap: <strong id="stat-total">0</strong></span>
           <span>En uzun seri: <strong id="stat-best-streak">0</strong></span>
           <span>Zorlandıklarım: <strong id="stat-mistakes">0</strong></span>
+          <span>Kural serisi: <strong id="stat-grammar-streak">0 gün</strong></span>
+          <span>Tam Gün (28g): <strong id="stat-full-day-28">0 / 28</strong></span>
         </div>
 
         <div class="rhythm-section">
@@ -736,6 +873,20 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="grammar-note-modal" class="modal-dialog grammar-note-dialog" aria-labelledby="grammar-note-modal-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <h2 id="grammar-note-modal-title" class="modal-title">Kural Notu</h2>
+        <button type="button" id="grammar-note-modal-close" class="icon-close" aria-label="Notu kapat">Tura dön</button>
+      </div>
+      <div id="grammar-note-modal-body" class="grammar-note-modal-body"></div>
+      <div class="grammar-note-modal-footer">
+        <button type="button" id="grammar-note-modal-all" class="text-action">Tüm notlarda aç</button>
+        <button type="button" id="grammar-note-modal-return" class="btn-primary">Tura dön</button>
       </div>
     </div>
   </dialog>

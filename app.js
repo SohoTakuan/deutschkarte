@@ -20,13 +20,18 @@ import {
 } from "./sync.js";
 import {
   clampTimestamp,
+  computeFullDayStats,
+  computeStreakFromHistory,
   DATE_KEY_PATTERN,
   getLocalDateKeyOffset,
+  GRAMMAR_HISTORY_RETENTION_DAYS,
   sanitizeCards,
   sanitizeConjMistakes,
   sanitizeDailyDue,
+  sanitizeDailyGrammar,
   sanitizeDailyHistory,
   sanitizeDebt,
+  sanitizeGrammarCards,
   sanitizeMasteryStreak,
   sanitizeMistakes,
   sanitizeTimestampMap,
@@ -34,6 +39,8 @@ import {
   VALID_ROUND_SIZES,
   VALID_SPEECH_ENGINES
 } from "./state-utils.js";
+import { createGrammarRoundController } from "./grammar-round.js";
+import { GRAMMAR_ROUND_SIZE } from "./grammar-srs.js";
 import {
   clearTtsAudioCache,
   evaluateUserSentence,
@@ -101,7 +108,8 @@ const TR_SHORT_MONTHS = [
 ];
 const WORD_BY_ID = new Map(ALL_WORDS.map((word) => [word.id, word]));
 const WORD_ID_SET = new Set(WORD_BY_ID.keys());
-const NOTE_ID_SET = new Set(GRAMMAR_NOTES.map((note) => note.id));
+const NOTE_BY_ID = new Map(GRAMMAR_NOTES.map((note) => [note.id, note]));
+const NOTE_ID_SET = new Set(NOTE_BY_ID.keys());
 const CONJ_PAIR_KEY_SET = new Set(
   CONJUGATION_VERBS.flatMap((v) =>
     PRONOUN_SLOTS.flatMap((s) => [`${v.id}:${s.key}`, `${v.id}:perfekt:${s.key}`])
@@ -157,6 +165,8 @@ let lessonSelectCtrl = null;
 let dictLessonSelectCtrl = null;
 let activeDictPopoverTrigger = null;
 let exampleChunksCache = null;
+let grammarDrillsCache = null;
+let grammarRound = null;
 const clozeCache = new Map();
 
 async function loadExampleChunks() {
@@ -165,6 +175,13 @@ async function loadExampleChunks() {
     exampleChunksCache = mod.EXAMPLE_CHUNKS;
   }
   return exampleChunksCache;
+}
+
+async function loadGrammarDrills() {
+  if (!grammarDrillsCache) {
+    grammarDrillsCache = await import("./data/grammar-drills.js");
+  }
+  return grammarDrillsCache;
 }
 
 function maybeAutoCloseAi() {
@@ -253,6 +270,10 @@ function normalizeDailyDueState(raw) {
   return sanitizeDailyDue(raw, getLocalDateKey());
 }
 
+function normalizeDailyGrammarState(raw) {
+  return sanitizeDailyGrammar(raw, getLocalDateKey());
+}
+
 function createDefaultState() {
   return {
     settings: {
@@ -271,7 +292,10 @@ function createDefaultState() {
     daily: normalizeDailyState(null),
     dailyDue: normalizeDailyDueState(null),
     dailyHistory: {},
+    dailyGrammar: normalizeDailyGrammarState(null),
+    dailyGrammarHistory: {},
     cards: {},
+    grammarCards: {},
     mistakes: {},
     mistakeClearedAt: {},
     conjMistakes: {},
@@ -387,6 +411,17 @@ function loadState() {
         normalizedDaily.count
       );
     }
+    const normalizedDailyGrammar = normalizeDailyGrammarState(parsed.dailyGrammar);
+    const dailyGrammarHistory = sanitizeDailyHistory(
+      parsed.dailyGrammarHistory,
+      GRAMMAR_HISTORY_RETENTION_DAYS
+    );
+    if (normalizedDailyGrammar.answered > 0) {
+      dailyGrammarHistory[normalizedDailyGrammar.date] = Math.max(
+        dailyGrammarHistory[normalizedDailyGrammar.date] || 0,
+        normalizedDailyGrammar.answered
+      );
+    }
 
     return {
       settings: {
@@ -401,7 +436,10 @@ function loadState() {
       daily: normalizedDaily,
       dailyDue: normalizeDailyDueState(parsed.dailyDue),
       dailyHistory,
+      dailyGrammar: normalizedDailyGrammar,
+      dailyGrammarHistory,
       cards: sanitizeCards(parsed.cards, WORD_ID_SET),
+      grammarCards: sanitizeGrammarCards(parsed.grammarCards, NOTE_ID_SET),
       mistakes: sanitizeMistakes(parsed.mistakes, WORD_ID_SET),
       mistakeClearedAt: sanitizeTimestampMap(parsed.mistakeClearedAt, WORD_ID_SET),
       conjMistakes: sanitizeConjMistakes(parsed.conjMistakes, CONJ_PAIR_KEY_SET),
@@ -537,12 +575,70 @@ const els = {
   lessonSelect: document.getElementById("lesson-select"),
   dailyProgress: document.getElementById("daily-progress"),
   masteredCount: document.getElementById("mastered-count"),
+  btnGrammarRound: document.getElementById("btn-grammar-round"),
+  grammarRoundCount: document.getElementById("grammar-round-count"),
+  fullDayPill: document.getElementById("full-day-pill"),
+  fullDayCount: document.getElementById("full-day-count"),
   sessionRoundGroup: document.getElementById("session-round-group"),
   sessionRoundBtns: Array.from(
     document.querySelectorAll("#session-round-group .round-toggle-btn")
   ),
 
   studyCard: document.getElementById("study-card"),
+  grammarRoundCard: document.getElementById("grammar-round-card"),
+  grammarProgressFill: document.getElementById("grammar-progress-fill"),
+  grammarActiveBody: document.getElementById("grammar-active-body"),
+  grammarSummaryBody: document.getElementById("grammar-summary-body"),
+  grammarRuleLabel: document.getElementById("grammar-rule-label"),
+  grammarMetaRetry: document.getElementById("grammar-meta-retry"),
+  grammarBoxLabel: document.getElementById("grammar-box-label"),
+  grammarMetaRemaining: document.getElementById("grammar-meta-remaining"),
+  grammarMetaAccuracy: document.getElementById("grammar-meta-accuracy"),
+  grammarMetaStreak: document.getElementById("grammar-meta-streak"),
+  grammarRetrySummary: document.getElementById("grammar-retry-summary"),
+  grammarPromptMain: document.getElementById("grammar-prompt-main"),
+  grammarPromptTr: document.getElementById("grammar-prompt-tr"),
+  grammarPromptHint: document.getElementById("grammar-prompt-hint"),
+  grammarBtnHint: document.getElementById("grammar-btn-hint"),
+  grammarChoiceArea: document.getElementById("grammar-choice-area"),
+  grammarChoiceList: document.getElementById("grammar-choice-list"),
+  grammarTypingArea: document.getElementById("grammar-typing-area"),
+  grammarTypingInput: document.getElementById("grammar-typing-input"),
+  grammarTypingCheck: document.getElementById("grammar-typing-check"),
+  grammarOrderArea: document.getElementById("grammar-order-area"),
+  grammarOrderAnswer: document.getElementById("grammar-order-answer"),
+  grammarOrderPool: document.getElementById("grammar-order-pool"),
+  grammarOrderCheck: document.getElementById("grammar-order-check"),
+  grammarOrderClear: document.getElementById("grammar-order-clear"),
+  grammarUnknownBtn: document.getElementById("grammar-unknown-btn"),
+  grammarBackToStudyBtn: document.getElementById("grammar-back-to-study"),
+  grammarFeedbackArea: document.getElementById("grammar-feedback-area"),
+  grammarFeedbackBanner: document.getElementById("grammar-feedback-banner"),
+  grammarLapseTag: document.getElementById("grammar-lapse-tag"),
+  grammarContrastRow: document.getElementById("grammar-contrast-row"),
+  grammarWhyLine: document.getElementById("grammar-why-line"),
+  grammarRevealRuleBtn: document.getElementById("grammar-reveal-rule-btn"),
+  grammarOpenNoteBtn: document.getElementById("grammar-open-note-btn"),
+  grammarFullSentence: document.getElementById("grammar-full-sentence"),
+  grammarFullSentenceDe: document.getElementById("grammar-full-sentence-de"),
+  grammarFullSentenceTr: document.getElementById("grammar-full-sentence-tr"),
+  grammarSpeakAnswer: document.getElementById("grammar-speak-answer"),
+  grammarEchoBox: document.getElementById("grammar-echo-box"),
+  grammarEchoPrompt: document.getElementById("grammar-echo-prompt"),
+  grammarEchoInput: document.getElementById("grammar-echo-input"),
+  grammarNextBtn: document.getElementById("grammar-next-btn"),
+  grammarSummaryHero: document.getElementById("grammar-summary-hero"),
+  grammarSummaryTitle: document.getElementById("grammar-summary-title"),
+  grammarSummaryCompare: document.getElementById("grammar-summary-compare"),
+  grammarWeakList: document.getElementById("grammar-weak-list"),
+  grammarSummaryExtraBtn: document.getElementById("grammar-summary-extra"),
+  grammarSummaryExitBtn: document.getElementById("grammar-summary-exit"),
+  grammarNoteModal: document.getElementById("grammar-note-modal"),
+  grammarNoteModalTitle: document.getElementById("grammar-note-modal-title"),
+  grammarNoteModalBody: document.getElementById("grammar-note-modal-body"),
+  grammarNoteModalClose: document.getElementById("grammar-note-modal-close"),
+  grammarNoteModalReturn: document.getElementById("grammar-note-modal-return"),
+  grammarNoteModalAll: document.getElementById("grammar-note-modal-all"),
   roundProgressTrack: document.getElementById("round-progress-track"),
   roundProgressFill: document.getElementById("round-progress-fill"),
   cardActiveBody: document.getElementById("card-active-body"),
@@ -555,6 +651,7 @@ const els = {
   roundSummaryDetail: document.getElementById("round-summary-detail"),
   roundSummaryMastered: document.getElementById("round-summary-mastered"),
   btnRoundContinue: document.getElementById("btn-round-continue"),
+  btnRoundGrammar: document.getElementById("btn-round-grammar"),
   btnRoundMistakes: document.getElementById("btn-round-mistakes"),
   emptyTitle: document.getElementById("empty-title"),
   emptyDesc: document.getElementById("empty-desc"),
@@ -655,6 +752,8 @@ const els = {
   statAccuracy: document.getElementById("stat-accuracy"),
   statBestStreak: document.getElementById("stat-best-streak"),
   statMistakes: document.getElementById("stat-mistakes"),
+  statGrammarStreak: document.getElementById("stat-grammar-streak"),
+  statFullDay28: document.getElementById("stat-full-day-28"),
   activityHeatmap: document.getElementById("activity-heatmap"),
   rhythmActiveDays: document.getElementById("rhythm-active-days"),
   heatmapStatus: document.getElementById("heatmap-status"),
@@ -1235,6 +1334,30 @@ function updateTopControls() {
   }
   els.dailyProgress.textContent = String(appState.daily.count);
   els.masteredCount.textContent = `${scopedLearned} / ${scopedTotal}`;
+
+  const dailyGrammar = normalizeDailyGrammarState(appState.dailyGrammar);
+  appState.dailyGrammar = dailyGrammar;
+  const gDoneCount = dailyGrammar.answered;
+  const gDone = gDoneCount >= GRAMMAR_ROUND_SIZE;
+  const grammarActive = Boolean(grammarRound?.isActive());
+  if (els.grammarRoundCount) {
+    els.grammarRoundCount.textContent = gDone
+      ? `${gDoneCount}/${GRAMMAR_ROUND_SIZE} ✓`
+      : `${gDoneCount}/${GRAMMAR_ROUND_SIZE}`;
+  }
+  if (els.btnGrammarRound) {
+    els.btnGrammarRound.classList.toggle("is-active", grammarActive);
+    els.btnGrammarRound.classList.toggle("is-done", gDone && !grammarActive);
+    els.btnGrammarRound.setAttribute("aria-pressed", String(grammarActive));
+  }
+  const vocabDone = dueCount === 0 && appState.daily.count > 0;
+  const fullParts = (vocabDone ? 1 : 0) + (gDone ? 1 : 0);
+  if (els.fullDayCount) {
+    els.fullDayCount.textContent = fullParts === 2 ? "2/2 ✓" : `${fullParts}/2`;
+  }
+  if (els.fullDayPill) {
+    els.fullDayPill.classList.toggle("is-done", fullParts === 2);
+  }
 }
 
 /* Pool & Leitner Weighted Scheduling */
@@ -1786,9 +1909,15 @@ function showRoundSummary({ dueComplete = false } = {}) {
     totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
   const wrongCount = Math.max(0, totalAnswered - totalCorrect);
 
+  const dailyGrammar = normalizeDailyGrammarState(appState.dailyGrammar);
+  const grammarRemaining = Math.max(0, GRAMMAR_ROUND_SIZE - dailyGrammar.answered);
+  const showGrammarCta = dueComplete && grammarRemaining > 0;
+
   if (els.roundSummaryKicker) {
     els.roundSummaryKicker.textContent = dueComplete
-      ? "Günün Kartları özeti"
+      ? grammarRemaining > 0
+        ? "Tam Gün: 1/2 — Kural kaldı"
+        : "Tam Gün · 2/2"
       : appState.settings.mode === "mistakes"
         ? "Zorlandıklarım özeti"
         : "Tur özeti";
@@ -1820,10 +1949,16 @@ function showRoundSummary({ dueComplete = false } = {}) {
     }
   }
 
+  if (els.btnRoundGrammar) {
+    els.btnRoundGrammar.hidden = !showGrammarCta;
+    els.btnRoundGrammar.textContent = `Kural Turunu Bitir (${grammarRemaining})`;
+  }
+
   if (els.btnRoundContinue) {
     els.btnRoundContinue.textContent = dueComplete
       ? "Karma moda geç"
       : "Yeni tura başla";
+    els.btnRoundContinue.className = showGrammarCta ? "btn-secondary" : "btn-primary";
   }
 
   if (els.btnRoundMistakes) {
@@ -1841,7 +1976,7 @@ function showRoundSummary({ dueComplete = false } = {}) {
   if (!els.backupDialog.open && runtime.activeTab === "study") {
     window.setTimeout(() => {
       if (!els.backupDialog.open && runtime.activeTab === "study") {
-        els.btnRoundContinue?.focus();
+        (showGrammarCta ? els.btnRoundGrammar : els.btnRoundContinue)?.focus();
       }
     }, 10);
   }
@@ -3167,7 +3302,8 @@ function recordCardReview(
     appState.daily.count
   );
 
-  if (appState.daily.lastCompletedDate !== today) {
+  const vocabDueRemaining = getDueWords().length;
+  if (vocabDueRemaining === 0 && appState.daily.lastCompletedDate !== today) {
     appState.daily.streakDays =
       appState.daily.lastCompletedDate === yesterday
         ? appState.daily.streakDays + 1
@@ -4390,13 +4526,24 @@ function renderActivityHeatmap() {
     const rawCount = toNonNegativeInt(history[dateKey]);
     const count =
       daysAgo === 0 ? Math.max(rawCount, appState.daily.count) : rawCount;
+    const rawGrammarCount = toNonNegativeInt(appState.dailyGrammarHistory?.[dateKey]);
+    const grammarCount =
+      daysAgo === 0
+        ? Math.max(rawGrammarCount, normalizeDailyGrammarState(appState.dailyGrammar).answered)
+        : rawGrammarCount;
     if (count > 0) {
       activeDays += 1;
     }
     if (count > maxCount) {
       maxCount = count;
     }
-    entries.push({ dateKey, count, isToday: daysAgo === 0, isFuture: false });
+    entries.push({
+      dateKey,
+      count,
+      grammarCount,
+      isToday: daysAgo === 0,
+      isFuture: false
+    });
   }
 
   const scaleMax = Math.max(120, maxCount);
@@ -4426,7 +4573,8 @@ function renderActivityHeatmap() {
 
     const [, mm, dd] = entry.dateKey.split("-");
     const monthLabel = TR_SHORT_MONTHS[Number(mm) - 1] || "";
-    const tooltipText = `${Number(dd)} ${monthLabel} · ${entry.count} kart`;
+    const grammarSuffix = entry.grammarCount > 0 ? ` · ${entry.grammarCount} kural` : "";
+    const tooltipText = `${Number(dd)} ${monthLabel} · ${entry.count} kart${grammarSuffix}`;
     const colIdx = idx % 7;
 
     cell.className = entry.isToday ? "heatmap-cell is-today" : "heatmap-cell";
@@ -4523,6 +4671,26 @@ function refreshBackupModal() {
   els.statAccuracy.textContent = `%${accuracy}`;
   els.statBestStreak.textContent = String(bestStreak);
   els.statMistakes.textContent = String(getActiveMistakeCount());
+  const todayKey = getLocalDateKey();
+  const grammarStreak = computeStreakFromHistory(
+    appState.dailyGrammarHistory,
+    todayKey,
+    GRAMMAR_ROUND_SIZE
+  );
+  const vocabTodayDone = getDueWords().length === 0 && appState.daily.count > 0;
+  const { fullDays28 } = computeFullDayStats(
+    appState.dailyHistory,
+    appState.dailyGrammarHistory,
+    vocabTodayDone,
+    todayKey,
+    GRAMMAR_ROUND_SIZE
+  );
+  if (els.statGrammarStreak) {
+    els.statGrammarStreak.textContent = `${grammarStreak} gün`;
+  }
+  if (els.statFullDay28) {
+    els.statFullDay28.textContent = `${fullDays28} / 28`;
+  }
   renderActivityHeatmap();
 
   const activeSpeechEngine = VALID_SPEECH_ENGINES.includes(
@@ -4838,6 +5006,17 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
         ...result.mergedState,
         dailyDue: normalizeDailyDueState(
           result.mergedState.dailyDue ?? appState.dailyDue
+        ),
+        dailyGrammar: normalizeDailyGrammarState(
+          result.mergedState.dailyGrammar ?? appState.dailyGrammar
+        ),
+        dailyGrammarHistory: sanitizeDailyHistory(
+          result.mergedState.dailyGrammarHistory ?? appState.dailyGrammarHistory,
+          GRAMMAR_HISTORY_RETENTION_DAYS
+        ),
+        grammarCards: sanitizeGrammarCards(
+          result.mergedState.grammarCards ?? appState.grammarCards,
+          NOTE_ID_SET
         )
       };
       saveState({ sync: false, preserveTimestamp: true });
@@ -4913,7 +5092,13 @@ function exportBackupJson() {
     daily: appState.daily,
     dailyDue: appState.dailyDue,
     dailyHistory: sanitizeDailyHistory(appState.dailyHistory),
+    dailyGrammar: appState.dailyGrammar,
+    dailyGrammarHistory: sanitizeDailyHistory(
+      appState.dailyGrammarHistory,
+      GRAMMAR_HISTORY_RETENTION_DAYS
+    ),
     cards: appState.cards,
+    grammarCards: appState.grammarCards || {},
     mistakes: appState.mistakes,
     mistakeClearedAt: appState.mistakeClearedAt,
     conjMistakes: appState.conjMistakes,
@@ -4924,7 +5109,7 @@ function exportBackupJson() {
     updatedAt: appState.updatedAt,
     resetAt: appState.resetAt
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+  const blob = new Blob([JSON.stringify(payload)], {
     type: "application/json"
   });
   const url = URL.createObjectURL(blob);
@@ -5004,6 +5189,17 @@ async function importBackupJson(file) {
         importedDaily.count
       );
     }
+    const importedDailyGrammar = normalizeDailyGrammarState(parsed.dailyGrammar);
+    const importedGrammarHistory = sanitizeDailyHistory(
+      parsed.dailyGrammarHistory,
+      GRAMMAR_HISTORY_RETENTION_DAYS
+    );
+    if (importedDailyGrammar.answered > 0) {
+      importedGrammarHistory[importedDailyGrammar.date] = Math.max(
+        importedGrammarHistory[importedDailyGrammar.date] || 0,
+        importedDailyGrammar.answered
+      );
+    }
 
     appState = {
       settings: {
@@ -5033,7 +5229,10 @@ async function importBackupJson(file) {
       daily: importedDaily,
       dailyDue: normalizeDailyDueState(parsed.dailyDue),
       dailyHistory: importedHistory,
+      dailyGrammar: importedDailyGrammar,
+      dailyGrammarHistory: importedGrammarHistory,
       cards: cleanCards,
+      grammarCards: sanitizeGrammarCards(parsed.grammarCards, NOTE_ID_SET),
       mistakes: cleanMistakes,
       mistakeClearedAt: sanitizeTimestampMap(parsed.mistakeClearedAt, WORD_ID_SET),
       conjMistakes: sanitizeConjMistakes(parsed.conjMistakes, CONJ_PAIR_KEY_SET),
@@ -5048,6 +5247,7 @@ async function importBackupJson(file) {
       applyTheme(parsed.settings.theme, true);
     }
     hideUndoToast();
+    grammarRound?.exit();
     saveState({ sync: true, preserveTimestamp: true });
     populateLessonSelects();
     refreshBackupModal();
@@ -5840,6 +6040,7 @@ function renderGrammarNotes() {
     const starred = isNoteStarred(note.id);
     const card = document.createElement("article");
     card.className = "grammar-note-card";
+    card.dataset.noteId = note.id;
     if (starred) {
       card.classList.add("is-starred");
     }
@@ -6034,6 +6235,144 @@ function switchTab(tabName) {
   aiTutor?.refreshContext();
 }
 
+function buildGrammarNoteElement(note) {
+  const card = document.createElement("article");
+  card.className = "grammar-note-card";
+
+  const head = document.createElement("div");
+  head.className = "grammar-note-head";
+
+  const title = document.createElement("h3");
+  title.className = "grammar-note-title";
+  title.textContent = note.title;
+
+  const badge = document.createElement("span");
+  badge.className = "grammar-note-badge";
+  badge.textContent = `${note.level} · ${note.badge}`;
+
+  head.append(title, badge);
+  card.appendChild(head);
+
+  if (note.summary) {
+    const summary = document.createElement("p");
+    summary.className = "grammar-note-summary";
+    summary.textContent = note.summary;
+    card.appendChild(summary);
+  }
+
+  if (note.table && Array.isArray(note.table.rows)) {
+    const wrap = document.createElement("div");
+    wrap.className = "grammar-table-wrap";
+    const table = document.createElement("table");
+    table.className = "grammar-table";
+    if (Array.isArray(note.table.headers)) {
+      const thead = document.createElement("thead");
+      const tr = document.createElement("tr");
+      for (const hText of note.table.headers) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = hText;
+        tr.appendChild(th);
+      }
+      thead.appendChild(tr);
+      table.appendChild(thead);
+    }
+    const colCount = Math.max(1, note.table.headers?.length || 1);
+    const tbody = document.createElement("tbody");
+    for (const rowCells of note.table.rows) {
+      const tr = document.createElement("tr");
+      if (rowCells && !Array.isArray(rowCells) && typeof rowCells.section === "string") {
+        tr.className = "grammar-table-section";
+        const th = document.createElement("th");
+        th.scope = "colgroup";
+        th.colSpan = colCount;
+        th.textContent = rowCells.section;
+        tr.appendChild(th);
+        tbody.appendChild(tr);
+        continue;
+      }
+      for (const cellText of rowCells) {
+        const td = document.createElement("td");
+        appendGrammarCellText(td, cellText);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    card.appendChild(wrap);
+  }
+
+  if (note.tip) {
+    const tip = document.createElement("p");
+    tip.className = "feedback-tip";
+    tip.textContent = note.tip;
+    card.appendChild(tip);
+  }
+
+  if (note.example?.de) {
+    const ex = document.createElement("div");
+    ex.className = "feedback-example";
+    const copy = document.createElement("div");
+    copy.className = "example-copy";
+    const exDe = document.createElement("span");
+    exDe.className = "example-de";
+    exDe.textContent = note.example.de;
+    const exTr = document.createElement("span");
+    exTr.className = "example-tr";
+    exTr.textContent = note.example.tr || "";
+    copy.append(exDe, exTr);
+    ex.appendChild(copy);
+    card.appendChild(ex);
+  }
+
+  return card;
+}
+
+function openGrammarNoteModal(noteId) {
+  const note = NOTE_BY_ID.get(noteId);
+  if (!note || !els.grammarNoteModal || !els.grammarNoteModalBody) {
+    return;
+  }
+  if (els.grammarNoteModalTitle) {
+    els.grammarNoteModalTitle.textContent = note.title;
+  }
+  els.grammarNoteModalBody.replaceChildren(buildGrammarNoteElement(note));
+  if (els.grammarNoteModalAll) {
+    els.grammarNoteModalAll.onclick = () => {
+      els.grammarNoteModal.close();
+      exitGrammarRound();
+      switchTab("grammar");
+      switchGrammarSubTab("notes");
+      runtime.grammarNoteCategory = "all";
+      renderGrammarNotes();
+      const targetEl = els.grammarNotesList?.querySelector(
+        `[data-note-id="${noteId}"]`
+      );
+      targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  }
+  els.grammarNoteModal.showModal();
+}
+
+function openGrammarRound({ extraMode = false } = {}) {
+  if (runtime.activeTab !== "study") {
+    switchTab("study");
+  }
+  if (els.studyCard) els.studyCard.hidden = true;
+  if (els.grammarRoundCard) els.grammarRoundCard.hidden = false;
+  grammarRound?.start({ extraMode });
+}
+
+function exitGrammarRound() {
+  if (els.grammarRoundCard) els.grammarRoundCard.hidden = true;
+  if (els.studyCard) els.studyCard.hidden = false;
+  updateTopControls();
+  if (!runtime.currentWord) {
+    showNextCard();
+  }
+}
+
 function bindEvents() {
   els.tabStudy?.addEventListener("click", () => switchTab("study"));
   els.tabGrammar?.addEventListener("click", () => switchTab("grammar"));
@@ -6182,6 +6521,9 @@ function bindEvents() {
   for (const btn of els.modeBtns) {
     btn.addEventListener("click", () => {
       setPracticeShelfOpen(false);
+      if (grammarRound?.isActive()) {
+        grammarRound.exit();
+      }
       if (btn.dataset.mode === appState.settings.mode) {
         return;
       }
@@ -6195,6 +6537,25 @@ function bindEvents() {
   }
 
   els.btnRoundContinue?.addEventListener("click", continueFromRoundSummary);
+  els.btnRoundGrammar?.addEventListener("click", () => openGrammarRound());
+  els.btnGrammarRound?.addEventListener("click", () => {
+    if (grammarRound?.isActive()) {
+      grammarRound.exit();
+    } else {
+      openGrammarRound();
+    }
+  });
+  els.grammarNoteModalClose?.addEventListener("click", () =>
+    els.grammarNoteModal?.close()
+  );
+  els.grammarNoteModalReturn?.addEventListener("click", () =>
+    els.grammarNoteModal?.close()
+  );
+  els.grammarNoteModal?.addEventListener("click", (e) => {
+    if (e.target === els.grammarNoteModal) {
+      els.grammarNoteModal.close();
+    }
+  });
   els.btnRoundMistakes?.addEventListener("click", () => {
     resetRoundTracker();
     appState.settings.mode = "mistakes";
@@ -6615,6 +6976,9 @@ function bindEvents() {
     runtime.recentWordIds = [];
     runtime.missedThisSession.clear();
     resetRoundTracker();
+    grammarRound?.resetSession();
+    if (els.studyCard) els.studyCard.hidden = false;
+    if (els.grammarRoundCard) els.grammarRoundCard.hidden = true;
     hideUndoToast();
     saveState({ sync: true, preserveTimestamp: true });
     if (VALID_THEMES.includes(keptTheme)) {
@@ -6752,7 +7116,7 @@ function bindEvents() {
       return;
     }
 
-    if (runtime.activeTab !== "study" || !runtime.currentWord) {
+    if (runtime.activeTab !== "study" || !runtime.currentWord || grammarRound?.isActive() || els.grammarNoteModal?.open) {
       return;
     }
 
@@ -6997,6 +7361,16 @@ function buildAiScreenContext() {
     };
   }
 
+  if (runtime.activeTab === "study" && grammarRound?.isActive()) {
+    return {
+      tab: "study",
+      subTab: "grammar-round",
+      answered: true,
+      label: "Çalış · Günün Kural Turu",
+      summary: `Sekme: Çalış -> Günün Kural Turu\nSoru: ${els.grammarPromptMain?.textContent || ""}`
+    };
+  }
+
   if (runtime.activeTab === "dictionary") {
     const query = (els.dictSearch?.value || "").trim();
     const visibleItems = Array.from(
@@ -7131,6 +7505,19 @@ function init() {
     ttsEngine.initVoiceListeners();
     populateLessonSelects();
     bindEvents();
+    grammarRound = createGrammarRoundController({
+      els,
+      getState: () => appState,
+      getLocalDateKey,
+      getNotesById: () => NOTE_BY_ID,
+      loadDrills: loadGrammarDrills,
+      onPersist: (opts) => saveState(opts),
+      onUpdateUI: () => updateTopControls(),
+      onOpenNoteModal: openGrammarNoteModal,
+      onExitToStudy: exitGrammarRound,
+      speakText: speakGerman,
+      announce
+    });
     aiTutor = initAiTutor({
       getScreenContext: buildAiScreenContext,
       announce

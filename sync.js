@@ -1,10 +1,14 @@
 import {
   clampTimestamp,
+  GRAMMAR_HISTORY_RETENTION_DAYS,
   sanitizeCardEntry,
   sanitizeConjMistakes,
   sanitizeDailyDue,
+  sanitizeDailyGrammar,
   sanitizeDailyHistory,
   sanitizeDebt,
+  sanitizeGrammarCardEntry,
+  sanitizeGrammarCards,
   sanitizeMasteryStreak,
   sanitizeMistakeEntry,
   sanitizeTimestampMap,
@@ -12,6 +16,7 @@ import {
   VALID_ROUND_SIZES,
   VALID_SPEECH_ENGINES
 } from "./state-utils.js";
+import { pickNewerGrammarCard } from "./grammar-srs.js";
 
 export { sanitizeDailyHistory };
 
@@ -25,14 +30,28 @@ const MAX_GIST_BYTES = 1024 * 1024;
 const GITHUB_TOKEN_PATTERN = /^(ghp_[A-Za-z0-9_]{20,250}|github_pat_[A-Za-z0-9_]{20,250})$/;
 const GEMINI_KEY_PREFIX_PATTERN = /^(?:AIza|AQ\.)/i;
 
-function mergeDailyHistory(localHist, remoteHist) {
-  const merged = sanitizeDailyHistory(localHist);
-  for (const [dateKey, count] of Object.entries(sanitizeDailyHistory(remoteHist))) {
+function mergeDailyHistory(localHist, remoteHist, retentionDays) {
+  const merged = sanitizeDailyHistory(localHist, retentionDays);
+  for (const [dateKey, count] of Object.entries(
+    sanitizeDailyHistory(remoteHist, retentionDays)
+  )) {
     if (count > (merged[dateKey] || 0)) {
       merged[dateKey] = count;
     }
   }
   return merged;
+}
+
+function mergeDailyGrammar(localRaw, remoteRaw, activeDate) {
+  const localG = sanitizeDailyGrammar(localRaw, activeDate);
+  const remoteG = sanitizeDailyGrammar(remoteRaw, activeDate);
+  const answered = Math.max(localG.answered, remoteG.answered);
+  const correct = Math.min(answered, Math.max(localG.correct, remoteG.correct));
+  const prevAccuracy =
+    remoteG.prevAccuracy !== null
+      ? remoteG.prevAccuracy
+      : localG.prevAccuracy;
+  return { date: activeDate, answered, correct, prevAccuracy };
 }
 
 function mergeDailyDue(localRaw, remoteRaw, activeDate) {
@@ -195,7 +214,13 @@ function pickSharedSnapshot(state) {
     },
     dailyDue: sanitizeDailyDue(state.dailyDue, state.daily?.date || ""),
     dailyHistory: sanitizeDailyHistory(state.dailyHistory),
+    dailyGrammar: sanitizeDailyGrammar(state.dailyGrammar, state.daily?.date || ""),
+    dailyGrammarHistory: sanitizeDailyHistory(
+      state.dailyGrammarHistory,
+      GRAMMAR_HISTORY_RETENTION_DAYS
+    ),
     cards: state.cards || {},
+    grammarCards: state.grammarCards || {},
     mistakes: state.mistakes || {},
     mistakeClearedAt: state.mistakeClearedAt || {},
     conjMistakes: state.conjMistakes || {},
@@ -347,7 +372,13 @@ export function mergeStates(
       daily: adoptedDaily,
       dailyDue: sanitizeDailyDue(remoteState.dailyDue, adoptedDaily.date),
       dailyHistory: sanitizeDailyHistory(remoteState.dailyHistory),
+      dailyGrammar: sanitizeDailyGrammar(remoteState.dailyGrammar, adoptedDaily.date),
+      dailyGrammarHistory: sanitizeDailyHistory(
+        remoteState.dailyGrammarHistory,
+        GRAMMAR_HISTORY_RETENTION_DAYS
+      ),
       cards: {},
+      grammarCards: sanitizeGrammarCards(remoteState.grammarCards, validNoteIds),
       mistakes: {},
       mistakeClearedAt: {},
       conjMistakes: sanitizeConjMistakes(remoteState.conjMistakes, validVerbIds),
@@ -402,6 +433,23 @@ export function mergeStates(
     const winner = pickNewerCard(localCard, remoteCard);
     if (winner) {
       mergedCards[id] = winner;
+    }
+  }
+
+  const mergedGrammarCards = {};
+  const allGrammarIds = new Set([
+    ...Object.keys(localState.grammarCards || {}),
+    ...Object.keys(remoteState.grammarCards || {})
+  ]);
+  for (const id of allGrammarIds) {
+    if (validNoteIds && typeof validNoteIds.has === "function" && !validNoteIds.has(id)) {
+      continue;
+    }
+    const localGCard = sanitizeGrammarCardEntry(localState.grammarCards?.[id], now);
+    const remoteGCard = sanitizeGrammarCardEntry(remoteState.grammarCards?.[id], now);
+    const winner = pickNewerGrammarCard(localGCard, remoteGCard);
+    if (winner) {
+      mergedGrammarCards[id] = winner;
     }
   }
 
@@ -532,6 +580,22 @@ export function mergeStates(
       mergedDaily.count
     );
   }
+  const mergedDailyGrammar = mergeDailyGrammar(
+    localState.dailyGrammar,
+    remoteState.dailyGrammar,
+    mergedDaily.date
+  );
+  const mergedDailyGrammarHistory = mergeDailyHistory(
+    localState.dailyGrammarHistory,
+    remoteState.dailyGrammarHistory,
+    GRAMMAR_HISTORY_RETENTION_DAYS
+  );
+  if (mergedDaily.date && mergedDailyGrammar.answered > 0) {
+    mergedDailyGrammarHistory[mergedDaily.date] = Math.max(
+      mergedDailyGrammarHistory[mergedDaily.date] || 0,
+      mergedDailyGrammar.answered
+    );
+  }
 
   const mergedState = {
     settings: mergedSettings,
@@ -543,7 +607,10 @@ export function mergeStates(
     daily: mergedDaily,
     dailyDue: mergedDailyDue,
     dailyHistory: mergedDailyHistory,
+    dailyGrammar: mergedDailyGrammar,
+    dailyGrammarHistory: mergedDailyGrammarHistory,
     cards: mergedCards,
+    grammarCards: mergedGrammarCards,
     mistakes: mergedMistakes,
     mistakeClearedAt: mergedClearedAt,
     conjMistakes: mergedConjMistakes,
@@ -561,7 +628,13 @@ export function mergeStates(
     pickSharedSnapshot({
       ...remoteState,
       daily: remoteDaily,
-      dailyDue: sanitizeDailyDue(remoteState.dailyDue, remoteDaily.date)
+      dailyDue: sanitizeDailyDue(remoteState.dailyDue, remoteDaily.date),
+      dailyGrammar: sanitizeDailyGrammar(remoteState.dailyGrammar, remoteDaily.date),
+      dailyGrammarHistory: sanitizeDailyHistory(
+        remoteState.dailyGrammarHistory,
+        GRAMMAR_HISTORY_RETENTION_DAYS
+      ),
+      grammarCards: sanitizeGrammarCards(remoteState.grammarCards, validNoteIds)
     })
   );
 
@@ -699,8 +772,18 @@ export async function fetchSyncGistContent(token, gistId) {
     rawText = await rawResp.text();
   }
 
-  if (!rawText || rawText.length > MAX_GIST_BYTES) {
+  if (!rawText) {
     return null;
+  }
+  const byteLength =
+    typeof TextEncoder !== "undefined"
+      ? new TextEncoder().encode(rawText).length
+      : rawText.length;
+  if (byteLength > MAX_GIST_BYTES) {
+    throw new SyncHttpError(
+      "Gist yedek boyutu 1 MB sınırını aşıyor; uzak verinin korunması için eşitleme durduruldu.",
+      0
+    );
   }
   try {
     const parsed = JSON.parse(rawText);
@@ -734,7 +817,13 @@ function buildRemotePayload(state) {
     daily: state.daily,
     dailyDue: sanitizeDailyDue(state.dailyDue, state.daily?.date || ""),
     dailyHistory: sanitizeDailyHistory(state.dailyHistory),
+    dailyGrammar: sanitizeDailyGrammar(state.dailyGrammar, state.daily?.date || ""),
+    dailyGrammarHistory: sanitizeDailyHistory(
+      state.dailyGrammarHistory,
+      GRAMMAR_HISTORY_RETENTION_DAYS
+    ),
     cards: state.cards,
+    grammarCards: state.grammarCards || {},
     mistakes: state.mistakes,
     mistakeClearedAt: state.mistakeClearedAt || {},
     conjMistakes: state.conjMistakes || {},
@@ -754,7 +843,7 @@ export async function createSyncGist(token, state) {
       public: false,
       files: {
         [GIST_FILENAME]: {
-          content: JSON.stringify(payload, null, 2)
+          content: JSON.stringify(payload)
         }
       }
     })
@@ -773,7 +862,7 @@ export async function updateSyncGist(token, gistId, state) {
       description: GIST_DESCRIPTION,
       files: {
         [GIST_FILENAME]: {
-          content: JSON.stringify(payload, null, 2)
+          content: JSON.stringify(payload)
         }
       }
     })

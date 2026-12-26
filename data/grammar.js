@@ -1047,7 +1047,7 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 2",
     level: "A1",
     badge: "Kök & Zaman",
-    title: "Ünlü Değişimi (e -> i) ve -ß Kuralı",
+    title: "Ünlü Değişimi (e → i) ve -ß Kuralı",
     summary:
       "Bazı güçlü fiillerde (sprechen, helfen) şimdiki zamanda yalnızca du ve er/sie/es çekimlerinde kökteki e harfi i olur. Kökü -ß ile biten heißen fiilinde ise du çekiminde ekstra -s yazılmaz.",
     table: {
@@ -1465,7 +1465,7 @@ export const GRAMMAR_NOTES = [
     category: "cases",
     level: "A1",
     badge: "Kasus Mantığı",
-    title: "İsmin 3 Temel Hâli: Nominativ, Akkusativ ve Dativ",
+    title: "İsmin 3 Temel Hâli: Nominativ (Yalın), Akkusativ (-i Hâli) ve Dativ (-e / -de / -den)",
     summary:
       "Almancada bir ismin cümledeki görevine göre (özne mi, doğrudan etkilenen nesne mi, yoksa yönelinen kişi/yer/edat sonrası mı?) artikeli şekil değiştirir. Bu üç temel hâlin (der Kasus) mantığını soruları üzerinden kavramak cümle kurmanın temelidir.",
     table: {
@@ -1502,7 +1502,7 @@ export const GRAMMAR_NOTES = [
     category: "cases",
     level: "A1",
     badge: "Master Tablo",
-    title: "Artikel Dönüşüm Tablosu: Nominativ · Akkusativ · Dativ",
+    title: "Artikel Dönüşüm Tablosu: Nominativ (Yalın) · Akkusativ (-i Hâli) · Dativ (-e / -de / -den)",
     summary:
       "Belirli (der, das, die) ve belirsiz (ein, eine) artikellerin Nominativ, Akkusativ ve Dativ hâllerindeki tüm biçimleri tek tabloda aşağıdadır. Yalnızca değişen biçimler vurgulanmıştır.",
     table: {
@@ -1662,7 +1662,7 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 11",
     level: "A1",
     badge: "Çift Hâlli Edat",
-    title: "Çift Hâlli Edatlar (2): Wo? (Dativ) vs. Wohin? (Akkusativ)",
+    title: "Çift Hâlli Edatlar (2): Wo? — Dativ (-e / -de / -den) vs. Wohin? — Akkusativ (-i Hâli)",
     summary:
       "9 çift hâlli edat (in, an, unter, über, auf, vor, hinter, neben, zwischen) cümlede sorulan soruya göre iki farklı hâl alır: Sabit bir konum bildirirken ('Wo …?') Dativ (-e / -de / -den), bir yere doğru yönelme veya yerleştirme bildirirken ('Wohin …?') Akkusativ (-i Hâli) kullanılır.",
     table: {
@@ -1803,7 +1803,7 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 11",
     level: "A1",
     badge: "Yer Edatı",
-    title: "Yer Edatları (in, an): Cadde ve Meydanda Bulunma (Dativ (-e / -de / -den))",
+    title: "Yer Edatları (in, an): Cadde ve Meydanda Bulunma — Dativ (-e / -de / -den)",
     summary:
       "Bir kişinin veya yerin hangi sokak, cadde ya da yolda bulunduğunu söylerken çift hâlli edatlardan 'in' + Dativ (-e / -de / -den) kullanılır ve cadde adının son bileşeninin artikeline dikkat edilir. Meydan adlarında ise 'in' yerine 'am' (= an + dem) kullanılır.",
     table: {
@@ -2031,7 +2031,7 @@ export const GRAMMAR_NOTES = [
     category: "cases",
     level: "A1",
     badge: "Olumsuz Artikel",
-    title: "Olumsuz Artikel (kein): Nominativ · Akkusativ · Dativ",
+    title: "Olumsuz Artikel (kein): Nominativ (Yalın) · Akkusativ (-i Hâli) · Dativ (-e / -de / -den)",
     summary:
       "kein, belirsiz artikelli (ein / eine) veya artikelsiz (çoğul ya da sayılamayan tekil) isimleri olumsuz yapar ('hiç / ... yok / ... değil'). Tekilde çekimi ein ile birebir aynıdır — sadece ein'ın başına k eklendiğini düşünün (ein → kein, einen → keinen, einem → keinem). Tek farkı, ein çoğulda yokken kein'ın çoğulda da kullanılmasıdır (keine / keinen).",
     table: {
@@ -2876,7 +2876,7 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 12",
     level: "A1",
     badge: "Soru",
-    title: "Soru Sözcükleri: welch- (Nominativ ve Akkusativ)",
+    title: "Soru Sözcükleri: welch- (Nominativ (Yalın) ve Akkusativ (-i Hâli))",
     summary:
       "welch- (hangi) soru sözcüğü belirli bir kişiyi ya da nesneyi sorarken veya birden fazla seçenek arasından seçim yaparken kullanılır. Bir isimden önce gelir ve belirli artikellerle (der / die / das / den) aynı son ekleri alır.",
     table: {

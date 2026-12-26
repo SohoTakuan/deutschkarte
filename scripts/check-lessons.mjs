@@ -1,5 +1,6 @@
 import { LESSONS, ALL_WORDS } from "../data/index.js";
 import { EXAMPLE_CHUNKS } from "../data/example-chunks.js";
+import { validateGrammar } from "./check-grammar.mjs";
 
 const VALID_ARTICLES = new Set(["der", "die", "das"]);
 
@@ -314,8 +315,11 @@ function validateLessons() {
 
   validateDuplicateTurkishPrompts(allItems, errors);
 
+  const grammarReport = validateGrammar();
+  errors.push(...grammarReport.errors);
+
   if (errors.length > 0) {
-    console.error(`HATA: ${errors.length} ders doğrulama sorunu bulundu:`);
+    console.error(`HATA: ${errors.length} doğrulama sorunu bulundu:`);
     for (const err of errors) {
       console.error(` - ${err}`);
     }
@@ -323,7 +327,7 @@ function validateLessons() {
   }
 
   console.log(
-    `OK: ${LESSONS.length} ders, ${ALL_WORDS.length} kelime ve ${Object.keys(EXAMPLE_CHUNKS).length} örnek cümle kalıbı doğrulandı — 0 hata.`
+    `OK: ${LESSONS.length} ders, ${ALL_WORDS.length} kelime, ${Object.keys(EXAMPLE_CHUNKS).length} chunk, ${grammarReport.noteCount} gramer notu (${grammarReport.activeRuleCount} aktif kural / ${grammarReport.totalVariants} varyant) doğrulandı — 0 hata.`
   );
 }
 

@@ -2,8 +2,11 @@ export const VALID_ROUND_SIZES = ["off", "10", "20"];
 export const VALID_SPEECH_ENGINES = ["browser", "gemini"];
 export const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 export const DAILY_HISTORY_RETENTION_DAYS = 60;
+export const GRAMMAR_HISTORY_RETENTION_DAYS = 365;
 export const MAX_FUTURE_CLOCK_SKEW_MS = 5 * 60 * 1000;
 export const MAX_FUTURE_REVIEW_MS = 400 * 24 * 60 * 60 * 1000;
+
+const VARIANT_CODE_PATTERN = /^[a-z0-9_-]{1,16}$/i;
 
 const FORBIDDEN_OBJECT_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
@@ -60,12 +63,16 @@ export function isAllowedMapKey(key, validIds) {
   return true;
 }
 
-export function sanitizeDailyHistory(rawHistory) {
+export function sanitizeDailyHistory(
+  rawHistory,
+  retentionDays = DAILY_HISTORY_RETENTION_DAYS
+) {
   const clean = {};
   if (!rawHistory || typeof rawHistory !== "object" || Array.isArray(rawHistory)) {
     return clean;
   }
-  const cutoff = getLocalDateKeyOffset(DAILY_HISTORY_RETENTION_DAYS - 1);
+  const safeDays = Math.max(1, toNonNegativeInt(retentionDays) || DAILY_HISTORY_RETENTION_DAYS);
+  const cutoff = getLocalDateKeyOffset(safeDays - 1);
   const today = getLocalDateKeyOffset(0);
   for (const [dateKey, countVal] of Object.entries(rawHistory)) {
     if (!DATE_KEY_PATTERN.test(dateKey) || dateKey < cutoff || dateKey > today) {
@@ -77,6 +84,30 @@ export function sanitizeDailyHistory(rawHistory) {
     }
   }
   return clean;
+}
+
+export function sanitizeDailyGrammar(raw, activeDate = "") {
+  const date =
+    typeof raw?.date === "string" && DATE_KEY_PATTERN.test(raw.date)
+      ? raw.date
+      : "";
+  const rawPrev = Number(raw?.prevAccuracy);
+  const prevAccuracy =
+    raw?.prevAccuracy !== null &&
+    raw?.prevAccuracy !== undefined &&
+    Number.isFinite(rawPrev) &&
+    rawPrev >= 0 &&
+    rawPrev <= 100
+      ? Math.round(rawPrev)
+      : null;
+
+  if (activeDate && date !== activeDate) {
+    return { date: activeDate, answered: 0, correct: 0, prevAccuracy };
+  }
+  const effectiveDate = activeDate || date;
+  const answered = toNonNegativeInt(raw?.answered);
+  const correct = Math.min(answered, toNonNegativeInt(raw?.correct));
+  return { date: effectiveDate, answered, correct, prevAccuracy };
 }
 
 export function sanitizeDailyDue(raw, activeDate = "") {
@@ -193,4 +224,128 @@ export function sanitizeConjMistakes(rawMap, validVerbIds) {
     }
   }
   return clean;
+}
+
+export function sanitizeGrammarCardEntry(entry, now = Date.now()) {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    return null;
+  }
+  const boxNum = Number(entry.box);
+  const box = Number.isFinite(boxNum) ? Math.max(1, Math.min(5, Math.floor(boxNum))) : 1;
+  const seen = toNonNegativeInt(entry.seen);
+  const correct = Math.min(seen, toNonNegativeInt(entry.correct));
+  const streak = Math.min(10, toNonNegativeInt(entry.streak));
+  const lapses = Math.min(99, toNonNegativeInt(entry.lapses));
+  const masteryStreak =
+    box >= 5 ? sanitizeMasteryStreak(entry.masteryStreak, box) : 0;
+  const lastSeenAt = clampTimestamp(entry.lastSeenAt, now);
+  const nextReviewAt = clampReviewTimestamp(entry.nextReviewAt, now);
+  const rawVar =
+    typeof entry.lastVariantId === "string" ? entry.lastVariantId.trim() : "";
+  const lastVariantId = VARIANT_CODE_PATTERN.test(rawVar) ? rawVar : "";
+  return {
+    box,
+    seen,
+    correct,
+    streak,
+    lapses,
+    masteryStreak,
+    lastSeenAt,
+    nextReviewAt,
+    lastVariantId
+  };
+}
+
+export function sanitizeGrammarCards(rawCards, validNoteIds) {
+  const clean = {};
+  if (!rawCards || typeof rawCards !== "object" || Array.isArray(rawCards)) {
+    return clean;
+  }
+  const now = Date.now();
+  for (const [id, entry] of Object.entries(rawCards)) {
+    if (!isAllowedMapKey(id, validNoteIds)) {
+      continue;
+    }
+    const cleanEntry = sanitizeGrammarCardEntry(entry, now);
+    if (cleanEntry) {
+      clean[id] = cleanEntry;
+    }
+  }
+  return clean;
+}
+
+function shiftDateKey(dateKey, deltaDays) {
+  if (!DATE_KEY_PATTERN.test(dateKey)) {
+    return getLocalDateKeyOffset(-deltaDays);
+  }
+  const [y, m, d] = dateKey.split("-").map(Number);
+  const target = new Date(y, m - 1, d + deltaDays);
+  const yy = target.getFullYear();
+  const mm = String(target.getMonth() + 1).padStart(2, "0");
+  const dd = String(target.getDate()).padStart(2, "0");
+  return `${yy}-${mm}-${dd}`;
+}
+
+export function computeStreakFromHistory(
+  history,
+  todayKey = getLocalDateKeyOffset(0),
+  minCount = 1,
+  maxLookbackDays = GRAMMAR_HISTORY_RETENTION_DAYS
+) {
+  if (!history || typeof history !== "object") {
+    return 0;
+  }
+  const safeMin = Math.max(1, toNonNegativeInt(minCount) || 1);
+  const todayCount = toNonNegativeInt(history[todayKey]);
+  let startOffset = todayCount >= safeMin ? 0 : -1;
+  let streak = 0;
+  for (let i = 0; i < maxLookbackDays; i += 1) {
+    const key = shiftDateKey(todayKey, startOffset - i);
+    if (toNonNegativeInt(history[key]) >= safeMin) {
+      streak += 1;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+export function computeFullDayStats(
+  dailyHistory,
+  dailyGrammarHistory,
+  vocabTodayDone,
+  todayKey = getLocalDateKeyOffset(0),
+  grammarMin = 10
+) {
+  const safeMin = Math.max(1, toNonNegativeInt(grammarMin) || 10);
+  const isFullOnOffset = (offset) => {
+    const key = shiftDateKey(todayKey, -offset);
+    const grammarCount = toNonNegativeInt(dailyGrammarHistory?.[key]);
+    if (grammarCount < safeMin) {
+      return false;
+    }
+    if (offset === 0) {
+      return Boolean(vocabTodayDone);
+    }
+    return toNonNegativeInt(dailyHistory?.[key]) > 0;
+  };
+
+  let fullDays28 = 0;
+  for (let offset = 0; offset < 28; offset += 1) {
+    if (isFullOnOffset(offset)) {
+      fullDays28 += 1;
+    }
+  }
+
+  let fullDayStreak = 0;
+  const startOffset = isFullOnOffset(0) ? 0 : 1;
+  for (let offset = startOffset; offset < GRAMMAR_HISTORY_RETENTION_DAYS; offset += 1) {
+    if (isFullOnOffset(offset)) {
+      fullDayStreak += 1;
+    } else {
+      break;
+    }
+  }
+
+  return { fullDays28, fullDayStreak };
 }
