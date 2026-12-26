@@ -71,6 +71,7 @@ export const GRAMMAR_DRILL_TIERS = {
   note_gehen_infinitive: 2,
   note_instructions_imperativ_infinitiv: 2,
   note_pronoun_man: 2,
+  note_pronoun_es: 2,
   note_wer_was: 2,
   note_wie_viel_price: 2,
   note_wo_wohin_woher: 2,
@@ -2059,6 +2060,50 @@ export const GRAMMAR_DRILLS = {
       hint: "Artikelli isim olan 'adam' sözcüğü (yazıma dikkat)",
       whyLine: "Artikel alan isim büyük ve çift n ile yazılır: der Mann.",
       echoFix: "Mann"
+    }
+  ],
+
+  note_pronoun_es: [
+    {
+      id: "gd_pronoun_es_v1",
+      code: "v1",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "Heute regnet ___ den ganzen Tag.",
+      tr: "Bugün bütün gün yağmur yağıyor.",
+      answer: "es",
+      hint: "Hava fiillerinde zorunlu biçimsel özne zamiri",
+      whyLine: "Hava durumu fiillerinde biçimsel özne zorunludur; zaman başta ise fiil ardından gelir.",
+      echoFix: "regnet es"
+    },
+    {
+      id: "gd_pronoun_es_v2",
+      code: "v2",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "Wo ist das Wörterbuch? — ___ liegt auf dem Tisch.",
+      tr: "Sözlük nerede? — Masanın üstünde duruyor.",
+      answer: "Es",
+      hint: "das Wörterbuch nötr isminin yerini alan zamir (cümle başında)",
+      whyLine: "Nötr (das) bir ismin yerini tekil özne olarak her zaman es (cümle başında Es) alır.",
+      echoFix: "Es liegt"
+    },
+    {
+      id: "gd_pronoun_es_v3",
+      code: "v3",
+      level: "A1",
+      tier: 2,
+      type: "order_build",
+      prompt: "Hava durumu cümlesini doğru sırayla kur:",
+      tr: "Bugün hava serin ve bulutlu.",
+      tokens: ["Heute", "ist", "es", "kühl", "und", "bewölkt."],
+      acceptedOrders: [["Heute", "ist", "es", "kühl", "und", "bewölkt."]],
+      answer: "Heute ist es kühl und bewölkt.",
+      hint: "Zaman başta; çekimli sein fiili 2., biçimsel özne 3. sırada",
+      whyLine: "Hava sıfatlarında biçimsel özne + ist kullanılır; zaman başta olunca ist ardından gelir.",
+      echoFix: "ist es"
     }
   ],
 

@@ -2849,6 +2849,51 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_pronoun_es",
+    category: "general",
+    lesson: "Ders 14",
+    wide: true,
+    level: "A1",
+    badge: "Zamir",
+    title: "Zamir: es (Şahıs Zamiri ve Kişisiz Biçimsel Özne)",
+    summary:
+      "es şahıs zamiri iki temel işlevde kullanılır: (1) Nötr (das) bir ismin yerini tutarak cümleyi kısaltır (das Buch → es). (2) Hava durumu ve kişisiz yapılarda somut bir ismin yerini almadan cümlenin zorunlu biçimsel öznesi olur.",
+    table: {
+      headers: ["İşlev", "Açıklama", "Örnek Cümle", "Türkçe"],
+      rows: [
+        [
+          "Şahıs zamiri (das → [[es]])",
+          "Nötr bir ismin yerini alır",
+          "Wo ist das Buch? – [[Es]] ist in der Tasche.",
+          "Kitap nerede? – Çantada."
+        ],
+        [
+          "Kişisiz hava fiilleri",
+          "Somut özne olmadan biçimsel özne + 3. tekil çekim",
+          "[[Es]] [[regnet]]. / [[Es]] [[schneit]].",
+          "Yağmur yağıyor. / Kar yağıyor."
+        ],
+        [
+          "Hava durumu ([[es]] + sein)",
+          "Sıfatla hava veya ortam durumunu tanımlar",
+          "[[Es]] [[ist]] sonnig / bewölkt / neblig.",
+          "Hava güneşli / bulutlu / sisli."
+        ],
+        [
+          "Zaman başta (devrik sıra)",
+          "Vurguda [[es]] çekimli fiilden sonra 3. sıraya kayar",
+          "Heute [[regnet]] [[es]] den ganzen Tag.",
+          "Bugün bütün gün yağmur yağıyor."
+        ]
+      ]
+    },
+    tip: "Türkçede 'Yağmur yağıyor' veya 'Hava bulutlu' derken özne gizli kalabilir; ancak Almancada cümlede mutlaka biçimsel özne 'es' (3. tekil şahıs çekimiyle) bulunmalıdır.",
+    example: {
+      de: "Im Herbst ist es morgens oft neblig und es regnet viel.",
+      tr: "Sonbaharda sabahları hava sık sık sisli olur ve çok yağmur yağar."
+    }
+  },
+  {
     id: "note_wer_was",
     category: "general",
     lesson: "Ders 4",
