@@ -1342,24 +1342,30 @@ function updateTopControls() {
   const dailyGrammar = normalizeDailyGrammarState(appState.dailyGrammar);
   appState.dailyGrammar = dailyGrammar;
   const gDoneCount = dailyGrammar.answered;
-  const gDone = gDoneCount >= GRAMMAR_ROUND_SIZE;
-  const grammarRemaining = Math.max(0, GRAMMAR_ROUND_SIZE - gDoneCount);
+  const grammarPendingInRound = grammarActive ? grammarRound.getPendingCount() : 0;
+  const grammarRetryPending = grammarActive ? grammarRound.getRetryPendingCount() : 0;
+  const dailyQuotaRemaining = Math.max(0, GRAMMAR_ROUND_SIZE - gDoneCount);
+  const effectiveRemaining = grammarActive ? grammarPendingInRound : dailyQuotaRemaining;
+  const gDone =
+    gDoneCount >= GRAMMAR_ROUND_SIZE &&
+    grammarRetryPending === 0 &&
+    (!grammarActive || grammarPendingInRound === 0);
   if (els.btnGrammarRound) {
-    els.btnGrammarRound.classList.toggle("has-due", grammarRemaining > 0);
+    els.btnGrammarRound.classList.toggle("has-due", effectiveRemaining > 0);
     els.btnGrammarRound.classList.toggle("is-active", grammarActive);
     els.btnGrammarRound.setAttribute("aria-pressed", String(grammarActive));
   }
   if (els.grammarRoundBadge) {
-    els.grammarRoundBadge.textContent = String(grammarRemaining);
-    els.grammarRoundBadge.hidden = grammarRemaining === 0;
+    els.grammarRoundBadge.textContent = String(effectiveRemaining);
+    els.grammarRoundBadge.hidden = effectiveRemaining === 0;
   }
   if (els.grammarDoneMark) {
-    els.grammarDoneMark.hidden = grammarRemaining > 0;
+    els.grammarDoneMark.hidden = !gDone || effectiveRemaining > 0;
   }
   if (els.grammarRuleTagText) {
     els.grammarRuleTagText.textContent =
-      grammarRemaining > 0
-        ? `Günün Kuralları · ${grammarRemaining} kaldı`
+      effectiveRemaining > 0
+        ? `Günün Kuralları · ${effectiveRemaining} kaldı`
         : "Günün Kuralları";
   }
   const vocabDone = dueCount === 0 && appState.daily.count > 0;

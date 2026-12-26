@@ -129,6 +129,23 @@ export function createGrammarRoundController({
     return session.active;
   }
 
+  function getPendingCount() {
+    if (!session.active) return 0;
+    return (
+      session.queue.length +
+      session.requeueQueue.length +
+      (session.currentItem && !session.answered ? 1 : 0)
+    );
+  }
+
+  function getRetryPendingCount() {
+    if (!session.active) return 0;
+    return (
+      session.requeueQueue.length +
+      (session.currentItem?.isRetry && !session.answered ? 1 : 0)
+    );
+  }
+
   function markVariantSeen(noteId, code) {
     if (!session.sessionSeenCodes.has(noteId)) {
       session.sessionSeenCodes.set(noteId, new Set());
@@ -336,6 +353,7 @@ export function createGrammarRoundController({
     }
 
     updateHeaderMetrics();
+    onUpdateUI();
   }
 
   function unlockNextButton(ready) {
@@ -402,7 +420,6 @@ export function createGrammarRoundController({
       }
 
       onPersist({ sync: true });
-      onUpdateUI();
     } else if (isCorrect) {
       // Telafi dogru: sadece oturum ici seri guncellenir, kalici state'e yazilmaz
     } else {
@@ -568,6 +585,7 @@ export function createGrammarRoundController({
     }
 
     updateHeaderMetrics();
+    onUpdateUI();
     announce(isCorrect ? "Doğru cevap." : "Yanlış cevap, düzeltmeyi inceleyin.");
 
     if (isCorrect) {
@@ -704,12 +722,18 @@ export function createGrammarRoundController({
     const drillsMod = await loadDrills();
     cachedDrillsModule = drillsMod;
     const state = getState();
+    const todayKey = getLocalDateKey();
+    const dailyG = sanitizeDailyGrammar(state.dailyGrammar, todayKey);
+    const targetSize =
+      !extraMode && dailyG.answered < GRAMMAR_ROUND_SIZE
+        ? GRAMMAR_ROUND_SIZE - dailyG.answered
+        : GRAMMAR_ROUND_SIZE;
     const queue = buildDailyGrammarQueue({
       drillsByNote: drillsMod.GRAMMAR_DRILLS,
       tierMap: drillsMod.GRAMMAR_DRILL_TIERS,
       grammarCards: state.grammarCards || {},
       starredNotes: state.starredNotes || {},
-      roundSize: GRAMMAR_ROUND_SIZE,
+      roundSize: targetSize,
       now: Date.now(),
       extraMode
     });
@@ -718,7 +742,7 @@ export function createGrammarRoundController({
     session.active = true;
     session.extraMode = extraMode;
     session.queue = queue;
-    session.roundTarget = queue.length || GRAMMAR_ROUND_SIZE;
+    session.roundTarget = queue.length || targetSize;
 
     await pickAndRenderNextQuestion();
     onUpdateUI();
@@ -847,6 +871,8 @@ export function createGrammarRoundController({
     start,
     exit,
     resetSession,
-    isActive
+    isActive,
+    getPendingCount,
+    getRetryPendingCount
   };
 }
