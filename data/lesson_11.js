@@ -66,6 +66,7 @@ export const lesson11 = {
       article: "die",
       singular: "Jacke",
       plural: "Jacken",
+      note: "Bel veya kalça boyunda daha kısa ceket veya montu anlatır; diz boyuna uzanan uzun palto veya kaban için 'der Mantel' kullanılır.",
       example: {
         de: "Es ist heute kalt, also ziehe ich meine warme Jacke an.",
         tr: "Bugün hava soğuk, bu yüzden sıcak tutan ceketimi giyiyorum."
@@ -610,7 +611,7 @@ export const lesson11 = {
       lesson: "Ders 11",
       tr: "Uzak",
       de: "weit",
-      note: "Karşılaştırma biçimleri: weit · weiter · am weitesten. Sık soru: 'Ist es weit bis zum Bahnhof?' (Gara kadar uzak mı?).",
+      note: "Karşılaştırma biçimleri: weit · weiter · am weitesten. Sık soru: 'Ist es weit bis zum Bahnhof?' (Gara kadar uzak mı?). Kıyafetler ve alanlar için kullanıldığında ikincil anlamı 'bol / geniş' olur (eine weite Hose).",
       example: {
         de: "Vom Hotel bis zum Flughafen ist es leider ziemlich weit.",
         tr: "Otelden havalimanına kadar ne yazık ki oldukça uzak."

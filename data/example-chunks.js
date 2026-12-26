@@ -5279,5 +5279,98 @@ export const EXAMPLE_CHUNKS = {
   l14_91: [
     ["Am blauen Himmel sieht man heute", "Mavi gökyüzünde bugün görünüyor"],
     ["keine einzige Wolke.", "tek bir bulut bile değil."]
+  ],
+  l15_01: [
+    ["Im Winter trage ich draußen immer", "Kışın dışarıda her zaman giyerim"],
+    ["einen dicken Pullover —", "kalın bir kazak —"],
+    ["meine alte Jacke ist nicht dick genug.", "eski ceketim yeterince kalın değil."]
+  ],
+  l15_02: [
+    ["Für diesen kühlen Abend", "Bu serin akşam için"],
+    ["ist eine Bluse leider zu dünn.", "bir bluz maalesef fazla ince."]
+  ],
+  l15_03: [
+    ["Vor der Reise müssen wir noch", "Yolculuktan önce hâlâ zorundayız"],
+    ["warme Sachen einpacken.", "sıcak tutan kıyafetleri valize koymak."]
+  ],
+  l15_04: [
+    ["Welche Farbe gefällt dir", "Hangi renk hoşuna gidiyor"],
+    ["bei diesem Mantel am besten?", "bu paltoda en çok?"]
+  ],
+  l15_05: [
+    ["Den grünen Hut im Schaufenster", "Vitrindeki yeşil şapkayı"],
+    ["finde ich ziemlich hässlich.", "oldukça çirkin buluyorum."]
+  ],
+  l15_06: [
+    ["Zum Vorstellungsgespräch zieht Lukas", "İş görüşmesine Lukas giyiyor"],
+    ["ein weißes Hemd an.", "beyaz bir gömlek."]
+  ],
+  l15_07: [
+    ["Im Sommer schützt ein leichter Hut", "Yazın hafif bir şapka korur"],
+    ["auf dem Kopf vor der Sonne.", "başta güneşten."]
+  ],
+  l15_08: [
+    ["Weite Hosen und große Jacken", "Bol pantolonlar ve büyük ceketler"],
+    ["sind in diesem Jahr wieder total in.", "bu yıl yeniden tamamen modada."]
+  ],
+  l15_09: [
+    ["Im Alltag trägt Anna am liebsten", "Günlük hayatta Anna en çok giyiyor"],
+    ["eine bequeme blaue Jeans.", "rahat bir mavi kot pantolon."]
+  ],
+  l15_10: [
+    ["Für die Arbeit im Büro", "Ofiste çalışmak için"],
+    ["braucht man ordentliche Kleidung.", "düzenli kıyafet gerekir."]
+  ],
+  l15_11: [
+    ["Bei diesem kalten Wind brauche ich", "Bu soğuk rüzgârda ihtiyacım var"],
+    ["meinen langen grauen Mantel.", "uzun gri paltoma."]
+  ],
+  l15_12: [
+    ["Wenn es draußen schneit,", "Dışarıda kar yağdığında,"],
+    ["setzt das Kind sofort seine warme Mütze auf.", "çocuk hemen sıcak beresini takıyor."]
+  ],
+  l15_13: [
+    ["Dieser wollene Pullover hält", "Bu yünlü kazak tutuyor"],
+    ["am Abend wunderbar warm.", "akşamları harika sıcak."]
+  ],
+  l15_14: [
+    ["Im Sommer trägt meine Schwester", "Yazın kız kardeşim giyiyor"],
+    ["gern einen leichten Rock.", "severek hafif bir etek."]
+  ],
+  l15_15: [
+    ["Hast du schon alle Sachen zum Anziehen", "Tüm giyecek eşyalarını"],
+    ["in deinen Koffer gelegt?", "valizine koydun mu?"]
+  ],
+  l15_16: [
+    ["Am Strand trage ich im Urlaub", "Plajda tatilde giyerim"],
+    ["am liebsten bequeme Sandalen.", "en çok rahat sandaletler."]
+  ],
+  l15_17: [
+    ["Mit dem schwarzen Kleid", "Siyah elbiseyle"],
+    ["sieht Maria heute wirklich sehr schick aus.", "Maria bugün gerçekten çok şık görünüyor."]
+  ],
+  l15_18: [
+    ["Mein linker Schuh ist leider", "Sol ayakkabım maalesef"],
+    ["noch nass vom Regen.", "yağmurdan hâlâ ıslak."]
+  ],
+  l15_19: [
+    ["Im Juli kauft sich Lena", "Temmuzda Lena kendine alıyor"],
+    ["ein neues weißes Top für den Urlaub.", "tatil için yeni bir beyaz üst."]
+  ],
+  l15_20: [
+    ["Bei der Arbeit muss ich immer", "İşte her zaman zorundayım"],
+    ["bequeme Schuhe tragen.", "rahat ayakkabılar giymek."]
+  ],
+  l15_21: [
+    ["Für den langen Spaziergang im Park", "Parktaki uzun yürüyüş için"],
+    ["ziehe ich meine alten Turnschuhe an.", "eski spor ayakkabılarımı giyiyorum."]
+  ],
+  l15_22: [
+    ["Diese Hose ist mir am Bauch", "Bu pantolon belimden bana"],
+    ["leider viel zu weit.", "maalesef çok bol geliyor."]
+  ],
+  l15_23: [
+    ["Wie bitte? Können Sie den Preis", "Efendim? Fiyatı"],
+    ["noch einmal etwas langsamer sagen?", "bir kez daha biraz daha yavaş söyleyebilir misiniz?"]
   ]
 };
