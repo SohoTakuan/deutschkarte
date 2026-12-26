@@ -606,6 +606,7 @@ const els = {
   grammarChoiceList: document.getElementById("grammar-choice-list"),
   grammarTypingArea: document.getElementById("grammar-typing-area"),
   grammarTypingInput: document.getElementById("grammar-typing-input"),
+  grammarTypingGuidance: document.getElementById("grammar-typing-guidance"),
   grammarTypingCheck: document.getElementById("grammar-typing-check"),
   grammarOrderArea: document.getElementById("grammar-order-area"),
   grammarOrderAnswer: document.getElementById("grammar-order-answer"),

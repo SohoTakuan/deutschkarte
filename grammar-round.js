@@ -7,6 +7,36 @@ import {
   selectGrammarVariant
 } from "./grammar-srs.js";
 import { GRAMMAR_HISTORY_RETENTION_DAYS, sanitizeDailyGrammar, sanitizeDailyHistory, toNonNegativeInt } from "./state-utils.js";
+import { damerauLevenshtein } from "./dict-search.js";
+
+function countSpecialGermanChars(text) {
+  const counts = { ä: 0, ö: 0, ü: 0, ß: 0 };
+  for (const ch of String(text || "")) {
+    if (ch in counts) {
+      counts[ch] += 1;
+    }
+  }
+  return counts;
+}
+
+export function isSafeMechanicalTypo(normUser, normTarget) {
+  const u = String(normUser || "");
+  const t = String(normTarget || "");
+  if (t.length < 6 || u === t) {
+    return false;
+  }
+  if (u.slice(-2) !== t.slice(-2)) {
+    return false;
+  }
+  const uSpecial = countSpecialGermanChars(u);
+  const tSpecial = countSpecialGermanChars(t);
+  for (const ch of ["ä", "ö", "ü", "ß"]) {
+    if (uSpecial[ch] !== tSpecial[ch]) {
+      return false;
+    }
+  }
+  return damerauLevenshtein(u, t, 1) === 1;
+}
 
 function normalizeGrammarTyping(text) {
   return String(text || "")
@@ -247,6 +277,10 @@ export function createGrammarRoundController({
     els.grammarChoiceArea.hidden = true;
     els.grammarTypingArea.hidden = true;
     els.grammarOrderArea.hidden = true;
+    if (els.grammarTypingGuidance) {
+      els.grammarTypingGuidance.hidden = true;
+      els.grammarTypingGuidance.textContent = "";
+    }
 
     if (variant.type === "choice_cloze" || variant.type === "contrast_pick") {
       els.grammarChoiceArea.hidden = false;
@@ -710,7 +744,28 @@ export function createGrammarRoundController({
       if (!normUser) return;
       const { variant } = session.currentItem;
       const accepted = [variant.answer, ...(variant.alt || [])].map(normalizeGrammarTyping);
-      evaluateAnswer(accepted.includes(normUser), val.trim());
+      const isCorrect = accepted.includes(normUser);
+      if (!isCorrect && accepted.some((ans) => isSafeMechanicalTypo(normUser, ans))) {
+        if (els.grammarTypingGuidance) {
+          els.grammarTypingGuidance.textContent =
+            "Küçük bir klavye yazım hatası var — gramer doğru görünüyor, tekrar yaz.";
+          els.grammarTypingGuidance.hidden = false;
+        }
+        els.grammarTypingInput?.focus();
+        els.grammarTypingInput?.select();
+        announce("Küçük klavye yazım hatası; tekrar deneyin.");
+        return;
+      }
+      if (els.grammarTypingGuidance) {
+        els.grammarTypingGuidance.hidden = true;
+      }
+      evaluateAnswer(isCorrect, val.trim());
+    });
+
+    els.grammarTypingInput?.addEventListener("input", () => {
+      if (els.grammarTypingGuidance && !els.grammarTypingGuidance.hidden) {
+        els.grammarTypingGuidance.hidden = true;
+      }
     });
 
     els.grammarTypingInput?.addEventListener("keydown", (e) => {
