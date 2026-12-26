@@ -53,6 +53,7 @@ export const GRAMMAR_DRILL_TIERS = {
   note_location_prepositions_wo_wohin: 1,
   note_dativ_preposition_mit: 1,
   note_interrogative_welch: 1,
+  note_w_fragen_declension: 1,
   note_time_prepositions: 1,
   note_time_dies_naechst: 1,
   note_comparison_degrees_1: 1,
@@ -1355,6 +1356,49 @@ export const GRAMMAR_DRILLS = {
       hint: "nötr das için soru sözcüğü",
       whyLine: "das Hemd nötrdür; hem Nominativ (Yalın) hem Akkusativ (-i Hâli) Welches olur.",
       echoFix: "Welches"
+    }
+  ],
+
+  note_w_fragen_declension: [
+    {
+      id: "gd_w_decl_v1",
+      code: "v1",
+      level: "A1",
+      tier: 1,
+      type: "choice_cloze",
+      prompt: "___ suchst du am Bahnhof?",
+      tr: "İstasyonda kimi arıyorsun?",
+      choices: ["Wer", "Wen", "Wem", "Was"],
+      answer: "Wen",
+      hint: "suchen fiili Akkusativ (-i Hâli) kişi nesnesi ister",
+      whyLine: "suchen Akkusativ (-i Hâli) ister; kişi sorusu wer → Wen olur.",
+      echoFix: "Wen"
+    },
+    {
+      id: "gd_w_decl_v2",
+      code: "v2",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "___ hilfst du bei den Hausaufgaben?",
+      tr: "Ödevlerde kime yardım ediyorsun?",
+      answer: "Wem",
+      hint: "helfen fiili Dativ (-e / -de / -den) kişi nesnesi ister (cümle başı)",
+      whyLine: "helfen Dativ (-e / -de / -den) ister; kişi sorusu wer → Wem olur.",
+      echoFix: "Wem"
+    },
+    {
+      id: "gd_w_decl_v3",
+      code: "v3",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "Mit ___ Bus (der Bus) fährst du zur Arbeit?",
+      tr: "İşe hangi otobüsle gidiyorsun?",
+      answer: "welchem",
+      hint: "mit + Dativ (-e / -de / -den) eril soru sözcüğü",
+      whyLine: "mit Dativ (-e / -de / -den) ister; der Bus → dem → welchem.",
+      echoFix: "welchem"
     }
   ],
 

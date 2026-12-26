@@ -2921,47 +2921,108 @@ export const GRAMMAR_NOTES = [
     lesson: "Ders 12",
     level: "A1",
     badge: "Soru",
-    title: "Soru Sözcükleri: welch- (Nominativ (Yalın) ve Akkusativ (-i Hâli))",
+    title: "Soru Sözcükleri: welch- (Nominativ (Yalın) · Akkusativ (-i Hâli) · Dativ (-e / -de / -den))",
     summary:
-      "welch- (hangi) soru sözcüğü belirli bir kişiyi ya da nesneyi sorarken veya birden fazla seçenek arasından seçim yaparken kullanılır. Bir isimden önce gelir ve belirli artikellerle (der / die / das / den) aynı son ekleri alır.",
+      "welch- (hangi) soru sözcüğü belirli bir kişiyi ya da nesneyi sorarken veya birden fazla seçenek arasından seçim yaparken kullanılır. Bir isimden önce gelir ve Nominativ (Yalın), Akkusativ (-i Hâli) ve Dativ (-e / -de / -den) hâllerinde belirli artikellerle (der / die / das / den / dem) aynı son ekleri alır.",
     table: {
       headers: [
         "Cinsiyet / Sayı",
         "Nominativ (Yalın)",
         "Akkusativ (-i Hâli)",
+        "Dativ (-e / -de / -den)",
         "Örnek Soru"
       ],
       rows: [
         [
-          "Eril (der → den)",
+          "Eril (der → den → dem)",
           "welch[[er]]",
           "welch[[en]]",
-          "[[Welcher]] Salat ist am besten? · [[Welchen]] Salat möchten Sie?"
+          "welch[[em]]",
+          "[[Welcher]] Salat ist am besten? · [[Welchen]] Salat möchten Sie? · Mit [[welchem]] Bus fährst du?"
         ],
         [
-          "Dişil (die → die)",
+          "Dişil (die → die → der)",
           "welch[[e]]",
           "welch[[e]]",
-          "[[Welche]] Suppe schmeckt gut? · [[Welche]] Beilage nehmen Sie?"
+          "welch[[er]]",
+          "[[Welche]] Suppe schmeckt gut? · [[Welche]] Beilage nehmen Sie? · In [[welcher]] Straße wohnst du?"
         ],
         [
-          "Nötr (das → das)",
+          "Nötr (das → das → dem)",
           "welch[[es]]",
           "welch[[es]]",
-          "[[Welches]] Gericht ist vegetarisch? · [[Welches]] Menü möchten Sie?"
+          "welch[[em]]",
+          "[[Welches]] Gericht ist vegetarisch? · [[Welches]] Menü möchten Sie? · Mit [[welchem]] Fahrrad fährst du?"
         ],
         [
-          "Çoğul (die → die)",
+          "Çoğul (die → die → den)",
           "welch[[e]]",
           "welch[[e]]",
-          "[[Welche]] Getränke sind kalt? · [[Welche]] Nudeln magst du?"
+          "welch[[en]]",
+          "[[Welche]] Getränke sind kalt? · [[Welche]] Nudeln magst du? · Mit [[welchen]] Freunden gehst du?"
         ]
       ]
     },
-    tip: "Kısa kural: welch- son ekleri belirli artikelle birebir eşleşir (der → welcher, den → welchen, die → welche, das → welches). Nominativ (Yalın) ile Akkusativ (-i Hâli) arasında yalnızca eril (der) isimlerde değişim olur: Welcher Salat ist am besten? (Der Salat ...) ↔ Welchen Salat möchten Sie? (Den Salat ...).",
+    tip: "Kısa kural: welch- son ekleri belirli artikelle birebir eşleşir (der → welcher, den → welchen, dem → welchem, Dativ dişil der → welcher, Dativ çoğul den → welchen). Aynı ek kuralı dies- (bu) için de geçerlidir (dieser / diesen / diese / dieses / diesem).",
     example: {
       de: "Welcher Salat ist am besten? – Der Salat „Fantasia“ schmeckt sehr gut. Welchen Salat möchten Sie? – Den Salat „Fantasia“ bitte.",
       tr: "Hangi salata en iyisi? – „Fantasia“ salatası çok lezzetli. Hangi salatayı istersiniz? – Lütfen „Fantasia“ salatasını."
+    }
+  },
+  {
+    id: "note_w_fragen_declension",
+    category: "general",
+    lesson: "Ders 12",
+    level: "A1",
+    badge: "Soru",
+    title: "W-Soruları: Hangileri Ek Alır? (wer / wen / wem ve welch-)",
+    summary:
+      "Almancada W-sorularının neredeyse tamamı (was, wo, wohin, woher, wann, wie, wie viel, wie teuer, warum) sabittir ve hiç ek almaz. A1 düzeyinde hâle göre değişen yalnızca iki W-sorusu vardır: kişi soran wer (wer / wen / wem) ve bir isimden önce gelip belirli artikellerin (der / die / das) son eklerini kopyalayan welch-.",
+    table: {
+      headers: ["Kategori / Hâl", "Biçim", "Örnek Soru", "Kural"],
+      rows: [
+        { section: "1. Kişi Sorusu: wer (Hâle Göre Değişir)" },
+        ["Nominativ (Yalın)", "[[wer]] (kim?)", "[[Wer]] kommt heute?", "Özne (kişi)"],
+        ["Akkusativ (-i Hâli)", "[[wen]] (kimi?)", "[[Wen]] suchst du?", "Doğrudan nesne (kişi)"],
+        ["Dativ (-e / -de / -den)", "[[wem]] (kime?)", "[[Wem]] hilfst du?", "Dolaylı nesne (kişi)"],
+        { section: "2. İsim Önünde: welch- (Artikel Eklerini Kopyalar)" },
+        [
+          "Eril (der / den / dem)",
+          "welch[[er]] · welch[[en]] · welch[[em]]",
+          "[[Welchen]] Tisch kaufen Sie?",
+          "dies- ile aynı ekler"
+        ],
+        [
+          "Dişil (die / die / der)",
+          "welch[[e]] · welch[[e]] · welch[[er]]",
+          "[[Welche]] Lampe kostet 30 Euro?",
+          "dies- ile aynı ekler"
+        ],
+        [
+          "Nötr (das / das / dem)",
+          "welch[[es]] · welch[[es]] · welch[[em]]",
+          "[[Welches]] Buch liest du?",
+          "dies- ile aynı ekler"
+        ],
+        [
+          "Çoğul (die / die / den)",
+          "welch[[e]] · welch[[e]] · welch[[en]]",
+          "Mit [[welchen]] Freunden fährst du?",
+          "Dativ çoğulda isim de -n alır"
+        ],
+        { section: "3. Hiç Değişmeyen W-Soruları" },
+        [
+          "Sabit (Ek Almaz)",
+          "was, wo, wohin, woher, wann, wie, wie viel, wie teuer, warum",
+          "[[Was]] kostet diese Lampe?",
+          "Tüm hâllerde aynı kalır"
+        ]
+      ]
+    },
+    tip: "Kısa kural: Soru sözcüğünden hemen sonra bir isim geliyorsa (welch-) belirli artikelin (der/die/das) son ekini kopyalar; aynı kural dies- (bu) için de geçerlidir (dieser/diesen/diese/dieses). Kişi sorusunda wer → wen → wem değişir. Diğer tüm W-soruları sabittir.",
+    example: {
+      de: "Wen suchst du? Und mit welchem Bus fährst du zur Arbeit?",
+      tr: "Kimi arıyorsun? Ve işe hangi otobüsle gidiyorsun?"
     }
   },
   {
