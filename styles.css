@@ -20,13 +20,8 @@
   --accent-pl: #B0650B;
   --accent-sg: #475569;
   --accent-due: #6D3B9E;
-  --accent-due-hover: #5A2E85;
-  --accent-due-soft: #F3ECFA;
-  --accent-due-border: rgba(109, 59, 158, 0.28);
   --accent-due-ink: #FFFFFF;
   --accent-rule: #0F766E;
-  --accent-rule-hover: #0B5D57;
-  --accent-rule-soft: #E9F6F5;
   --accent-rule-border: rgba(15, 118, 110, 0.28);
   --accent-rule-ink: #FFFFFF;
 
@@ -101,13 +96,8 @@
   --accent-pl: #EAA844;
   --accent-sg: #94A3B8;
   --accent-due: #B794F6;
-  --accent-due-hover: #CAAEFF;
-  --accent-due-soft: rgba(183, 148, 246, 0.14);
-  --accent-due-border: rgba(183, 148, 246, 0.34);
   --accent-due-ink: #16111F;
   --accent-rule: #4FD1C5;
-  --accent-rule-hover: #76E4DA;
-  --accent-rule-soft: rgba(79, 209, 197, 0.14);
   --accent-rule-border: rgba(79, 209, 197, 0.34);
   --accent-rule-ink: #0B1F1E;
 
@@ -494,19 +484,30 @@ button {
 
 .practice-mode-tray {
   position: absolute;
-  left: calc(100% + 6px);
-  top: -3px;
+  left: 0;
+  top: calc(100% + 6px);
   z-index: 50;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 2px 4px;
+  padding: 3px 5px;
   border-radius: var(--radius-control);
   background-color: var(--card);
   border: 1px solid var(--rule-strong);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
   flex-shrink: 0;
-  animation: trayReveal 150ms ease-out;
+  animation: trayDrop 140ms ease-out;
+}
+
+@keyframes trayDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes trayReveal {
@@ -981,13 +982,11 @@ button {
   background-color: var(--accent-der);
 }
 
-.study-card[data-gender="die"] .card-accent-bar,
-.study-card[data-outcome="wrong"] .card-accent-bar {
+.study-card[data-gender="die"] .card-accent-bar {
   background-color: var(--accent-die);
 }
 
-.study-card[data-gender="das"] .card-accent-bar,
-.study-card[data-outcome="correct"] .card-accent-bar {
+.study-card[data-gender="das"] .card-accent-bar {
   background-color: var(--accent-das);
 }
 
@@ -998,6 +997,14 @@ button {
 .study-card[data-gender="nur Sg."] .card-accent-bar,
 .study-card[data-gender="resolved"] .card-accent-bar {
   background-color: var(--accent-sg);
+}
+
+.study-card[data-outcome="wrong"] .card-accent-bar {
+  background-color: var(--accent-die);
+}
+
+.study-card[data-outcome="correct"] .card-accent-bar {
+  background-color: var(--accent-das);
 }
 
 .study-card.is-round-summary .card-accent-bar {
@@ -2826,7 +2833,7 @@ button {
   left: 50%;
   top: calc(100% + 6px);
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 35;
   white-space: nowrap;
   padding: 5px 10px;
   border-radius: var(--radius-control);
@@ -4279,23 +4286,32 @@ button {
 
   .mode-group {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
     width: 100%;
     padding-bottom: 2px;
-  }
-
-  .mode-group::-webkit-scrollbar {
-    display: none;
   }
 
   .mode-btn {
     flex-shrink: 0;
   }
 
-  .practice-mode-tray,
+  .practice-mode-shelf.is-open {
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .practice-mode-tray {
+    position: static;
+    flex-basis: 100%;
+    width: 100%;
+    box-shadow: none;
+    background-color: var(--desk-subtle);
+    border-color: var(--rule);
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
   .dict-filter-tray {
     position: static;
     box-shadow: none;
@@ -4351,6 +4367,19 @@ button {
 
   .stats-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid-3 > .stat-box:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .stat-streak-tip {
+    left: auto;
+    right: 0;
+    transform: none;
+    max-width: calc(100vw - 56px);
+    white-space: normal;
+    text-align: right;
   }
 
   .session-actions {
@@ -4462,7 +4491,7 @@ button {
   gap: 5px;
   padding: 3px 9px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule-strong);
   background-color: var(--desk-subtle);
   color: var(--ink-muted);
   font-size: 0.78rem;
@@ -4471,7 +4500,7 @@ button {
 }
 
 .full-day-pill.is-done {
-  border-color: var(--ink);
+  border-color: var(--accent-rule-border);
   background-color: var(--card);
   color: var(--ink);
 }
@@ -4493,7 +4522,7 @@ button {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--accent-rule-border);
   color: var(--ink);
   background-color: var(--desk-subtle);
 }
@@ -4501,7 +4530,7 @@ button {
 .grammar-retry-summary {
   margin: 0 0 8px;
   padding: 8px 10px;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--accent-rule);
   background-color: var(--desk-subtle);
   font-size: 0.85rem;
   color: var(--ink);
@@ -4515,7 +4544,7 @@ button {
 .order-answer-zone {
   min-height: 52px;
   padding: 10px;
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--rule-strong);
   border-radius: 8px;
   background-color: var(--desk-subtle);
   display: flex;
@@ -4540,7 +4569,7 @@ button {
   min-height: 36px;
   padding: 6px 12px;
   border-radius: 7px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule-strong);
   background-color: var(--card);
   color: var(--ink);
   font-size: 0.92rem;
@@ -4621,7 +4650,7 @@ button {
 .echo-fix-box {
   margin-top: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--accent-rule-border);
   border-radius: 8px;
   background-color: var(--desk-subtle);
   display: flex;
@@ -4632,7 +4661,7 @@ button {
 .grammar-weak-list {
   margin: 12px 0;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule-strong);
   border-radius: 8px;
   background-color: var(--desk-subtle);
   text-align: left;
@@ -4658,10 +4687,26 @@ button {
   color: var(--ink);
 }
 
+.grammar-note-dialog {
+  width: min(760px, calc(100vw - 28px));
+}
+
 .grammar-note-modal-body {
   max-height: 62vh;
   overflow-y: auto;
   padding-right: 4px;
+}
+
+.grammar-note-modal-body .grammar-note-card {
+  border: 0;
+  border-left: 0;
+  border-radius: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+.grammar-note-modal-body .grammar-note-title {
+  display: none;
 }
 
 .grammar-note-modal-footer {
@@ -4671,7 +4716,7 @@ button {
   gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule-strong);
 }
 
 @media (max-width: 640px) {

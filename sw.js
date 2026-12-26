@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v239";
+const CACHE_VERSION = "deutschkarte-v240";
 const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 
@@ -157,9 +157,9 @@ self.addEventListener("fetch", (event) => {
     caches.open(CACHE_VERSION).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: true });
       const networkPromise = fetch(request)
-        .then((response) => {
+        .then(async (response) => {
           if (isValidAssetResponse(request, url, response)) {
-            cache.put(request, response.clone());
+            await cache.put(request, response.clone());
           }
           return response;
         })

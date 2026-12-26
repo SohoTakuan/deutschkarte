@@ -1056,8 +1056,8 @@ export const lesson14 = {
       "de": "scheinen",
       "note": "Düzensiz fiil: scheint · schien · hat geschienen. Güneş/ay için 'parlamak'; başka cümlelerde ise 'gibi görünmek' ikincil anlamını taşır.",
       "example": {
-        "de": "Die Sonne wird heute den ganzen Tag warm scheinen.",
-        "tr": "Güneş bugün bütün gün sıcak bir şekilde parlayacak."
+        "de": "Heute scheint die Sonne.",
+        "tr": "Bugün güneş parlıyor."
       }
     },
     {

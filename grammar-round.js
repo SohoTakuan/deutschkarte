@@ -28,6 +28,14 @@ export function isSafeMechanicalTypo(normUser, normTarget) {
   if (u.slice(-2) !== t.slice(-2)) {
     return false;
   }
+  if (
+    u.length === t.length &&
+    t.length < 8 &&
+    u[0] !== t[0] &&
+    u.slice(1) === t.slice(1)
+  ) {
+    return false;
+  }
   const uSpecial = countSpecialGermanChars(u);
   const tSpecial = countSpecialGermanChars(t);
   for (const ch of ["ä", "ö", "ü", "ß"]) {
@@ -40,6 +48,7 @@ export function isSafeMechanicalTypo(normUser, normTarget) {
 
 function normalizeGrammarTyping(text) {
   return String(text || "")
+    .normalize("NFC")
     .replace(/\|/g, "")
     .trim()
     .replace(/[.!?]+$/g, "")
@@ -49,6 +58,7 @@ function normalizeGrammarTyping(text) {
 
 function normalizeEchoFix(text) {
   return String(text || "")
+    .normalize("NFC")
     .replace(/\|/g, "")
     .trim()
     .replace(/[.!?]+$/g, "")
@@ -56,16 +66,27 @@ function normalizeEchoFix(text) {
     .toLowerCase();
 }
 
-function buildCompleteSentence(variant) {
+export function buildCompleteSentence(variant) {
   if (!variant) return "";
+  if (variant.fullSentence) {
+    return String(variant.fullSentence).replace(/\s+/g, " ").trim();
+  }
   if (variant.type === "typing_cloze" || variant.type === "choice_cloze") {
-    if (String(variant.prompt || "").includes("___")) {
-      return String(variant.prompt)
-        .replace(/\s*\([^)]*\)\s*(?=[.!?]?$)/, "")
-        .replace("___", variant.answer);
+    const prompt = String(variant.prompt || "");
+    if (prompt.includes("___")) {
+      return prompt
+        .replace(/___/g, variant.answer || "")
+        .replace(/\s*\([^)]*\)/g, "")
+        .replace(/\|/g, "")
+        .replace(/\s+/g, " ")
+        .replace(/\s+([.!?])/g, "$1")
+        .trim();
     }
   }
-  return variant.answer || "";
+  return String(variant.answer || "")
+    .replace(/\|/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function createGrammarRoundController({
@@ -78,6 +99,7 @@ export function createGrammarRoundController({
   onUpdateUI,
   onOpenNoteModal,
   onExitToStudy,
+  isAiTutorOpen,
   speakText,
   announce
 }) {
@@ -95,12 +117,14 @@ export function createGrammarRoundController({
     usedHint: false,
     echoTarget: "",
     echoUnlocked: true,
+    step: 0,
     roundTarget: GRAMMAR_ROUND_SIZE,
     roundFirstAnswered: 0,
     roundFirstCorrect: 0,
     roundStreak: 0
   };
 
+  let sessionToken = 0;
   let orderSelectedTokens = [];
   let orderPoolTokens = [];
 
@@ -118,6 +142,7 @@ export function createGrammarRoundController({
     session.usedHint = false;
     session.echoTarget = "";
     session.echoUnlocked = true;
+    session.step = 0;
     session.roundFirstAnswered = 0;
     session.roundFirstCorrect = 0;
     session.roundStreak = 0;
@@ -127,6 +152,10 @@ export function createGrammarRoundController({
 
   function isActive() {
     return session.active;
+  }
+
+  function isCurrentAnswered() {
+    return Boolean(session.active && session.answered);
   }
 
   function getPendingCount() {
@@ -263,6 +292,7 @@ export function createGrammarRoundController({
     els.grammarSummaryBody.hidden = true;
     els.grammarFeedbackArea.hidden = true;
     els.grammarRoundCard.classList.remove("is-round-summary");
+    delete els.grammarRoundCard.dataset.outcome;
     els.grammarRoundCard.dataset.gender = "neutral";
 
     if (els.grammarRuleLabel) {
@@ -302,11 +332,21 @@ export function createGrammarRoundController({
     if (variant.type === "choice_cloze" || variant.type === "contrast_pick") {
       els.grammarChoiceArea.hidden = false;
       els.grammarChoiceList.replaceChildren();
-      (variant.choices || []).forEach((optText) => {
+      (variant.choices || []).forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-btn";
-        btn.textContent = optText;
+        btn.dataset.value = optText;
+        btn.dataset.index = String(idx);
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "choice-key";
+        keySpan.textContent = String(idx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.append(keySpan, textSpan);
         btn.addEventListener("click", () => {
           if (session.answered) return;
           evaluateAnswer(optText === variant.answer, optText);
@@ -433,9 +473,10 @@ export function createGrammarRoundController({
       const btns = Array.from(els.grammarChoiceList.querySelectorAll(".choice-btn"));
       for (const btn of btns) {
         btn.disabled = true;
-        if (btn.textContent === variant.answer) {
+        const val = btn.dataset.value ?? btn.textContent;
+        if (val === variant.answer) {
           btn.classList.add("is-correct");
-        } else if (!isCorrect && btn.textContent === userRawAnswer) {
+        } else if (!isCorrect && val === userRawAnswer) {
           btn.classList.add("is-wrong");
         }
       }
@@ -449,7 +490,9 @@ export function createGrammarRoundController({
       els.grammarUnknownBtn.hidden = true;
     }
 
-    els.grammarRoundCard.dataset.gender = isCorrect ? "correct" : "wrong";
+    session.step += 1;
+    els.grammarRoundCard.dataset.gender = "resolved";
+    els.grammarRoundCard.dataset.outcome = isCorrect ? "correct" : "wrong";
     els.grammarFeedbackArea.hidden = false;
 
     if (els.grammarFeedbackBanner) {
@@ -471,11 +514,11 @@ export function createGrammarRoundController({
 
       const isSafetyCopyGate = currentFails >= 3;
       if (!isSafetyCopyGate) {
-        const insertAt = Math.min(session.requeueQueue.length, 2);
-        session.requeueQueue.splice(insertAt, 0, {
+        session.requeueQueue.push({
           noteId,
           failedCode: variant.code || variant.id,
-          failCount: currentFails
+          failCount: currentFails,
+          dueAtStep: session.step + 2
         });
       }
 
@@ -513,9 +556,7 @@ export function createGrammarRoundController({
         els.grammarOpenNoteBtn.onclick = () => onOpenNoteModal?.(noteId);
       }
 
-      const targetFix = isSafetyCopyGate
-        ? variant.answer
-        : variant.echoFix || variant.answer;
+      const targetFix = variant.echoFix || variant.answer;
       session.echoTarget = targetFix;
 
       if (els.grammarEchoBox && els.grammarEchoInput && els.grammarEchoPrompt) {
@@ -598,26 +639,34 @@ export function createGrammarRoundController({
     return cachedDrillsModule;
   }
 
-  async function pickAndRenderNextQuestion() {
-    const drillsMod = cachedDrillsModule || (await loadDrills());
-    cachedDrillsModule = drillsMod;
+  async function pickAndRenderNextQuestion({ token = sessionToken } = {}) {
+    if (token !== sessionToken || !session.active) return;
+
+    let drillsMod = cachedDrillsModule;
+    if (!drillsMod) {
+      try {
+        drillsMod = await loadDrills();
+        cachedDrillsModule = drillsMod;
+      } catch (err) {
+        console.error("Kural soruları yüklenemedi:", err);
+        announce("Kural soruları yüklenemedi. Tekrar deneyin.");
+        exit();
+        return;
+      }
+    }
+    if (token !== sessionToken || !session.active) return;
     const state = getState();
 
-    // Önce normal kuyruk; biterse veya sırada telafi varsa dengeli çek
+    // Normal kuyruk ile step-tabanlı telafi kuyruğu arasında dengeli çekim
     let nextEntry = null;
-    if (session.queue.length > 0 && session.requeueQueue.length === 0) {
-      nextEntry = { noteId: session.queue.shift(), isRetry: false, failedCode: "", failCount: 0 };
-    } else if (session.queue.length > 0 && session.requeueQueue.length > 0) {
-      // Telafiler araya 2 kart sonra girsin diye 2 normalden sonra 1 telafi veya sıra bittiğinde
-      if (session.queue.length % 2 === 0) {
-        const retry = session.requeueQueue.shift();
-        nextEntry = { ...retry, isRetry: true };
-      } else {
-        nextEntry = { noteId: session.queue.shift(), isRetry: false, failedCode: "", failCount: 0 };
-      }
-    } else if (session.requeueQueue.length > 0) {
+    if (
+      session.requeueQueue.length > 0 &&
+      (session.step >= session.requeueQueue[0].dueAtStep || session.queue.length === 0)
+    ) {
       const retry = session.requeueQueue.shift();
       nextEntry = { ...retry, isRetry: true };
+    } else if (session.queue.length > 0) {
+      nextEntry = { noteId: session.queue.shift(), isRetry: false, failedCode: "", failCount: 0 };
     }
 
     if (!nextEntry) {
@@ -627,16 +676,18 @@ export function createGrammarRoundController({
     }
 
     const variants = drillsMod.GRAMMAR_DRILLS[nextEntry.noteId] || [];
+    const ruleTier = drillsMod.GRAMMAR_DRILL_TIERS?.[nextEntry.noteId] ?? 1;
     const card = state.grammarCards?.[nextEntry.noteId];
     const variant = selectGrammarVariant(nextEntry.noteId, variants, card, {
       missedThisSession:
         nextEntry.isRetry || (session.failCounts.get(nextEntry.noteId) || 0) > 0,
       sessionSeenCodes: session.sessionSeenCodes.get(nextEntry.noteId) || null,
-      failedCode: nextEntry.failedCode
+      failedCode: nextEntry.failedCode,
+      ruleTier
     });
 
     if (!variant) {
-      await pickAndRenderNextQuestion();
+      await pickAndRenderNextQuestion({ token });
       return;
     }
 
@@ -655,6 +706,7 @@ export function createGrammarRoundController({
     els.grammarActiveBody.hidden = true;
     els.grammarSummaryBody.hidden = false;
     els.grammarRoundCard.classList.add("is-round-summary");
+    delete els.grammarRoundCard.dataset.outcome;
     els.grammarRoundCard.dataset.gender = "resolved";
 
     const answered = session.roundFirstAnswered;
@@ -665,7 +717,14 @@ export function createGrammarRoundController({
     const todayKey = getLocalDateKey();
     state.dailyGrammar = sanitizeDailyGrammar(state.dailyGrammar, todayKey);
     const prevAcc = state.dailyGrammar.prevAccuracy;
-    state.dailyGrammar.prevAccuracy = accuracy;
+    if (
+      answered > 0 &&
+      (answered >= GRAMMAR_ROUND_SIZE ||
+        state.dailyGrammar.answered >= GRAMMAR_ROUND_SIZE ||
+        prevAcc === null)
+    ) {
+      state.dailyGrammar.prevAccuracy = accuracy;
+    }
     onPersist({ sync: true });
     onUpdateUI();
 
@@ -719,8 +778,18 @@ export function createGrammarRoundController({
   }
 
   async function start({ extraMode = false } = {}) {
-    const drillsMod = await loadDrills();
-    cachedDrillsModule = drillsMod;
+    const token = ++sessionToken;
+    let drillsMod;
+    try {
+      drillsMod = await loadDrills();
+      cachedDrillsModule = drillsMod;
+    } catch (err) {
+      console.error("Kural verisi yüklenemedi:", err);
+      announce("Kural verisi yüklenemedi. İnternet bağlantısını kontrol edin.");
+      return;
+    }
+    if (token !== sessionToken) return;
+
     const state = getState();
     const todayKey = getLocalDateKey();
     const dailyG = sanitizeDailyGrammar(state.dailyGrammar, todayKey);
@@ -744,11 +813,14 @@ export function createGrammarRoundController({
     session.queue = queue;
     session.roundTarget = queue.length || targetSize;
 
-    await pickAndRenderNextQuestion();
-    onUpdateUI();
+    await pickAndRenderNextQuestion({ token });
+    if (token === sessionToken) {
+      onUpdateUI();
+    }
   }
 
   function exit() {
+    sessionToken += 1;
     resetSession();
     onExitToStudy?.();
   }
@@ -835,6 +907,10 @@ export function createGrammarRoundController({
     els.grammarEchoInput?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
+        if (session.answered && session.echoUnlocked) {
+          pickAndRenderNextQuestion();
+          return;
+        }
         const normVal = normalizeEchoFix(els.grammarEchoInput.value);
         const normTarget = normalizeEchoFix(session.echoTarget);
         if (normTarget && normVal === normTarget) {
@@ -863,6 +939,67 @@ export function createGrammarRoundController({
     els.grammarSummaryExitBtn?.addEventListener("click", () => {
       exit();
     });
+
+    document.addEventListener("keydown", (e) => {
+      if (
+        !session.active ||
+        els.backupDialog?.open ||
+        els.grammarNoteModal?.open ||
+        isAiTutorOpen?.()
+      ) {
+        return;
+      }
+
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "s") {
+        if (session.answered && session.currentItem?.variant) {
+          e.preventDefault();
+          const fullSentence = buildCompleteSentence(session.currentItem.variant);
+          if (fullSentence) {
+            speakText?.(fullSentence, els.grammarSpeakAnswer);
+          }
+        }
+        return;
+      }
+
+      if (!session.currentItem) {
+        return;
+      }
+
+      const targetTag = e.target?.tagName;
+      if (
+        !session.answered &&
+        (session.currentItem.variant.type === "choice_cloze" ||
+          session.currentItem.variant.type === "contrast_pick") &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.shiftKey &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(targetTag) &&
+        ["1", "2", "3", "4"].includes(e.key)
+      ) {
+        const idx = Number(e.key) - 1;
+        const btns = els.grammarChoiceList?.querySelectorAll(".choice-btn");
+        const targetBtn = btns?.[idx];
+        if (targetBtn && !targetBtn.disabled) {
+          e.preventDefault();
+          targetBtn.click();
+        }
+        return;
+      }
+
+      if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (targetTag === "SELECT" || e.target === els.grammarEchoInput) {
+          return;
+        }
+        if (targetTag === "BUTTON" && e.target !== els.grammarNextBtn) {
+          return;
+        }
+        if (session.answered && session.echoUnlocked) {
+          e.preventDefault();
+          pickAndRenderNextQuestion();
+        }
+      }
+    });
   }
 
   bindEvents();
@@ -872,6 +1009,7 @@ export function createGrammarRoundController({
     exit,
     resetSession,
     isActive,
+    isCurrentAnswered,
     getPendingCount,
     getRetryPendingCount
   };

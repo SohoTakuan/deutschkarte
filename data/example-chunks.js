@@ -5241,8 +5241,8 @@ export const EXAMPLE_CHUNKS = {
     ["es soll am Nachmittag regnen.", "öğleden sonra yağmur yağacakmış."]
   ],
   l14_82: [
-    ["Die Sonne wird heute", "Güneş bugün"],
-    ["den ganzen Tag warm scheinen.", "bütün gün sıcak bir şekilde parlayacak."]
+    ["Heute scheint", "Bugün parlıyor"],
+    ["die Sonne.", "güneş."]
   ],
   l14_83: [
     ["Im Januar liegt in den Bergen", "Ocak ayında dağlarda"],
@@ -5314,8 +5314,8 @@ export const EXAMPLE_CHUNKS = {
     ["sind in diesem Jahr wieder total in.", "bu yıl yeniden tamamen modada."]
   ],
   l15_09: [
-    ["Im Alltag trägt Anna am liebsten", "Günlük hayatta Anna en çok giyiyor"],
-    ["eine bequeme blaue Jeans.", "rahat bir mavi kot pantolon."]
+    ["Diese Jeans", "Bu kot pantolon"],
+    ["sind sehr bequem.", "çok rahat."]
   ],
   l15_10: [
     ["Für die Arbeit im Büro", "Ofiste çalışmak için"],

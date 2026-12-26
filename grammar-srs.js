@@ -65,19 +65,25 @@ export function selectGrammarVariant(
   noteId,
   variants,
   card,
-  { missedThisSession = false, sessionSeenCodes = null, failedCode = "" } = {}
+  {
+    missedThisSession = false,
+    sessionSeenCodes = null,
+    failedCode = "",
+    ruleTier = 1
+  } = {}
 ) {
   if (!Array.isArray(variants) || variants.length === 0) {
     return null;
   }
   const box = card?.box || 1;
+  const seen = toNonNegativeInt(card?.seen);
   const lapses = toNonNegativeInt(card?.lapses);
 
   let eligible = variants;
   if (box >= 4) {
     const tier3 = variants.filter((v) => v.tier === 3);
-    const tier2 = variants.filter((v) => v.tier === 2);
-    eligible = tier3.length > 0 ? tier3 : tier2.length > 0 ? tier2 : variants;
+    const tier23 = variants.filter((v) => v.tier >= 2);
+    eligible = tier3.length >= 2 ? tier3 : tier23.length > 0 ? tier23 : variants;
   } else if (box === 3) {
     const tier3 = variants.filter((v) => v.tier === 3);
     const tier23 = variants.filter((v) => v.tier >= 2);
@@ -87,13 +93,17 @@ export function selectGrammarVariant(
         : tier23.length > 0
           ? tier23
           : variants;
-  } else if (box === 2 || lapses > 0 || missedThisSession) {
+  } else if (
+    box === 2 ||
+    lapses > 0 ||
+    missedThisSession ||
+    (seen === 0 && ruleTier === 2)
+  ) {
     const tier23 = variants.filter((v) => v.tier >= 2);
     eligible = tier23.length > 0 ? tier23 : variants;
   }
 
   const ordered = [...eligible].sort((a, b) => a.id.localeCompare(b.id));
-  const seen = toNonNegativeInt(card?.seen);
   const startIdx = (hashNoteId(String(noteId)) + seen) % ordered.length;
   const lastCode = card?.lastVariantId || "";
 

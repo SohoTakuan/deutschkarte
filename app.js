@@ -3319,7 +3319,11 @@ function recordCardReview(
   );
 
   const vocabDueRemaining = getDueWords().length;
-  if (vocabDueRemaining === 0 && appState.daily.lastCompletedDate !== today) {
+  if (
+    isCorrect &&
+    vocabDueRemaining === 0 &&
+    appState.daily.lastCompletedDate !== today
+  ) {
     appState.daily.streakDays =
       appState.daily.lastCompletedDate === yesterday
         ? appState.daily.streakDays + 1
@@ -5010,6 +5014,7 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
 
     if (result.localChanged) {
       const prevPoolEmpty = runtime.currentWord === null;
+      const prevResetAt = clampTimestamp(appState.resetAt);
       appState = {
         ...result.mergedState,
         dailyDue: normalizeDailyDueState(
@@ -5027,17 +5032,21 @@ async function runCloudSync({ manual = false, customToken = null } = {}) {
           NOTE_ID_SET
         )
       };
+      if (clampTimestamp(appState.resetAt) > prevResetAt) {
+        grammarRound?.exit();
+      }
       saveState({ sync: false, preserveTimestamp: true });
       populateLessonSelects();
       updateTopControls();
       if (
-        prevPoolEmpty ||
-        (runtime.activeTab === "study" &&
-          !runtime.answered &&
-          runtime.currentWord &&
-          (isWordHidden(runtime.currentWord.id) ||
-            (appState.settings.mode === "mistakes" &&
-              !appState.mistakes[runtime.currentWord.id])))
+        !grammarRound?.isActive() &&
+        (prevPoolEmpty ||
+          (runtime.activeTab === "study" &&
+            !runtime.answered &&
+            runtime.currentWord &&
+            (isWordHidden(runtime.currentWord.id) ||
+              (appState.settings.mode === "mistakes" &&
+                !appState.mistakes[runtime.currentWord.id]))))
       ) {
         showNextCard();
       }
@@ -5172,6 +5181,15 @@ async function importBackupJson(file) {
     }
 
     const cleanMistakes = sanitizeMistakes(parsed.mistakes, WORD_ID_SET);
+    const cleanMistakeClearedAt = sanitizeTimestampMap(
+      parsed.mistakeClearedAt,
+      WORD_ID_SET
+    );
+    for (const [id, entry] of Object.entries(cleanMistakes)) {
+      if ((cleanMistakeClearedAt[id] || 0) >= (entry?.updatedAt || 0)) {
+        delete cleanMistakes[id];
+      }
+    }
     const cleanCards = sanitizeCards(parsed.cards, WORD_ID_SET);
     const { hiddenWords, hiddenRestoredAt } = sanitizeHiddenState(
       parsed.hiddenWords,
@@ -5242,7 +5260,7 @@ async function importBackupJson(file) {
       cards: cleanCards,
       grammarCards: sanitizeGrammarCards(parsed.grammarCards, NOTE_ID_SET),
       mistakes: cleanMistakes,
-      mistakeClearedAt: sanitizeTimestampMap(parsed.mistakeClearedAt, WORD_ID_SET),
+      mistakeClearedAt: cleanMistakeClearedAt,
       conjMistakes: sanitizeConjMistakes(parsed.conjMistakes, CONJ_PAIR_KEY_SET),
       hiddenWords,
       hiddenRestoredAt,
@@ -6218,16 +6236,18 @@ function switchTab(tabName) {
   closeDictExamplePopover();
 
   if (isStudy) {
-    const pool = getActiveStudyPool();
-    const currentInPool =
-      runtime.currentWord &&
-      pool.some((item) => item.id === runtime.currentWord.id);
-    if (
-      (!runtime.currentWord && pool.length > 0) ||
-      (runtime.showingDueSummary && pool.length > 0) ||
-      (runtime.currentWord && !runtime.answered && !currentInPool)
-    ) {
-      showNextCard();
+    if (!grammarRound?.isActive()) {
+      const pool = getActiveStudyPool();
+      const currentInPool =
+        runtime.currentWord &&
+        pool.some((item) => item.id === runtime.currentWord.id);
+      if (
+        (!runtime.currentWord && pool.length > 0) ||
+        (runtime.showingDueSummary && pool.length > 0) ||
+        (runtime.currentWord && !runtime.answered && !currentInPool)
+      ) {
+        showNextCard();
+      }
     }
   } else if (isDict) {
     renderDictionary();
@@ -6349,13 +6369,13 @@ function openGrammarNoteModal(noteId) {
   if (els.grammarNoteModalAll) {
     els.grammarNoteModalAll.onclick = () => {
       els.grammarNoteModal.close();
-      exitGrammarRound();
+      grammarRound?.exit();
       switchTab("grammar");
       switchGrammarSubTab("notes");
       runtime.grammarNoteCategory = "all";
       renderGrammarNotes();
       const targetEl = els.grammarNotesList?.querySelector(
-        `[data-note-id="${noteId}"]`
+        `[data-note-id="${CSS.escape(noteId)}"]`
       );
       targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
     };
@@ -6376,7 +6396,9 @@ function exitGrammarRound() {
   if (els.grammarRoundCard) els.grammarRoundCard.hidden = true;
   if (els.studyCard) els.studyCard.hidden = false;
   updateTopControls();
-  if (!runtime.currentWord) {
+  if (runtime.showingRoundSummary) {
+    showRoundSummary({ dueComplete: runtime.showingDueSummary });
+  } else if (!runtime.currentWord) {
     showNextCard();
   }
 }
@@ -6568,11 +6590,33 @@ function bindEvents() {
       els.grammarNoteModal.close();
     }
   });
-  els.statStreakBox?.addEventListener("click", () => {
+  const closeStatStreakTip = () => {
+    if (!els.statStreakBox) return;
+    els.statStreakBox.classList.remove("is-open");
+    els.statStreakBox.setAttribute("aria-expanded", "false");
+  };
+  els.statStreakBox?.addEventListener("click", (e) => {
+    e.stopPropagation();
     const nextOpen = !els.statStreakBox.classList.contains("is-open");
     els.statStreakBox.classList.toggle("is-open", nextOpen);
     els.statStreakBox.setAttribute("aria-expanded", String(nextOpen));
   });
+  document.addEventListener("click", (e) => {
+    if (
+      els.statStreakBox?.classList.contains("is-open") &&
+      !els.statStreakBox.contains(e.target)
+    ) {
+      closeStatStreakTip();
+    }
+  });
+  els.backupDialog?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && els.statStreakBox?.classList.contains("is-open")) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeStatStreakTip();
+    }
+  });
+  els.backupDialog?.addEventListener("close", closeStatStreakTip);
   els.btnRoundMistakes?.addEventListener("click", () => {
     resetRoundTracker();
     appState.settings.mode = "mistakes";
@@ -7417,6 +7461,52 @@ function buildAiScreenContext() {
     };
   }
 
+  if (grammarRound?.isActive()) {
+    const isAnswered = grammarRound.isCurrentAnswered();
+    const isSummary = Boolean(els.grammarSummaryBody && !els.grammarSummaryBody.hidden);
+    if (isSummary) {
+      return {
+        tab: "study",
+        subTab: "grammar-round",
+        answered: true,
+        label: "Çalış · Günün Kuralları Özeti",
+        summary: `Sekme: Günün Kuralları (${els.grammarSummaryTitle?.textContent || "Tur tamamlandı"} · ${els.grammarSummaryCompare?.textContent || ""})`
+      };
+    }
+    const ruleLabel = els.grammarRuleLabel?.textContent?.trim() || "Günün Kuralları";
+    const promptText = els.grammarPromptMain?.textContent?.trim() || "";
+    const trText =
+      els.grammarPromptTr && !els.grammarPromptTr.hidden
+        ? els.grammarPromptTr.textContent?.trim()
+        : "";
+    const lines = [
+      `Sekme: Günün Kuralları (${ruleLabel})`,
+      `Soru: ${promptText}`,
+      ...(trText ? [`Anlam: ${trText}`] : []),
+      `Cevaplandı: ${isAnswered ? "Evet" : "Hayır"}`
+    ];
+    if (isAnswered) {
+      if (els.grammarFeedbackBanner?.textContent) {
+        lines.push(`Sonuç: ${els.grammarFeedbackBanner.textContent}`);
+      }
+      if (els.grammarFullSentenceDe?.textContent) {
+        lines.push(`Tam cümle: ${els.grammarFullSentenceDe.textContent}`);
+      }
+      if (els.grammarWhyLine && !els.grammarWhyLine.hidden && els.grammarWhyLine.textContent) {
+        lines.push(`Açıklama: ${els.grammarWhyLine.textContent}`);
+      }
+    }
+    const shortPrompt =
+      promptText.length > 26 ? `${promptText.slice(0, 25)}…` : promptText || "Kural Pratiği";
+    return {
+      tab: "study",
+      subTab: "grammar-round",
+      answered: isAnswered,
+      label: `Günün Kuralları · ${shortPrompt}`,
+      summary: lines.join("\n")
+    };
+  }
+
   const word = runtime.currentWord;
   if (runtime.showingRoundSummary) {
     if (runtime.showingDueSummary) {
@@ -7532,6 +7622,7 @@ function init() {
       onUpdateUI: () => updateTopControls(),
       onOpenNoteModal: openGrammarNoteModal,
       onExitToStudy: exitGrammarRound,
+      isAiTutorOpen: () => Boolean(aiTutor?.isOpen()),
       speakText: speakGerman,
       announce
     });

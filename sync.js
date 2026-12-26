@@ -42,15 +42,23 @@ function mergeDailyHistory(localHist, remoteHist, retentionDays) {
   return merged;
 }
 
-function mergeDailyGrammar(localRaw, remoteRaw, activeDate) {
+export function mergeDailyGrammar(
+  localRaw,
+  remoteRaw,
+  activeDate,
+  preferRemote = false
+) {
   const localG = sanitizeDailyGrammar(localRaw, activeDate);
   const remoteG = sanitizeDailyGrammar(remoteRaw, activeDate);
   const answered = Math.max(localG.answered, remoteG.answered);
   const correct = Math.min(answered, Math.max(localG.correct, remoteG.correct));
-  const prevAccuracy =
-    remoteG.prevAccuracy !== null
+  const prevAccuracy = preferRemote
+    ? remoteG.prevAccuracy !== null
       ? remoteG.prevAccuracy
-      : localG.prevAccuracy;
+      : localG.prevAccuracy
+    : localG.prevAccuracy !== null
+      ? localG.prevAccuracy
+      : remoteG.prevAccuracy;
   return { date: activeDate, answered, correct, prevAccuracy };
 }
 
@@ -583,7 +591,8 @@ export function mergeStates(
   const mergedDailyGrammar = mergeDailyGrammar(
     localState.dailyGrammar,
     remoteState.dailyGrammar,
-    mergedDaily.date
+    mergedDaily.date,
+    preferRemotePrefs
   );
   const mergedDailyGrammarHistory = mergeDailyHistory(
     localState.dailyGrammarHistory,
@@ -622,19 +631,67 @@ export function mergeStates(
     resetAt: Math.max(localResetAt, remoteResetAt)
   };
 
+  const remoteCleanCards = {};
+  for (const [id, rawCard] of Object.entries(remoteState.cards || {})) {
+    if (!validWordIds.has(id)) continue;
+    const cleanCard = sanitizeCardEntry(rawCard, now);
+    if (cleanCard) remoteCleanCards[id] = cleanCard;
+  }
+  const remoteCleanMistakes = {};
+  for (const [id, rawMistake] of Object.entries(remoteState.mistakes || {})) {
+    if (!validWordIds.has(id)) continue;
+    const cleanM = sanitizeMistakeEntry(rawMistake, now);
+    if (cleanM && cleanM.updatedAt > (remoteCleared[id] || 0)) {
+      remoteCleanMistakes[id] = cleanM;
+    }
+  }
+  const remoteHidden = {};
+  const remoteRestoredAt = sanitizeTimestampMap(remoteState.hiddenRestoredAt, validWordIds);
+  for (const [id, ts] of Object.entries(sanitizeTimestampMap(remoteState.hiddenWords, validWordIds))) {
+    if (ts > (remoteRestoredAt[id] || 0)) remoteHidden[id] = ts;
+  }
+  const remoteStarred = {};
+  const remoteStarredRemovedAt = sanitizeTimestampMap(
+    remoteState.starredNotesRemovedAt,
+    validNoteIds
+  );
+  for (const [id, ts] of Object.entries(sanitizeTimestampMap(remoteState.starredNotes, validNoteIds))) {
+    if (ts > (remoteStarredRemovedAt[id] || 0)) remoteStarred[id] = ts;
+  }
+
   const mergedSnap = stableStringify(pickSharedSnapshot(mergedState));
   const localSnap = stableStringify(pickSharedSnapshot(localState));
   const remoteSnap = stableStringify(
     pickSharedSnapshot({
       ...remoteState,
+      settings: {
+        roundSize: safeRemoteRoundSize ?? "off",
+        speechEngine: safeRemoteSpeechEngine ?? "browser",
+        autoSpeak: Boolean(remoteState.settings?.autoSpeak),
+        keepAiOpen: Boolean(remoteState.settings?.keepAiOpen)
+      },
+      progress: {
+        totalAnswered: remoteAnswered,
+        totalCorrect: Math.min(remoteAnswered, remoteCorrect),
+        bestStreak: toNonNegativeInt(remoteState.progress?.bestStreak)
+      },
       daily: remoteDaily,
       dailyDue: sanitizeDailyDue(remoteState.dailyDue, remoteDaily.date),
+      dailyHistory: sanitizeDailyHistory(remoteState.dailyHistory),
       dailyGrammar: sanitizeDailyGrammar(remoteState.dailyGrammar, remoteDaily.date),
       dailyGrammarHistory: sanitizeDailyHistory(
         remoteState.dailyGrammarHistory,
         GRAMMAR_HISTORY_RETENTION_DAYS
       ),
-      grammarCards: sanitizeGrammarCards(remoteState.grammarCards, validNoteIds)
+      cards: remoteCleanCards,
+      grammarCards: sanitizeGrammarCards(remoteState.grammarCards, validNoteIds),
+      mistakes: remoteCleanMistakes,
+      mistakeClearedAt: remoteCleared,
+      conjMistakes: sanitizeConjMistakes(remoteState.conjMistakes, validVerbIds),
+      hiddenWords: remoteHidden,
+      hiddenRestoredAt: remoteRestoredAt,
+      starredNotes: remoteStarred,
+      starredNotesRemovedAt: remoteStarredRemovedAt
     })
   );
 
@@ -769,7 +826,42 @@ export async function fetchSyncGistContent(token, gistId) {
     if (!rawResp.ok) {
       throw new SyncHttpError("Gist içeriği indirilemedi.", rawResp.status);
     }
-    rawText = await rawResp.text();
+    const contentLengthHeader = Number(rawResp.headers?.get?.("content-length"));
+    if (Number.isFinite(contentLengthHeader) && contentLengthHeader > MAX_GIST_BYTES) {
+      throw new SyncHttpError(
+        "Gist yedek boyutu 1 MB sınırını aşıyor; uzak verinin korunması için eşitleme durduruldu.",
+        0
+      );
+    }
+    if (rawResp.body && typeof rawResp.body.getReader === "function") {
+      const reader = rawResp.body.getReader();
+      const chunks = [];
+      let totalBytes = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          totalBytes += value.byteLength;
+          if (totalBytes > MAX_GIST_BYTES) {
+            await reader.cancel().catch(() => {});
+            throw new SyncHttpError(
+              "Gist yedek boyutu 1 MB sınırını aşıyor; uzak verinin korunması için eşitleme durduruldu.",
+              0
+            );
+          }
+          chunks.push(value);
+        }
+      }
+      const combined = new Uint8Array(totalBytes);
+      let offset = 0;
+      for (const chunk of chunks) {
+        combined.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      rawText = new TextDecoder().decode(combined);
+    } else {
+      rawText = await rawResp.text();
+    }
   }
 
   if (!rawText) {
@@ -834,8 +926,24 @@ function buildRemotePayload(state) {
   };
 }
 
-export async function createSyncGist(token, state) {
+export function buildBoundedRemotePayloadText(state) {
   const payload = buildRemotePayload(state);
+  const contentText = JSON.stringify(payload);
+  const byteLength =
+    typeof TextEncoder !== "undefined"
+      ? new TextEncoder().encode(contentText).length
+      : contentText.length;
+  if (byteLength > MAX_GIST_BYTES) {
+    throw new SyncHttpError(
+      "Yedek verisi 1 MB GitHub Gist sınırını aşıyor; gönderim durduruldu.",
+      413
+    );
+  }
+  return contentText;
+}
+
+export async function createSyncGist(token, state) {
+  const contentText = buildBoundedRemotePayloadText(state);
   const created = await githubGistRequest(GIST_API_BASE, token, {
     method: "POST",
     body: JSON.stringify({
@@ -843,7 +951,7 @@ export async function createSyncGist(token, state) {
       public: false,
       files: {
         [GIST_FILENAME]: {
-          content: JSON.stringify(payload)
+          content: contentText
         }
       }
     })
@@ -855,14 +963,14 @@ export async function updateSyncGist(token, gistId, state) {
   if (!isValidGistId(gistId)) {
     throw new SyncHttpError("Gist kimliği geçersiz.", 404);
   }
-  const payload = buildRemotePayload(state);
+  const contentText = buildBoundedRemotePayloadText(state);
   await githubGistRequest(`${GIST_API_BASE}/${encodeURIComponent(gistId)}`, token, {
     method: "PATCH",
     body: JSON.stringify({
       description: GIST_DESCRIPTION,
       files: {
         [GIST_FILENAME]: {
-          content: JSON.stringify(payload)
+          content: contentText
         }
       }
     })

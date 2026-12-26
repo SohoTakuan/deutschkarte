@@ -115,8 +115,8 @@ export const lesson15 = {
       plural: "Jeans",
       note: "Tekil ve çoğul biçimi aynıdır; günlük dilde neredeyse her zaman çoğul (die Jeans) olarak kullanılır. Genel pantolon için 'die Hose' kullanılır.",
       example: {
-        de: "Im Alltag trägt Anna am liebsten eine bequeme blaue Jeans.",
-        tr: "Anna günlük hayatta en çok rahat bir mavi kot pantolon giyiyor."
+        de: "Diese Jeans sind sehr bequem.",
+        tr: "Bu kot pantolon çok rahat."
       }
     },
     {
@@ -247,7 +247,7 @@ export const lesson15 = {
       id: "l15_19",
       category: "noun",
       lesson: "Ders 15",
-      tr: "Askılı üst / Bluz (kıyafet)",
+      tr: "Askılı üst / Yazlık üst",
       article: "das",
       singular: "Top",
       plural: "Tops",
