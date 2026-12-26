@@ -82,6 +82,12 @@
               <span id="due-badge" class="count-badge count-badge-due" hidden>0</span>
               <span id="due-done-mark" class="due-done-mark" hidden aria-hidden="true">✓</span>
             </button>
+            <button type="button" id="btn-grammar-round" class="mode-btn mode-btn-wide mode-btn-rule" aria-pressed="false">
+              <span class="rule-dot" aria-hidden="true"></span>
+              <span>Günün Kuralları</span>
+              <span id="grammar-round-badge" class="count-badge count-badge-rule" hidden>10</span>
+              <span id="grammar-done-mark" class="due-done-mark" hidden aria-hidden="true">✓</span>
+            </button>
             <div id="practice-mode-shelf" class="practice-mode-shelf">
               <button
                 type="button"
@@ -121,10 +127,6 @@
           <div class="session-metrics">
             <span class="metric-item">Bugün: <strong id="daily-progress">0</strong></span>
             <span class="metric-item metric-secondary">Öğrenilen: <strong id="mastered-count">0 / 0</strong></span>
-            <button type="button" id="btn-grammar-round" class="session-grammar-btn" aria-pressed="false">
-              <span>Kural</span>
-              <strong id="grammar-round-count">0/10</strong>
-            </button>
             <span id="full-day-pill" class="full-day-pill" title="Tam Gün: Kelime + Kural">
               <span>Tam Gün</span>
               <strong id="full-day-count">0/2</strong>
@@ -364,16 +366,20 @@
           </div>
         </article>
 
-        <article id="grammar-round-card" class="study-card grammar-round-card" data-gender="neutral" hidden>
+        <article id="grammar-round-card" class="study-card grammar-round-card is-rule-mode" data-gender="neutral" hidden>
           <div class="card-accent-bar" aria-hidden="true"></div>
           <div class="round-progress-track" aria-hidden="true">
-            <div id="grammar-progress-fill" class="round-progress-fill"></div>
+            <div id="grammar-progress-fill" class="round-progress-fill is-rule-fill"></div>
           </div>
 
           <div id="grammar-active-body" class="card-body">
             <div class="card-meta">
               <div class="card-meta-left">
                 <span id="grammar-rule-label" class="meta-lesson">Kural Pratiği</span>
+                <span id="grammar-rule-tag" class="card-rule-tag">
+                  <span class="card-rule-dot" aria-hidden="true"></span>
+                  <span id="grammar-rule-tag-text">Günün Kuralları</span>
+                </span>
                 <span id="grammar-meta-retry" class="grammar-retry-tag" hidden>Telafi</span>
               </div>
               <div class="card-meta-right grammar-meta-right">

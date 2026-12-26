@@ -215,8 +215,8 @@ export function createGrammarRoundController({
     els.grammarActiveBody.hidden = false;
     els.grammarSummaryBody.hidden = true;
     els.grammarFeedbackArea.hidden = true;
-    els.grammarCard.classList.remove("is-round-summary");
-    els.grammarCard.dataset.gender = "neutral";
+    els.grammarRoundCard.classList.remove("is-round-summary");
+    els.grammarRoundCard.dataset.gender = "neutral";
 
     if (els.grammarRuleLabel) {
       els.grammarRuleLabel.textContent = note
@@ -398,7 +398,7 @@ export function createGrammarRoundController({
       els.grammarUnknownBtn.hidden = true;
     }
 
-    els.grammarCard.dataset.gender = isCorrect ? "correct" : "wrong";
+    els.grammarRoundCard.dataset.gender = isCorrect ? "correct" : "wrong";
     els.grammarFeedbackArea.hidden = false;
 
     if (els.grammarFeedbackBanner) {
@@ -602,8 +602,8 @@ export function createGrammarRoundController({
   function showRoundSummary() {
     els.grammarActiveBody.hidden = true;
     els.grammarSummaryBody.hidden = false;
-    els.grammarCard.classList.add("is-round-summary");
-    els.grammarCard.dataset.gender = "resolved";
+    els.grammarRoundCard.classList.add("is-round-summary");
+    els.grammarRoundCard.dataset.gender = "resolved";
 
     const answered = session.roundFirstAnswered;
     const correct = session.roundFirstCorrect;

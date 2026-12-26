@@ -1,4 +1,4 @@
-const CACHE_VERSION = "deutschkarte-v231";
+const CACHE_VERSION = "deutschkarte-v232";
 const FONT_CACHE_VERSION = "deutschkarte-fonts-v1";
 const FONT_CACHE_LIMIT = 30;
 

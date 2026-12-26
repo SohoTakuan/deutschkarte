@@ -576,7 +576,9 @@ const els = {
   dailyProgress: document.getElementById("daily-progress"),
   masteredCount: document.getElementById("mastered-count"),
   btnGrammarRound: document.getElementById("btn-grammar-round"),
-  grammarRoundCount: document.getElementById("grammar-round-count"),
+  grammarRoundBadge: document.getElementById("grammar-round-badge"),
+  grammarDoneMark: document.getElementById("grammar-done-mark"),
+  grammarRuleTagText: document.getElementById("grammar-rule-tag-text"),
   fullDayPill: document.getElementById("full-day-pill"),
   fullDayCount: document.getElementById("full-day-count"),
   sessionRoundGroup: document.getElementById("session-round-group"),
@@ -1294,14 +1296,16 @@ function updateTopControls() {
     els.dictHiddenBadge.hidden = hiddenCount === 0;
   }
 
+  const grammarActive = Boolean(grammarRound?.isActive());
+
   for (const btn of els.modeBtns) {
-    const isActive = btn.dataset.mode === appState.settings.mode;
+    const isActive = !grammarActive && btn.dataset.mode === appState.settings.mode;
     btn.classList.toggle("is-active", isActive);
     btn.setAttribute("aria-pressed", String(isActive));
   }
 
   const practiceLabel = PRACTICE_MODE_LABELS[appState.settings.mode];
-  const isPracticeMode = Boolean(practiceLabel);
+  const isPracticeMode = !grammarActive && Boolean(practiceLabel);
   if (els.practiceToggleLabel) {
     els.practiceToggleLabel.textContent = practiceLabel || "Modlar";
   }
@@ -1322,10 +1326,10 @@ function updateTopControls() {
 
   lessonSelectCtrl?.setValue(appState.settings.lesson);
   if (els.deckRight) {
-    els.deckRight.hidden = !lessonScoped;
+    els.deckRight.hidden = grammarActive || !lessonScoped;
   }
   if (els.sessionRoundGroup) {
-    els.sessionRoundGroup.hidden = !roundSupported;
+    els.sessionRoundGroup.hidden = grammarActive || !roundSupported;
   }
   for (const btn of els.sessionRoundBtns) {
     const active = btn.dataset.round === activeRoundSize;
@@ -1339,16 +1343,24 @@ function updateTopControls() {
   appState.dailyGrammar = dailyGrammar;
   const gDoneCount = dailyGrammar.answered;
   const gDone = gDoneCount >= GRAMMAR_ROUND_SIZE;
-  const grammarActive = Boolean(grammarRound?.isActive());
-  if (els.grammarRoundCount) {
-    els.grammarRoundCount.textContent = gDone
-      ? `${gDoneCount}/${GRAMMAR_ROUND_SIZE} ✓`
-      : `${gDoneCount}/${GRAMMAR_ROUND_SIZE}`;
-  }
+  const grammarRemaining = Math.max(0, GRAMMAR_ROUND_SIZE - gDoneCount);
   if (els.btnGrammarRound) {
+    els.btnGrammarRound.classList.toggle("has-due", grammarRemaining > 0);
     els.btnGrammarRound.classList.toggle("is-active", grammarActive);
-    els.btnGrammarRound.classList.toggle("is-done", gDone && !grammarActive);
     els.btnGrammarRound.setAttribute("aria-pressed", String(grammarActive));
+  }
+  if (els.grammarRoundBadge) {
+    els.grammarRoundBadge.textContent = String(grammarRemaining);
+    els.grammarRoundBadge.hidden = grammarRemaining === 0;
+  }
+  if (els.grammarDoneMark) {
+    els.grammarDoneMark.hidden = grammarRemaining > 0;
+  }
+  if (els.grammarRuleTagText) {
+    els.grammarRuleTagText.textContent =
+      grammarRemaining > 0
+        ? `Günün Kuralları · ${grammarRemaining} kaldı`
+        : "Günün Kuralları";
   }
   const vocabDone = dueCount === 0 && appState.daily.count > 0;
   const fullParts = (vocabDone ? 1 : 0) + (gDone ? 1 : 0);
@@ -6521,10 +6533,14 @@ function bindEvents() {
   for (const btn of els.modeBtns) {
     btn.addEventListener("click", () => {
       setPracticeShelfOpen(false);
-      if (grammarRound?.isActive()) {
+      const wasGrammarActive = Boolean(grammarRound?.isActive());
+      if (wasGrammarActive) {
         grammarRound.exit();
       }
       if (btn.dataset.mode === appState.settings.mode) {
+        if (wasGrammarActive) {
+          updateTopControls();
+        }
         return;
       }
       if (btn.dataset.mode === "due") {

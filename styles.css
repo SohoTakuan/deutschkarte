@@ -24,6 +24,11 @@
   --accent-due-soft: #F3ECFA;
   --accent-due-border: rgba(109, 59, 158, 0.28);
   --accent-due-ink: #FFFFFF;
+  --accent-rule: #0F766E;
+  --accent-rule-hover: #0B5D57;
+  --accent-rule-soft: #E9F6F5;
+  --accent-rule-border: rgba(15, 118, 110, 0.28);
+  --accent-rule-ink: #FFFFFF;
 
   --mastery-gold: #8A6412;
   --mastery-star: #C49116;
@@ -100,6 +105,11 @@
   --accent-due-soft: rgba(183, 148, 246, 0.14);
   --accent-due-border: rgba(183, 148, 246, 0.34);
   --accent-due-ink: #16111F;
+  --accent-rule: #4FD1C5;
+  --accent-rule-hover: #76E4DA;
+  --accent-rule-soft: rgba(79, 209, 197, 0.14);
+  --accent-rule-border: rgba(79, 209, 197, 0.34);
+  --accent-rule-ink: #0B1F1E;
 
   --mastery-gold: #F5D67B;
   --mastery-star: #F6C94C;
@@ -570,6 +580,60 @@ button {
   background-color: rgba(22, 17, 31, 0.2);
 }
 
+.mode-btn-rule {
+  font-weight: 600;
+  background-color: transparent;
+  border-color: var(--rule);
+  color: var(--ink-muted);
+}
+
+.rule-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-rule);
+  flex-shrink: 0;
+}
+
+.mode-btn-rule.has-due .rule-dot {
+  display: inline-block;
+}
+
+.mode-btn-rule.is-active .rule-dot {
+  background-color: currentColor;
+}
+
+.mode-btn-rule:hover:not(.is-active) {
+  background-color: var(--desk-subtle);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.mode-btn-rule.is-active {
+  font-weight: 700;
+  background-color: var(--accent-rule);
+  border-color: var(--accent-rule);
+  color: var(--accent-rule-ink);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.24);
+}
+
+.count-badge-rule {
+  background-color: var(--accent-rule);
+  color: var(--accent-rule-ink);
+  border-color: var(--accent-rule);
+}
+
+.mode-btn-rule.is-active .count-badge-rule {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--accent-rule-ink);
+  border-color: transparent;
+}
+
+[data-theme="dark"] .mode-btn-rule.is-active .count-badge-rule {
+  background-color: rgba(11, 31, 30, 0.22);
+}
+
 .custom-select {
   position: relative;
   display: inline-block;
@@ -814,6 +878,14 @@ button {
   background-image: linear-gradient(180deg, rgba(183, 148, 246, 0.08) 0%, transparent 120px);
 }
 
+.study-card.is-round-summary.is-rule-mode {
+  background-image: linear-gradient(180deg, rgba(15, 118, 110, 0.06) 0%, transparent 120px);
+}
+
+[data-theme="dark"] .study-card.is-round-summary.is-rule-mode {
+  background-image: linear-gradient(180deg, rgba(79, 209, 197, 0.08) 0%, transparent 120px);
+}
+
 .study-card.is-round-summary.is-mistakes-mode {
   background-image: linear-gradient(180deg, rgba(176, 101, 11, 0.055) 0%, transparent 120px);
 }
@@ -893,6 +965,10 @@ button {
   background-color: var(--accent-due);
 }
 
+.study-card.is-rule-mode[data-gender="neutral"] .card-accent-bar {
+  background-color: var(--accent-rule);
+}
+
 .study-card.is-mistakes-mode[data-gender="neutral"] .card-accent-bar {
   background-color: var(--accent-pl);
 }
@@ -932,6 +1008,10 @@ button {
   background-color: var(--accent-due);
 }
 
+.study-card.is-round-summary.is-rule-mode .card-accent-bar {
+  background-color: var(--accent-rule);
+}
+
 .study-card.is-round-summary.is-mistakes-mode .card-accent-bar {
   background-color: var(--accent-pl);
 }
@@ -953,6 +1033,10 @@ button {
 
 .round-progress-fill.is-due-fill {
   background-color: var(--accent-due);
+}
+
+.round-progress-fill.is-rule-fill {
+  background-color: var(--accent-rule);
 }
 
 .round-progress-fill.is-mistakes-fill {
@@ -1003,6 +1087,24 @@ button {
   height: 6px;
   border-radius: 50%;
   background-color: var(--accent-due);
+  flex-shrink: 0;
+}
+
+.card-rule-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-rule);
+  opacity: 0.9;
+}
+
+.card-rule-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-rule);
   flex-shrink: 0;
 }
 
@@ -1962,11 +2064,16 @@ button {
   color: var(--accent-due);
 }
 
+.study-card.is-rule-mode .round-summary-kicker {
+  color: var(--accent-rule);
+}
+
 .study-card.is-mistakes-mode .round-summary-kicker {
   color: var(--accent-pl);
 }
 
 .study-card.is-due-mode .round-summary-kicker::before,
+.study-card.is-rule-mode .round-summary-kicker::before,
 .study-card.is-mistakes-mode .round-summary-kicker::before {
   content: "";
   width: 7px;
@@ -4307,43 +4414,7 @@ button {
   }
 }
 
-/* Günün Kural Turu (Monochrome Micro-SRS) */
-
-.session-grammar-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  color: var(--ink-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
-}
-
-.session-grammar-btn:hover,
-.session-grammar-btn.is-active {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.session-grammar-btn.is-active {
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-ink);
-}
-
-.session-grammar-btn.is-active strong {
-  color: var(--btn-primary-ink);
-}
-
-.session-grammar-btn.is-done {
-  border-color: var(--border);
-  color: var(--ink-muted);
-}
+/* Günün Kuralları (Micro-SRS) */
 
 .full-day-pill {
   display: inline-flex;
