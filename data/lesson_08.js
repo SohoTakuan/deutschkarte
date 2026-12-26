@@ -489,9 +489,9 @@ export const lesson08 = {
       id: "l8_38",
       category: "verb",
       lesson: "Ders 8",
-      tr: "Kalkmak / Uyanmak",
+      tr: "Yataktan kalkmak / Ayağa kalkmak",
       de: "auf|stehen",
-      note: "Ayrılabilir fiil (auf|stehen). Temel biçimler: steht auf · stand auf · ist aufgestanden.",
+      note: "Ayrılabilir fiil (auf|stehen). Temel biçimler: steht auf · stand auf · ist aufgestanden. 'auf|wachen' gözünü açıp uyanmak, 'auf|stehen' ise yataktan veya yerden fiziksel olarak kalkmaktır.",
       example: {
         de: "Morgen muss ich leider schon um sechs Uhr aufstehen.",
         tr: "Yarın ne yazık ki sabah altıda kalkmak zorundayım."

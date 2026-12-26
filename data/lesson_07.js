@@ -1439,7 +1439,7 @@ export const lesson07 = {
       lesson: "Ders 7",
       tr: "Uyumak",
       de: "schlafen",
-      note: "Düzensiz fiil (a → ä): du schläfst, er/sie/es schläft. Temel biçimler: schläft · schlief · hat geschlafen.",
+      note: "Düzensiz fiil (a → ä): du schläfst, er/sie/es schläft. Temel biçimler: schläft · schlief · hat geschlafen. 'ein|schlafen' (ist eingeschlafen) uykuya dalma anını, 'schlafen' ise uyuma sürecini anlatır.",
       example: {
         de: "Im ruhigen Schlafzimmer kann man sehr gut schlafen.",
         tr: "Sakin yatak odasında insan çok güzel uyuyabiliyor."

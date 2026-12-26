@@ -5167,5 +5167,117 @@ export const EXAMPLE_CHUNKS = {
   l12_100: [
     ["Nach zehn Kilometern im Park", "Parkta on kilometreden sonra"],
     ["bin ich abends wirklich sehr müde.", "akşamları gerçekten çok yorgun oluyorum."]
+  ],
+  l14_64: [
+    ["In der Umfrage steht der Sommer", "Ankette yaz yer alıyor"],
+    ["als Lieblingsjahreszeit auf Platz eins.", "en sevilen mevsim olarak birinci sırada."]
+  ],
+  l14_65: [
+    ["Am Sonntag möchte ich", "Pazar günü istiyorum"],
+    ["ohne Wecker ganz ruhig aufwachen.", "çalar saat olmadan tamamen sakin uyanmak."]
+  ],
+  l14_66: [
+    ["Am Vormittag ist der Himmel", "Öğleden önce gökyüzü"],
+    ["leider stark bewölkt.", "maalesef çok bulutlu."]
+  ],
+  l14_67: [
+    ["Nach der langen Wanderung", "Uzun doğa yürüyüşünden sonra"],
+    ["bin ich sofort im Bett eingeschlafen.", "yatakta hemen uykuya daldım."]
+  ],
+  l14_68: [
+    ["Lukas findet diesen Kommentar", "Lukas bu yorumu buluyor"],
+    ["wirklich sehr gemein.", "gerçekten çok kırıcı."]
+  ],
+  l14_69: [
+    ["Im November ist das Wetter", "Kasım ayında hava"],
+    ["oft kühl und grau.", "genellikle serin ve gri oluyor."]
+  ],
+  l14_70: [
+    ["Viele Menschen vermissen im Ausland", "Birçok insan yurt dışında özlüyor"],
+    ["ihre Heimat und ihre Familie.", "memleketini ve ailesini."]
+  ],
+  l14_71: [
+    ["Die Wettervorhersage meldet", "Hava tahmini bildiriyor"],
+    ["für das Wochenende heiter und mild.", "hafta sonu için açık ve ılık."]
+  ],
+  l14_72: [
+    ["Nach dem Regen", "Yağmurdan sonra"],
+    ["ist der Himmel wieder ganz blau.", "gökyüzü yeniden tamamen mavi."]
+  ],
+  l14_73: [
+    ["Die neue Fahrkarte am Automaten", "Otomattaki yeni bilet"],
+    ["wirkt zuerst ziemlich kompliziert.", "ilk başta oldukça karmaşık görünüyor."]
+  ],
+  l14_74: [
+    ["Am Abend wird es am Meer", "Akşamları deniz kenarı oluyor"],
+    ["meistens angenehm kühl.", "çoğunlukla hoş bir şekilde serin."]
+  ],
+  l14_75: [
+    ["Bei dichtem Nebel", "Yoğun siste"],
+    ["fahren die Autos heute sehr langsam.", "arabalar bugün çok yavaş gidiyor."]
+  ],
+  l14_76: [
+    ["Früh am Morgen ist es im Herbst", "Sonbaharda sabah erkenden"],
+    ["auf den Straßen oft neblig.", "yollarda hava sık sık sisli olur."]
+  ],
+  l14_77: [
+    ["Gestern Abend ist auf der Autobahn", "Dün akşam otoyolda"],
+    ["ein kleiner Unfall passiert.", "küçük bir kaza meydana geldi."]
+  ],
+  l14_78: [
+    ["In den Nachrichten sprechen sie heute", "Haberlerde bugün konuşuyorlar"],
+    ["viel über Politik.", "politika hakkında çok."]
+  ],
+  l14_79: [
+    ["Bei schönem Wetter machen wir", "Güzel havada yapıyoruz"],
+    ["am Sonntag eine lange Radtour.", "pazar günü uzun bir bisiklet turu."]
+  ],
+  l14_80: [
+    ["Ohne Schirm wird man", "Şemsiyesiz insan"],
+    ["bei diesem Regen sofort nass.", "bu yağmurda hemen ıslanıyor."]
+  ],
+  l14_81: [
+    ["Nimm deine Regenjacke mit,", "Yağmurluğunu yanına al,"],
+    ["es soll am Nachmittag regnen.", "öğleden sonra yağmur yağacakmış."]
+  ],
+  l14_82: [
+    ["Die Sonne wird heute", "Güneş bugün"],
+    ["den ganzen Tag warm scheinen.", "bütün gün sıcak bir şekilde parlayacak."]
+  ],
+  l14_83: [
+    ["Im Januar liegt in den Bergen", "Ocak ayında dağlarda"],
+    ["oft viel Schnee.", "genellikle çok kar oluyor."]
+  ],
+  l14_84: [
+    ["Wenn es weiter so kalt bleibt,", "Hava böyle soğuk kalmaya devam ederse,"],
+    ["wird es bald schneien.", "yakında kar yağacak."]
+  ],
+  l14_85: [
+    ["Im Sommer brauchen wir am Strand", "Yazın plajda ihtiyacımız var"],
+    ["unbedingt Schutz vor der Sonne.", "mutlaka güneşten korunmaya."]
+  ],
+  l14_86: [
+    ["Heute sprechen wir im Deutschkurs", "Bugün Almanca kursunda konuşuyoruz"],
+    ["über ein sehr spannendes Thema.", "çok heyecan verici bir konu hakkında."]
+  ],
+  l14_87: [
+    ["Zum Glück gab es bei dem Unfall", "Neyse ki kazada olmadı"],
+    ["keine Verletzten.", "hiç yaralı."]
+  ],
+  l14_88: [
+    ["Viele Senioren genießen im Frühling", "Birçok yaşlı insan ilkbaharda tadını çıkarıyor"],
+    ["die angenehme Wärme draußen.", "dışarıdaki hoş sıcak havanın."]
+  ],
+  l14_89: [
+    ["An der Küste kann der Wind", "Kıyıda rüzgâr"],
+    ["im Herbst sehr stark wehen.", "sonbaharda çok sert esebilir."]
+  ],
+  l14_90: [
+    ["Bei diesem starken Wind", "Bu sert rüzgârda"],
+    ["kann man heute kaum Rad fahren.", "bugün neredeyse hiç bisiklet sürülemiyor."]
+  ],
+  l14_91: [
+    ["Am blauen Himmel sieht man heute", "Mavi gökyüzünde bugün görünüyor"],
+    ["keine einzige Wolke.", "tek bir bulut bile değil."]
   ]
 };

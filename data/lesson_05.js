@@ -1151,7 +1151,7 @@ export const lesson05 = {
       lesson: "Ders 5",
       tr: "Kötü",
       de: "schlecht",
-      note: "Derecelendirme (Steigerung): schlecht → schlechter → am schlechtesten. Kalite veya genel durum olarak 'kötü' demektir (schlechtes Wetter); ciddi/üzücü durumlarda 'fena / vahim' anlamı için 'schlimm' kullanılır.",
+      note: "Derecelendirme (Steigerung): schlecht → schlechter → am schlechtesten. Kalite veya genel durum olarak 'kötü' demektir (schlechtes Wetter); ciddi/üzücü durumlarda 'fena / vahim' anlamı için 'schlimm', kişiye veya davranışa yönelik 'kırıcı / insafsız' anlamı için 'gemein' kullanılır.",
       example: {
         de: "Heute ist das Wetter leider sehr schlecht.",
         tr: "Bugün hava maalesef çok kötü."

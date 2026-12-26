@@ -113,10 +113,11 @@ export const lesson03 = {
       id: "l3_09",
       category: "noun",
       lesson: "Ders 3",
-      tr: "Memleket / Geldiği ülke",
+      tr: "Anavatan / Geldiği ülke",
       article: "das",
       singular: "Heimatland",
       plural: "Heimatländer",
+      note: "Özellikle doğulan veya gelinen ülkeyi anlatır; 'die Heimat' ise insanın kendini ait hissettiği memleket veya yurttur (şehir, bölge ya da ülke).",
       example: {
         de: "Die Türkei ist mein Heimatland.",
         tr: "Türkiye benim memleketim."

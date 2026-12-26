@@ -504,7 +504,7 @@ export const lesson14 = {
       "lesson": "Ders 14",
       "tr": "Fena / Vahim / Ciddi (olumsuz)",
       "de": "schlimm",
-      "note": "Derecelendirme: schlimm – schlimmer – am schlimmsten. 'schlecht' kalite/durum olarak genel 'kötü' demektir (schlechtes Wetter); 'schlimm' ise üzücü, ciddi veya kaygı verici ('fena / vahim': ein schlimmer Unfall, Nicht so schlimm!) anlamı taşır.",
+      "note": "Derecelendirme: schlimm – schlimmer – am schlimmsten. 'schlecht' kalite/durum olarak genel 'kötü' demektir (schlechtes Wetter); 'schlimm' ise üzücü, ciddi veya kaygı verici ('fena / vahim': ein schlimmer Unfall, Nicht so schlimm!) anlamı taşır. Kişiye yönelik 'insafsız / kırıcı' anlamı için 'gemein' kullanılır.",
       "example": {
         "de": "Es regnet ein bisschen, aber das ist nicht so schlimm.",
         "tr": "Biraz yağmur yağıyor ama bu o kadar da fena değil."
@@ -568,6 +568,7 @@ export const lesson14 = {
       "article": "die",
       "singular": "Temperatur",
       "plural": "Temperaturen",
+      "note": "Dereceyle ölçülen sayısal sıcaklığı anlatır; hissedilen sıcak hava veya ısı için 'die Wärme' (nur Singular) kullanılır.",
       "example": {
         "de": "Heute liegt die Temperatur bei zwanzig Grad.",
         "tr": "Bugün hava sıcaklığı yirmi derece civarında."
@@ -817,6 +818,366 @@ export const lesson14 = {
       "example": {
         "de": "Das Wetter an der Nordsee wechselt im Herbst sehr schnell.",
         "tr": "Kuzey Denizi'nde hava durumu sonbaharda çok hızlı değişiyor."
+      }
+    },
+    {
+      "id": "l14_64",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Birinci sırada",
+      "de": "auf Platz eins",
+      "note": "Sıralama ve derece bildirirken kullanılır (ör. listede veya yarışmada birinci sırada yer almak).",
+      "example": {
+        "de": "In der Umfrage steht der Sommer als Lieblingsjahreszeit auf Platz eins.",
+        "tr": "Ankette en sevilen mevsim olarak yaz birinci sırada yer alıyor."
+      }
+    },
+    {
+      "id": "l14_65",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Uyanmak",
+      "de": "auf|wachen",
+      "note": "Ayrılabilen (trennbar) fiil; Perfekt'i durum değişikliği nedeniyle 'sein' ile kurulur: wacht auf · wachte auf · ist aufgewacht. 'auf|wachen' gözünü açıp uyanmak, 'auf|stehen' ise yataktan kalkmaktır.",
+      "example": {
+        "de": "Am Sonntag möchte ich ohne Wecker ganz ruhig aufwachen.",
+        "tr": "Pazar günü çalar saat olmadan tamamen sakin bir şekilde uyanmak istiyorum."
+      }
+    },
+    {
+      "id": "l14_66",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Bulutlu",
+      "de": "bewölkt",
+      "note": "Derecelendirme: bewölkt – bewölkter – am bewölktesten. İsim hâli 'die Wolke' (bulut) sözcüğünden gelir.",
+      "example": {
+        "de": "Am Vormittag ist der Himmel leider stark bewölkt.",
+        "tr": "Öğleden önce gökyüzü maalesef çok bulutlu."
+      }
+    },
+    {
+      "id": "l14_67",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Uykuya dalmak",
+      "de": "ein|schlafen",
+      "note": "Ayrılabilen (trennbar) düzensiz fiil (a → ä); Perfekt'i durum değişikliği nedeniyle 'sein' ile kurulur: schläft ein · schlief ein · ist eingeschlafen. 'schlafen' (hat geschlafen) uyuma sürecini anlatır.",
+      "example": {
+        "de": "Nach der langen Wanderung bin ich sofort im Bett eingeschlafen.",
+        "tr": "Uzun doğa yürüyüşünden sonra yatakta hemen uykuya daldım."
+      }
+    },
+    {
+      "id": "l14_68",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Acımasız / İnsafsız / Kırıcı",
+      "de": "gemein",
+      "note": "Derecelendirme: gemein – gemeiner – am gemeinsten. Genellikle kişinin söz veya davranışındaki haksızlık/kırıcılık için kullanılır ('schlecht' genel kötü, 'schlimm' ciddi/vahim demektir).",
+      "example": {
+        "de": "Lukas findet diesen Kommentar wirklich sehr gemein.",
+        "tr": "Lukas bu yorumu gerçekten çok kırıcı buluyor."
+      }
+    },
+    {
+      "id": "l14_69",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Gri",
+      "de": "grau",
+      "note": "Derecelendirme: grau – grauer – am grausten (hava için de 'kasvetli/gri' anlamında sık kullanılır).",
+      "example": {
+        "de": "Im November ist das Wetter oft kühl und grau.",
+        "tr": "Kasım ayında hava genellikle serin ve gri oluyor."
+      }
+    },
+    {
+      "id": "l14_70",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Memleket / Yurt",
+      "article": "die",
+      "singular": "Heimat",
+      "plural": "Heimaten",
+      "note": "Çoğulu (die Heimaten) günlük dilde nadiren kullanılır. İnsanın kendini ait hissettiği yeri anlatır; 'das Heimatland' özellikle doğulan veya gelinen ülkeyi vurgular.",
+      "example": {
+        "de": "Viele Menschen vermissen im Ausland ihre Heimat und ihre Familie.",
+        "tr": "Birçok insan yurt dışında memleketini ve ailesini özlüyor."
+      }
+    },
+    {
+      "id": "l14_71",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Berrak / Açık ve güneşli (hava)",
+      "de": "heiter",
+      "note": "Derecelendirme: heiter – heiterer/heitrer – am heitersten. Hava durumunda az bulutlu/açık havayı; kişiler veya ortam içinse 'neşeli / şen' anlamını taşır.",
+      "example": {
+        "de": "Die Wettervorhersage meldet für das Wochenende heiter und mild.",
+        "tr": "Hava tahmini hafta sonu için açık ve ılık bildiriyor."
+      }
+    },
+    {
+      "id": "l14_72",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Gökyüzü",
+      "article": "der",
+      "singular": "Himmel",
+      "plural": "",
+      "onlySingular": true,
+      "example": {
+        "de": "Nach dem Regen ist der Himmel wieder ganz blau.",
+        "tr": "Yağmurdan sonra gökyüzü yeniden tamamen mavi."
+      }
+    },
+    {
+      "id": "l14_73",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Karmaşık",
+      "de": "kompliziert",
+      "note": "Derecelendirme: kompliziert – komplizierter – am kompliziertesten. Zıt anlamlısı: 'einfach' (basit / kolay).",
+      "example": {
+        "de": "Die neue Fahrkarte am Automaten wirkt zuerst ziemlich kompliziert.",
+        "tr": "Otomattaki yeni bilet ilk başta oldukça karmaşık görünüyor."
+      }
+    },
+    {
+      "id": "l14_74",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Serin",
+      "de": "kühl",
+      "note": "Derecelendirme: kühl – kühler – am kühlsten. 'kalt' (soğuk) ile 'warm' (ılık/sıcak) arasındaki ferah serinliği ifade eder.",
+      "example": {
+        "de": "Am Abend wird es am Meer meistens angenehm kühl.",
+        "tr": "Akşamları deniz kenarı çoğunlukla hoş bir şekilde serin oluyor."
+      }
+    },
+    {
+      "id": "l14_75",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Sis",
+      "article": "der",
+      "singular": "Nebel",
+      "plural": "Nebel",
+      "note": "Çoğulu (die Nebel) günlük dilde nadiren kullanılır.",
+      "example": {
+        "de": "Bei dichtem Nebel fahren die Autos heute sehr langsam.",
+        "tr": "Yoğun siste arabalar bugün çok yavaş gidiyor."
+      }
+    },
+    {
+      "id": "l14_76",
+      "category": "phrase",
+      "lesson": "Ders 14",
+      "tr": "Sisli",
+      "de": "neblig",
+      "note": "Derecelendirme: neblig – nebliger – am nebligsten. İsim hâli 'der Nebel' (sis) sözcüğünden gelir.",
+      "example": {
+        "de": "Früh am Morgen ist es im Herbst auf den Straßen oft neblig.",
+        "tr": "Sonbaharda sabah erkenden yollarda hava sık sık sisli olur."
+      }
+    },
+    {
+      "id": "l14_77",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Meydana gelmek / Yaşanmak (olay)",
+      "de": "passieren",
+      "note": "Ayrılamayan (untrennbar) -ieren fiili; 'ge-' almaz ve Perfekt'i 'sein' ile kurulur: passiert · passierte · ist passiert. Kendiliğinden olan olaylar/kazalar için kullanılır.",
+      "example": {
+        "de": "Gestern Abend ist auf der Autobahn ein kleiner Unfall passiert.",
+        "tr": "Dün akşam otoyolda küçük bir kaza meydana geldi."
+      }
+    },
+    {
+      "id": "l14_78",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Politika / Siyaset",
+      "article": "die",
+      "singular": "Politik",
+      "plural": "",
+      "onlySingular": true,
+      "example": {
+        "de": "In den Nachrichten sprechen sie heute viel über Politik.",
+        "tr": "Haberlerde bugün politika hakkında çok konuşuyorlar."
+      }
+    },
+    {
+      "id": "l14_79",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Bisiklet turu",
+      "article": "die",
+      "singular": "Radtour",
+      "plural": "Radtouren",
+      "note": "Birleşik sözcük (das Rad + die Tour); artikeli son sözcükten (die Tour) gelir.",
+      "example": {
+        "de": "Bei schönem Wetter machen wir am Sonntag eine lange Radtour.",
+        "tr": "Güzel havada pazar günü uzun bir bisiklet turu yapıyoruz."
+      }
+    },
+    {
+      "id": "l14_80",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Yağmur",
+      "article": "der",
+      "singular": "Regen",
+      "plural": "",
+      "onlySingular": true,
+      "example": {
+        "de": "Ohne Schirm wird man bei diesem Regen sofort nass.",
+        "tr": "Şemsiyesiz bu yağmurda insan hemen ıslanıyor."
+      }
+    },
+    {
+      "id": "l14_81",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Yağmur yağmak",
+      "de": "regnen",
+      "note": "Temel biçimler: regnet · regnete · hat geregnet. Gövdesi -n öncesi -g- ile biten kök nedeniyle '-e-' kaynaştırması alır ve kişisiz 'es' öznesiyle kullanılır: Es regnet.",
+      "example": {
+        "de": "Nimm deine Regenjacke mit, es soll am Nachmittag regnen.",
+        "tr": "Yağmurluğunu yanına al, öğleden sonra yağmur yağacakmış."
+      }
+    },
+    {
+      "id": "l14_82",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Parlamak",
+      "de": "scheinen",
+      "note": "Düzensiz fiil: scheint · schien · hat geschienen. Güneş/ay için 'parlamak'; başka cümlelerde ise 'gibi görünmek' ikincil anlamını taşır.",
+      "example": {
+        "de": "Die Sonne wird heute den ganzen Tag warm scheinen.",
+        "tr": "Güneş bugün bütün gün sıcak bir şekilde parlayacak."
+      }
+    },
+    {
+      "id": "l14_83",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Kar",
+      "article": "der",
+      "singular": "Schnee",
+      "plural": "",
+      "onlySingular": true,
+      "example": {
+        "de": "Im Januar liegt in den Bergen oft viel Schnee.",
+        "tr": "Ocak ayında dağlarda genellikle çok kar oluyor."
+      }
+    },
+    {
+      "id": "l14_84",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Kar yağmak",
+      "de": "schneien",
+      "note": "Temel biçimler: schneit · schneite · hat geschneit. Genellikle kişisiz 'es' öznesiyle kullanılır: Es schneit.",
+      "example": {
+        "de": "Wenn es weiter so kalt bleibt, wird es bald schneien.",
+        "tr": "Hava böyle soğuk kalmaya devam ederse yakında kar yağacak."
+      }
+    },
+    {
+      "id": "l14_85",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Güneş",
+      "article": "die",
+      "singular": "Sonne",
+      "plural": "Sonnen",
+      "example": {
+        "de": "Im Sommer brauchen wir am Strand unbedingt Schutz vor der Sonne.",
+        "tr": "Yazın plajda mutlaka güneşten korunmaya ihtiyacımız var."
+      }
+    },
+    {
+      "id": "l14_86",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Konu",
+      "article": "das",
+      "singular": "Thema",
+      "plural": "Themen",
+      "note": "Çoğulunda -a düşüp -en eki gelir (das Thema → die Themen).",
+      "example": {
+        "de": "Heute sprechen wir im Deutschkurs über ein sehr spannendes Thema.",
+        "tr": "Bugün Almanca kursunda çok heyecan verici bir konu hakkında konuşuyoruz."
+      }
+    },
+    {
+      "id": "l14_87",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Kaza",
+      "article": "der",
+      "singular": "Unfall",
+      "plural": "Unfälle",
+      "example": {
+        "de": "Zum Glück gab es bei dem Unfall keine Verletzten.",
+        "tr": "Neyse ki kazada hiç yaralı olmadı."
+      }
+    },
+    {
+      "id": "l14_88",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Sıcak hava / Isı",
+      "article": "die",
+      "singular": "Wärme",
+      "plural": "",
+      "onlySingular": true,
+      "note": "Hissedilen sıcaklığı ve ısıyı ifade eder; dereceyle ölçülen sayısal değer için 'die Temperatur' kullanılır.",
+      "example": {
+        "de": "Viele Senioren genießen im Frühling die angenehme Wärme draußen.",
+        "tr": "Birçok yaşlı insan ilkbaharda dışarıdaki hoş sıcak havanın tadını çıkarıyor."
+      }
+    },
+    {
+      "id": "l14_89",
+      "category": "verb",
+      "lesson": "Ders 14",
+      "tr": "Esmek (rüzgâr)",
+      "de": "wehen",
+      "note": "Düzenli fiil: weht · wehte · hat geweht. Özellikle rüzgârın esmesi veya bayrak/saçın dalgalanması için kullanılır.",
+      "example": {
+        "de": "An der Küste kann der Wind im Herbst sehr stark wehen.",
+        "tr": "Kıyıda sonbaharda rüzgâr çok sert esebilir."
+      }
+    },
+    {
+      "id": "l14_90",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Rüzgâr",
+      "article": "der",
+      "singular": "Wind",
+      "plural": "Winde",
+      "note": "Çoğulu (die Winde) günlük dilde nadiren kullanılır.",
+      "example": {
+        "de": "Bei diesem starken Wind kann man heute kaum Rad fahren.",
+        "tr": "Bu sert rüzgârda bugün neredeyse hiç bisiklet sürülemiyor."
+      }
+    },
+    {
+      "id": "l14_91",
+      "category": "noun",
+      "lesson": "Ders 14",
+      "tr": "Bulut",
+      "article": "die",
+      "singular": "Wolke",
+      "plural": "Wolken",
+      "example": {
+        "de": "Am blauen Himmel sieht man heute keine einzige Wolke.",
+        "tr": "Mavi gökyüzünde bugün tek bir bulut bile görünmüyor."
       }
     }
   ]
