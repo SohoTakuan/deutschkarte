@@ -54,6 +54,7 @@ export const GRAMMAR_DRILL_TIERS = {
   note_dativ_preposition_mit: 1,
   note_interrogative_welch: 1,
   note_w_fragen_declension: 1,
+  note_demonstrative_dies: 1,
   note_time_prepositions: 1,
   note_time_dies_naechst: 1,
   note_comparison_degrees_1: 1,
@@ -1399,6 +1400,49 @@ export const GRAMMAR_DRILLS = {
       hint: "mit + Dativ (-e / -de / -den) eril soru sözcüğü",
       whyLine: "mit Dativ (-e / -de / -den) ister; der Bus → dem → welchem.",
       echoFix: "welchem"
+    }
+  ],
+
+  note_demonstrative_dies: [
+    {
+      id: "gd_dies_v1",
+      code: "v1",
+      level: "A1",
+      tier: 1,
+      type: "choice_cloze",
+      prompt: "Welchen Pullover findest du am schönsten? – ___ Pullover (der Pullover) finde ich am schönsten.",
+      tr: "En çok hangi kazağı güzel buluyorsun? – Bu kazağı en güzel buluyorum.",
+      choices: ["Dieser", "Diesen", "Dieses", "Diese"],
+      answer: "Diesen",
+      hint: "finden fiili Akkusativ (-i Hâli) eril nesne ister (cümle başı)",
+      whyLine: "finden Akkusativ (-i Hâli) ister; der Pullover → den → Diesen.",
+      echoFix: "Diesen"
+    },
+    {
+      id: "gd_dies_v2",
+      code: "v2",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "Ich möchte ___ Kleid (das Kleid), bitte.",
+      tr: "Lütfen bu elbiseyi istiyorum.",
+      answer: "dieses",
+      hint: "Nötr isim önünde Akkusativ (-i Hâli) işaret sıfatı",
+      whyLine: "das Kleid nötrdür; Akkusativ (-i Hâli) biçimi das → dieses olur.",
+      echoFix: "dieses"
+    },
+    {
+      id: "gd_dies_v3",
+      code: "v3",
+      level: "A1",
+      tier: 3,
+      type: "typing_cloze",
+      prompt: "Welcher Mantel ist am teuersten? – ___ Mantel (der Mantel) ist am teuersten.",
+      tr: "Hangi palto en pahalı? – Bu palto en pahalı.",
+      answer: "Dieser",
+      hint: "Nominativ (Yalın) eril özne işaret sıfatı (cümle başı)",
+      whyLine: "Özne Nominativ (Yalın) hâldedir; der Mantel → Dieser olur.",
+      echoFix: "Dieser"
     }
   ],
 

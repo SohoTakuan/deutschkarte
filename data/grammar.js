@@ -3026,6 +3026,60 @@ export const GRAMMAR_NOTES = [
     }
   },
   {
+    id: "note_demonstrative_dies",
+    category: "general",
+    lesson: "Ders 15",
+    level: "A1",
+    badge: "İşaret Sıfatı",
+    title: "İşaret Sıfatı: dies- (Nominativ (Yalın) · Akkusativ (-i Hâli) · Dativ (-e / -de / -den))",
+    summary:
+      "dies- (bu) işaret sıfatı bir şeyi işaret etmek, daha ayrıntılı belirtmek veya bir grup içinden belirli bir kişi ya da nesneyi vurgulamak için kullanılır. İsimden önce gelir ve tıpkı welch- soru sözcüğünde olduğu gibi belirli artikelin (der / die / das) son eklerini alır.",
+    table: {
+      headers: [
+        "Cinsiyet / Sayı",
+        "Nominativ (Yalın)",
+        "Akkusativ (-i Hâli)",
+        "Dativ (-e / -de / -den)",
+        "Örnek (welch- → dies-)"
+      ],
+      rows: [
+        [
+          "Eril (der → den → dem)",
+          "dies[[er]]",
+          "dies[[en]]",
+          "dies[[em]]",
+          "Welcher Pullover ist am teuersten? – [[Dieser]] Pullover. · Welchen Pullover findest du am schönsten? – [[Diesen]] Pullover."
+        ],
+        [
+          "Dişil (die → die → der)",
+          "dies[[e]]",
+          "dies[[e]]",
+          "dies[[er]]",
+          "Welche Hose ist am billigsten? – [[Diese]] Hose ist am billigsten. · In [[dieser]] Jacke ist es warm."
+        ],
+        [
+          "Nötr (das → das → dem)",
+          "dies[[es]]",
+          "dies[[es]]",
+          "dies[[em]]",
+          "Welches Kleid möchten Sie? – Ich möchte [[dieses]] Kleid, bitte. · Mit [[diesem]] Hemd siehst du schick aus."
+        ],
+        [
+          "Çoğul (die → die → den)",
+          "dies[[e]]",
+          "dies[[e]]",
+          "dies[[en]]",
+          "Welche Turnschuhe nehmen Sie? – Ich nehme [[diese]] Turnschuhe hier. · Mit [[diesen]] Schuhen laufe ich gern."
+        ]
+      ]
+    },
+    tip: "Kısa kural: welch- ile sorulan bir soruya dies- ile cevap verirken aynı son eki kullanırsın (Welcher Pullover? → Dieser Pullover · Welchen Pullover? → Diesen Pullover · Welches Kleid? → Dieses Kleid · Welche Turnschuhe? → Diese Turnschuhe).",
+    example: {
+      de: "Welches Kleid findest du schöner? – Dieses Kleid finde ich schön.",
+      tr: "Hangi elbiseyi daha güzel buluyorsun? – Bu elbiseyi güzel buluyorum."
+    }
+  },
+  {
     id: "note_wie_viel_price",
     category: "general",
     lesson: "Ders 13",
