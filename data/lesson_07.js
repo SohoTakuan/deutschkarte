@@ -1011,9 +1011,9 @@ export const lesson07 = {
       id: "l7_78",
       category: "phrase",
       lesson: "Ders 7",
-      tr: "Modası geçmiş / Tutucu",
+      tr: "Tutucu / Dar kafalı / Sıkıcı gelenekçi",
       de: "spießig",
-      note: "Derecelendirme (Steigerung): spießig → spießiger → am spießigsten.",
+      note: "Derecelendirme: spießig – spießiger – am spießigsten. Aşırı kuralcı, dar kafalı ve sıkıcı derecede gelenekçi tavır veya zevkler için kullanılır; yalnızca modası geçmiş/demode görünüm için 'altmodisch' kullanılır.",
       example: {
         de: "Paul findet die alten Gardinen ein bisschen spießig.",
         tr: "Paul eski perdeleri biraz modası geçmiş buluyor."

@@ -1153,9 +1153,9 @@ export const lesson13 = {
       "id": "l13_88",
       "category": "verb",
       "lesson": "Ders 13",
-      "tr": "Karıştırmak (çırparak)",
+      "tr": "Çırparak karıştırmak / İyice çırpmak",
       "de": "verrühren",
-      "note": "Ayrılamayan (untrennbar) fiil. Akkusativ (-i Hâli) alır. verrührt – verrührte – hat verrührt.",
+      "note": "Ayrılamayan (untrennbar) fiil: verrührt · verrührte · hat verrührt. Akkusativ (-i Hâli) alır. Özellikle yumurta, krema veya hamur gibi sıvı/yarı sıvı malzemeleri çırparak karıştırmak için kullanılır; renkleri, kartları veya malzemeleri genel olarak harmanlamak için 'etwas mischen' kullanılır.",
       "example": {
         "de": "Du musst die Eier und die Sahne gut verrühren.",
         "tr": "Yumurtaları ve kremayı iyice karıştırmalısın."

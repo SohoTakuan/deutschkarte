@@ -5372,5 +5372,62 @@ export const EXAMPLE_CHUNKS = {
   l15_23: [
     ["Wie bitte? Können Sie den Preis", "Efendim? Fiyatı"],
     ["noch einmal etwas langsamer sagen?", "bir kez daha biraz daha yavaş söyleyebilir misiniz?"]
+  ],
+  l15_24: [
+    ["Dieser alte Hut sieht heute", "Bu eski şapka bugün"],
+    ["leider etwas altmodisch aus.", "maalesef biraz modası geçmiş görünüyor."]
+  ],
+  l15_25: [
+    ["Es ist sehr kalt draußen,", "Dışarısı çok soğuk,"],
+    ["also muss ich heute", "bu yüzden bugün zorundayım"],
+    ["meinen warmen Mantel anziehen.", "sıcak paltomu giymek."]
+  ],
+  l15_26: [
+    ["Die zwei Jacken gefallen mir sehr gut,", "İki ceket de çok hoşuma gidiyor,"],
+    ["deshalb kaufe ich heute beide.", "bu yüzden bugün her ikisini alıyorum."]
+  ],
+  l15_27: [
+    ["Am Sonntag ist das Wetter wunderbar", "Pazar günü hava harika"],
+    ["und der Himmel ist ganz blau.", "ve gökyüzü tamamen mavi."]
+  ],
+  l15_28: [
+    ["Meine neuen Winterschuhe aus Leder", "Deriden yeni kışlık ayakkabılarım"],
+    ["sind dunkel und braun.", "koyu ve kahverengi."]
+  ],
+  l15_29: [
+    ["Das Sommerkleid von Anna", "Anna'nın yazlık elbisesi"],
+    ["hat viele Farben und ist sehr bunt.", "birçok renge sahip ve çok renkli."]
+  ],
+  l15_30: [
+    ["Meine Lieblingsfarbe ist Grün,", "En sevdiğim renk yeşil,"],
+    ["deshalb habe ich viele grüne Pullover.", "bu yüzden birçok yeşil kazağım var."]
+  ],
+  l15_31: [
+    ["Zum Konzert trägt Lisa heute", "Lisa bugün konsere giyiyor"],
+    ["ein modernes lila Kleid.", "modern, lila bir elbise."]
+  ],
+  l15_32: [
+    ["Wenn wir Blau und Gelb mischen,", "Mavi ile sarıyı karıştırdığımızda,"],
+    ["bekommen wir ein schönes Grün.", "güzel bir yeşil elde ederiz."]
+  ],
+  l15_33: [
+    ["Im Herbst leuchten die Blätter", "Sonbaharda yapraklar parlar"],
+    ["an den Bäumen oft gelb und orange.", "ağaçlardaki sık sık sarı ve turuncu."]
+  ],
+  l15_34: [
+    ["Für die kleine Feier kauft sich Mia", "Mia küçük kutlama için kendine alıyor"],
+    ["ein helles rosa Hemd.", "açık pembe bir gömlek."]
+  ],
+  l15_35: [
+    ["Im Januar schützt ein warmer Schal", "Ocak ayında sıcak bir atkı koruyor"],
+    ["meinen Hals vor dem kalten Wind.", "boynumu soğuk rüzgârdan."]
+  ],
+  l15_36: [
+    ["Für das Konzert am Abend ist", "Akşamki konser için"],
+    ["mein eleganter Mantel ganz schwarz.", "şık paltom tamamen siyah."]
+  ],
+  l15_37: [
+    ["Der Weg zum Bahnhof ist", "Tren istasyonuna yol"],
+    ["zu Fuß leider ziemlich weit.", "yürüyerek maalesef oldukça uzak."]
   ]
 };

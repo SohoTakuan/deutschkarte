@@ -2,7 +2,7 @@ export const lesson15 = {
   id: "lesson_15",
   level: "A1",
   title: "Ders 15",
-  subtitle: "Giyim, Moda ve Valiz Hazırlama",
+  subtitle: "Giyim, Renkler, Moda ve Valiz Hazırlama",
   items: [
     {
       id: "l15_01",
@@ -261,10 +261,10 @@ export const lesson15 = {
       id: "l15_20",
       category: "verb",
       lesson: "Ders 15",
-      tr: "Giymek / Üzerinde taşımak",
+      tr: "Üzerinde taşımak / Taşımak",
       de: "etwas tragen",
       alt: ["tragen"],
-      note: "Düzensiz fiil (a → ä): trägt · trug · hat getragen. Kıyafet/aksesuar için 'giymek/takmak', çanta/yük için 'taşımak' anlamına gelir.",
+      note: "Düzensiz fiil (a → ä): trägt · trug · hat getragen. Bir kıyafeti veya aksesuarı 'üzerinde bulundurmak / giymiş olmak' (durum) ya da çanta/yük 'taşımak' anlamına gelir; kıyafeti üzerine geçirme eylemi için 'etwas an|ziehen' kullanılır.",
       example: {
         de: "Bei der Arbeit muss ich immer bequeme Schuhe tragen.",
         tr: "İşte her zaman rahat ayakkabılar giymek zorundayım."
@@ -306,6 +306,179 @@ export const lesson15 = {
       example: {
         de: "Wie bitte? Können Sie den Preis noch einmal etwas langsamer sagen?",
         tr: "Efendim? Fiyatı bir kez daha biraz daha yavaş söyleyebilir misiniz?"
+      }
+    },
+    {
+      id: "l15_24",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Modası geçmiş / Demode",
+      de: "altmodisch",
+      note: "Derecelendirme: altmodisch – altmodischer – am altmodischsten. Eski moda kıyafet, tasarım veya tarz için kullanılır; aşırı kuralcı ve dar kafalı tutum anlamında 'spießig' kullanılır.",
+      example: {
+        de: "Dieser alte Hut sieht heute leider etwas altmodisch aus.",
+        tr: "Bu eski şapka bugün maalesef biraz modası geçmiş görünüyor."
+      }
+    },
+    {
+      id: "l15_25",
+      category: "verb",
+      lesson: "Ders 15",
+      tr: "Üzerine giymek",
+      de: "etwas an|ziehen",
+      alt: ["an|ziehen"],
+      note: "Ayrılabilen (trennbar) düzensiz fiil: zieht an · zog an · hat angezogen. Akkusativ (-i Hâli) nesne alır. Kıyafeti üzerine geçirme eylemini anlatır; kıyafeti üzerinde bulundurma (durum) veya yük taşıma için 'etwas tragen' kullanılır.",
+      example: {
+        de: "Es ist sehr kalt draußen, also muss ich heute meinen warmen Mantel anziehen.",
+        tr: "Dışarısı çok soğuk, bu yüzden bugün sıcak paltomu giymem gerekiyor."
+      }
+    },
+    {
+      id: "l15_26",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Her ikisi / İkisi de",
+      de: "beide",
+      note: "İki kişi veya nesnenin ikisini birden ifade eder ve her zaman çoğul fiil çekimiyle kullanılır (ör. wir beide, beide Schuhe).",
+      example: {
+        de: "Die zwei Jacken gefallen mir sehr gut, deshalb kaufe ich heute beide.",
+        tr: "İki ceket de çok hoşuma gidiyor, bu yüzden bugün her ikisini alıyorum."
+      }
+    },
+    {
+      id: "l15_27",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Mavi",
+      de: "blau",
+      note: "Derecelendirme: blau – blauer – am blausten.",
+      example: {
+        de: "Am Sonntag ist das Wetter wunderbar und der Himmel ist ganz blau.",
+        tr: "Pazar günü hava harika ve gökyüzü tamamen mavi."
+      }
+    },
+    {
+      id: "l15_28",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Kahverengi",
+      de: "braun",
+      note: "Derecelendirme: braun – brauner (veya bräuner) – am braunsten (veya am bräunsten).",
+      example: {
+        de: "Meine neuen Winterschuhe aus Leder sind dunkel und braun.",
+        tr: "Deriden yeni kışlık ayakkabılarım koyu ve kahverengi."
+      }
+    },
+    {
+      id: "l15_29",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Renkli / Rengârenk",
+      de: "bunt",
+      note: "Derecelendirme: bunt – bunter – am buntesten. Birden fazla canlı renk içeren kıyafet, nesne veya ortamlar için kullanılır.",
+      example: {
+        de: "Das Sommerkleid von Anna hat viele Farben und ist sehr bunt.",
+        tr: "Anna'nın yazlık elbisesi birçok renge sahip ve çok renkli."
+      }
+    },
+    {
+      id: "l15_30",
+      category: "noun",
+      lesson: "Ders 15",
+      tr: "En sevilen renk / Favori renk",
+      article: "die",
+      singular: "Lieblingsfarbe",
+      plural: "Lieblingsfarben",
+      note: "Birleşik sözcük (Lieblings- + die Farbe). 'Lieblings-' ön eki birçok isimle 'en sevilen / favori' anlamı kurar.",
+      example: {
+        de: "Meine Lieblingsfarbe ist Grün, deshalb habe ich viele grüne Pullover.",
+        tr: "En sevdiğim renk yeşil, bu yüzden birçok yeşil kazağım var."
+      }
+    },
+    {
+      id: "l15_31",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Lila / Mor",
+      de: "lila",
+      note: "Standart Almancada çekimsiz renk sıfatıdır; isim önünde ek almaz (ein lila Kleid) veya '-farben' ile çekimlenir (ein lilafarbenes Kleid).",
+      example: {
+        de: "Zum Konzert trägt Lisa heute ein modernes lila Kleid.",
+        tr: "Lisa bugün konsere modern, lila bir elbise giyiyor."
+      }
+    },
+    {
+      id: "l15_32",
+      category: "verb",
+      lesson: "Ders 15",
+      tr: "Karıştırmak / Harmanlamak",
+      de: "etwas mischen",
+      alt: ["mischen"],
+      note: "Düzenli fiil: mischt · mischte · hat gemischt. Akkusativ (-i Hâli) nesne alır. Renkleri, kartları veya farklı malzemeleri birbiriyle harmanlamak için kullanılır; mutfakta sıvı/hamuru çırparak karıştırmak için 'verrühren' kullanılır.",
+      example: {
+        de: "Wenn wir Blau und Gelb mischen, bekommen wir ein schönes Grün.",
+        tr: "Mavi ile sarıyı karıştırdığımızda güzel bir yeşil elde ederiz."
+      }
+    },
+    {
+      id: "l15_33",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Turuncu",
+      de: "orange",
+      note: "Renk sıfatıdır ve küçük harfle yazılır; isim önünde çekimsiz (ein orange T-Shirt) veya 'orangefarben' biçiminde kullanılır. Büyük harfle 'die Orange' meyve olan 'portakal' demektir.",
+      example: {
+        de: "Im Herbst leuchten die Blätter an den Bäumen oft gelb und orange.",
+        tr: "Sonbaharda ağaçlardaki yapraklar sık sık sarı ve turuncu parlar."
+      }
+    },
+    {
+      id: "l15_34",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Pembe",
+      de: "rosa",
+      note: "Standart Almancada çekimsiz renk sıfatıdır; isim önünde ek almaz (ein rosa Hemd) veya '-farben' ile çekimlenir (ein rosafarbenes Hemd).",
+      example: {
+        de: "Für die kleine Feier kauft sich Mia ein helles rosa Hemd.",
+        tr: "Mia küçük kutlama için kendine açık pembe bir gömlek alıyor."
+      }
+    },
+    {
+      id: "l15_35",
+      category: "noun",
+      lesson: "Ders 15",
+      tr: "Atkı",
+      article: "der",
+      singular: "Schal",
+      plural: "Schals",
+      example: {
+        de: "Im Januar schützt ein warmer Schal meinen Hals vor dem kalten Wind.",
+        tr: "Ocak ayında sıcak bir atkı boynumu soğuk rüzgârdan koruyor."
+      }
+    },
+    {
+      id: "l15_36",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Siyah",
+      de: "schwarz",
+      note: "Derecelendirme: schwarz – schwärzer – am schwärzesten.",
+      example: {
+        de: "Für das Konzert am Abend ist mein eleganter Mantel ganz schwarz.",
+        tr: "Akşamki konser için şık paltom tamamen siyah."
+      }
+    },
+    {
+      id: "l15_37",
+      category: "phrase",
+      lesson: "Ders 15",
+      tr: "Oldukça / Epey",
+      de: "ziemlich",
+      note: "Derece zarfı; 'ein bisschen' (biraz) ile 'sehr' (çok) arasında, güçlüye yakın bir derece bildirir.",
+      example: {
+        de: "Der Weg zum Bahnhof ist zu Fuß leider ziemlich weit.",
+        tr: "Tren istasyonuna yürüyerek yol maalesef oldukça uzak."
       }
     }
   ]
