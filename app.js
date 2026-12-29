@@ -592,7 +592,6 @@ const els = {
   grammarSummaryBody: document.getElementById("grammar-summary-body"),
   grammarRuleLabel: document.getElementById("grammar-rule-label"),
   grammarMetaRetry: document.getElementById("grammar-meta-retry"),
-  grammarBoxLabel: document.getElementById("grammar-box-label"),
   grammarMetaRemaining: document.getElementById("grammar-meta-remaining"),
   grammarMetaAccuracy: document.getElementById("grammar-meta-accuracy"),
   grammarMetaStreak: document.getElementById("grammar-meta-streak"),

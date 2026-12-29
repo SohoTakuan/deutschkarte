@@ -300,10 +300,6 @@ export function createGrammarRoundController({
         ? `${note.lesson || note.level} · ${note.badge}`
         : "Kural Pratiği";
     }
-    if (els.grammarBoxLabel) {
-      const box = card?.box || 1;
-      els.grammarBoxLabel.textContent = `Kutu ${box}`;
-    }
 
     if (els.grammarPromptMain) {
       els.grammarPromptMain.textContent = variant.prompt;
@@ -582,7 +578,7 @@ export function createGrammarRoundController({
       if (reviewResult?.held && reviewResult.heldReason === "slow") {
         if (els.grammarWhyLine) {
           els.grammarWhyLine.textContent =
-            "Doğru ama yavaş (>15 sn) — hız kazanana kadar kutu sabit.";
+            "Doğru ama yavaş (>15 sn) — hız kazanana kadar yakın tekrarda kalır.";
           els.grammarWhyLine.hidden = false;
         }
         if (els.grammarRevealRuleBtn) els.grammarRevealRuleBtn.hidden = true;

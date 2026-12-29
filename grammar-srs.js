@@ -131,6 +131,24 @@ export function selectGrammarVariant(
   return ordered[0];
 }
 
+export function computeLapseEase(lapses = 0) {
+  return Math.max(0.55, 1 - Math.min(4, toNonNegativeInt(lapses)) * 0.1);
+}
+
+export function computeDueUrgency(card, tier = 1, now = Date.now()) {
+  const seen = toNonNegativeInt(card?.seen);
+  const correct = Math.min(seen, toNonNegativeInt(card?.correct));
+  const accuracy = seen > 0 ? correct / seen : 1;
+  const overdueDays = Math.max(0, (now - (Number(card?.nextReviewAt) || now)) / 86400000);
+  const tierBoost = tier === 0 ? 0.35 : tier === 1 ? 0.15 : 0;
+  return (
+    (1 - accuracy) * 3.5 +
+    Math.min(toNonNegativeInt(card?.lapses), 6) * 0.55 +
+    Math.min(overdueDays, 14) * 0.15 +
+    tierBoost
+  );
+}
+
 export function buildDailyGrammarQueue({
   drillsByNote,
   tierMap = {},
@@ -164,11 +182,13 @@ export function buildDailyGrammarQueue({
   dueIds.sort((a, b) => {
     const ca = grammarCards[a];
     const cb = grammarCards[b];
-    if (ca.box !== cb.box) return ca.box - cb.box;
-    const la = toNonNegativeInt(ca.lapses);
-    const lb = toNonNegativeInt(cb.lapses);
-    if (la !== lb) return lb - la;
-    return (ca.nextReviewAt || 0) - (cb.nextReviewAt || 0);
+    const ua = computeDueUrgency(ca, tierMap[a] ?? 1, now);
+    const ub = computeDueUrgency(cb, tierMap[b] ?? 1, now);
+    if (Math.abs(ub - ua) > 0.001) return ub - ua;
+    const na = ca.nextReviewAt || 0;
+    const nb = cb.nextReviewAt || 0;
+    if (na !== nb) return na - nb;
+    return a.localeCompare(b);
   });
 
   const tierOrder = new Map(Object.keys(tierMap || {}).map((id, idx) => [id, idx]));
@@ -271,9 +291,10 @@ export function recordGrammarReview(
   const lastVariantId = variantCode || prev.lastVariantId || "";
 
   if (!isCorrect) {
+    const nextBox = prev.box >= 4 ? 2 : 1;
     return {
       card: {
-        box: 1,
+        box: nextBox,
         seen,
         correct,
         streak: 0,
@@ -284,7 +305,7 @@ export function recordGrammarReview(
         lastVariantId
       },
       prevBox: prev.box,
-      nextBox: 1,
+      nextBox,
       held: false,
       heldReason: "",
       fastTracked: false
@@ -308,6 +329,7 @@ export function recordGrammarReview(
     ? GRAMMAR_BOX5_INTERVAL_DAYS[masteryStreak] ?? 14
     : GRAMMAR_INTERVAL_DAYS[prev.box] ?? 1;
   let fastTracked = false;
+  const ease = computeLapseEase(prev.lapses);
 
   if (!held) {
     if (prev.seen === 0 && ruleTier === 2 && variantTier >= 2) {
@@ -317,11 +339,13 @@ export function recordGrammarReview(
     } else if (prev.box < 5) {
       nextBox = Math.min(5, prev.box + 1);
       masteryStreak = 0;
-      intervalDays = GRAMMAR_INTERVAL_DAYS[nextBox] ?? 14;
+      const baseDays = GRAMMAR_INTERVAL_DAYS[nextBox] ?? 14;
+      intervalDays = Math.max(1, Math.round(baseDays * ease));
     } else {
       nextBox = 5;
       masteryStreak = Math.min(2, masteryStreak + 1);
-      intervalDays = GRAMMAR_BOX5_INTERVAL_DAYS[masteryStreak] ?? 60;
+      const baseDays = GRAMMAR_BOX5_INTERVAL_DAYS[masteryStreak] ?? 60;
+      intervalDays = Math.max(1, Math.round(baseDays * ease));
     }
   }
 
