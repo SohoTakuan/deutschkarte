@@ -1532,7 +1532,15 @@ function pickNextWord(pool) {
         0,
         Math.round((getStartOfLocalDay(now) - getStartOfLocalDay(card.nextReviewAt)) / DAY_MS)
       );
-      return (4 + Math.min(4, overdueDays)) * debtBoost;
+      const seen = Math.max(0, Number(card.seen) || 0);
+      const correct = Math.min(seen, Math.max(0, Number(card.correct) || 0));
+      const misses = Math.max(0, seen - correct);
+      const accuracy = seen > 0 ? correct / seen : 1;
+      const mistakeBoost =
+        (1 - accuracy) * 6 +
+        Math.min(misses, 6) * 0.9 +
+        (appState.mistakes[word.id] ? 2.5 : 0);
+      return (2 + Math.min(4, overdueDays) * 0.75 + mistakeBoost) * debtBoost;
     }
     const mistake = appState.mistakes[word.id];
     if (mistake) {
@@ -1542,7 +1550,10 @@ function pickNextWord(pool) {
       return cappedUnseenWeight;
     }
     if (isCardDue(card, now)) {
-      return Math.min(9, 4.5 * debtBoost);
+      const seen = Math.max(0, Number(card.seen) || 0);
+      const correct = Math.min(seen, Math.max(0, Number(card.correct) || 0));
+      const accuracy = seen > 0 ? correct / seen : 1;
+      return Math.min(10, (4.5 + (1 - accuracy) * 3) * debtBoost);
     }
     if (card.box <= 3) {
       return 2.2 * debtBoost;
@@ -3174,6 +3185,26 @@ function handleArticleDrillSelect(index) {
   finalizeTurn(word, isCorrect, {});
 }
 
+function computeVocabLapseEase(card) {
+  const seen = Math.max(0, Number(card?.seen) || 0);
+  const correct = Math.min(seen, Math.max(0, Number(card?.correct) || 0));
+  const misses = Math.max(0, seen - correct);
+  if (misses === 0 && seen >= 3) {
+    return 1.2;
+  }
+  if (misses <= 1) {
+    return 1.0;
+  }
+  return Math.max(0.55, 1 - Math.min(4, misses - 1) * 0.12);
+}
+
+function scaleVocabIntervalDays(baseDays, card) {
+  if (baseDays <= 0) {
+    return 0;
+  }
+  return Math.max(1, Math.round(baseDays * computeVocabLapseEase(card)));
+}
+
 function recordCardReview(
   wordId,
   isCorrect,
@@ -3214,6 +3245,7 @@ function recordCardReview(
   let nextReviewAt = now;
 
   if (isCorrect) {
+    const updatedCounts = { seen: prev.seen + 1, correct: prev.correct + 1 };
     if (prevDebt < 0) {
       nextBox = 1;
       nextDebt = prevDebt + 1;
@@ -3244,7 +3276,10 @@ function recordCardReview(
             BOX5_INTERVAL_DAYS.length - 1,
             prevMasteryStreak + 1
           );
-          const intervalDays = BOX5_INTERVAL_DAYS[nextMasteryStreak];
+          const intervalDays = scaleVocabIntervalDays(
+            BOX5_INTERVAL_DAYS[nextMasteryStreak],
+            updatedCounts
+          );
           nextReviewAt = getNextReviewTimestamp(intervalDays, now);
           box5Escalated = nextMasteryStreak > prevMasteryStreak;
           nextBox5IntervalDays = intervalDays;
@@ -3264,14 +3299,18 @@ function recordCardReview(
       nextBox = nextCandidateBox;
       if (nextBox === 5) {
         nextMasteryStreak = prevMasteryStreak;
-        const intervalDays =
+        const baseDays =
           BOX5_INTERVAL_DAYS[nextMasteryStreak] ?? BOX5_INTERVAL_DAYS[0];
+        const intervalDays = scaleVocabIntervalDays(baseDays, updatedCounts);
         nextReviewAt = getNextReviewTimestamp(intervalDays, now);
         graduatedToBox5 = prev.box < 5;
         nextBox5IntervalDays = intervalDays;
       } else {
         nextMasteryStreak = 0;
-        const intervalDays = SRS_INTERVAL_DAYS[nextBox] ?? 0;
+        const intervalDays = scaleVocabIntervalDays(
+          SRS_INTERVAL_DAYS[nextBox] ?? 0,
+          updatedCounts
+        );
         nextReviewAt = getNextReviewTimestamp(intervalDays, now);
       }
     }
