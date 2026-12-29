@@ -91,6 +91,10 @@ const BOX5_INTERVAL_DAYS = [21, 60, 120];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DICT_PAGE_SIZE = 80;
 const DAILY_NEW_SOFT_CAP = 20;
+const VOCAB_RETRY_DELAY_STEPS = 2;
+const VOCAB_SLOW_TYPING_MS = 22000;
+const VOCAB_SLOW_NOUN_TYPING_MS = 26000;
+const VOCAB_IDLE_IGNORE_MS = 120000;
 const TR_SHORT_MONTHS = [
   "Oca",
   "Şub",
@@ -495,6 +499,10 @@ const runtime = {
   recentWordIds: [],
   roundCorrectWordIds: new Set(),
   missedThisSession: new Set(),
+  vocabRetryQueue: new Map(),
+  cardShownAt: 0,
+  cardHiddenAt: 0,
+  cardHiddenTotalMs: 0,
   dictFilter: "all",
   dictLesson: "all",
   dictQuery: "",
@@ -1108,6 +1116,7 @@ function initLessonSelectControls() {
       ariaLabel: "Ders seçimi",
       onChange: (nextLesson) => {
         appState.settings.lesson = nextLesson;
+        runtime.vocabRetryQueue.clear();
         saveState({ sync: false, preserveTimestamp: true });
         showNextCard();
       }
@@ -1489,6 +1498,30 @@ function pickNextWord(pool) {
   }
   if (pool.length === 1) {
     return pool[0];
+  }
+
+  if (runtime.vocabRetryQueue.size > 0) {
+    const poolById = new Map(pool.map((w) => [w.id, w]));
+    let bestId = "";
+    let bestStep = Infinity;
+    for (const [id, dueAtStep] of runtime.vocabRetryQueue.entries()) {
+      if (isWordHidden(id)) {
+        runtime.vocabRetryQueue.delete(id);
+        continue;
+      }
+      if (
+        dueAtStep <= runtime.sessionAnswered &&
+        poolById.has(id) &&
+        id !== runtime.lastWordId &&
+        dueAtStep < bestStep
+      ) {
+        bestStep = dueAtStep;
+        bestId = id;
+      }
+    }
+    if (bestId) {
+      return poolById.get(bestId);
+    }
   }
 
   const now = Date.now();
@@ -1903,6 +1936,7 @@ function resetRoundTracker() {
   runtime.showingRoundSummary = false;
   runtime.showingDueSummary = false;
   runtime.roundCorrectWordIds.clear();
+  runtime.vocabRetryQueue.clear();
   els.studyCard?.classList.remove("is-round-summary");
   if (els.cardRoundSummary) {
     els.cardRoundSummary.hidden = true;
@@ -2156,6 +2190,7 @@ function showNextCard({ preserveWord = false } = {}) {
   runtime.currentQuestionType = questionType;
   runtime.currentOptions =
     questionType === "choice" ? buildChoiceOptions(word) : [];
+  resetCardTimer();
   updateRoundProgressBar();
 
   els.studyCard.classList.remove("is-advancing");
@@ -3185,6 +3220,63 @@ function handleArticleDrillSelect(index) {
   finalizeTurn(word, isCorrect, {});
 }
 
+function isStudyCardTimerPaused() {
+  return Boolean(
+    document.hidden ||
+      runtime.activeTab !== "study" ||
+      grammarRound?.isActive() ||
+      (els.grammarRoundCard && !els.grammarRoundCard.hidden) ||
+      els.backupDialog?.open ||
+      els.grammarNoteModal?.open ||
+      aiTutor?.isOpen()
+  );
+}
+
+function syncCardTimerState(now = Date.now()) {
+  if (!runtime.cardShownAt || runtime.answered) {
+    return;
+  }
+  if (isStudyCardTimerPaused()) {
+    if (!runtime.cardHiddenAt) {
+      runtime.cardHiddenAt = now;
+    }
+  } else if (runtime.cardHiddenAt) {
+    runtime.cardHiddenTotalMs += Math.max(0, now - runtime.cardHiddenAt);
+    runtime.cardHiddenAt = 0;
+  }
+}
+
+function resetCardTimer() {
+  runtime.cardShownAt = Date.now();
+  runtime.cardHiddenAt = isStudyCardTimerPaused() ? runtime.cardShownAt : 0;
+  runtime.cardHiddenTotalMs = 0;
+}
+
+function getCardElapsedMs(now = Date.now()) {
+  if (!runtime.cardShownAt) {
+    return 0;
+  }
+  syncCardTimerState(now);
+  const activeHidden = runtime.cardHiddenAt
+    ? Math.max(0, now - runtime.cardHiddenAt)
+    : 0;
+  const elapsed = Math.max(
+    0,
+    now - runtime.cardShownAt - runtime.cardHiddenTotalMs - activeHidden
+  );
+  return elapsed > VOCAB_IDLE_IGNORE_MS ? 0 : elapsed;
+}
+
+function getVocabSlowThresholdMs(word, questionType) {
+  if (questionType !== "typing" && questionType !== "cloze") {
+    return 0;
+  }
+  if (word?.category === "noun" && questionType === "typing") {
+    return VOCAB_SLOW_NOUN_TYPING_MS;
+  }
+  return VOCAB_SLOW_TYPING_MS;
+}
+
 function computeVocabLapseEase(card) {
   const seen = Math.max(0, Number(card?.seen) || 0);
   const correct = Math.min(seen, Math.max(0, Number(card?.correct) || 0));
@@ -3208,7 +3300,7 @@ function scaleVocabIntervalDays(baseDays, card) {
 function recordCardReview(
   wordId,
   isCorrect,
-  { isProduction = false, inDueMode = false } = {}
+  { isProduction = false, inDueMode = false, elapsedMs = 0, slowThresholdMs = 0 } = {}
 ) {
   const now = Date.now();
   const prev = appState.cards[wordId] || {
@@ -3239,6 +3331,7 @@ function recordCardReview(
   let heldAtBox4 = false;
   let heldAtBox5 = false;
   let heldByCooldown = false;
+  let heldBySlow = false;
   let graduatedToBox5 = false;
   let box5Escalated = false;
   let nextBox5IntervalDays = 0;
@@ -3246,6 +3339,13 @@ function recordCardReview(
 
   if (isCorrect) {
     const updatedCounts = { seen: prev.seen + 1, correct: prev.correct + 1 };
+    const isSlowRecall =
+      prev.box >= 3 &&
+      prevIsDue &&
+      !runtime.missedThisSession.has(wordId) &&
+      elapsedMs > 0 &&
+      slowThresholdMs > 0 &&
+      elapsedMs > slowThresholdMs;
     if (prevDebt < 0) {
       nextBox = 1;
       nextDebt = prevDebt + 1;
@@ -3271,6 +3371,10 @@ function recordCardReview(
           nextReviewAt =
             prev.nextReviewAt ||
             getNextReviewTimestamp(BOX5_INTERVAL_DAYS[prevMasteryStreak], now);
+        } else if (isSlowRecall) {
+          heldBySlow = true;
+          nextMasteryStreak = prevMasteryStreak;
+          nextReviewAt = getNextReviewTimestamp(1, now);
         } else {
           nextMasteryStreak = Math.min(
             BOX5_INTERVAL_DAYS.length - 1,
@@ -3295,6 +3399,11 @@ function recordCardReview(
       nextMasteryStreak = prev.box >= 4 ? prevMasteryStreak : 0;
       heldByCooldown = true;
       nextReviewAt = prev.nextReviewAt;
+    } else if (isSlowRecall) {
+      heldBySlow = true;
+      nextBox = prev.box;
+      nextMasteryStreak = prev.box >= 4 ? prevMasteryStreak : 0;
+      nextReviewAt = getNextReviewTimestamp(1, now);
     } else {
       nextBox = nextCandidateBox;
       if (nextBox === 5) {
@@ -3376,6 +3485,7 @@ function recordCardReview(
     heldAtBox4,
     heldAtBox5,
     heldByCooldown,
+    heldBySlow,
     graduatedToLearned: isCorrect && prev.box < 4 && nextBox >= 4,
     graduatedToBox5,
     returnedToBox5: graduatedToBox5 && prevMaxBox >= 5,
@@ -3406,11 +3516,23 @@ function finalizeTurn(word, isCorrect, details) {
         daily: { ...normalizeDailyState(appState.daily) },
         todayKey,
         todayHistoryCount: appState.dailyHistory[todayKey],
-        dailyDue: inDueMode ? { ...normalizeDailyDueState(appState.dailyDue) } : null
+        dailyDue: inDueMode ? { ...normalizeDailyDueState(appState.dailyDue) } : null,
+        hadRetryEntry: runtime.vocabRetryQueue.has(word.id),
+        prevRetryDueStep: runtime.vocabRetryQueue.get(word.id)
       }
     : null;
+  const elapsedMs = getCardElapsedMs();
+  const slowThresholdMs = getVocabSlowThresholdMs(word, runtime.currentQuestionType);
   runtime.answered = true;
   runtime.sessionAnswered += 1;
+  if (isCorrect) {
+    runtime.vocabRetryQueue.delete(word.id);
+  } else {
+    runtime.vocabRetryQueue.set(
+      word.id,
+      runtime.sessionAnswered + VOCAB_RETRY_DELAY_STEPS
+    );
+  }
   if (inTimedRound) {
     runtime.roundAnswered += 1;
   }
@@ -3438,7 +3560,9 @@ function finalizeTurn(word, isCorrect, details) {
     runtime.currentQuestionType === "cloze";
   const reviewResult = recordCardReview(word.id, isCorrect, {
     isProduction,
-    inDueMode
+    inDueMode,
+    elapsedMs,
+    slowThresholdMs
   });
   if (inTimedRound && reviewResult.graduatedToLearned) {
     runtime.roundMastered += 1;
@@ -3483,6 +3607,12 @@ function finalizeTurn(word, isCorrect, details) {
     finalDetails.tip = finalDetails.tip
       ? `${finalDetails.tip} ${cooldownTip}`
       : cooldownTip;
+  } else if (reviewResult.heldBySlow) {
+    const slowTip =
+      "Doğru ama yavaş — akıcılık kazanana kadar yarın tekrar gelecek.";
+    finalDetails.tip = finalDetails.tip
+      ? `${finalDetails.tip} ${slowTip}`
+      : slowTip;
   } else if (reviewResult.graduatedToBox5) {
     const box5Tip = reviewResult.returnedToBox5
       ? `Kalıcı hafızaya geri döndü (Kutu 5) · Sonraki tekrar ${reviewResult.nextBox5IntervalDays} gün sonra.`
@@ -3637,6 +3767,11 @@ function undoLastWrongAnswer() {
   runtime.lastWrongSnapshot = null;
   const wordId = snap.wordId;
   runtime.missedThisSession.delete(wordId);
+  if (snap.hadRetryEntry) {
+    runtime.vocabRetryQueue.set(wordId, snap.prevRetryDueStep);
+  } else {
+    runtime.vocabRetryQueue.delete(wordId);
+  }
 
   if (snap.card) {
     appState.cards[wordId] = { ...snap.card };
@@ -6272,6 +6407,7 @@ function switchTab(tabName) {
   els.dictionaryView.hidden = !isDict;
 
   closeDictExamplePopover();
+  syncCardTimerState();
 
   if (isStudy) {
     if (!grammarRound?.isActive()) {
@@ -6419,6 +6555,7 @@ function openGrammarNoteModal(noteId) {
     };
   }
   els.grammarNoteModal.showModal();
+  syncCardTimerState();
 }
 
 function openGrammarRound({ extraMode = false } = {}) {
@@ -6428,6 +6565,7 @@ function openGrammarRound({ extraMode = false } = {}) {
   if (els.studyCard) els.studyCard.hidden = true;
   if (els.grammarRoundCard) els.grammarRoundCard.hidden = false;
   grammarRound?.start({ extraMode });
+  syncCardTimerState();
 }
 
 function exitGrammarRound() {
@@ -6439,9 +6577,21 @@ function exitGrammarRound() {
   } else if (!runtime.currentWord) {
     showNextCard();
   }
+  syncCardTimerState();
 }
 
 function bindEvents() {
+  document.addEventListener("visibilitychange", () => syncCardTimerState());
+  els.backupDialog?.addEventListener("close", () => syncCardTimerState());
+  els.grammarNoteModal?.addEventListener("close", () => syncCardTimerState());
+  const aiDrawerEl = document.getElementById("ai-drawer");
+  if (aiDrawerEl && typeof MutationObserver === "function") {
+    new MutationObserver(() => syncCardTimerState()).observe(aiDrawerEl, {
+      attributes: true,
+      attributeFilter: ["hidden"]
+    });
+  }
+
   els.tabStudy?.addEventListener("click", () => switchTab("study"));
   els.tabGrammar?.addEventListener("click", () => switchTab("grammar"));
   els.tabDictionary?.addEventListener("click", () => switchTab("dictionary"));
@@ -6603,6 +6753,7 @@ function bindEvents() {
         runtime.dueInitialCount = getDueWords().length;
       }
       appState.settings.mode = btn.dataset.mode;
+      runtime.vocabRetryQueue.clear();
       saveState({ sync: false, preserveTimestamp: true });
       showNextCard({ preserveWord: true });
     });
@@ -6665,12 +6816,14 @@ function bindEvents() {
 
   els.emptySwitchMixed?.addEventListener("click", () => {
     appState.settings.mode = "mixed";
+    runtime.vocabRetryQueue.clear();
     saveState({ sync: false, preserveTimestamp: true });
     showNextCard();
   });
 
   els.emptyAllLessons?.addEventListener("click", () => {
     appState.settings.lesson = "all";
+    runtime.vocabRetryQueue.clear();
     saveState({ sync: false, preserveTimestamp: true });
     showNextCard();
   });
@@ -6930,6 +7083,7 @@ function bindEvents() {
     } else {
       els.backupDialog.setAttribute("open", "");
     }
+    syncCardTimerState();
   });
 
   els.modalTabProgress?.addEventListener("click", () =>
@@ -6963,6 +7117,7 @@ function bindEvents() {
       runtime.roundCorrect = 0;
       runtime.roundMastered = 0;
       runtime.roundCorrectWordIds.clear();
+      runtime.vocabRetryQueue.clear();
     }
     saveState({ sync: true });
     updateTopControls();
