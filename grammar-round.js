@@ -801,7 +801,6 @@ export function createGrammarRoundController({
       drillsByNote: drillsMod.GRAMMAR_DRILLS,
       tierMap: drillsMod.GRAMMAR_DRILL_TIERS,
       grammarCards: state.grammarCards || {},
-      starredNotes: state.starredNotes || {},
       roundSize: targetSize,
       now: Date.now(),
       extraMode

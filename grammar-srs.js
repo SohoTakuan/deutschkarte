@@ -135,7 +135,6 @@ export function buildDailyGrammarQueue({
   drillsByNote,
   tierMap = {},
   grammarCards = {},
-  starredNotes = {},
   roundSize = GRAMMAR_ROUND_SIZE,
   now = Date.now(),
   extraMode = false
@@ -172,13 +171,15 @@ export function buildDailyGrammarQueue({
     return (ca.nextReviewAt || 0) - (cb.nextReviewAt || 0);
   });
 
+  const tierOrder = new Map(Object.keys(tierMap || {}).map((id, idx) => [id, idx]));
+
   newIds.sort((a, b) => {
-    const sa = starredNotes[a] ? 1 : 0;
-    const sb = starredNotes[b] ? 1 : 0;
-    if (sa !== sb) return sb - sa;
     const ta = tierMap[a] ?? 1;
     const tb = tierMap[b] ?? 1;
     if (ta !== tb) return ta - tb;
+    const oa = tierOrder.get(a) ?? Number.MAX_SAFE_INTEGER;
+    const ob = tierOrder.get(b) ?? Number.MAX_SAFE_INTEGER;
+    if (oa !== ob) return oa - ob;
     return a.localeCompare(b);
   });
 
